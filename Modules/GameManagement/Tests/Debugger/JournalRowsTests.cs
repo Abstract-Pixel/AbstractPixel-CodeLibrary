@@ -18,6 +18,8 @@ namespace AbstractPixel.GameManagement.Tests
             rig.Machine.Request(rig.Pause, "b");
             rig.Clock.Advance(1);
             rig.Machine.Request(rig.MainMenu, "c");
+            rig.Machine.Request(rig.GameOver, "d");
+            rig.Machine.Request(rig.Play, "refused: GameOver is higher");
         }
 
         [TearDown]
