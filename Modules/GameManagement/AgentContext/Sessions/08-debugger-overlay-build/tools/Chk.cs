@@ -79,6 +79,40 @@ public static class Chk
     }
     public static string Heard() { return "heard: " + SessionState.GetString("spy", ""); }
 
+
+    public static string Click(string x, string y)
+    {
+        var mouse = Dev<Mouse>();
+        var pos = new Vector2(float.Parse(x), float.Parse(y));
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = pos }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left, false));
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = pos }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left, true));
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = pos }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left, false));
+        return "click " + x + "," + y;
+    }
+
+    public static string Pad(string button)
+    {
+        var pad = Dev<Gamepad>();
+        var state = new GamepadState();
+        if (button != "up") state = state.WithButton((GamepadButton)Enum.Parse(typeof(GamepadButton), button));
+        InputSystem.QueueStateEvent(pad, state);
+        return "pad " + button;
+    }
+
+    public static string Picking()
+    {
+        var doc = Resources.FindObjectsOfTypeAll<UIDocument>().First(d => d.name == "[Game State Debugger Overlay]");
+        int bad = 0;
+        int total = 0;
+        foreach (var e in doc.rootVisualElement.Query<VisualElement>().ToList())
+        {
+            total++;
+            if (e.pickingMode != PickingMode.Ignore || e.focusable) bad++;
+        }
+        return "elements=" + total + " pickableOrFocusable=" + bad + " sorting=" + doc.sortingOrder;
+    }
+
+    public static string Noop() { return "noop"; }
     public static string Stop() { EditorApplication.isPlaying = false; return "stopping"; }
 
     static T Dev<T>() where T : InputDevice
@@ -129,3 +163,4 @@ public static class Chk
         return "shot " + path;
     }
 }
+
