@@ -1,0 +1,18 @@
+[GMDRIVE] P1 menu default | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=1 padDown=False | overlays=1 display=None
+[GMDRIVE] P1 key after F8 (expect shown) | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=1 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P1 key after F8 (expect hidden) | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=1 padDown=False | overlays=1 display=None
+[GMDRIVE] P1 pad press (expect shown) | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P1 pad press (expect hidden) | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=None
+  tap DpadUp cur=GmGamepad pressed=True
+[GMDRIVE] P2 menu | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=None
+  click Button_PLAY at (247.33, 336.33)
+[GMDRIVE] P2 level select | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=None
+  tap DpadUp cur=GmGamepad pressed=True
+[GMDRIVE] P2 level select pad takes control | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=None
+  tap A cur=GmGamepad pressed=True
+[GMDRIVE] TIMEOUT play in level | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=False pads=2 padDown=False | overlays=1 display=None
+[GMDRIVE] P3 driving | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=False pads=2 padDown=False | overlays=1 display=None
+  tap Start cur=GmGamepad pressed=False
+[GMDRIVE] TIMEOUT pause | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=False pads=2 padDown=False | overlays=1 display=None
+[GMDRIVE] P4 paused | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=False pads=2 padDown=False | overlays=1 display=None
+  tap Start cur=GmGamepad pressed=False

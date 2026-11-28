@@ -1,0 +1,34 @@
+[GMDRIVE] P1 menu default | scene=MainMenu time=1 top=StartStateSO sel=- cursor=False/Locked | focus=True pads=1 padDown=False | overlays=1 display=None
+[GMDRIVE] P1 key after F8 (expect shown) | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=1 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P1 key after F8 (expect hidden) | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=1 padDown=False | overlays=1 display=None
+[GMDRIVE] P1 pad press (expect shown) | scene=MainMenu time=1 top=StartStateSO sel=- cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P1 pad press (expect hidden) | scene=MainMenu time=1 top=StartStateSO sel=- cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=None
+[GMDRIVE] P1 final after F8 (expect shown) | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P2 menu | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P2 level select | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT play in level | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P3 driving | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT pause | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P4 paused | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P4 unpaused by Start | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT pause2 | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P4 resumed by button | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT pause3 | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT pause settings | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P4 pause settings | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P4 back from settings | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P4 cancel | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P4 end | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT kb pause | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P4 kb paused | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P4 kb resumed | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT game over | scene=MainMenu time=6 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P6 game over | scene=MainMenu time=1 top=StartStateSO sel=- cursor=True/None | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P5 refused pause on game over | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT RestartButton | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT play after retry | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P6 after retry | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P7 no finish trigger | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT game win | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] TIMEOUT win menu | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
+[GMDRIVE] P7 win menu | scene=MainMenu time=1 top=StartStateSO sel=Button_PLAY cursor=False/Locked | focus=True pads=2 padDown=False | overlays=1 display=Flex
