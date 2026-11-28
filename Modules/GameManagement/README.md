@@ -54,6 +54,18 @@ It never takes input or the cursor, and works at time scale 0. It starts closed.
 - Builds: Development Builds hold it. A release build holds its code and UI assets only with **Include the debugger in release builds** on.
 - A state's colour follows its place in the state list. The first six differ.
 
+## Game State Debugger window
+
+Editor only. **Tools > External Project Tools > Game Management > Game State Debugger** opens a dockable window that follows
+the running game's journal live (empty outside Play: "No transitions yet.").
+
+- List: index, time, event, state, requester, reason. Index 1 is the newest record and keeps its number while you filter or sort.
+- Toolbar: pick any mix of Entered, Applied, Refused and Left (Refused alone shows only refusals); Newest first or Oldest first.
+- Footer (drag the bar above it to resize): what the selected row changed, only the effects that changed, and the stack before and after.
+- Click a State to select its asset. Click a Requester to select the object that asked, when you pass it
+  (`GameStates.Request(state, name, this)`; the requester components do). A requester that is destroyed, not an object, or in an
+  unloaded scene is greyed, and its tooltip says why. The journal holds the object weakly and only in the Editor.
+
 ## How Rally Shift uses it
 
 State assets are in `Assets/[1]Project/ProjectServices/GameManagment/States/`, with a persistent setup in
