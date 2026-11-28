@@ -6,12 +6,20 @@ namespace AbstractPixel.GameManagement
         private readonly StateSO whenLeaves;
         private readonly StateSO goTo;
         private readonly string requester;
+        private readonly UnityEngine.Object requesterObject;
 
         public NextStateRule(StateSO _whenLeaves, StateSO _goTo, string _requester)
         {
             whenLeaves = _whenLeaves;
             goTo = _goTo;
             requester = _requester;
+        }
+
+        /// <summary>The component's name goes in the journal and the debugger window can select it.</summary>
+        public NextStateRule(StateSO _whenLeaves, StateSO _goTo, UnityEngine.Component _requester)
+            : this(_whenLeaves, _goTo, _requester.name)
+        {
+            requesterObject = _requester;
         }
 
         public void Bind()
@@ -29,7 +37,7 @@ namespace AbstractPixel.GameManagement
         {
             if (_record.Kind == TransitionKind.Left && _record.State == whenLeaves && goTo != null)
             {
-                GameStates.Request(goTo, requester);
+                GameStates.Request(goTo, requester, requesterObject);
             }
         }
     }

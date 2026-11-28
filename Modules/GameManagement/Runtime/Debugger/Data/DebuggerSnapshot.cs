@@ -122,7 +122,7 @@ namespace AbstractPixel.GameManagement.Debugging
             }
         }
 
-        private static string NameOf(GameCursorMode _cursor)
+        internal static string NameOf(GameCursorMode _cursor)
         {
             switch (_cursor)
             {

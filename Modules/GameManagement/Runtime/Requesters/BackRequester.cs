@@ -29,7 +29,7 @@ namespace AbstractPixel.GameManagement
         /// <summary>Leaves the state if it is on top. Also callable from a Back button.</summary>
         public void Back()
         {
-            if (StateRequestRules.Back(state, alsoLeave, name))
+            if (StateRequestRules.Back(state, alsoLeave, this))
             {
                 wentBack.Invoke();
             }
@@ -59,7 +59,7 @@ namespace AbstractPixel.GameManagement
             {
                 return;
             }
-            if (StateRequestRules.Back(state, alsoLeave, name))
+            if (StateRequestRules.Back(state, alsoLeave, this))
             {
                 lastHandledPressTime = _context.time;
                 wentBack.Invoke();

@@ -25,7 +25,7 @@ namespace AbstractPixel.GameManagement
             {
                 return;
             }
-            StateRequestRules.Perform(state, kind, name);
+            StateRequestRules.Perform(state, kind, this);
         }
     }
 }

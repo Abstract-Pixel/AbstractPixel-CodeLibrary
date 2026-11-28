@@ -13,7 +13,7 @@ namespace AbstractPixel.GameManagement
 
         private void OnEnable()
         {
-            rule = new NextStateRule(whenLeaves, goTo, name);
+            rule = new NextStateRule(whenLeaves, goTo, this);
             rule.Bind();
         }
 

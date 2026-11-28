@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="gm-j-row">
+        <ui:Label name="index" class="gm-j-index" />
+        <ui:Label name="time" class="gm-c-time" />
+        <ui:VisualElement class="gm-c-event">
+            <ui:Label name="eventIcon" class="gm-event-icon" />
+            <ui:Label name="eventName" />
+        </ui:VisualElement>
+        <ui:Label name="state" class="gm-c-state gm-j-link" />
+        <ui:Label name="requester" class="gm-c-req gm-j-link" />
+        <ui:Label name="reason" class="gm-c-reason" />
+    </ui:VisualElement>
+</ui:UXML>

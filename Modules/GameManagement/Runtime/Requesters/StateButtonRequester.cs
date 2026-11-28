@@ -8,17 +8,17 @@ namespace AbstractPixel.GameManagement
     {
         public void Enter(StateSO _state)
         {
-            StateRequestRules.Perform(_state, StateRequestKind.Enter, name);
+            StateRequestRules.Perform(_state, StateRequestKind.Enter, this);
         }
 
         public void Leave(StateSO _state)
         {
-            StateRequestRules.Perform(_state, StateRequestKind.Leave, name);
+            StateRequestRules.Perform(_state, StateRequestKind.Leave, this);
         }
 
         public void Toggle(StateSO _state)
         {
-            StateRequestRules.Perform(_state, StateRequestKind.Toggle, name);
+            StateRequestRules.Perform(_state, StateRequestKind.Toggle, this);
         }
     }
 }
