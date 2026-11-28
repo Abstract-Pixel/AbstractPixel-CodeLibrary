@@ -258,14 +258,20 @@ the Lab prototype's `Assets/GameManagementUIPrototype/UI/DebuggerWindow.uss` and
   `EditorGUIUtility.PingObject`); no match disables the link (`gm-j-link:disabled`, 0.5 opacity) and logs a warning,
   rather than doing nothing silently. Hover feedback on both links: `gm-j-link:hover` (blue, bold).
 
-**Open items for ticket 09 (the real build) to settle, not decided here:**
-- Click-to-navigate must route to the journal entry's real recorded `StateSO`/GameObject reference, once the real
-  `GameStateMachine.Journal` carries one, instead of this prototype's name-based lookup into the sample project.
-- The outcome flags filter and sort toggle are UI only here; the real build reads the real journal, not the
-  hardcoded 8-row sample array in `GameManagementPrototypeRows.cs`.
-- The footer is resizable but its content is still the same static placeholder text used since Session 5 — it is
-  not wired to the selected row. Ticket 09 needs a real per-row changed-fields model (what GRILL-RESULTS §5 and the
-  original footer sketch call "changed-only" details) before the footer can show the selected row's own data.
+**Built in ticket 09 (settled; owner feedback of 2026-11-29 included)**
+- Click-to-navigate goes to the record's own state asset and requester object. A requester that is destroyed, not an object, or in an
+  unloaded scene is greyed (`gm-j-link-off`), and its tooltip says why. The journal holds the object weakly, only in the Editor.
+- The filter, the order and the footer read the real journal. The footer shows only the effects the record changed, then the stack
+  before and after; nothing selected or nothing changed says so in words.
+- **Requester column** (replaces the 104 px cut-off column): 230 px wide. The name comes first and is never cut by the origin; the origin
+  (what kind of component asked, for example "State Button", "Next State", "Scene Start") follows in small dim text and is the part that
+  gives way. One shared rule, `RequesterLabel`, writes it for the window and the overlay. Full text "Name (Origin)" is in the tooltip and
+  on the footer's **Requester** line. A plain name (no object) has no origin.
+- **Overlay**: each journal group shows the same requester after the time (name, then origin), 150 px at most for the name.
+- **Footer** also has a **Reason** line (a refusal's reason; left out when it only repeats "No effect changed.").
+- **Debug input**: a muted line at the bottom of the window says what shows and hides the in-game debugger: the Editor key (F8) and the
+  configured action with its binding, or "no action set" with where to set it. The overlay keeps its `F8 hide` hint. The debugger's own
+  input never requests a state (it only shows or hides the overlay), so no transition is ever caused by it and none names it.
 
 ## How a look gets approved
 
