@@ -112,6 +112,50 @@ public static class Chk
         return "elements=" + total + " pickableOrFocusable=" + bad + " sorting=" + doc.sortingOrder;
     }
 
+
+    public static string Size(string w, string h)
+    {
+        var asm = typeof(Editor).Assembly;
+        var sizesType = asm.GetType("UnityEditor.GameViewSizes");
+        var single = typeof(ScriptableSingleton<>).MakeGenericType(sizesType);
+        var instance = single.GetProperty("instance").GetValue(null);
+        var group = sizesType.GetProperty("currentGroup").GetValue(instance);
+        var groupType = group.GetType();
+        var sizeType = asm.GetType("UnityEditor.GameViewSize");
+        var enumType = asm.GetType("UnityEditor.GameViewSizeType");
+        var size = Activator.CreateInstance(sizeType, Enum.Parse(enumType, "FixedResolution"), int.Parse(w), int.Parse(h), "ZZ" + w + "x" + h);
+        groupType.GetMethod("AddCustomSize").Invoke(group, new object[] { size });
+        int count = (int)groupType.GetMethod("GetTotalCount").Invoke(group, null);
+        var gv = Resources.FindObjectsOfTypeAll<EditorWindow>().First(x => x.GetType().Name == "GameView");
+        gv.GetType().GetMethod("SizeSelectionCallback", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).Invoke(gv, new object[] { count - 1, null });
+        return "size set " + w + "x" + h + " idx " + (count - 1);
+    }
+
+
+    public static string Unsize()
+    {
+        var asm = typeof(Editor).Assembly;
+        var sizesType = asm.GetType("UnityEditor.GameViewSizes");
+        var single = typeof(ScriptableSingleton<>).MakeGenericType(sizesType);
+        var instance = single.GetProperty("instance").GetValue(null);
+        var group = sizesType.GetProperty("currentGroup").GetValue(instance);
+        var groupType = group.GetType();
+        var gv = Resources.FindObjectsOfTypeAll<EditorWindow>().First(x => x.GetType().Name == "GameView");
+        gv.GetType().GetMethod("SizeSelectionCallback", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).Invoke(gv, new object[] { 0, null });
+        int removed = 0;
+        for (int i = (int)groupType.GetMethod("GetTotalCount").Invoke(group, null) - 1; i >= 0; i--)
+        {
+            object entry = groupType.GetMethod("GetGameViewSize").Invoke(group, new object[] { i });
+            string label = (string)entry.GetType().GetProperty("baseText").GetValue(entry);
+            if (label.StartsWith("ZZ"))
+            {
+                groupType.GetMethod("RemoveCustomSize").Invoke(group, new object[] { i });
+                removed++;
+            }
+        }
+        return "removed " + removed;
+    }
+
     public static string Noop() { return "noop"; }
     public static string Stop() { EditorApplication.isPlaying = false; return "stopping"; }
 

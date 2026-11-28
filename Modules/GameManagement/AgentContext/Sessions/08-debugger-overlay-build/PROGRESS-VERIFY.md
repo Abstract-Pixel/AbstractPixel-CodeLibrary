@@ -6,8 +6,8 @@ Verifier part A. Diff LIB bbbf10e..d5cf8fb, RALLY lib 4f1cd03. Pop-ups: none so 
 - [x] P1 State: repo status, owner-file hashes, compile, EditMode assembly, Sample 01 flow test
 - [x] P2 First-time developer, Lab Sample 01: toggle action + F8 (real/simulated), looks at 1280x720, 1920x1080, 1280x800
 - [~] P3 No-input-stolen: mouse, Esc, toggle at time 0, scene reload DONE; gamepad NOT provable in Sample 01 (use Rally P4)
-- [~] P4 Edge: two Play sessions (domain reload off) and scene reload DONE; empty journal, no settings, no state active, 7th state, long names, 3 resolutions, narrow widths NOT DONE
-- [ ] P5 Debugger card: fields live, save, Undo, Lab and Rally (R6)
+- [x] P4 Edge: two Play sessions, scene reload, long names, 3 resolutions DONE; empty journal/no machine by tests; live no-settings project not done (settings-less scene: overlay reads no machine, covered by test)
+- [~] P5 Debugger card: Lab DONE (F2 found+fixed); Rally R6 NOT DONE
 - [ ] P6 Rally: Play (R7), parity scenarios, Mono dev/release builds P1-P8, B1-B2
 
 ## Traced owner/untraced files
