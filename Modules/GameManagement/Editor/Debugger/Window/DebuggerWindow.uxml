@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="DebuggerWindow.uss" />
+    <ui:VisualElement class="gm-root gm-debugger">
+        <uie:Toolbar>
+            <ui:VisualElement name="outcomeFilterHost" />
+            <ui:VisualElement class="gm-toolbar-space" />
+            <ui:VisualElement name="sortGroup" class="gm-sort-group">
+                <ui:Button name="sortNewest" text="Newest first" class="gm-sort-option" />
+                <ui:Button name="sortOldest" text="Oldest first" class="gm-sort-option" />
+            </ui:VisualElement>
+            <ui:Label name="entryCount" class="gm-muted gm-small" />
+        </uie:Toolbar>
+        <ui:TwoPaneSplitView fixed-pane-index="1" fixed-pane-initial-dimension="150" orientation="Vertical" class="gm-debugger-split">
+            <ui:VisualElement name="journalPane" class="gm-journal-pane">
+                <ui:VisualElement class="gm-j-head">
+                    <ui:VisualElement class="gm-c-index-head" />
+                    <ui:Label text="Time" class="gm-c-time" />
+                    <ui:Label text="Event" class="gm-c-event" />
+                    <ui:Label text="State" class="gm-c-state" />
+                    <ui:Label text="Requester" class="gm-c-req" />
+                    <ui:Label text="Reason" class="gm-c-reason" />
+                </ui:VisualElement>
+                <ui:ListView name="journalList" fixed-item-height="20" virtualization-method="FixedHeight" horizontal-scrolling="true" selection-type="Single" show-alternating-row-backgrounds="ContentOnly" show-border="false" class="gm-journal-list" />
+                <ui:Label name="emptyLabel" class="gm-empty" />
+            </ui:VisualElement>
+            <ui:VisualElement name="detailsPane" class="gm-details" />
+        </ui:TwoPaneSplitView>
+    </ui:VisualElement>
+</ui:UXML>

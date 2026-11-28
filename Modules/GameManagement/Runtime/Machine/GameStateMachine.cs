@@ -19,6 +19,7 @@ namespace AbstractPixel.GameManagement
             public StepKind Kind;
             public StateSO State;
             public string Requester;
+            public UnityEngine.Object RequesterObject;
         }
 
         private readonly GameManagementSettings settings;
@@ -29,6 +30,7 @@ namespace AbstractPixel.GameManagement
         private bool isRunningSteps;
         private double delayEndsAt = -1;
         private GameEffects lastApplied;
+        private UnityEngine.Object stepRequesterObject;
 
         /// <summary>Every step: entered, left, applied or refused (with the reason). Repeats and leaves of inactive states raise nothing.</summary>
         public event Action<TransitionRecord> Changed;
@@ -81,14 +83,16 @@ namespace AbstractPixel.GameManagement
             return stack.Contains(_state);
         }
 
-        public void Request(StateSO _state, string _requester = "")
+        /// <param name="_requester">A name for the journal.</param>
+        /// <param name="_requesterObject">Optional. The object that asked, so the debugger window can select it. Never kept alive by the journal.</param>
+        public void Request(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Enqueue(new Step { Kind = StepKind.Request, State = _state, Requester = _requester });
+            Enqueue(new Step { Kind = StepKind.Request, State = _state, Requester = _requester, RequesterObject = _requesterObject });
         }
 
-        public void Leave(StateSO _state, string _requester = "")
+        public void Leave(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Enqueue(new Step { Kind = StepKind.Leave, State = _state, Requester = _requester });
+            Enqueue(new Step { Kind = StepKind.Leave, State = _state, Requester = _requester, RequesterObject = _requesterObject });
         }
 
         /// <summary>Called on a scene change: states marked to leave on scene change leave, and a pending delay is cancelled with them.</summary>
@@ -136,6 +140,7 @@ namespace AbstractPixel.GameManagement
 
         private void Run(Step _step)
         {
+            stepRequesterObject = _step.RequesterObject;
             switch (_step.Kind)
             {
                 case StepKind.Request:
@@ -317,6 +322,10 @@ namespace AbstractPixel.GameManagement
                 EffectsBefore = _effectsBefore,
                 EffectsAfter = _effectsAfter,
             };
+#if UNITY_EDITOR
+            // Only the Editor's debugger window selects requesters, so a player build neither stores nor allocates this.
+            record.RememberRequesterObject(stepRequesterObject);
+#endif
             Journal.Add(record);
             Changed?.Invoke(record);
         }

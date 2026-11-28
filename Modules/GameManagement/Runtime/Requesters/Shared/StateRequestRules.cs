@@ -6,6 +6,17 @@ namespace AbstractPixel.GameManagement
         /// <summary>Sends the request to <see cref="GameStates"/>. Toggle leaves an active state and enters an inactive one.</summary>
         public static void Perform(StateSO _state, StateRequestKind _kind, string _requester)
         {
+            Send(_state, _kind, _requester, null);
+        }
+
+        /// <summary>Same, from a component: its name goes in the journal and the debugger window can select it.</summary>
+        public static void Perform(StateSO _state, StateRequestKind _kind, UnityEngine.Component _requester)
+        {
+            Send(_state, _kind, _requester.name, _requester);
+        }
+
+        private static void Send(StateSO _state, StateRequestKind _kind, string _requester, UnityEngine.Object _requesterObject)
+        {
             if (_state == null)
             {
                 UnityEngine.Debug.LogWarning($"[Game management] '{_requester}' has no state assigned, so its request was ignored. Assign a state in its inspector.");
@@ -15,10 +26,10 @@ namespace AbstractPixel.GameManagement
                 || (_kind == StateRequestKind.Toggle && GameStates.IsActive(_state));
             if (shouldLeave)
             {
-                GameStates.Leave(_state, _requester);
+                GameStates.Leave(_state, _requester, _requesterObject);
                 return;
             }
-            GameStates.Request(_state, _requester);
+            GameStates.Request(_state, _requester, _requesterObject);
         }
 
         /// <summary>No gate means always open; otherwise the gate state must be active.</summary>
@@ -29,11 +40,22 @@ namespace AbstractPixel.GameManagement
         /// </remarks>
         public static bool Back(StateSO _state, System.Collections.Generic.IReadOnlyList<StateSO> _alsoLeave, string _requester)
         {
+            return GoBack(_state, _alsoLeave, _requester, null);
+        }
+
+        /// <summary>Same, from a component: its name goes in the journal and the debugger window can select it.</summary>
+        public static bool Back(StateSO _state, System.Collections.Generic.IReadOnlyList<StateSO> _alsoLeave, UnityEngine.Component _requester)
+        {
+            return GoBack(_state, _alsoLeave, _requester.name, _requester);
+        }
+
+        private static bool GoBack(StateSO _state, System.Collections.Generic.IReadOnlyList<StateSO> _alsoLeave, string _requester, UnityEngine.Object _requesterObject)
+        {
             if (!IsOnTop(_state))
             {
                 return false;
             }
-            GameStates.Leave(_state, _requester);
+            GameStates.Leave(_state, _requester, _requesterObject);
             if (_alsoLeave == null)
             {
                 return true;
@@ -42,7 +64,7 @@ namespace AbstractPixel.GameManagement
             {
                 if (extraState != null && GameStates.IsActive(extraState))
                 {
-                    GameStates.Leave(extraState, _requester);
+                    GameStates.Leave(extraState, _requester, _requesterObject);
                 }
             }
             return true;

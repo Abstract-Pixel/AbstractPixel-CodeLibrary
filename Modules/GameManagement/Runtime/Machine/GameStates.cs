@@ -57,14 +57,14 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-        public static void Request(StateSO _state, string _requester = "")
+        public static void Request(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Machine?.Request(_state, _requester);
+            Machine?.Request(_state, _requester, _requesterObject);
         }
 
-        public static void Leave(StateSO _state, string _requester = "")
+        public static void Leave(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Machine?.Leave(_state, _requester);
+            Machine?.Leave(_state, _requester, _requesterObject);
         }
 
         public static bool IsActive(StateSO _state)
