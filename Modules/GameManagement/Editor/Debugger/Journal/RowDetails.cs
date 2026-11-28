@@ -14,8 +14,15 @@ namespace AbstractPixel.GameManagement.Editor
         public const string CursorName = "Cursor";
         public const string HudName = "HUD";
         public const string InputName = "Input";
+        private const string NoEffectChanged = "No effect changed.";
 
         public string Title = string.Empty;
+
+        /// <summary>Who asked, name first and then what kind of component it was.</summary>
+        public string RequesterText = string.Empty;
+
+        /// <summary>Why the machine turned the request down or what it noted, or empty.</summary>
+        public string ReasonText = string.Empty;
 
         /// <summary>A plain sentence for when there is nothing to list, or null.</summary>
         public string Message;
@@ -34,6 +41,14 @@ namespace AbstractPixel.GameManagement.Editor
             string stateName = _record.State != null ? _record.State.name : "(no state)";
             string time = _record.Time.ToString("0.000", CultureInfo.InvariantCulture);
             details.Title = $"{_record.Kind} {stateName} at {time}";
+            string requester = RequesterLabel.From(_record).Full;
+            details.RequesterText = requester.Length == 0 ? "No requester was named." : requester;
+            details.ReasonText = _record.Reason ?? string.Empty;
+            bool repeatsTheMessage = string.Equals(details.ReasonText.TrimEnd('.'), NoEffectChanged.TrimEnd('.'), System.StringComparison.OrdinalIgnoreCase);
+            if (repeatsTheMessage)
+            {
+                details.ReasonText = string.Empty;
+            }
             details.ReadStack(_record.StackBefore, _catalog, details.StackBefore);
             details.ReadStack(_record.StackAfter, _catalog, details.StackAfter);
             details.ReadChanges(_record.EffectsBefore, _record.EffectsAfter);
@@ -41,7 +56,7 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 details.Message = _record.Kind == TransitionKind.Refused
                     ? "Nothing changed: the request was refused."
-                    : "No effect changed.";
+                    : NoEffectChanged;
             }
             return details;
         }

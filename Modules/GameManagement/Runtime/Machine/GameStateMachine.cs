@@ -322,6 +322,8 @@ namespace AbstractPixel.GameManagement
                 EffectsBefore = _effectsBefore,
                 EffectsAfter = _effectsAfter,
             };
+            // A reference check, not Unity's null check: a destroyed requester still says what kind it was.
+            record.RequesterType = (object)stepRequesterObject != null ? stepRequesterObject.GetType() : null;
 #if UNITY_EDITOR
             // Only the Editor's debugger window selects requesters, so a player build neither stores nor allocates this.
             record.RememberRequesterObject(stepRequesterObject);

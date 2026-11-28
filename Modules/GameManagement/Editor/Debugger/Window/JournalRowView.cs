@@ -1,4 +1,5 @@
 using System.Globalization;
+using AbstractPixel.GameManagement.Debugging;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -31,10 +32,12 @@ namespace AbstractPixel.GameManagement.Editor
             state.userData = _row;
             BindLink(state, NavigationTargets.ForState(record), state.text);
 
+            RequesterLabel label = RequesterLabel.From(record);
             Label requester = _element.Q<Label>("requester");
-            requester.text = string.IsNullOrEmpty(record.Requester) ? NoName : record.Requester;
+            requester.text = label.Name.Length == 0 ? NoName : label.Name;
             requester.userData = _row;
-            BindLink(requester, NavigationTargets.ForRequester(record), requester.text);
+            BindLink(requester, NavigationTargets.ForRequester(record), label.Full.Length == 0 ? NoName : label.Full);
+            _element.Q<Label>("origin").text = label.Origin;
 
             Label reason = _element.Q<Label>("reason");
             reason.text = record.Reason ?? string.Empty;

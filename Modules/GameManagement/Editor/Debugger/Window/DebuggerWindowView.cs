@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.GameManagement.Editor
@@ -23,6 +24,7 @@ namespace AbstractPixel.GameManagement.Editor
         private readonly VisualElement detailsPane;
         private readonly Label emptyLabel;
         private readonly Label entryCount;
+        private readonly Label toggleHint;
         private readonly Button newestButton;
         private readonly Button oldestButton;
         private readonly VisualTreeAsset rowTemplate;
@@ -52,6 +54,7 @@ namespace AbstractPixel.GameManagement.Editor
             detailsPane = _root.Q<VisualElement>("detailsPane");
             emptyLabel = _root.Q<Label>("emptyLabel");
             entryCount = _root.Q<Label>("entryCount");
+            toggleHint = _root.Q<Label>("toggleHint");
             newestButton = _root.Q<Button>("sortNewest");
             oldestButton = _root.Q<Button>("sortOldest");
             SetUpList();
@@ -88,10 +91,20 @@ namespace AbstractPixel.GameManagement.Editor
             List<TransitionRecord> records = machine != null ? machine.Journal.Records.ToList() : new List<TransitionRecord>();
             rows.Clear();
             rows.AddRange(JournalRows.Build(records, shown, newestFirst));
+            ShowToggleHint();
             list.itemsSource = rows;
             list.Rebuild();
             ShowCountAndEmptyText(records.Count);
             KeepSelection(records);
+        }
+
+        private void ShowToggleHint()
+        {
+            GameManagementSettings settings = GameManagementSettingsSource.Find();
+            InputActionReference reference = settings != null ? settings.DebuggerToggleAction : null;
+            InputAction action = reference != null ? reference.action : null;
+            string binding = action != null ? action.GetBindingDisplayString() : null;
+            toggleHint.text = DebuggerToggleHint.For(DebuggerEditorHookup.CurrentKey(), binding, action != null ? action.name : null);
         }
 
         private static GameStateMachine CurrentMachine()

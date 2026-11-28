@@ -103,6 +103,9 @@ namespace AbstractPixel.GameManagement.Debugging
                         Number = Journal.Count + 1,
                         Time = record.Time.ToString("0.000", CultureInfo.InvariantCulture),
                     };
+                    RequesterLabel label = RequesterLabel.From(record);
+                    group.RequesterName = label.Name;
+                    group.RequesterOrigin = label.Origin;
                     Journal.Add(group);
                 }
 
