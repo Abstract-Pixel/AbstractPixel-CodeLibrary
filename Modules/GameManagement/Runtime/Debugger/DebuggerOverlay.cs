@@ -107,6 +107,12 @@ namespace AbstractPixel.GameManagement.Debugging
         // Update and unscaled input: both keep running at time scale 0.
         private void Update()
         {
+            if (view == null)
+            {
+                RebuildAfterScriptReload();
+                return;
+            }
+
             bool editorKey = EditorKeyPressed != null && EditorKeyPressed();
             if (editorKey || (toggle != null && toggle.WasPerformed()))
             {
@@ -116,6 +122,14 @@ namespace AbstractPixel.GameManagement.Debugging
             {
                 Redraw();
             }
+        }
+
+        // A script recompile during Play empties the statics and the fields Unity does not save, so this object is left
+        // with no view and no toggle. Making a fresh one keeps the overlay alive instead of silently gone.
+        private void RebuildAfterScriptReload()
+        {
+            Destroy(gameObject);
+            CreateOnce();
         }
 
         private void OnDestroy()
