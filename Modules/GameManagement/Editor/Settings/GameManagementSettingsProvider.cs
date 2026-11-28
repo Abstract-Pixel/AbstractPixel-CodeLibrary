@@ -424,7 +424,13 @@ namespace AbstractPixel.GameManagement.Editor
             }
             SerializedObject data = new SerializedObject(_settings);
             body.Add(Property(data, nameof(GameManagementSettings.JournalSize), "Journal size", false));
-            body.Add(Property(data, nameof(GameManagementSettings.DebuggerToggleAction), "Show or hide debugger", false));
+            // A bound ObjectField, not a PropertyField: Unity draws an action reference with an IMGUI drawer whose field sits out of line with the others.
+            ObjectField action = new ObjectField("Show or hide debugger");
+            action.objectType = typeof(InputActionReference);
+            SerializedProperty actionProperty = data.FindProperty(nameof(GameManagementSettings.DebuggerToggleAction));
+            action.tooltip = actionProperty.tooltip;
+            action.BindProperty(actionProperty);
+            body.Add(action);
             // A bound Toggle, not a PropertyField: that one draws a bool without wrapping, so this long label would be cut.
             Toggle release = new Toggle("Include the debugger in release builds");
             SerializedProperty releaseProperty = data.FindProperty(nameof(GameManagementSettings.IncludeDebuggerInReleaseBuilds));
