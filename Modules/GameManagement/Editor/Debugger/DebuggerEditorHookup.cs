@@ -42,7 +42,8 @@ namespace AbstractPixel.GameManagement.Editor
         private static bool KeyPressedInGameView()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null || !IsGameViewFocused())
+            // Asked every frame: stop before the shortcut lookup below, which allocates, unless some key just went down.
+            if (keyboard == null || !keyboard.anyKey.wasPressedThisFrame || !IsGameViewFocused())
             {
                 return false;
             }
