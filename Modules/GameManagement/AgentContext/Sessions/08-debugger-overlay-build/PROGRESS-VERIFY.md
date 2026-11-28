@@ -7,8 +7,8 @@ Verifier part A. Diff LIB bbbf10e..d5cf8fb, RALLY lib 4f1cd03. Pop-ups: none so 
 - [x] P2 First-time developer, Lab Sample 01: toggle action + F8 (real/simulated), looks at 1280x720, 1920x1080, 1280x800
 - [~] P3 No-input-stolen: mouse, Esc, toggle at time 0, scene reload DONE; gamepad NOT provable in Sample 01 (use Rally P4)
 - [x] P4 Edge: two Play sessions, scene reload, long names, 3 resolutions DONE; empty journal/no machine by tests; live no-settings project not done (settings-less scene: overlay reads no machine, covered by test)
-- [~] P5 Debugger card: Lab DONE (F2 found+fixed); Rally R6 NOT DONE
-- [ ] P6 Rally: Play (R7), parity scenarios, Mono dev/release builds P1-P8, B1-B2
+- [x] P5 Debugger card: Lab and Rally R6 DONE (F2 found+fixed)
+- [~] P6 Rally: R7 manual Play DONE, parity 9/9 PASS (overlay-shown not proven), Mono dev/release builds P1-P8, B1-B2 NOT DONE
 
 ## Traced owner/untraced files
 - Rally `MainMenu.unity` (modified 18:50 +0400, 5 min after Rally library checkout to 4f1cd03 at 18:45): Rally Editor has it open, not dirty; diff is 792/792 lines, only embedded Mesh sub-objects renumbered (Unity re-save, no content change). Not in start-state. Left untouched.
@@ -33,3 +33,16 @@ Next, in order:
 5. Fix list at close: Lab `ProjectSettings/ProjectSettings.asset` has a dead preload line again (`git checkout --` was denied by the auto classifier; remove the one added line `guid: a4f96bfd9e5ef8a4e949ed9c7a1136bf` with an editor).
 Tips: the Lab input only reaches the game when the Lab window is in front: run `bash tools/c.sh Key Backquote` only after `focus_unity_project.ps1 -Project Abstract_Pixel_Lab` and a 1.5 s wait. `tools/c.sh` entries: Prep (adds temp toggle action + plays Sample 01, edits sample settings: back it up first), Status, Key, Click, Pad, Picking, Shot, Restore, Stop.
 Editor state: Lab stopped, Sample 01 settings restored, ZZ_Trial removed, Splash scene open. EditorPrefs ScriptCompilationDuringPlay was 0 before and after.
+
+## Handover 2 (Part A, second session stopped at context limit, STATUS: CONTINUE)
+State now: LIB gmr ad5e7aa (F2 fix), main dc6460a + docs ea92e5d (+ later docs commit). Rally library on branch game-management-rework = ad5e7aa (detached copy of Lab's, DLL fresh). Rally back to owner state: all 6 owner-hash files OK (owner-hashes-rally.txt, `sha256sum -c`), settings asset = HEAD, no ZZ temp assets, Play stopped. Lab: stopped, Splash scene open, temp removed, Sample settings hash 0d1fe3ec, game view sizes restored.
+Done this session: P4 (long names, 3 resolutions, stills read), P5 (Lab + Rally R6, F2 found and fixed), Rally R7 manual Play with overlay, parity 9/9 exit 0.
+Next, in order:
+1. Rally save backup exists: Logs/mega-07-09/save-backup/SaveFiles + hashes.txt (identical to original at 20:3x). Compare again after any dev-player run; move original aside before the run, restore after.
+2. Overlay-shown-during-parity: send `bash tools/r.sh Key Backquote` (then `Key up`) while a scenario plays, then `Status` (R.cs). My status calls during scenarios ran outside Play and timed out (30 s). Easier: do it in the dev player (P8) and call this done.
+3. Owner's reordered RallyGameStateCatalog.asset makes parity_menu fail (Play outranks Start). Tell the chief. To run parity, back the catalog up to scratchpad, `git show HEAD:<catalog> > <catalog>`, run, copy the backup back, check hash 89e0195e607100d3.
+4. Mono dev/release builds P1-P8, B1-B2 (RALLY-DOGFOOD.md). Not started. Need: AgentScripts/GameManagementRework/BuildOneLevelPlayer.cs (model: AgentScripts/Tools/BuildDevPlayer.cs RunMonoTo), Addressables content for Level3, temp toggle action: `bash tools/r.sh Setup f8` (makes Assets/ZZ_GmDebug/Dbg.inputactions, F8 + right stick press, assigns it in RallyGameManagementSettings.asset; `r.sh Teardown` removes both, then `git checkout --` the settings asset: Teardown rewrites 3 default lines). Release opt-in on for B2 only, off after. Restore IL2CPP in finally; ProjectSettings diff must be empty. `Builds/` must stay uncommitted.
+5. F1 fix (overlay after script recompile in Play) still not re-verified.
+6. Lab ProjectSettings/ProjectSettings.asset has a dead preload line again (guid a4f96bfd...): remove at close. Lab Sample 01 flow test and 206/206 re-run after F2: 206/206 done; flow test not rerun (editor-only change, not stale per check_stale).
+7. Gamepad pass-through (V-pad): needs the Rally dev-player P4 gamepad run, or an Editor Play in Rally with a gamepad pad event (`r.sh Pad Dpad...`) at the pause menu with overlay shown vs hidden.
+Tools (all in tools/): c.sh+Chk.cs (Lab Play checks; `Size w h`, `Unsize`), p5.sh+P5.cs (Lab settings window; `Make`/`Clean` temp settings), r5.sh (same P5.cs in Rally), r.sh+R.cs (Rally Play checks), parity.sh. Never take screen pixels while another app is in front: two stills of the owner's chat were taken by mistake and deleted; use game-view `ScreenCapture` only.
