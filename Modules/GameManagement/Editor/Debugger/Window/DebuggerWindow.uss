@@ -15,11 +15,11 @@
 .gm-toolbar-space { flex-grow: 1; }
 .gm-debugger > Toolbar, .gm-j-head { flex-shrink: 0; }
 .gm-debugger-split { flex-grow: 1; }
-.gm-journal-pane { flex-grow: 1; min-height: 60px; }
+.gm-journal-pane { flex-grow: 1; min-height: 60px; overflow: hidden; }
 .gm-empty { position: absolute; left: 0; right: 0; top: 40px; -unity-text-align: middle-center; color: var(--gm-muted); }
 
 /* Journal list: fixed pixel widths so the columns do not drift. */
-.gm-j-head { flex-direction: row; height: 20px; align-items: center; padding: 0 8px; font-size: 11px; color: var(--gm-muted); background-color: var(--unity-colors-inspector_titlebar-background); }
+.gm-j-head { flex-direction: row; min-width: 640px; height: 20px; align-items: center; padding: 0 8px; font-size: 11px; color: var(--gm-muted); background-color: var(--unity-colors-inspector_titlebar-background); }
 .gm-journal-list { flex-grow: 1; min-height: 60px; }
 .gm-journal-list .unity-list-view__empty-label { display: none; }
 .gm-j-row { flex-direction: row; align-items: center; height: 20px; padding: 0 8px; flex-grow: 1; min-width: 640px; }
@@ -30,7 +30,7 @@
 .gm-c-req { width: 230px; flex-shrink: 0; margin-right: 10px; flex-direction: row; align-items: center; overflow: hidden; white-space: nowrap; }
 .gm-j-requester { flex-shrink: 0; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 6px; }
 .gm-j-origin { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: rgb(124, 124, 124); }
-.gm-c-reason { flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-c-reason { flex-grow: 1; flex-basis: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gm-j-index { width: 14px; height: 14px; margin-left: 0; margin-right: 10px; flex-shrink: 0; border-radius: 3px; background-color: rgba(255, 255, 255, 0.1); font-size: 9px; color: rgb(190, 190, 190); -unity-text-align: middle-center; -unity-font-style: bold; }
 .gm-event-icon { width: 14px; margin-right: 4px; font-size: 10px; -unity-text-align: middle-center; }
 .gm-event-entered { color: rgb(77, 191, 92); }

@@ -12,7 +12,7 @@
         </uie:Toolbar>
         <ui:TwoPaneSplitView fixed-pane-index="1" fixed-pane-initial-dimension="150" orientation="Vertical" class="gm-debugger-split">
             <ui:VisualElement name="journalPane" class="gm-journal-pane">
-                <ui:VisualElement class="gm-j-head">
+                <ui:VisualElement name="journalHeader" class="gm-j-head">
                     <ui:VisualElement class="gm-c-index-head" />
                     <ui:Label text="Time" class="gm-c-time" />
                     <ui:Label text="Event" class="gm-c-event" />

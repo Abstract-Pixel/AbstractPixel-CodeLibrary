@@ -17,11 +17,15 @@ namespace AbstractPixel.GameManagement.Editor
         private const string NoTransitionsText = "No transitions yet.";
         private const string NothingMatchesText = "No records match the filter.";
 
+        // Links grey out when their requester is destroyed or renamed; the journal does not move then, so rows are rebound on a timer.
+        private const int PollsBetweenLinkChecks = 5;
+
         /// <summary>Raised when the person changes the filter or the order, so the window can remember them.</summary>
         public Action<JournalOutcomes, bool> ViewChanged;
 
         private readonly ListView list;
         private readonly VisualElement detailsPane;
+        private readonly VisualElement journalHeader;
         private readonly Label emptyLabel;
         private readonly Label entryCount;
         private readonly Label toggleHint;
@@ -35,6 +39,7 @@ namespace AbstractPixel.GameManagement.Editor
         private TransitionRecord selected;
         private GameStateMachine shownMachine;
         private int shownVersion = -1;
+        private int pollsSinceLinkCheck;
 
         public DebuggerWindowView(VisualElement _root, JournalOutcomes _shown, bool _newestFirst)
         {
@@ -52,6 +57,7 @@ namespace AbstractPixel.GameManagement.Editor
             tree.CloneTree(_root);
             list = _root.Q<ListView>("journalList");
             detailsPane = _root.Q<VisualElement>("detailsPane");
+            journalHeader = _root.Q<VisualElement>("journalHeader");
             emptyLabel = _root.Q<Label>("emptyLabel");
             entryCount = _root.Q<Label>("entryCount");
             toggleHint = _root.Q<Label>("toggleHint");
@@ -70,6 +76,14 @@ namespace AbstractPixel.GameManagement.Editor
             if (machine != shownMachine || version != shownVersion)
             {
                 Refresh();
+                return;
+            }
+
+            pollsSinceLinkCheck++;
+            if (pollsSinceLinkCheck >= PollsBetweenLinkChecks && rows.Count > 0)
+            {
+                pollsSinceLinkCheck = 0;
+                list.RefreshItems();
             }
         }
 
@@ -86,6 +100,7 @@ namespace AbstractPixel.GameManagement.Editor
                 selected = null;
             }
             shownMachine = machine;
+            pollsSinceLinkCheck = 0;
             shownVersion = machine != null ? machine.Journal.Version : 0;
 
             List<TransitionRecord> records = machine != null ? machine.Journal.Records.ToList() : new List<TransitionRecord>();
@@ -123,6 +138,10 @@ namespace AbstractPixel.GameManagement.Editor
             list.makeItem = () => JournalRowView.Make(rowTemplate);
             list.bindItem = (_element, _index) => JournalRowView.Bind(_element, rows[_index]);
             list.selectionChanged += OnSelectionChanged;
+
+            // The rows are wider than a narrow window and scroll sideways; the column headers must travel with them.
+            Scroller sideways = list.Q<ScrollView>().horizontalScroller;
+            sideways.valueChanged += _offset => journalHeader.style.translate = new Translate(-_offset, 0f);
         }
 
         private void SetUpToolbar(VisualElement _root)
