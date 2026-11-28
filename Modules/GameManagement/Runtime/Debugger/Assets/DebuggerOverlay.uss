@@ -35,6 +35,8 @@
 .gm-j-group { margin-top: 6px; padding-top: 5px; border-top-width: 1px; border-color: rgba(255, 255, 255, 0.08); flex-shrink: 0; }
 .gm-j-group-first { margin-top: 0; padding-top: 0; border-top-width: 0; }
 .gm-j-head-row { flex-direction: row; align-items: center; }
+.gm-overlay .gm-j-requester { font-size: 11px; margin-right: 6px; flex-shrink: 0; max-width: 150px; }
+.gm-overlay .gm-j-origin { font-size: 10px; color: rgb(124, 124, 124); flex-shrink: 1; }
 .gm-overlay .gm-j-index { width: 14px; height: 14px; margin-right: 6px; border-radius: 3px; background-color: rgba(255, 255, 255, 0.1); font-size: 9px; color: rgb(190, 190, 190); -unity-text-align: middle-center; -unity-font-style: bold; }
 .gm-overlay .gm-j-time { width: 52px; -unity-text-align: middle-right; margin-right: 8px; color: rgb(168, 168, 168); font-size: 11px; }
 .gm-j-state-row { flex-direction: row; align-items: center; margin-top: 2px; margin-left: 20px; }

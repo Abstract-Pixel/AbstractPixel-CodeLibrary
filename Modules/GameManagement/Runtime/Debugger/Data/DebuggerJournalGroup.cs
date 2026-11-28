@@ -7,6 +7,8 @@ namespace AbstractPixel.GameManagement.Debugging
     {
         public int Number;
         public string Time;
+        public string RequesterName = string.Empty;
+        public string RequesterOrigin = string.Empty;
         public readonly List<DebuggerJournalLine> Lines = new List<DebuggerJournalLine>();
     }
 }

@@ -7,7 +7,10 @@
             <ui:Label name="eventName" />
         </ui:VisualElement>
         <ui:Label name="state" class="gm-c-state gm-j-link" />
-        <ui:Label name="requester" class="gm-c-req gm-j-link" />
+        <ui:VisualElement name="requesterCell" class="gm-c-req">
+            <ui:Label name="requester" class="gm-j-link gm-j-requester" />
+            <ui:Label name="origin" class="gm-j-origin" />
+        </ui:VisualElement>
         <ui:Label name="reason" class="gm-c-reason" />
     </ui:VisualElement>
 </ui:UXML>

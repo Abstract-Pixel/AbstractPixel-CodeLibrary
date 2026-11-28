@@ -142,6 +142,7 @@ namespace AbstractPixel.GameManagement.Debugging
                 VisualElement headRow = Box("gm-j-head-row");
                 headRow.Add(Text(group.Number.ToString(), "gm-j-index"));
                 headRow.Add(Text(group.Time, "gm-j-time"));
+                AddRequester(headRow, group);
                 box.Add(headRow);
                 foreach (DebuggerJournalLine line in group.Lines)
                 {
@@ -150,6 +151,19 @@ namespace AbstractPixel.GameManagement.Debugging
                 block.Add(box);
             }
             return block;
+        }
+
+        // The name comes first and keeps its room; only the kind after it gives way when the line is tight.
+        private static void AddRequester(VisualElement _row, DebuggerJournalGroup _group)
+        {
+            if (_group.RequesterName.Length > 0)
+            {
+                _row.Add(Text(_group.RequesterName, "gm-j-requester", "gm-name"));
+            }
+            if (_group.RequesterOrigin.Length > 0)
+            {
+                _row.Add(Text(_group.RequesterOrigin, "gm-j-origin", "gm-name"));
+            }
         }
 
         private static VisualElement JournalLine(DebuggerJournalLine _line)

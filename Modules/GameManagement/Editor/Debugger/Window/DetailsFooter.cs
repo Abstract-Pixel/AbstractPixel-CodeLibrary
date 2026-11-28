@@ -16,6 +16,14 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 _pane.Add(Text(_details.Title, "gm-bold"));
             }
+            if (_details.RequesterText.Length > 0)
+            {
+                _pane.Add(TextLine("Requester", _details.RequesterText));
+            }
+            if (_details.ReasonText.Length > 0)
+            {
+                _pane.Add(TextLine("Reason", _details.ReasonText));
+            }
             foreach (ChangeLine change in _details.Changes)
             {
                 _pane.Add(ChangeRow(change));
@@ -29,6 +37,15 @@ namespace AbstractPixel.GameManagement.Editor
                 _pane.Add(StackRow("Stack before", _details.StackBefore, true));
                 _pane.Add(StackRow("Stack after", _details.StackAfter, false));
             }
+        }
+
+        private static VisualElement TextLine(string _key, string _value)
+        {
+            VisualElement row = Line(_key);
+            Label value = Text(_value, "gm-d-wrap");
+            value.tooltip = _value;
+            row.Add(value);
+            return row;
         }
 
         private static VisualElement ChangeRow(ChangeLine _change)

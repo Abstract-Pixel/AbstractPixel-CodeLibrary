@@ -25,5 +25,6 @@
             </ui:VisualElement>
             <ui:VisualElement name="detailsPane" class="gm-details" />
         </ui:TwoPaneSplitView>
+        <ui:Label name="toggleHint" class="gm-status" />
     </ui:VisualElement>
 </ui:UXML>

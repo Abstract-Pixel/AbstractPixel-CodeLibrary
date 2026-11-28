@@ -72,7 +72,7 @@ namespace AbstractPixel.GameManagement.Editor
         }
 
         // Rebound or cleared in Edit > Shortcuts, so the overlay's hint asks each time it opens.
-        private static string CurrentKey()
+        internal static string CurrentKey()
         {
             return ShortcutManager.instance.GetShortcutBinding(ShortcutId).ToString();
         }

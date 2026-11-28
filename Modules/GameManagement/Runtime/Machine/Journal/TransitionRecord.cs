@@ -18,6 +18,9 @@ namespace AbstractPixel.GameManagement
 
         private WeakReference requesterObject;
 
+        /// <summary>The kind of component that asked (for example a back requester), or null. A type, so it costs nothing and keeps nothing alive.</summary>
+        public Type RequesterType;
+
         /// <summary>The object that asked, or null when none was given or it is gone. Held weakly, so the journal never keeps it alive.</summary>
         public UnityEngine.Object RequesterObject
         {
