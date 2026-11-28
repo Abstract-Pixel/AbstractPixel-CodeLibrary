@@ -53,7 +53,7 @@ saved under `Sessions/` or `Tools/` may point at a scratchpad path.
 - Claude Code's permission check refuses `git checkout --` on Rally files. For a one-line Play churn (Rally `GameManagment.prefab` UniqueId) edit the line back to HEAD's value.
 - Unity 6.3 rewrites the Unity 7 PanelSettings `DebuggerOverlayPanel.asset` in Rally's library clone (dirty submodule). Leave it.
 - `check_stale.sh` reads a bare commit sha and the exact word PASS. Keep session notes out of a row's "Stale if" paths (for example all of `Modules/GameManagement`), or every notes edit makes the row stale.
-- `owner-hashes-rally.txt` has CRLF: `tr -d '' < file | sha256sum -c`.
+- `owner-hashes-rally.txt` has CRLF: `tr -d '\r' < file | sha256sum -c`.
 - Saving a sample state asset rewrites old serialized fields. Back it up first and restore it byte for byte.
 - With no settings of its own the Lab uses Sample 01's, so "Add to list" writes into the library's sample catalog.
 - Creating `PanelSettings` can create a stray `Assets/UI Toolkit/` theme in the Lab.
