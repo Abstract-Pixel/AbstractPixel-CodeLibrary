@@ -45,3 +45,11 @@ stills, is the **verifier's** job, not the builder's.
 ## From ticket 07
 
 - Same notes as ticket 08 (pill, focus, delayCall). Rally state assets are named `PauseStateSO`, `StartStateSO`: match names loosely (see `OnboardingMenuInfo.Normalize`).
+
+## From ticket 08
+
+- `StateColors.IndexFor(state, catalog)` (Runtime/Debugger/Data, `internal`, visible to the Editor asmdef) is the one colour rule: the window must call it, not make its own. Colour follows the state's place in the catalog (mod 6); a state outside the catalog gets a name hash.
+- `DebuggerSnapshot` already reads stack, applied effects, last refusal and the journal of a machine; reuse it where it fits. `TransitionJournal.Version` goes up with every record, also when the journal is full: use it to know when to redraw.
+- The Debugger card's toggle action and the release opt-in are live settings. The window needs nothing from them.
+- Rally's Start/Play state order is unsettled (owner's uncommitted catalog; the committed catalog refuses Play). Rally runs of the window that need Play to work are NOT POSSIBLE until the owner settles it.
+- Rally's library clone shows `DebuggerOverlayPanel.asset` as modified: Unity 6.3 rewrites the Unity 7 PanelSettings. Do not commit it, and do not revert it (the Editor rewrites it again).

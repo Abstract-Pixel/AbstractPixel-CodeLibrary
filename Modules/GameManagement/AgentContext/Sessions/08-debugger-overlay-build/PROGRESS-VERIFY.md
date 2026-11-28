@@ -63,3 +63,14 @@ Still to do after that: P2-P8 shown and hidden, then close Part A. Rally save is
 - Trap: killed RallyShift.exe leaves UnityCrashHandler64.exe holding Temp/StagingArea/WindowsPlayer.exe -> next Rally build opens a modal "Opening file failed"; kill the handlers.
 - Trap: bbbf10e is save-v2 lineage, Rally cannot compile it; pre-feature baseline on gmr is 68c65b1.
 ## Handover 4: none (Part A closed, STATUS TESTED)
+
+## Part B (close) progress
+- [x] Code review of the whole diff: one finding (R1, per-frame allocation in the Editor F8 read), fixed in ddee154 (gmr), merged to main f09d11e.
+- [x] CHECKS.md: commit cells fixed to bare shas, Result cells to the exact words `check_stale.sh` reads, V-pad old row SUPERSEDED, stale-if paths narrowed from `Modules/GameManagement` (which includes these notes) to code folders. Rows rerun at ddee154: V-compile, V-tests, V-flow, V-toggle-time1/0, V-pickless, V-mouse, V-keys, V-scene, V-two-play. New rows: V-f8-gameview, V-f8-shortcut, V-F1-reload, V-compile-rally, V-b-start, V-parity-close.
+- [x] Close checks: 206/206, Lab clean compile, Rally clean compile, Sample 01 flow test 1/1. Parity at close: see V-parity-close (owner catalog).
+- [x] Prototype removal: `GameStateDebuggerOverlayPrototypeWindow.cs` (+ .meta) deleted and its line removed from `GameManagementPrototypeMenu.cs` in the Lab, uncommitted. Lab recompiled clean afterwards (0 errors, 0 warnings).
+- [x] Pushed `game-management-rework` (ddee154) and `main` (f09d11e at the time); Rally library on ddee154; Rally pointer commit 7f4ec9804.
+- Pop-up: Windows Security (Windows Firewall, process PickerHost, Shell_SystemDialog), "Do you want to allow public and private networks to access this app? rallyshift.exe". It held the foreground, so the Lab never got keyboard focus. Captured only that window, pressed Cancel (real click). Result: gone, Lab focus works.
+- Owner files at the end: Rally MainMenu.unity and catalog hashes unchanged; 4 fonts equal the font-backup copies (atlases already empty); save folder hash-identical to the backup (6/6); Rally `GameManagment.prefab` UniqueId churn from Play put back by editing the one line. Lab Sample 01 settings asset byte-identical to its backup.
+
+## Handover B: none (Part B closed, STATUS DONE)

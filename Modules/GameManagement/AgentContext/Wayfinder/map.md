@@ -33,7 +33,7 @@ runtime debugger, in-Editor docs, Rally migrated with every flow matching today'
 | 05 | [Project Settings page build (6A-build)](tickets/05-settings-page-build.md) | implement | 01-04 | done |
 | 06 | [State inspector and drawer build (6B-build)](tickets/06-state-inspector-build.md) | implement | 05 | done |
 | 07 | [Onboarding window build (7A-build)](tickets/07-onboarding-build.md) | implement | 06 | done |
-| 08 | [Debugger overlay build (8A-build)](tickets/08-debugger-overlay-build.md) | implement | 07 | open |
+| 08 | [Debugger overlay build (8A-build)](tickets/08-debugger-overlay-build.md) | implement | 07 | done |
 | 09 | [Game State Debugger window build (8B-build)](tickets/09-debugger-window-build.md) | implement | 08 | open |
 | 10 | [Play-mode watchdog (was 6C)](tickets/10-watchdog.md) | implement | 09 | open |
 | 11 | [Hardening walk](tickets/11-hardening-walk.md) | implement | 10 | open |
@@ -85,6 +85,11 @@ section saying what to do next; it follows this map's order and never changes it
 - [Ticket 07 onboarding window build](../Sessions/07-onboarding-build/HANDOFF.md): window, builder, Settings Menu prefab,
   package settings read-only, SystemPill committed and merged (`68c65b1` on gmr), pushed; Rally on it (R1, R4, R5 pass, 6.3).
   No verifier, skipped by the owner. Unchecked items go to ticket 11. Notes carried to tickets 08, 09 and 11.
+- [Ticket 08 debugger overlay build](../Sessions/08-debugger-overlay-build/HANDOFF.md): overlay, state colours, build
+  rule (code and UI assets only in the Editor, Development Builds and opted-in releases) and the live Debugger card
+  committed and merged (`ddee154` on gmr), pushed. Verified: 8 passes, 3 bugs fixed, real builds B1/B2. Rally dev player
+  P2-P8 and parity with the owner's catalog are NOT POSSIBLE UNATTENDED (Rally's Start/Play order, owner's reorder in
+  progress); carried to tickets 09, 11 and S4.
 
 ## Not yet specified
 

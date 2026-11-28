@@ -60,3 +60,10 @@ result. Plan: [../mega-07-09/MEGA-TICKET.md](../mega-07-09/MEGA-TICKET.md).
 ## From ticket 07 (S1, no verifier)
 
 Not checked, carried here: keyboard arrows on Main Menu pick the second button first (Core `AutoSpatialNavigation` behaviour, not changed); real OS mouse and keyboard typing in the window (folder field, object picker, drag onto the prefab field); the Choose... folder dialog; a copied menu in a real scene with the owner's input actions; Unity 6.7; the settings page with an enabled-but-package object field ("Set up" can still pick a package asset); batch-mode auto-open (rule is unit-tested, not run in a batch Editor); Lab trials of every own-prefab combination beyond the mix; the Settings menu in the Lab's own Preloaded flow; 6.3 module tests (only compile in Rally).
+
+## From ticket 08 (S2)
+
+- Rally dev player flows P2-P8 (Play to level, pause, game over, win, shown and hidden), the gamepad Submit comparison and the parity scenarios with the owner's own `RallyGameStateCatalog.asset` could not run. With the committed catalog Start outranks Play and nothing ends `StartStateSO` in the player, so Play is refused ("PlayStateSO refused (PlayState): StartStateSO is higher."). With the owner's reorder (Play outranks Start) the menu never becomes input-ready. Rerun them once the owner has settled the order. HEAD's catalog passed parity 9/9 at `ad5e7aa`.
+- Release build start was checked only by simulation (dev player with the debugger DLL removed). The real Release exe was not run (RALLY-DOGFOOD: never launch a release build).
+- Unity 6.7: overlay and Debugger card not run there.
+- Four owner font assets in Rally lost their atlases to earlier player builds (see the S2 handoff, Traps found).
