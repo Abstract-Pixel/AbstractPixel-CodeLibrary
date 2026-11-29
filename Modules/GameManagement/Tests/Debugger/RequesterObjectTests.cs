@@ -1,3 +1,4 @@
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -88,6 +89,16 @@ namespace AbstractPixel.GameManagement.Tests
             requester = null;
             Assert.IsNull(Newest().RequesterObject);
             Assert.IsTrue(Newest().HadRequesterObject);
+        }
+
+        [Test]
+        public void TheMachineLetsGoOfTheRequesterOnceTheRequestIsDone()
+        {
+            rig.Machine.Request(rig.Play, "Play Button", requester);
+
+            FieldInfo held = typeof(GameStateMachine).GetField("stepRequesterObject", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(held, "The machine's field for the requester being handled was renamed: update this test.");
+            Assert.IsNull(held.GetValue(rig.Machine), "The machine still holds the requester after the request, so it keeps the object alive.");
         }
 
         [Test]

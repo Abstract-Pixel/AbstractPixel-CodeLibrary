@@ -160,6 +160,9 @@ namespace AbstractPixel.GameManagement
                     }
                     break;
             }
+
+            // Only the step being run may hold its requester, or the machine would keep the last one alive for the whole session.
+            stepRequesterObject = null;
         }
 
         private void RunRequest(StateSO _state, string _requester)
