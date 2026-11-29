@@ -109,7 +109,13 @@ namespace AbstractPixel.GameManagement.Editor
                 string name = OnboardingMenuInfo.StateName(menu.Kind);
                 if (menu.Locked)
                 {
-                    menuStates[menu.Kind] = OnboardingStateMaker.FindMenuState(_catalog, menu.Kind);
+                    StateSO existing = OnboardingStateMaker.FindMenuState(_catalog, menu.Kind);
+                    if (existing == null)
+                    {
+                        throw new System.InvalidOperationException("The " + name + " menu is ticked as already set up, but its state '" + name
+                            + "' is not in the state list. Add the state to the list in Project Settings > Abstract Pixel > Game Management, or untick " + name + ".");
+                    }
+                    menuStates[menu.Kind] = existing;
                     continue;
                 }
                 List<StateSO> parents = new List<StateSO>();

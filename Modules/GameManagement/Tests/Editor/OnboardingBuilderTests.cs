@@ -270,6 +270,28 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
+        public void F19_ATickedMenuWhoseStateIsMissingRefusesWithOneMessageAndMakesNothing()
+        {
+            GameManagementSettings settings = OnboardingBuilder.Run(ChoicesIn("Missing")).Settings;
+            settings.Catalog.States.RemoveAll(_state => _state != null && _state.name == "Pause");
+            AssetDatabase.SaveAssets();
+            OnboardingChoices choices = OnboardingChoices.ForExistingSettings(settings);
+            choices.Get(OnboardingMenuKind.Pause).Ticked = true;
+            choices.Get(OnboardingMenuKind.Pause).Locked = true;
+            choices.Get(OnboardingMenuKind.GameOver).Ticked = false;
+            int assetsBefore = AssetDatabase.FindAssets(string.Empty, new[] { TestFolder }).Length;
+            int statesBefore = settings.Catalog.States.Count;
+
+            System.InvalidOperationException refusal = Assert.Throws<System.InvalidOperationException>(() => OnboardingBuilder.Run(choices));
+
+            StringAssert.Contains("Pause", refusal.Message);
+            StringAssert.Contains("state list", refusal.Message);
+            Assert.AreEqual(assetsBefore, AssetDatabase.FindAssets(string.Empty, new[] { TestFolder }).Length);
+            Assert.AreEqual(statesBefore, settings.Catalog.States.Count);
+            Assert.IsFalse(settings.Catalog.States.Exists(_state => _state == null));
+        }
+
+        [Test]
         public void RunningAgain_AddsOnlyTheSkippedMenu()
         {
             OnboardingChoices first = ChoicesIn("Again");
