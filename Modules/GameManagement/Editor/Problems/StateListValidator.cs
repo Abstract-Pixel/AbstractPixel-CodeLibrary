@@ -39,6 +39,7 @@ namespace AbstractPixel.GameManagement.Editor
                 FindLoop(state, inReportedLoop, problems);
                 FindParentSlotProblems(state, problems);
                 FindMissingParents(_catalog, state, problems);
+                AddInputProblem(state, problems);
             }
             return problems;
         }
@@ -67,6 +68,7 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 FindMissingParents(_catalog, _state, problems);
             }
+            AddInputProblem(_state, problems);
             return problems;
         }
 
@@ -82,7 +84,7 @@ namespace AbstractPixel.GameManagement.Editor
         {
             Object changed = _catalog;
             if (_problem.Kind == StateProblemKind.ParentLoop || _problem.Kind == StateProblemKind.EmptyParentSlot
-                || _problem.Kind == StateProblemKind.SameParentTwice)
+                || _problem.Kind == StateProblemKind.SameParentTwice || _problem.Kind == StateProblemKind.BrokenInputAction)
             {
                 changed = _problem.State;
             }
@@ -113,6 +115,9 @@ namespace AbstractPixel.GameManagement.Editor
                     {
                         StateListEdits.Add(_catalog, parent);
                     }
+                    break;
+                case StateProblemKind.BrokenInputAction:
+                    StateInputProblems.RemoveBroken(_problem.State);
                     break;
             }
 
@@ -228,6 +233,15 @@ namespace AbstractPixel.GameManagement.Editor
                         _state.name + " lists " + group.Key.name + " as a parent twice.", "Remove copy",
                         "Keeps one " + group.Key.name + " parent on " + _state.name));
                 }
+            }
+        }
+
+        private static void AddInputProblem(StateSO _state, List<StateProblem> _problems)
+        {
+            StateProblem problem = StateInputProblems.Find(_state);
+            if (problem != null)
+            {
+                _problems.Add(problem);
             }
         }
 
