@@ -6,6 +6,10 @@ namespace AbstractPixel.GameManagement.Debugging
 {
     /// <summary>Who asked, as the overlay and the debugger window both write it: the name first, then what kind of component it was.</summary>
     /// <remarks>The name is what tells requesters apart, so it always comes first and is never shortened by this type.</remarks>
+#if UNITY_7000_0_OR_NEWER
+    // The cache holds only type names, so it is still right after a script reload.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal readonly struct RequesterLabel
     {
         private const string Suffix = "Requester";
