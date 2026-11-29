@@ -8,7 +8,7 @@ namespace AbstractPixel.GameManagement
     /// - A sub-state (Settings over Pause) entering or leaving never touches the loop of the state under it.
     /// - A loop that an exit sound starts belongs to no state. It stops at the next change.
     /// </remarks>
-    public class StateLoopBook
+    internal class StateLoopBook
     {
         private readonly Dictionary<StateSO, List<ILoopHandle>> loopsByState = new Dictionary<StateSO, List<ILoopHandle>>();
         private readonly List<ILoopHandle> exitLoops = new List<ILoopHandle>();
