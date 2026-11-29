@@ -1,0 +1,54 @@
+# 13 Hardening fixes: the code read and the stranger report
+
+Type: implement      Blocked by: 11, 12
+Risk: big (many small changes across the module, saved data, Rally)
+Models: builder claude-sonnet-5-5, high · checker a second stranger, claude-haiku-5-5 high, plus claude-sonnet-5-5 high for the code findings · hand-off claude-haiku-5-5, high
+Budgets (tokens): builder 300000 ≤ BUILDER_CAP · checker 250000 (stranger) + 160000 (code findings and the Rally build walk) ≤ CHECKER_CAP each · orchestrator 60000 ≤ ORCHESTRATOR_CAP · fix reserve 150000 (one more round)
+Estimate basis: game management's 11b plus its stranger fix session, for a smaller module. Re-sized if ticket 12's gate fired.
+Usage guide: about 33% of a 5-hour window (3% is the Rally build walk).
+
+## Why (owner, Q35)
+
+Both reports become one fix list. The fixes are proven the same way the problems were found: a second stranger in a
+fresh project, and a re-check of each code finding.
+
+## Read first
+
+- `AC/Sessions/11-code-read/FINDINGS.md` and its hand-off; `AC/Sessions/12-stranger-test/REPORT.md` and its hand-off.
+- `AC/DESIGN.md`, `AC/DECISIONS.md` Q35, Q37, Q39, `AC/PIPELINE.md`.
+
+## Must-haves
+
+1. Every high and medium code finding and every stranger difficulty marked blocked or slowed gets one answer, written
+   in the hand-off next to its Id:
+   - bug: fixed, with a failing test first, saved data safe;
+   - simpler or faster: changed, tests still pass;
+   - README gap: README fixed (it is the front door);
+   - unclear message: message says what, where and how to fix;
+   - API name or behaviour: changed with a failing test first (Rally callers moved, `[MovedFrom]` where data needs it);
+   - not a defect: why.
+2. **No open/close component for the menu** (Q37), even if the stranger struggled there. The answer is a shorter README
+   script or a clearer Content shape, never a new library script that opens or closes the menu.
+3. Low items: listed for the owner in the hand-off, not fixed.
+4. Game management's own-menu gaps (DESIGN.md 11.4) are not changed here. If the stranger hit one, note it for the owner.
+
+## Checks
+
+1. **Second stranger:** the same prompt, a fresh folder `SettingsStrangerTest2`, prepared as in ticket 12, at the new
+   commit. Passes when all six rules PASS, no blocked difficulty, no slowed difficulty from run 1 comes back, and no
+   library file outside the allowed list was needed. New confusing items are listed for the owner. It also reports the
+   hand-written menu code again, so run 1 and run 2 can be compared.
+2. **Code findings:** a Sonnet high checker re-runs each fixed finding's scenario: it must now pass.
+3. One more round is allowed. After that it goes to the owner.
+
+## Done and verified
+
+- **Rally build walk** (PIPELINE.md) passes after the fixes, plus each fixed finding that only shows in a player.
+- `AC/Sessions/13-hardening-fixes/` holds REPORT-2.md, the stills, and the fix list with commits.
+- Close checks of PIPELINE.md (tests, Lab and Rally compile, the Rally settings walk, owner's files unchanged).
+
+## Stale if
+
+LIB/Modules/Settings/Runtime LIB/Modules/Settings/Editor LIB/Modules/Settings/README.md
+
+## From ticket NN
