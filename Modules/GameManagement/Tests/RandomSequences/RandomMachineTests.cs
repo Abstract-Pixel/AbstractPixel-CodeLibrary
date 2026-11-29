@@ -115,15 +115,13 @@ namespace AbstractPixel.GameManagement.Tests
         public void RAND_Failure_ReplaysTheSameStepsFromTheSeed()
         {
             int stepsSeen = 0;
-            string firstTrace = null;
             runner.ExtraCheck = _machine => stepsSeen++ == 6 ? "stop here" : null;
             AssertionException first = Assert.Throws<AssertionException>(() => runner.RunSequence(9, 3, SequenceLength));
-            firstTrace = first.Message;
 
             stepsSeen = 0;
             AssertionException replay = Assert.Throws<AssertionException>(() => runner.RunSequence(9, 3, SequenceLength));
 
-            Assert.AreEqual(firstTrace, replay.Message);
+            Assert.AreEqual(first.Message, replay.Message);
         }
 
         private static string DescribeSteps(RandomSequenceGenerator _generator, int _count)
