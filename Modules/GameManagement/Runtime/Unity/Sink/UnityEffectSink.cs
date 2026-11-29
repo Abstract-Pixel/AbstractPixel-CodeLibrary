@@ -21,6 +21,12 @@ namespace AbstractPixel.GameManagement
         /// <summary>The input source in use, or null to leave input alone.</summary>
         public IInputSource InputSource { get; set; }
 
+        /// <summary>True while a time scale ease is running.</summary>
+        internal bool IsEasing
+        {
+            get { return ease.IsRunning; }
+        }
+
         public void Apply(GameEffects _effects)
         {
             if (_effects.TimeScale.HasValue)

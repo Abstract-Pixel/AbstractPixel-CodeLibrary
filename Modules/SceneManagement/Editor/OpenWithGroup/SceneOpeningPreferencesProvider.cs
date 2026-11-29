@@ -9,6 +9,7 @@ namespace AbstractPixel.SceneManagement.Editor
     public static class SceneOpeningPreferencesProvider
     {
         public const string PagePath = "Preferences/Abstract Pixel/Scenes";
+        public const string SetupWindowToggleName = "setupWindowToggle";
         public const string PlayNote = "Play always loads them, so your managers run.";
 
         // Both labels fit, so both checkboxes line up in one column, as on Unity's own preference pages.
@@ -25,7 +26,7 @@ namespace AbstractPixel.SceneManagement.Editor
             return provider;
         }
 
-        private static void Build(VisualElement _root)
+        internal static void Build(VisualElement _root)
         {
             VisualElement page = new VisualElement();
             page.style.paddingLeft = 10;
@@ -42,7 +43,25 @@ namespace AbstractPixel.SceneManagement.Editor
             follow.SetValueWithoutNotify(SceneDocsFollowPreference.FollowSampleScenes);
             follow.RegisterValueChangedCallback(_change => SceneDocsFollowPreference.FollowSampleScenes = _change.newValue);
             page.Add(follow);
+            page.Add(SetupWindowToggle());
             _root.Add(page);
+        }
+
+        // The setup window's own "turned off" value (per project), also written by its "Don't show again".
+        private static Toggle SetupWindowToggle()
+        {
+            Toggle toggle = new Toggle("Show the setup window in a new project");
+            toggle.name = SetupWindowToggleName;
+            toggle.tooltip = "For this project: opens the Scene System setup window once per Editor session while the project has no scene system settings asset.";
+            toggle.labelElement.style.minWidth = LabelWidth;
+            toggle.labelElement.style.width = LabelWidth;
+            toggle.style.marginTop = 8;
+            toggle.SetValueWithoutNotify(!SceneSystemOnboardingWindow.IsTurnedOff);
+            toggle.RegisterValueChangedCallback(_change => SceneSystemOnboardingWindow.IsTurnedOff = !_change.newValue);
+            System.Action refresh = () => toggle.SetValueWithoutNotify(!SceneSystemOnboardingWindow.IsTurnedOff);
+            toggle.RegisterCallback<AttachToPanelEvent>(_event => SceneSystemOnboardingWindow.TurnedOffChanged += refresh);
+            toggle.RegisterCallback<DetachFromPanelEvent>(_event => SceneSystemOnboardingWindow.TurnedOffChanged -= refresh);
+            return toggle;
         }
 
         // A toggle that writes one preference and follows changes made elsewhere (the Tools menu, the scene picker).

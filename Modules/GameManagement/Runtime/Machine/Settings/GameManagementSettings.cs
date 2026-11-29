@@ -31,6 +31,9 @@ namespace AbstractPixel.GameManagement
         [Tooltip("Off: only the Editor and Development Builds hold the debugger. On: release builds hold it too.")]
         public bool IncludeDebuggerInReleaseBuilds;
 
+        [Tooltip("Warns once in the console when time, the cursor, the HUD or the input maps stay different from what the top state wants for 3 seconds. Editor and Development Builds only. Old settings assets read as on.")]
+        public bool WarnWhenEffectsDiffer = true;
+
         [Tooltip("Which input actions states switch on and off. None leaves input alone.")]
         public InputSourceKind InputSource = InputSourceKind.None;
 

@@ -1,0 +1,35 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine.InputSystem;
+
+namespace AbstractPixel.GameManagement
+{
+    /// <summary>What the watchdog can see of the real game. Read only: there is nothing here that changes the game.</summary>
+    public interface IWatchdogWorld
+    {
+        /// <summary>Unscaled realtime in seconds.</summary>
+        float Now { get; }
+
+        float TimeScale { get; }
+        bool IsCursorVisible { get; }
+        bool IsCursorLocked { get; }
+        bool IsHudVisible { get; }
+
+        /// <summary>True while the time scale ease is running.</summary>
+        bool IsEasing { get; }
+
+        /// <summary>True from the first scene load or unload event until the frame after the active scene changed.</summary>
+        bool IsSceneChanging { get; }
+
+        /// <summary>A scene was loaded, unloaded or made active.</summary>
+        event Action SceneEventHappened;
+
+        /// <summary>The cursor the game should show for this mode on the device in use now (a controller hides it).</summary>
+        void GetExpectedCursor(GameCursorMode _mode, out bool _isVisible, out bool _isLocked);
+
+        /// <summary>Whether exactly the wanted maps are enabled, or null when the input source cannot be read.</summary>
+        bool? AreOnlyTheseMapsEnabled(IReadOnlyList<InputActionMap> _wanted);
+
+        string DescribeEnabledMaps();
+    }
+}

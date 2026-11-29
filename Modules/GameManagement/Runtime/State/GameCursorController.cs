@@ -61,8 +61,7 @@ namespace AbstractPixel.GameManagement
         /// </summary>
         public static void Refresh()
         {
-            bool isControllerActive = InputDeviceTracker.IsLastUsedDeviceGamepadOrJoystick();
-            bool isCursorHiddenForController = isControllerActive && !hasMouseBeenPickedUp;
+            bool isCursorHiddenForController = IsCursorHiddenForController();
             SetMouseWatchActive(isCursorHiddenForController);
 
             if (isCursorHiddenForController)
@@ -76,6 +75,24 @@ namespace AbstractPixel.GameManagement
             {
                 ApplyCursor(CursorModeRule.IsVisible(machineCursor.Value), CursorModeRule.IsLocked(machineCursor.Value));
             }
+        }
+
+        private static bool IsCursorHiddenForController()
+        {
+            return InputDeviceTracker.IsLastUsedDeviceGamepadOrJoystick() && !hasMouseBeenPickedUp;
+        }
+
+        /// <summary>The cursor <see cref="Refresh"/> would write for this mode on the device in use now. The watchdog compares the real cursor with it.</summary>
+        internal static void GetExpectedCursor(GameCursorMode _mode, out bool _isVisible, out bool _isLocked)
+        {
+            if (IsCursorHiddenForController())
+            {
+                _isVisible = false;
+                _isLocked = true;
+                return;
+            }
+            _isVisible = CursorModeRule.IsVisible(_mode);
+            _isLocked = CursorModeRule.IsLocked(_mode);
         }
 
         private static void HandleDeviceFamilyChanged(DeviceFamily _deviceFamily)
