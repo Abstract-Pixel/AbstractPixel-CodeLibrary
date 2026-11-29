@@ -3,8 +3,7 @@
     "rootNamespace": "AbstractPixel.GameManagement",
     "references": [
         "AbstractPixel.Core",
-        "Unity.InputSystem",
-        "BroAudio"
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -12,15 +11,6 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [
-        "ABSTRACTPIXEL_BROAUDIO"
-    ],
-    "versionDefines": [
-        {
-            "name": "com.ami.broaudio",
-            "expression": "",
-            "define": "ABSTRACTPIXEL_BROAUDIO"
-        }
-    ],
+    "defineConstraints": [],
     "noEngineReferences": false
 }

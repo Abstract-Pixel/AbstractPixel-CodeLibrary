@@ -1,0 +1,23 @@
+{
+    "name": "AbstractPixel.GameManagement.BroAudio",
+    "rootNamespace": "AbstractPixel.GameManagement",
+    "references": [
+        "AbstractPixel.GameManagement",
+        "BroAudio"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.ami.broaudio",
+            "expression": "",
+            "define": "ABSTRACTPIXEL_BROAUDIO"
+        }
+    ],
+    "noEngineReferences": false
+}
