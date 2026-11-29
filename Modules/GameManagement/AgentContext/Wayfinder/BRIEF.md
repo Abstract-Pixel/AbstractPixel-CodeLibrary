@@ -7,11 +7,6 @@ Goal: a game management module about 90% ready for the Unity Asset Store. First 
 the onboarding window to every state made with no unintended bug, with a predictable API and tools that explain a
 misconfigured state. Then extract the shared docs engine, then write the Game Management docs and samples.
 
-## Run scope (owner, 2026-11-29)
-
-**This run covers ticket 10 only.** When ticket 10 closes (hand-off written, map row `done`), stop and write the final report with the exact
-`resume` command. The owner decides when to continue. To run the rest, delete this section and use `/feature-run resume <ORCH-STATE path>`.
-
 ## Paths
 
 | What | Path (from the Lab root `C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abstract_Pixel_Lab`) |
