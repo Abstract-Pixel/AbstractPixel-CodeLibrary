@@ -14,12 +14,4 @@ namespace AbstractPixel.GameManagement
             return $"{Kind} {stateName} by '{Requester}'";
         }
     }
-
-    internal enum MachineStepKind
-    {
-        Request,
-        Leave,
-        LeaveOnSceneChange,
-        SkipDelay,
-    }
 }
