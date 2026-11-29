@@ -15,6 +15,7 @@ namespace AbstractPixel.GameManagement.Tests
         private readonly List<string> handlerProblems = new List<string>();
         private StateSO[] stackAtLastRecord = new StateSO[0];
         private int sinkCallsAtLastRecord;
+        private readonly List<TransitionRecord> recordsOfStep = new List<TransitionRecord>();
 
         public readonly int Seed;
         public readonly int SequenceIndex;
@@ -39,6 +40,20 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         public void Fire(RandomStep _step)
+        {
+            recordsOfStep.Clear();
+            FireStep(_step);
+            if (_step.Kind == RandomStepKind.Request)
+            {
+                string problem = MachineInvariants.RefusedRequestDidNothingElse(recordsOfStep, _step.State);
+                if (problem != null)
+                {
+                    handlerProblems.Add(problem);
+                }
+            }
+        }
+
+        private void FireStep(RandomStep _step)
         {
             switch (_step.Kind)
             {
@@ -113,6 +128,7 @@ namespace AbstractPixel.GameManagement.Tests
 
         private void CheckRecord(TransitionRecord _record)
         {
+            recordsOfStep.Add(_record);
             world.Update(sink);
             if (_record.Kind == TransitionKind.Refused)
             {
