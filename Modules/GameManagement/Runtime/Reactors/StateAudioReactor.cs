@@ -15,20 +15,33 @@ namespace AbstractPixel.GameManagement
 
         private void Awake()
         {
-            watch = new StateWatch(state);
-            watch.Entered += HandleEntered;
-            watch.Applied += HandleApplied;
-            watch.Left += Stop;
+            CreateWatch();
         }
 
         private void OnEnable()
         {
+            // A script reload without a domain reload keeps the component but loses this plain C# object.
+            if (watch == null)
+            {
+                CreateWatch();
+            }
             watch.Bind();
         }
 
         private void OnDisable()
         {
-            watch.Unbind();
+            if (watch != null)
+            {
+                watch.Unbind();
+            }
+        }
+
+        private void CreateWatch()
+        {
+            watch = new StateWatch(state);
+            watch.Entered += HandleEntered;
+            watch.Applied += HandleApplied;
+            watch.Left += Stop;
         }
 
         private void HandleEntered()
