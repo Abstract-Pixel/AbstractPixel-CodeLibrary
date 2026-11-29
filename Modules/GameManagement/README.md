@@ -4,7 +4,7 @@ Controls which named situation the game is in (main menu, play, pause, game over
 time, cursor, HUD and input maps. Words: [GLOSSARY.md](GLOSSARY.md). Design and decisions:
 [AgentContext/README.md](AgentContext/README.md). A working example: `Samples/01 Minimal Game/`.
 
-Needs the Input System and BroAudio. The runtime assembly compiles only when BroAudio is installed.
+Needs the Input System. `GameStateAudioTrigger` also needs the BroAudio package; without it the rest of the module works (see Troubleshooting).
 
 ## Daily use
 
@@ -76,3 +76,10 @@ State assets are in `Assets/[1]Project/ProjectServices/GameManagment/States/`, w
 ## Tests
 
 `Tests/AbstractPixel.GameManagement.Tests` is the EditMode assembly. The sample has its own PlayMode flow test.
+
+## Troubleshooting
+
+- **A scene shows "Missing Script" where a `GameStateAudioTrigger` was.** The BroAudio package (`com.ami.broaudio`,
+  https://github.com/man572142/Bro_Audio) is not installed. Only `GameStateAudioTrigger` needs it: it lives in its own
+  assembly, `AbstractPixel.GameManagement.BroAudio`, which Unity skips without the package. Install BroAudio and the
+  component comes back. The Editor logs one warning that names the package when such a scene opens.
