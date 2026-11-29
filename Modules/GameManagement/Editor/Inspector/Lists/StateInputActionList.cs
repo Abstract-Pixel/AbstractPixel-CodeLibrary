@@ -15,7 +15,7 @@ namespace AbstractPixel.GameManagement.Editor
         private const string FieldTextClass = "unity-object-field-display__label";
 
         private readonly StateSO state;
-        private readonly StateListPanel panel = new StateListPanel("Input actions",
+        private readonly StateListPanel listPanel = new StateListPanel("Input actions",
             "List one action from each action map this state turns on. Every other map is turned off.", "gm-state-input-actions");
         private readonly StateReferenceList list;
 
@@ -25,14 +25,14 @@ namespace AbstractPixel.GameManagement.Editor
             list = new StateReferenceList(_data, ListPath, typeof(InputActionReference), "input action",
                 "No actions listed, so every action map is turned off.", ShowAction, BuildEntry);
             list.AddToClassList("si-action-list");
-            panel.Body.Add(list);
-            Add(panel);
+            listPanel.Body.Add(list);
+            Add(listPanel);
         }
 
         public void Refresh()
         {
             List<InputActionReference> actions = state.Effects.InputMaps;
-            panel.ShowCount(actions.Count);
+            listPanel.ShowCount(actions.Count);
             list.Refresh();
         }
 
