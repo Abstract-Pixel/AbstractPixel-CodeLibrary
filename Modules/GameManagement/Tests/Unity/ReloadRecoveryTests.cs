@@ -68,6 +68,37 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
+        public void F09_ADriverThatLostItsMachineLogsTheLossAndGoesAwayWhenAnotherDriverAlreadyRuns()
+        {
+            GameStateDriver.ResetForTests();
+            GameStateDriver.DriveOutsidePlayMode = true;
+            try
+            {
+                GameStates.Use(rig.Machine);
+                GameStateDriver runningDriver = GameStateDriver.Current;
+                host = new GameObject("Driver before reload");
+                GameStateDriver old = host.AddComponent<GameStateDriver>();
+                old.Drive(rig.Machine, new UnityEffectSink(new FieldTimeScaleTarget(), null));
+                GameObject copy = Object.Instantiate(host);
+                LogAssert.Expect(LogType.Warning, new Regex("stack was lost"));
+
+                copy.GetComponent<GameStateDriver>().RecoverFromReload();
+
+                Assert.IsTrue(copy == null, "The extra driver removes itself.");
+                Assert.AreEqual(runningDriver, GameStateDriver.Current);
+            }
+            finally
+            {
+                GameStates.ResetForNewPlaySession();
+                GameStateDriver.DestroyForTests();
+                GameStateDriver.DriveOutsidePlayMode = false;
+                GameStateDriver.ResetForTests();
+                GameCursorController.StopUsingMachineCursor();
+                GameHud.ResetForNewPlaySession();
+            }
+        }
+
+        [Test]
         public void F09_ADriverThatNeverDroveAMachineDoesNotLookReloaded()
         {
             host = new GameObject("New driver");
