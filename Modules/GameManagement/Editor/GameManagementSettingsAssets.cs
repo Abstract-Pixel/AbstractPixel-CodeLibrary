@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
@@ -37,18 +37,66 @@ namespace AbstractPixel.GameManagement.Editor
 
         private static GameManagementSettings FindInPreloadedOrAnywhere(bool _projectOnly)
         {
+            List<GameManagementSettings> everyAsset = new List<GameManagementSettings>();
+            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(GameManagementSettings)))
+            {
+                GameManagementSettings found = AssetDatabase.LoadAssetAtPath<GameManagementSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                if (found != null)
+                {
+                    everyAsset.Add(found);
+                }
+            }
+            return Pick(Preloaded(), everyAsset, AssetDatabase.GetAssetPath, _projectOnly);
+        }
+
+        /// <summary>The paths of every other settings asset inside the project's Assets folder. A package's (a sample's) is always there and read-only, so it is no clash.</summary>
+        internal static List<string> OtherPaths(GameManagementSettings _used)
+        {
+            List<string> others = new List<string>();
+            string usedPath = AssetDatabase.GetAssetPath(_used);
+            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(GameManagementSettings)))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (path != usedPath && IsProjectPath(path))
+                {
+                    others.Add(path);
+                }
+            }
+            others.Sort(string.CompareOrdinal);
+            return others;
+        }
+
+        private static List<GameManagementSettings> Preloaded()
+        {
+            List<GameManagementSettings> preloaded = new List<GameManagementSettings>();
             foreach (Object item in PlayerSettings.GetPreloadedAssets())
             {
-                if (item is GameManagementSettings preloaded && IsWanted(preloaded, _projectOnly))
+                if (item is GameManagementSettings settings)
+                {
+                    preloaded.Add(settings);
+                }
+            }
+            return preloaded;
+        }
+
+        /// <summary>The one settings asset to use. The Editor and the build step both ask here, so they always agree.</summary>
+        internal static GameManagementSettings Pick(IList<GameManagementSettings> _preloaded, IList<GameManagementSettings> _everyAsset,
+            System.Func<GameManagementSettings, string> _pathOf, bool _projectOnly)
+        {
+            foreach (GameManagementSettings preloaded in _preloaded)
+            {
+                if (preloaded != null && IsWanted(_pathOf(preloaded), _projectOnly))
                 {
                     return preloaded;
                 }
             }
-
-            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(GameManagementSettings)))
+            // The asset search has no fixed order, so sort by path. Two assets then never swap places between runs.
+            List<GameManagementSettings> byPath = new List<GameManagementSettings>(_everyAsset);
+            byPath.RemoveAll(_asset => _asset == null);
+            byPath.Sort((_left, _right) => string.CompareOrdinal(_pathOf(_left), _pathOf(_right)));
+            foreach (GameManagementSettings found in byPath)
             {
-                GameManagementSettings found = AssetDatabase.LoadAssetAtPath<GameManagementSettings>(AssetDatabase.GUIDToAssetPath(guid));
-                if (found != null && IsWanted(found, _projectOnly))
+                if (IsWanted(_pathOf(found), _projectOnly))
                 {
                     return found;
                 }
@@ -56,9 +104,9 @@ namespace AbstractPixel.GameManagement.Editor
             return null;
         }
 
-        private static bool IsWanted(GameManagementSettings _settings, bool _projectOnly)
+        private static bool IsWanted(string _path, bool _projectOnly)
         {
-            return !_projectOnly || IsProjectPath(AssetDatabase.GetAssetPath(_settings));
+            return !_projectOnly || IsProjectPath(_path);
         }
 
         /// <summary>True for a path inside this project's Assets folder. Anything else (a package) is not the project's to edit.</summary>
