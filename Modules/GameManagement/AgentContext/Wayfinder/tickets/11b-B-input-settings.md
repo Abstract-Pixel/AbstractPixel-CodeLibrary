@@ -4,6 +4,7 @@ Type: implement (stage 2 of mega ticket 11b)      Blocked by: 11b-A-state-machin
 Risk: big (input decides what the player can press; saved settings; Editor writes to assets)
 Models: builder claude-sonnet-5-5 high · checker claude-sonnet-5-5 high · hand-off claude-haiku-5-5 high (owner's rule, 2026-11-29: Sonnet on high; LIMITS.md default for builders is medium)
 Budgets (tokens): builder 250000 ≤ BUILDER_CAP · checker 300000 ≤ CHECKER_CAP (2 sessions, CHECKER_MAX_SESSIONS) · orchestrator 100000 ≤ ORCHESTRATOR_CAP · fix reserve 100000 (FIX_RESERVE)
+Batches: 2 (added by the orchestrator, 2026-11-29, by the BATCH_MAX_ROWS rule). Batch 1 = rows 1 to 5 (F06, F10, F11, ticket 07, F16). Batch 2 = rows 6 to 10 (F17, F18, F19, F20, F21), continues batch 1 handover, then the Lab Editor checks and the ticket 07 keyboard check go to the checker.
 Estimate basis: planner guess, no history: 9 rows at about 15000 each (about 135000), plus the Lab Editor checks (onboarding, settings page, Problems list), one real-input Play check and the ticket 07 keyboard check.
 
 ## Read first
