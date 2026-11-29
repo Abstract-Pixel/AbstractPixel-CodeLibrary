@@ -11,6 +11,10 @@ namespace AbstractPixel.GameManagement
     public static class GameManagementSettingsSource
     {
         /// <summary>Set by the module's editor code. Null in a build.</summary>
+#if UNITY_7000_0_OR_NEWER
+        // The Editor sets this once when it loads. A statics cleanup at the start of Play would empty it for good.
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
         public static Func<GameManagementSettings> EditorLookup;
 
         /// <summary>The project's settings, or null when there are none.</summary>
