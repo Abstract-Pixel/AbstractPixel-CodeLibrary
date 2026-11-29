@@ -82,6 +82,11 @@ namespace AbstractPixel.GameManagement.Editor
         /// <summary>Applies the problem's fix with Undo, saves, and writes one log line.</summary>
         public static void Fix(GameStateCatalog _catalog, StateProblem _problem)
         {
+            if (_problem.Kind == StateProblemKind.EmptySlot && !StillEmpty(_catalog, _problem.Slot))
+            {
+                StateListEdits.WarnListChanged(_catalog);
+                return;
+            }
             Object changed = _catalog;
             if (_problem.Kind == StateProblemKind.ParentLoop || _problem.Kind == StateProblemKind.EmptyParentSlot
                 || _problem.Kind == StateProblemKind.SameParentTwice || _problem.Kind == StateProblemKind.BrokenInputAction)
@@ -124,6 +129,12 @@ namespace AbstractPixel.GameManagement.Editor
             EditorUtility.SetDirty(changed);
             AssetDatabase.SaveAssetIfDirty(changed);
             Debug.Log("[Game management] " + _problem.FixLabel + ": " + _problem.Message, changed);
+        }
+
+        /// <summary>The slot was empty when the problem was found. If another state sits there now, removing it would be a different edit.</summary>
+        private static bool StillEmpty(GameStateCatalog _catalog, int _slot)
+        {
+            return _slot >= 0 && _slot < _catalog.States.Count && _catalog.States[_slot] == null;
         }
 
         private static void RemoveLaterCopies(List<StateSO> _list, StateSO _state)
