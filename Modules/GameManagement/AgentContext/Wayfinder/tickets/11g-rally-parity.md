@@ -44,3 +44,8 @@ Modules/GameManagement/Runtime Modules/SceneManagement/Runtime Modules/SceneTran
 ## From ticket 08 (S2)
 
 - The parity scenarios with the owner's own catalog could not run. HEAD's catalog passed 9/9 at `ad5e7aa`.
+
+## From ticket 10 (watchdog)
+
+- Rally Play with the watchdog on was not run (Start outranks Play in the owner's uncommitted catalog). Run the parity
+  scenarios with the watchdog on; any `[Game management]` warning in a passing scenario is a failure to fix or to report.

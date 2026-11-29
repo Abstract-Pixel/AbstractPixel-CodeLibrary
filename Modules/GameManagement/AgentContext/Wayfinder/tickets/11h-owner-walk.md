@@ -61,3 +61,13 @@ Modules/GameManagement
 These were not verified then: mouse drag and drop, the object picker, the physical gamepad, rumble, real Steam, hearing
 audio and Unity 6.7. They are rows 1 to 10 above. Rumble and real Steam are not part of game management and are out of
 this walk.
+
+## From ticket 10 (watchdog)
+
+These are UNVERIFIED rows from ticket 10 (`Sessions/10-watchdog/CHECKS.md`). Each needs a real check:
+
+- Real Esc in the Game view during Play: the cursor unlocks in the Editor. Press it, wait 5 s, read the console. If
+  `[Game management]` warns, the cursor rule must skip that case (check c12).
+- Real gamepad: Start pauses Sample 01 (not bound in the sample; simulated pad events did not reach its actions), and
+  the gamepad hides the cursor in Settings and Play with no warning for over 5 s (check b4, and c4 with the real pad).
+- Watchdog message wording: rule A's map line reads "input maps is none but the state wants Menus". Fix the wording.

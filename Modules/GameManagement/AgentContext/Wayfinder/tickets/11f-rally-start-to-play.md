@@ -71,3 +71,9 @@ Modules/GameManagement/Runtime Modules/GameManagement/Editor Modules/GameManagem
 
 - Rally Play with the window (R8: real journal, click to a Rally state and requester) and the parity scenarios after S3's
   runtime changes could not run for the same reason. Run R8 here and parity in ticket 11g.
+
+## From ticket 10 (watchdog)
+
+- Rally Play with the watchdog on: not run. Rally's catalog has Start outranking Play (owner's uncommitted file). Check
+  that Rally's Pause, Resume, Settings, Back and Play again give no `[Game management]` warning, and that a real Rally
+  level scene reload gives none either.
