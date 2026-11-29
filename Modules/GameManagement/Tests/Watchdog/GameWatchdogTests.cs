@@ -48,6 +48,43 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
+        public void F20_AMatchingGameBuildsNoTextInSixHundredSteps()
+        {
+            rig.Play.Effects.CursorSource = StateEffectSource.Own;
+            rig.Play.Effects.Cursor = GameCursorMode.LockedHidden;
+            rig.Play.Effects.HudSource = StateEffectSource.Own;
+            rig.Play.Effects.HudVisible = true;
+            rig.Machine.Request(rig.Play);
+            world.IsCursorVisible = false;
+            world.IsCursorLocked = true;
+            world.IsHudVisible = true;
+
+            for (int step = 0; step < 600; step++)
+            {
+                world.Now += 0.5f;
+                watchdog.Step();
+            }
+
+            Assert.AreEqual(0, watchdog.TextBuildCount);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void F20_AMismatchBuildsTheTextOncePerEpisode()
+        {
+            rig.Play.Effects.CursorSource = StateEffectSource.Own;
+            rig.Play.Effects.Cursor = GameCursorMode.LockedHidden;
+            rig.Machine.Request(rig.Play);
+            world.IsCursorVisible = true;
+            world.IsCursorLocked = false;
+
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"cursor is visible and free"));
+            RunFor(60f);
+
+            Assert.AreEqual(1, watchdog.TextBuildCount);
+        }
+
+        [Test]
         public void ACursorShownWhilePlayHidesItWarns()
         {
             rig.Play.Effects.CursorSource = StateEffectSource.Own;

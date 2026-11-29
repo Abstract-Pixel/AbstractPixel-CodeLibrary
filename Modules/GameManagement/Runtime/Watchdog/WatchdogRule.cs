@@ -37,6 +37,12 @@ namespace AbstractPixel.GameManagement
         /// <summary>Returns a warning the first frame a problem has lasted longer than the grace period, otherwise null.</summary>
         public WatchdogWarning? Evaluate(WatchdogFrame _frame)
         {
+            return Evaluate(_frame, null);
+        }
+
+        /// <summary>Same, but the frame may carry no text. The text is only needed for a warning, so it is read then, with <paramref name="_readFrameWithText"/>.</summary>
+        public WatchdogWarning? Evaluate(WatchdogFrame _frame, System.Func<WatchdogFrame> _readFrameWithText)
+        {
             if (_frame.IsSettling)
             {
                 problemSince = -1f;
@@ -62,7 +68,8 @@ namespace AbstractPixel.GameManagement
             }
 
             hasWarned = true;
-            return new WatchdogWarning { Rule = kind, Differences = Describe(_frame, kind) };
+            WatchdogFrame described = _readFrameWithText != null ? _readFrameWithText() : _frame;
+            return new WatchdogWarning { Rule = kind, Differences = Describe(described, kind) };
         }
 
         private static bool FindProblem(WatchdogFrame _frame, out WatchdogRuleKind _kind)

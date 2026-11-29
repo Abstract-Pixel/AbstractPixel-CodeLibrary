@@ -48,6 +48,11 @@ namespace AbstractPixel.GameManagement.Editor
             });
 
             VisualElement root = new VisualElement();
+            StateProblem clash = SettingsAssetClash.Find(settings);
+            if (clash != null)
+            {
+                root.Add(StateProblemBox.Create(clash, () => SettingsAssetClash.ShowOther(settings)));
+            }
             VisualElement bar = new VisualElement();
             bar.AddToClassList("gm-tab-bar");
             bar.Add(TabButton("Main states", "States with no parent. Higher rank wins.", 0));

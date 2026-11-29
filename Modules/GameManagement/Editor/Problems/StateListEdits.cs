@@ -28,6 +28,10 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 return;
             }
+            if (!IsSlotInList(_catalog, _index))
+            {
+                return;
+            }
             Undo.RecordObject(_catalog, "Remove state from list");
             _catalog.States.RemoveAt(_index);
             Save(_catalog);
@@ -37,6 +41,10 @@ namespace AbstractPixel.GameManagement.Editor
         public static void Move(GameStateCatalog _catalog, int _from, int _to)
         {
             if (!CanWrite(_catalog) || _from == _to)
+            {
+                return;
+            }
+            if (!IsSlotInList(_catalog, _from) || !IsSlotInList(_catalog, _to))
             {
                 return;
             }
@@ -53,9 +61,29 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 return;
             }
+            if (!IsSlotInList(_catalog, _index))
+            {
+                return;
+            }
             Undo.RecordObject(_catalog, "Change listed state");
             _catalog.States[_index] = _state;
             Save(_catalog);
+        }
+
+        /// <summary>False, with one warning, when an old index points past the end of the list: the list changed after the button was made.</summary>
+        public static bool IsSlotInList(GameStateCatalog _catalog, int _index)
+        {
+            if (_index >= 0 && _index < _catalog.States.Count)
+            {
+                return true;
+            }
+            WarnListChanged(_catalog);
+            return false;
+        }
+
+        public static void WarnListChanged(GameStateCatalog _catalog)
+        {
+            Debug.LogWarning("[Game management] The state list changed after this button was made, so nothing was changed. Look at the list again and press the button once more.", _catalog);
         }
 
         /// <summary>False for a state list inside a package (a sample's): the library's own assets are never written to from a project.</summary>

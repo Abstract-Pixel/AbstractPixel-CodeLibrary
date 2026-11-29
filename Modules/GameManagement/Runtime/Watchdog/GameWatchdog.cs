@@ -16,7 +16,9 @@ namespace AbstractPixel.GameManagement
         private readonly GameManagementSettings settings;
         private readonly IWatchdogWorld world;
         private readonly WatchdogRule rule;
+        private readonly System.Func<WatchdogFrame> readFrameWithText;
         private GameEffects wanted;
+        private int textBuildCount;
 
         public GameWatchdog(GameStateMachine _machine, GameManagementSettings _settings, IWatchdogWorld _world)
         {
@@ -24,6 +26,13 @@ namespace AbstractPixel.GameManagement
             settings = _settings;
             world = _world;
             rule = new WatchdogRule();
+            readFrameWithText = ReadFrameWithText;
+        }
+
+        /// <summary>How many times the watchdog built text. It stays 0 while the game matches what the state wants.</summary>
+        internal int TextBuildCount
+        {
+            get { return textBuildCount; }
         }
 
         public void Start()
@@ -48,7 +57,7 @@ namespace AbstractPixel.GameManagement
                 return;
             }
 
-            WatchdogWarning? warning = rule.Evaluate(ReadFrame());
+            WatchdogWarning? warning = rule.Evaluate(ReadFrame(false), readFrameWithText);
             if (!warning.HasValue)
             {
                 return;
@@ -70,8 +79,18 @@ namespace AbstractPixel.GameManagement
             rule.NoteEvent();
         }
 
-        private WatchdogFrame ReadFrame()
+        private WatchdogFrame ReadFrameWithText()
         {
+            return ReadFrame(true);
+        }
+
+        // Text (the cursor, HUD and map descriptions) is built only when a warning is about to fire, never on a matching frame.
+        private WatchdogFrame ReadFrame(bool _withText)
+        {
+            if (_withText)
+            {
+                textBuildCount++;
+            }
             WatchdogFrame frame = new WatchdogFrame
             {
                 Now = world.Now,
@@ -82,14 +101,14 @@ namespace AbstractPixel.GameManagement
             };
             if (frame.HasTopState)
             {
-                frame.Cursor = ReadCursor();
-                frame.Hud = ReadHud();
-                frame.Maps = ReadMaps();
+                frame.Cursor = ReadCursor(_withText);
+                frame.Hud = ReadHud(_withText);
+                frame.Maps = ReadMaps(_withText);
             }
             return frame;
         }
 
-        private WatchdogReading ReadCursor()
+        private WatchdogReading ReadCursor(bool _withText)
         {
             if (!wanted.Cursor.HasValue)
             {
@@ -103,12 +122,12 @@ namespace AbstractPixel.GameManagement
             {
                 IsWatched = true,
                 Matches = world.IsCursorVisible == wantedVisible && world.IsCursorLocked == wantedLocked,
-                Observed = DescribeCursor(world.IsCursorVisible, world.IsCursorLocked),
-                Wanted = DescribeCursor(wantedVisible, wantedLocked),
+                Observed = _withText ? DescribeCursor(world.IsCursorVisible, world.IsCursorLocked) : null,
+                Wanted = _withText ? DescribeCursor(wantedVisible, wantedLocked) : null,
             };
         }
 
-        private WatchdogReading ReadHud()
+        private WatchdogReading ReadHud(bool _withText)
         {
             if (!wanted.HudVisible.HasValue)
             {
@@ -119,12 +138,12 @@ namespace AbstractPixel.GameManagement
             {
                 IsWatched = true,
                 Matches = world.IsHudVisible == wanted.HudVisible.Value,
-                Observed = world.IsHudVisible ? "shown" : "hidden",
-                Wanted = wanted.HudVisible.Value ? "shown" : "hidden",
+                Observed = _withText ? (world.IsHudVisible ? "shown" : "hidden") : null,
+                Wanted = _withText ? (wanted.HudVisible.Value ? "shown" : "hidden") : null,
             };
         }
 
-        private WatchdogReading ReadMaps()
+        private WatchdogReading ReadMaps(bool _withText)
         {
             if (wanted.InputMaps == null)
             {
@@ -141,8 +160,8 @@ namespace AbstractPixel.GameManagement
             {
                 IsWatched = true,
                 Matches = isMatching.Value,
-                Observed = world.DescribeEnabledMaps(),
-                Wanted = DescribeWantedMaps(),
+                Observed = _withText ? world.DescribeEnabledMaps() : null,
+                Wanted = _withText ? DescribeWantedMaps() : null,
             };
         }
 
