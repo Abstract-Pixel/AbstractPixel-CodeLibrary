@@ -38,7 +38,7 @@ runtime debugger, in-Editor docs, Rally migrated with every flow matching today'
 | 08 | [Debugger overlay build (8A-build)](tickets/08-debugger-overlay-build.md) | implement | 07 | done |
 | 09 | [Game State Debugger window build (8B-build)](tickets/09-debugger-window-build.md) | implement | 08 | done |
 | 10 | [Play-mode watchdog and the setup-toggle move to Preferences](tickets/10-watchdog.md) | implement | 09 | done |
-| 11a | [Code read and scenario tables (no fixes)](tickets/11a-code-read.md) | task | 10 | open |
+| 11a | [Code read and scenario tables (no fixes)](tickets/11a-code-read.md) | task | 10 | done |
 | 11b | [Fixes from the code read, and random-sequence tests](tickets/11b-fixes-and-random-tests.md) | implement | 11a | open |
 | 11c | [Stranger test: a cold-start agent makes a roll-a-ball game](tickets/11c-stranger-test.md) | implement | 11b | open |
 | 11c2 | [Developer checks: break on purpose, API check, carried UI walks](tickets/11c2-developer-checks.md) | implement | 11c | open |
@@ -122,6 +122,7 @@ section saying what to do next; it follows this map's order and never changes it
   Scene format, then improved page by page; Rally's order is correct and Play must be requested again after Start leaves; the
   Preferences move is part of ticket 10. Tickets 10 to 12 became 17 tickets, run by `/feature-run` ([BRIEF.md](BRIEF.md)).
 - [Ticket 10 watchdog](../Sessions/10-watchdog/HANDOFF.md): warn-only watchdog (rules A and B, 3 s grace, one warning per episode, Editor and Development Builds only, off with "Warn when effects differ") and the setup-window toggle on Preferences pages (Game Management, Scenes). Verified live in Sample 01: no warning in the normal flows, one correct warning for each of the four problems, domain reload off and a real script reload. A real Esc unlock of the cursor, real gamepad and Rally Play are NOT POSSIBLE UNATTENDED; carried to 11h and 11f/11g.
+- [Ticket 11a code read](../Sessions/11a-code-read/FAILURE-SCENARIOS.md): 30 failure rows (11 high, 11 medium, 8 low; F01 to F05 reproduced by the checker), 71 workflow scenarios; Rally levels 5 to 13 have no Play requester (F30); high plus medium is 22, so ticket 11b is split by area before it builds.
 
 ## Not yet specified
 

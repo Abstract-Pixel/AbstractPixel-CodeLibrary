@@ -20,4 +20,11 @@
 - Re-size gate: high + medium is now 22, above 18. Ticket 11b is split by area before it builds.
 - `BUG-LIST.md`: none (this ticket lists scenarios, not bugs).
 
-VERDICT: pending (part B closes)
+## Close (medium ticket, one checker)
+
+- Code review (section 5): no code changed, nothing to review.
+- Close checks: full module EditMode suite 293 of 293 in the Lab after the scratch test was deleted; clean compile; owner hashes equal; stale-check: every row VALID except b10 (UNVERIFIED, not a must-have: F01 scene order is proven by ticket 11f, as DECISIONS says).
+- Every must-have has a valid PASS row (files, ten areas, F01 first, workflow groups a to g, severity count, five rows reproduced, re-size gate reported, no code changed).
+- `NOT POSSIBLE UNATTENDED`: none. `NOT CHECKED`: F03 was read, not run (needs the package removed).
+
+VERDICT: PASS
