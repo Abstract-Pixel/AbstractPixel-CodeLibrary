@@ -46,6 +46,11 @@ saved under `Sessions/` or `Tools/` may point at a scratchpad path.
 - A killed `RallyShift.exe` leaves `UnityCrashHandler64.exe` holding `Temp/StagingArea/WindowsPlayer.exe`; the next Rally build opens "Opening file failed". Kill the handler first.
 - Sample 01's PlayMode flow test fails on cursor lock (`None` instead of `Locked`) when the Lab Editor is in the background. Run `focus_unity_project.ps1 -Project Abstract_Pixel_Lab` first, wait 5 s, then run it.
 
+- Queued keys reach the game only while Unity is in front. The Claude window takes the front back within seconds, so chain `focus_unity_project.ps1` and the `EditorProbe.Key` call in the same loop with no sleep between them.
+- A test that loops forever (for example a missing step limit) freezes the Lab Editor main thread; `test run` times out after 600 s and the Editor restarts. Run a test of a possible endless loop with `unity command test cancel` ready, or only after the fix.
+- Rally's Editor rewrites `GameManagment.prefab` on every compile (new serialized fields, a new `UniqueId`). Restore the committed text by editing the lines back, and record the hash before.
+- `git stash push` needs `-u` when the stashed paths include new files, or the following merge of the same files from the branch fails.
+
 ## Repo traps
 
 - A module test run can add a dead preload line to the Lab's `ProjectSettings.asset`. Check it after tests.
