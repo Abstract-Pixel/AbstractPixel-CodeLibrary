@@ -13,7 +13,7 @@ Resume: `/feature-run resume C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abst
 ## Current
 
 - Ticket: 10-watchdog
-- Step: ticket 10 closed. Retro NOT run (Skill tool refused `retro`: user-only). Run stopped by BRIEF run scope.
+- Step: ticket 10 closed. Retro NOT run (Skill tool refused `retro`: user-only). Run scope removed; resume starts at 11a.
 - Session folder: `AC/Sessions/10-watchdog/`
 - Previous hand-off: `AC/Sessions/09-debugger-window-build/HANDOFF.md`
 - Plan usage at start: 5h 34%, weekly 14%. Orchestrator context 106k.
@@ -26,4 +26,4 @@ Resume: `/feature-run resume C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abst
 | 10 | checker | local_bfbb26c8 | 5h 43% | 5h 6% (window reset) | DONE, PASS, 0 bugs, 5 passes |
 | 10 | hand-off | local_cee53a4f | 5h 6% | n/a | DONE, HANDOFF.md 90 lines |
 
-Next: delete the "Run scope" section in BRIEF.md, then `/feature-run resume` this file (next ticket 11a).
+Next: `/feature-run resume` this file (next ticket 11a). The BRIEF run scope is removed. Ticket 10 retro: lists made 2026-11-29, owner approved 7, 4, 2, 1.
