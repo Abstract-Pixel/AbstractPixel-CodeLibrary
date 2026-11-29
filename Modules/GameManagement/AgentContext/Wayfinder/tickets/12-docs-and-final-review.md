@@ -13,3 +13,9 @@ Type: docs. Blocked by: 11. Budget: `plan: gm-finish, step 12`.
 
 - The settings page's "?" buttons and every problem's "Learn more" open the module README. Point them at doc topics
   (`GameManagementSettingsProvider.OpenReadMe` is the one place they go through).
+
+## From ticket 09 (S3)
+
+- The debugger window topic needs: menu path `Tools/External Project Tools/Game Management/Game State Debugger`; the outcome filter (Refused alone shows refusals only), Newest/Oldest, the stable row number (1 = most recent in the full journal), the changed-only footer with stacks before and after, and click-to-navigate (greyed with a reason when the requester is destroyed, not an object, or in an unloaded scene).
+- One small public API change to document: `GameStates.Request(state, requester, requesterObject)` and `Leave(...)` take an optional `UnityEngine.Object`. The journal holds it weakly and only in the Editor; a player build neither stores nor allocates it. The requester components pass themselves.
+- The journal window's long-name rule is "one line, cut with ..., full text on hover and in the footer". The overlay cuts the same way but has no hover.

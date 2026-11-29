@@ -44,6 +44,7 @@ saved under `Sessions/` or `Tools/` may point at a scratchpad path.
 - A Windows Firewall "Windows Security" prompt for `rallyshift.exe` (process `PickerHost`, window class `Shell_SystemDialog`) takes the foreground, so the Lab gets no keyboard focus and queued keys do nothing. Capture only that window with `PrintWindow`, click Cancel.
 - Player builds empty TextMeshPro font atlases ("Clear Dynamic Data On Build"), also on owner-modified fonts. Back up Rally's fonts before any build.
 - A killed `RallyShift.exe` leaves `UnityCrashHandler64.exe` holding `Temp/StagingArea/WindowsPlayer.exe`; the next Rally build opens "Opening file failed". Kill the handler first.
+- Sample 01's PlayMode flow test fails on cursor lock (`None` instead of `Locked`) when the Lab Editor is in the background. Run `focus_unity_project.ps1 -Project Abstract_Pixel_Lab` first, wait 5 s, then run it.
 
 ## Repo traps
 
@@ -59,6 +60,8 @@ saved under `Sessions/` or `Tools/` may point at a scratchpad path.
 - Creating `PanelSettings` can create a stray `Assets/UI Toolkit/` theme in the Lab.
 - Before saying a feature works in Rally: Rally's library is on the tested commit, its DLL is newer than the source,
   and you opened the feature the way a user would.
+- The Lab does not compile on `game-management-rework` (Save System code in the Lab's own tests needs `main`). Keep the library checkout on `main`; commit code on gmr through `git worktree add <scratchpad>/wt game-management-rework`, then `git merge --no-ff` it into `main` (stash any identical uncommitted copy first, drop it after).
+- Switching the library from gmr to `main` is blocked by Unity's untracked `.meta` files for docs that `main` tracks (and by rewritten Rebinding icon `.meta` files). Move the listed metas to the scratchpad, stash the icons, then switch.
 
 ## Shell traps
 

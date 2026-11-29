@@ -18,3 +18,8 @@ set time on purpose are treated. A watchdog that warns during normal play is wor
 - Tests first for both rules, and for staying silent during eases, delays and scene changes.
 - Play mode, real input, Sample 01 and Rally normal flows: no warning. Each problem caused on purpose gives exactly one
   warning that starts with `[Game management]` and says what, where and how to fix it. Resets with domain reload off.
+
+## From ticket 09 (S3)
+
+- A script reload with domain reload off keeps a component but loses its plain C# fields, so `OnEnable` can find them null. `StateMenuReactor` and `StateAudioReactor` threw there until S3 made them rebuild the watch in `OnEnable` and tolerate it in `OnDisable` (`Tests/Reactors/ReactorCodeReloadTests`). Any watchdog component with a plain C# field made in `Awake` must do the same.
+- A static that only holds type names or other data that is still right after a reload takes `[NoAutoStaticsCleanup]` behind `#if UNITY_7000_0_OR_NEWER` (see `RequesterLabel`); otherwise the Unity 7 analyzer prints UAL0010.

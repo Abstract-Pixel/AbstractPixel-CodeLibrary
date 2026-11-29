@@ -34,7 +34,7 @@ runtime debugger, in-Editor docs, Rally migrated with every flow matching today'
 | 06 | [State inspector and drawer build (6B-build)](tickets/06-state-inspector-build.md) | implement | 05 | done |
 | 07 | [Onboarding window build (7A-build)](tickets/07-onboarding-build.md) | implement | 06 | done |
 | 08 | [Debugger overlay build (8A-build)](tickets/08-debugger-overlay-build.md) | implement | 07 | done |
-| 09 | [Game State Debugger window build (8B-build)](tickets/09-debugger-window-build.md) | implement | 08 | open |
+| 09 | [Game State Debugger window build (8B-build)](tickets/09-debugger-window-build.md) | implement | 08 | done |
 | 10 | [Play-mode watchdog (was 6C)](tickets/10-watchdog.md) | implement | 09 | open |
 | 11 | [Hardening walk](tickets/11-hardening-walk.md) | implement | 10 | open |
 | 12 | [In-Editor docs, samples, final review](tickets/12-docs-and-final-review.md) | docs | 11 | open |
@@ -90,6 +90,11 @@ section saying what to do next; it follows this map's order and never changes it
   committed and merged (`ddee154` on gmr), pushed. Verified: 8 passes, 3 bugs fixed, real builds B1/B2. Rally dev player
   P2-P8 and parity with the owner's catalog are NOT POSSIBLE UNATTENDED (Rally's Start/Play order, owner's reorder in
   progress); carried to tickets 09, 11 and S4.
+- [Ticket 09 debugger window build](../Sessions/09-debugger-window-build/HANDOFF.md): window (multi-select outcome filter,
+  Newest/Oldest, stable row number, changed-only footer, click-to-navigate with greyed reasons) committed and merged
+  (`23fa5c5` on gmr), pushed. Verified: 5 passes, 5 bugs fixed (headers, destroyed link, reactors after script reload,
+  static cache warning, machine held its last requester), 259 tests. Rally Play (R7, R8, parity) and docked layout over a
+  reload are NOT POSSIBLE UNATTENDED; carried to ticket 11. Names that differ only after about 28 characters are accepted.
 
 ## Not yet specified
 

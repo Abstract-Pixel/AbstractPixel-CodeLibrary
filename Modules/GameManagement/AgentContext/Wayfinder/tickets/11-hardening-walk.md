@@ -67,3 +67,12 @@ Not checked, carried here: keyboard arrows on Main Menu pick the second button f
 - Release build start was checked only by simulation (dev player with the debugger DLL removed). The real Release exe was not run (RALLY-DOGFOOD: never launch a release build).
 - Unity 6.7: overlay and Debugger card not run there.
 - Four owner font assets in Rally lost their atlases to earlier player builds (see the S2 handoff, Traps found).
+
+## From ticket 09 (S3)
+
+- Not checked by hand, carried here: the debugger window staying docked across a script reload (the probe docks by reflection and a Profiler window docked the same way also undocks, so the result says nothing); real OS mouse drag to dock and to resize the footer; Unity 6.7.
+- Rally Play with the window (R8: real journal, click to a Rally state and requester) and the parity scenarios after S3's runtime changes could not run: Start outranks Play in the owner's uncommitted `RallyGameStateCatalog.asset`. Rerun them once the owner settles the order.
+- Requester names that differ only after about 28 characters look alike in the window's row and in the overlay. The window gives the full text in the tooltip and the footer; the overlay cannot (no input). Accepted as the spec's "cut with ...", not a defect. A middle cut for the overlay needs text measuring per resolution, which is not small.
+- After Play stops, the window keeps showing the last session's journal because `GameStates` keeps the machine. Not a defect by the spec; decide in the walk whether a "Play ended" hint is wanted.
+- The library still prints about 400 UAL0010/UAL0013 static-field warnings (not S3's); S3 added none (`RequesterLabel` is marked).
+- The Lab flow test (Sample 01 PlayMode) fails on cursor lock unless the Lab Editor is in the foreground. Focus it first (`focus_unity_project.ps1 -Project Abstract_Pixel_Lab`).
