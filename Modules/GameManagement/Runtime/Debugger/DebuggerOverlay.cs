@@ -14,12 +14,24 @@ namespace AbstractPixel.GameManagement.Debugging
     internal class DebuggerOverlay : MonoBehaviour
     {
         /// <summary>Set by the editor code, which loads the assets by path. A player finds the preloaded ones.</summary>
+#if UNITY_7000_0_OR_NEWER
+        // The Editor sets this once when it loads. A statics cleanup at the start of Play would empty it for good.
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
         public static Func<DebuggerOverlayAssets> EditorAssets;
 
         /// <summary>The Editor shortcut's current key, set by the editor code.</summary>
+#if UNITY_7000_0_OR_NEWER
+        // The Editor sets this once when it loads. A statics cleanup at the start of Play would empty it for good.
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
         public static Func<string> EditorKey;
 
         /// <summary>True in the frame the shortcut's key goes down in the Game view, where Unity runs no shortcut during Play.</summary>
+#if UNITY_7000_0_OR_NEWER
+        // The Editor sets this once when it loads. A statics cleanup at the start of Play would empty it for good.
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
         public static Func<bool> EditorKeyPressed;
 
         private static DebuggerOverlay instance;
