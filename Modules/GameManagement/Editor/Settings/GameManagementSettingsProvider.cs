@@ -415,6 +415,7 @@ namespace AbstractPixel.GameManagement.Editor
                 body.Add(new IntegerField("Journal size"));
                 body.Add(emptyAction);
                 body.Add(new Toggle("Include the debugger in release builds"));
+                body.Add(new Toggle("Warn when effects differ"));
                 return;
             }
             SerializedObject data = new SerializedObject(_settings);
@@ -432,6 +433,11 @@ namespace AbstractPixel.GameManagement.Editor
             release.tooltip = releaseProperty.tooltip;
             release.BindProperty(releaseProperty);
             body.Add(release);
+            Toggle warn = new Toggle("Warn when effects differ");
+            SerializedProperty warnProperty = data.FindProperty(nameof(GameManagementSettings.WarnWhenEffectsDiffer));
+            warn.tooltip = warnProperty.tooltip;
+            warn.BindProperty(warnProperty);
+            body.Add(warn);
         }
     }
 }
