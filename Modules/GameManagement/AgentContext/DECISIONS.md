@@ -141,3 +141,90 @@ builds 07, 08 and 09, then checks everything in Rally.
 - The "Decided in advance" lists in tickets 06-09 and the choice not to use the budget tool's `start` (its wrap-up
   dialog waits for a person) are **agent defaults written during planning**, not owner decisions. The owner may change
   them before a run.
+
+## 2026-11-29: planning grill for the last tickets (10, 11, 12)
+
+Owner answers from the feature-plan grill. Hardening round 1 is settled; documentation round 1 is settled except where
+a later round says otherwise.
+
+**What "stable" means (owner).** Stable is about use, not about test counts.
+- A developer goes from the onboarding window to every state made (main states, sub-states, sub-states with two
+  parents), with no unintended bug, and each state does what it was set up to do.
+- The public API is predictable: the daily calls behave the way their names say.
+- A misconfigured state is easy to debug. The tools we built (Problems rows, inspector, debugger, watchdog) tell the
+  developer what is wrong and where. We only learn whether they are good by using them; this is the dogfooding walk.
+- Every hardening scenario must PASS. A scenario that fails is fixed and run again. It is not recorded as accepted.
+  What no agent can run (physical mouse, gamepad, hearing audio) goes to the owner checklist and passes there.
+
+**Hardening method.** Copy the scene system's method: a code read that writes failure scenarios first, fixes with a
+failing test first, workflow scenarios written before the sweep, a sweep through the real UI, full tests on Unity 6.3,
+6.7 and 7, then a handoff. Cover ten gap areas (throwing listeners, spammed input, destroyed objects, domain reload off,
+settings save and load, real input, release builds and a missing package, version differences, Undo and refresh, large
+catalogs). Add random-sequence tests for the state machine. Fix every high and medium finding. List the low ones.
+
+**Documentation.**
+- One shared engine (`EditorModules/Documentation`). The generic parts of the scene docs move into it. The scene docs
+  must not break: their tests and before/after stills guard them.
+- Order (owner): hardening, then engine extraction, then Game Management docs.
+- The Save System docs are **not** migrated (owner). They are a reference for how a doc set is structured only.
+- The docs should feel native to Unity (about 80%), be less overwhelming and read more intuitively. Images with marks,
+  as in the scene docs, wherever they help.
+- The setup-window toggle ("Show the setup window in a new project") moves from the Project Settings page to
+  Preferences, for Game Management and the Scene System. **Merged into the watchdog ticket (10)** (owner): it is too
+  small to be its own ticket.
+
+### Rounds 2 and 3 (owner, same day)
+
+**Accepted as proposed.**
+- Dogfood walk: a fresh agent that knows nothing of the build sets up a game from the README and the onboarding window,
+  making a main state, a sub-state and a sub-state with two parents, then uses real input. Every stuck point is a bug.
+  The owner then walks the same path.
+- Break it on purpose: twelve misconfigurations (state not in the catalog, sub-state with no parent, parent below its
+  sub-state, sub-state as its own parent, requester or reactor with no state, input toggle with no action, input maps
+  with no input source, settings not in Preloaded Assets, state with time 0 and no way out, menu that never opens, wrong
+  catalog order, deleted state still referenced). A case passes when the first place a developer looks says what is
+  wrong, where and how to fix it, without reading code. Otherwise it is a bug.
+- API check: every public type and member is checked against the glossary and naming rules; anything game code does not
+  need becomes `internal`; wrong use reports the right way. The cold-start session writes the daily calls from the
+  README alone, and each wrong guess is a bug.
+- Copy from the Save System doc layout: the four-level table on the Get started page, a one-script quick start with a
+  "Show the result" box, the "Part of" link and kind/file block on type pages, sample READMEs with "The lines that
+  matter" and "Next steps". Skip its version 1 to 2 page and its interactive diagram.
+- New Game Management guide pages aim for about three screens (about 80 lines); longer ones split. Game Management type
+  pages follow Unity's order (description, then members, then "Try it" and "If it goes wrong"); small enums and types sit
+  on their parent's page.
+- Images with marks on these pages: Settings page, State inspector, Problems, Onboarding window, Debugger overlay,
+  Debugger window, Watchdog warning. They are captured fresh in the real Editor at the end.
+
+**Docs approach (owner), replaces the "look first" step and the shared-renderer pill change.**
+- The Scene docs are not reworked in this plan. Any engine change must leave them looking and working the same (their
+  tests and before/after stills guard that). A change to the shared renderer that alters how Scene pages look is out.
+- The Game Management docs are built first in the same visual format as the Scene docs.
+- After they are complete, each Game Management page is improved one by one: not overwhelming, well formatted, simple
+  wording, feels native to Unity. Level pills sit on the page title only, as authored on these pages.
+- Ideas for improving the Scene docs found during that pass are listed for the owner to decide. They are not applied.
+
+**Docs quality bar (owner).** Wording is the main risk. A page that is not worded simply, or that leaves out something
+the reader needs at that moment, is where confusion starts. Formatting that information well is part of the same bar.
+The checklist that comes from it is in the ticket for the docs content.
+
+**Ticket order after the merge.** Hardening and the watchdog, then docs engine extraction, then Game Management docs
+(owner).
+
+**Rally's Start and Play order (owner, 2026-11-29).** Make Rally work the way it worked before, in whatever way avoids
+the conflict, and make it work that way for most projects.
+- Facts. The committed catalog order (Win, Over, Settings, Start, Pause, Play) is the old priority order (15, 10, 3, 2,
+  1, 0). Start already outranked Play in the old system. It worked because Start leaves at the active scene change
+  (`DisableStateOnSceneChange` is on) and the old Play component re-requested Play one frame later (FLOWS.md, row 7).
+- The order is therefore not the bug. In a Rally player, nothing asks for Play again after Start leaves, so Play is
+  refused. Hypothesis, not yet proven: Rally's Play request fires once while Start is still active.
+- Rule for every project: when a state leaves on a scene change, the new scene's Play (or its equivalent) must still
+  get entered. Ticket 11a treats this as its first failure scenario. Ticket 11f proves it in a dev player.
+- The owner's uncommitted reorder in `RallyGameStateCatalog.asset` may be replaced by the committed order if that is
+  what works. The ticket saves a byte-for-byte copy of the owner's file first and lists it in its handoff.
+
+**The developer walk is replaced by a stranger test (owner, 2026-11-29).** A Sonnet medium agent that has never seen the library
+makes a roll-a-ball game (collect 8 coins) in a new project that has the library as a submodule and a local package. It sets up Start,
+Pause, Settings (a sub-state of Main Menu and Pause, not functional), Game Over and Game Win. It may read only the README and the
+public API scripts, plus the Editor's own tools. Its report of what was hard is the bug list. A new session fixes it, and a second
+stranger repeats the test (ticket 11c). Break-on-purpose, the API check and the carried editor walks stay as ticket 11c2.

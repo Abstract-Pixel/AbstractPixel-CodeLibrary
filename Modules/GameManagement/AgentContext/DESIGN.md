@@ -84,8 +84,10 @@ rule, a map cannot stay disabled after a state leaves.
 - **Catalog validator**: a pure function from catalog plus scene scan to diagnostics. The settings page, inspectors and
   tests all show the same list. It covers multi-parent sub-states (for example a sub-state whose parents disagree in a
   way an override must settle, a parent below its sub-state in the catalog, a sub-state with no way back).
-- **Play-mode watchdog**: warns when the applied effects differ from the wanted ones (for example time is 0 but the top
-  state wants 1).
+- **Play-mode watchdog**: warn-only, in the Editor and Development Builds. Rule A warns when the real time scale, cursor,
+  HUD or input maps differ from what the top state wants for more than 3 seconds (for example time is 0 but the top state
+  wants 1). Rule B warns when no state is active and time stays 0 for 3 seconds outside a scene change. Silent during an
+  ease, a delay and a scene change; one warning per episode (ticket 10).
 - **Onboarding window**: first page chooses which states and menus the game needs (an infinite runner may skip Win).
   For each menu: duplicate the library's base menu into a chosen folder, or point at the game's own menu and let the
   module set itself up on it. Base menus are graphics-free uGUI with TextMeshPro text. Start and Pause menus keep a

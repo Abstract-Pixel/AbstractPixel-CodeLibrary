@@ -34,7 +34,7 @@ Long sessions were the largest token cost: most cache reads came from calls abov
 
 - After each ticked step, read your context size: `get_usage` (`mcp__ccd_session_mgmt__get_usage`, `session_id`
   `self`; load it with ToolSearch if needed), field `context.tokensUsed`.
-- **At 275,000 or more** (owner, 2026-11-28): finish the item in your hands. Do not
+- **At `HANDOVER_TOKENS` or more** (275,000 in LIMITS.md; owner, 2026-11-28): finish the item in your hands. Do not
   start another. If only the final commit and report
   are left, finish them.
 - Then hand over. Update your progress file with a `## Handover` section: done, next item, open findings with how to

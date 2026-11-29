@@ -7,19 +7,19 @@ This file is a **guideline for every session**, not a per-session checklist. Eac
 its own **"Done and verified"** section that says what finished and verified mean for that ticket (end state and the
 exact checks). A session is finished only when this guideline and its ticket's section both hold.
 
-**This file does not apply to mega run sessions.** Their role briefs in
-[Wayfinder/mega-07-09/](Wayfinder/mega-07-09/MEGA-TICKET.md) say what finished means. Single-ticket sessions also
-follow [ENGINEERING-RULES.md](ENGINEERING-RULES.md): record checks in `CHECKS.md`, and mark waived ones
-`UNVERIFIED`.
+**Tickets 10 and later run under `/feature-run`** ([PIPELINE.md](PIPELINE.md)). There the builder checks a feature once and the
+checker checks it thoroughly, and this file is the standard both use. Hardening tickets (11a to 11h) go further: every scenario
+must PASS. Every session also follows [ENGINEERING-RULES.md](ENGINEERING-RULES.md): record checks in `CHECKS.md`, and mark waived
+ones `UNVERIFIED`. The finished mega run's role briefs (`Wayfinder/mega-07-09/`) are history.
 
 ## A task is finished when
 
 1. **Its must-have line is met in full.** Nice-to-haves are optional. A must-have cut for budget makes the task
    *not finished*: say so in the handoff's "Not done" table, with the reason.
 2. **Tests first, and they pass.** Every rule the task adds has an EditMode test in `Tests/`, and the module's whole
-   test assembly passes (`unity command run_tests --mode editor --filter AbstractPixel.GameManagement.Tests --filter_type assembly`).
-3. **It compiles clean.** `bash AgentScripts/Tools/editor_cycle.sh noplay` reports no errors, and the console shows no
-   new errors or C# warnings.
+   test assembly passes (`unity command test run --mode editor --filter AbstractPixel.GameManagement.Tests --filter-type Assembly`;
+   PIPELINE.md has the other commands).
+3. **It compiles clean** by the compile command in PIPELINE.md, and the console shows no new errors or C# warnings.
 4. **Rally still behaves the same,** unless the task is meant to change behaviour. If the task touched an old runtime
    file, the parity scenarios it could affect were run and compared with `Parity/baseline/` (see `Parity/README.md`).
    Differences are either frame-rate noise or listed as intended.
@@ -56,8 +56,8 @@ Checked by running the commands, not by reading the code. "Should work" is not f
 4. **The map is up to date:** the ticket is marked `done` in `Wayfinder/map.md` with one line in "Decisions so far".
    Anything new goes in as a ticket or as fog. No prompts for other sessions: the map's tickets are the prompts.
    Anything a later ticket needs is added to that ticket's file under `## From ticket NN` (PLAN-OVERVIEW, "Carry forward").
-5. **The budget is closed:** `budget end` called, and the handoff says what was allotted, what was used and whether a
-   warning fired.
+5. **The tokens are reported:** the handoff says what the ticket header allotted and what each role used. (The old
+   `budget end` call is retired; the token caps in LIMITS.md apply.)
 6. **Committed.** Work is committed per task; the handoff lists the commits. Pushing follows ticket 04's decision.
 
 A session that ran out of budget is finished only once points 3 to 5 are done. Save budget for them: they are the

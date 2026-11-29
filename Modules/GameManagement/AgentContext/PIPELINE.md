@@ -1,0 +1,125 @@
+# Pipeline: what /feature-run needs from this project
+
+Rules version: 1 (2026-11-29). Rules change only at a ticket close, and each change raises this number. Numbers
+(token caps, models, usage limits) live in `~/.claude/skills/feature-run/LIMITS.md` and are never copied here.
+
+This file covers tickets 10 and later on the game management map. Earlier tickets ran under the mega run and
+PLAN-OVERVIEW; their files stay as history. Where an older file in this folder disagrees with this one, this one wins.
+
+## Paths
+
+All paths are from the Lab root (`C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abstract_Pixel_Lab`) unless stated.
+
+| Name | Path |
+|---|---|
+| LIB | `LocalPackages/AbstractPixelLibrary` |
+| AC | `LIB/Modules/GameManagement/AgentContext` |
+| T (shared tools) | `AC/Tools` |
+| Map | `AC/Wayfinder/map.md` |
+| Brief | `AC/Wayfinder/BRIEF.md` |
+| Ticket files | `AC/Wayfinder/tickets/<id>.md` |
+| Session folder | `AC/Sessions/<ticket file name without .md>/` (hand-off, CHECKS.md, BUILD-NOTES.md, BUG-LIST.md, stills) |
+| Traps | `T/TRAPS.md` (read before touching a repo or an Editor) |
+| Rally | `C:\Users\avig7\Desktop\AllUnity\ActiveProjects\ProjectRallyShift` (Unity 6.3) |
+| Rally recipes | `AC/Wayfinder/mega-07-09/RALLY-DOGFOOD.md` (dev player build, save backup, safety). Still in force. |
+
+## Rules every role follows
+
+Read these, do not restate them in a ticket:
+
+1. The library `CLAUDE.md` and `CODING_STANDARDS.md`.
+2. [ENGINEERING-RULES.md](ENGINEERING-RULES.md) (code, repos, commits, check record).
+3. [DEFINITION-OF-DONE.md](DEFINITION-OF-DONE.md) (what finished means for a task).
+4. [NAMING.md](NAMING.md) and [UI-STYLE.md](UI-STYLE.md) for names and editor looks.
+5. [DECISIONS.md](DECISIONS.md), section "2026-11-29: planning grill for the last tickets", and the glossary in
+   `LIB/Modules/GameManagement/GLOSSARY.md`.
+6. For docs tickets (12c to 12h) also [DOCS-QUALITY-BAR.md](DOCS-QUALITY-BAR.md).
+
+The owner's request in a ticket wins over any hand-off. A builder or checker never asks the owner anything. An unwritten
+choice goes to "Decisions made without you" and follows DECISIONS.md.
+
+## Commands
+
+Run from the Lab in Git Bash. `T=LocalPackages/AbstractPixelLibrary/Modules/GameManagement/AgentContext/Tools`.
+
+| Need | Command |
+|---|---|
+| State of the four repos and both Editors | `bash $T/repo_status.sh` (`--no-editors` for git only) |
+| Compile (Lab, Unity 7) | `bash $T/wait_compile.sh lab <assembly>`, then read the console with `unity command console` (list the group first). Clean means 0 errors and no new GameManagement warning. |
+| Compile (Rally, Unity 6.3) | `bash $T/wait_compile.sh rally <assembly>`. Rally's Pipeline package is older: list `unity command` there before using a name. |
+| Unity 6.7 compile | The method ticket 04 used: `Sessions/04-stability-gate/HANDOFF.md`. |
+| EditMode tests (Lab) | `unity command test run --mode editor --filter AbstractPixel.GameManagement.Tests --filter-type Assembly`. Stop Play mode first (`unity command editor.playmode stop`). |
+| PlayMode tests (Lab) | `unity command test run --mode playmode --filter <name> --async-tests true`, then poll with the test group's status command. Focus the Lab first (`focus_unity_project.ps1 -Project Abstract_Pixel_Lab`) or the cursor-lock test fails. |
+| Stale-check | `bash $T/check_stale.sh <session folder>/CHECKS.md` |
+| Editor window open, resize, capture, queued keys and pad | `T/EditorProbe.cs`. Never `capture editor_window` on the Lab. |
+| Pop-ups and focus | `../ProjectRallyShift/AgentScripts/Tools/` (`ReadUnityDialog.ps1`, `AcceptUnityDialog.ps1`, `focus_unity_project.ps1`) |
+| Parity scenarios | `bash AgentScripts/Probes/run_scenario.sh <name>` in Rally, compared with `AC/Parity/baseline/` |
+
+## Lint
+
+None yet. The checker reviews the mechanical rules by hand: no `var`, one type per file, files about 400 lines or less,
+no folder with more than 8 scripts, no code crammed on one line (including `if`), no string that configures anything,
+no `GetInstanceID`, Unity 7 only APIs behind `#if UNITY_7000_0_OR_NEWER`, statics reset at SubsystemRegistration (and
+`[NoAutoStaticsCleanup]` behind the same guard for a static that only holds names). A script for these is on the
+inbox (WORKFLOW-INBOX.md).
+
+## Close checks (rerun at every ticket close, even when VALID)
+
+1. Full module EditMode tests in the Lab pass.
+2. Clean compile in the Lab. For a ticket that changed runtime code, also a clean compile in Rally.
+3. The parity scenarios a runtime change could affect (ticket 11g runs all nine).
+4. The owner's uncommitted files are unchanged (hashes before and after).
+5. Commit per task, staged by path, task ID first in the message. Code goes on `game-management-rework` and is merged
+   into `main`; docs and the map go on `main` only (TRAPS has the worktree recipe). Push the library branches a closed
+   ticket changed, once its tests pass (DECISIONS 2026-11-28). In the Lab commit only the submodule pointer.
+
+## The owner's files (never revert, never commit)
+
+| Where | Files |
+|---|---|
+| Lab | `Core/Runtime/SuperLogger/DebugDataBase.asset` in the library; `Assets/GameManagementUIPrototype/` stays untracked and is never deleted |
+| Rally | four TMP font assets, `RallyGameStateCatalog.asset` (ticket 11f may replace it, see below), the library submodule pointer |
+
+- Before touching Rally, record `git status --porcelain` and a hash of every modified or untracked file. Compare after.
+- Play mode and player builds can rewrite fonts, `GameManagment.prefab` and `SaveSystemConfigSO.asset`. Back them up first,
+  restore byte for byte after. Never run `revert_probe_churn.sh` without checking it would not discard owner files.
+- Never copy library files into Rally. Commit in the Lab library, then fetch and check out the commit in Rally's clone,
+  and leave Rally on the tested commit.
+- Rally catalog (owner, 2026-11-29): ticket 11f may replace the uncommitted reorder with the committed order if that is
+  what works. It first saves a byte-for-byte copy and lists it in its hand-off.
+- Never launch a release build. Steam stays closed. Back up and restore the real save, as RALLY-DOGFOOD.md says.
+
+## The stranger test projects (ticket 11c and 11c2)
+
+Ticket 11c makes `C:\Users\avig7\Desktop\AllUnity\ActiveProjects\GmStrangerTest` and `GmStrangerTest2`, and ticket 11c2 makes `GmBreakTest`.
+They are outside every repo and never committed. The stranger session works there with its `cwd` set to the folder, so it loads no Lab
+instructions or memory. It reads only `Wayfinder/STRANGER-PROMPT.md`, the allowed library files named there, and the Lab's
+`Packages/manifest.json`. Every other role keeps to the "stay inside" rule in ENGINEERING-RULES.md.
+
+## Unattended limits (mark `NOT POSSIBLE UNATTENDED`, never `PASS`)
+
+Physical mouse gestures (drag and drop, object picker), a physical gamepad, rumble, real Steam, audio by ear, a dock
+layout changed by hand. These go to ticket 11h, the owner's walk, where they must pass.
+
+## Edge-case table the checker uses
+
+| Area | Cases |
+|---|---|
+| Ten hardening areas | throwing listeners and reactors; spammed or same-frame input; destroyed objects mid-flight; domain reload off and a second Play; settings save, load and old formats; real keys, gamepad and mouse; Release builds and a missing package; Unity 6.3, 6.7 and 7; Undo, Redo and refresh after an outside change; large catalogs and per-frame allocation |
+| Editor widths | 480, 760 and 1200 px for every UI still |
+| Developer data | no settings asset, a package (read-only) asset, 1 state, 12 states, long names (over 28 characters), a deleted state still referenced |
+| Player | key, gamepad and mouse for every flow in Sample 01; the nine break scenarios in Rally |
+| Versions | Unity 6.3 (Rally), 6.7 compile and tests, 7 (Lab) |
+
+## Check record, hand-off and map
+
+- `CHECKS.md` per ticket, columns as in ENGINEERING-RULES.md. A waived check is `UNVERIFIED`, never `PASS`. Hardening
+  tickets (11a to 11h) need every scenario to end `PASS`: a `FAIL` is fixed and rerun.
+- The hand-off follows `~/.claude/skills/feature-run/HANDOFF.md`. In addition it says what the developer sees
+  differently, lists commits and pushes, and carries unfinished items into later tickets as `## From ticket NN` notes
+  (notes add must-haves or checks only; they never change a ticket's goal or the map's order).
+- Close of a ticket: set its row on the map to `done` and add one line to "Decisions so far".
+
+## Budgets
+
+The token caps in LIMITS.md replace the old `plan: gm-finish, step N` lines. Nobody calls `budget start` inside a run.

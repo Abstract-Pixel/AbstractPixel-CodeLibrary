@@ -17,10 +17,12 @@ runtime debugger, in-Editor docs, Rally migrated with every flow matching today'
   questions; codebase-design for code shape; unity-pipeline and unity-cli for the Editor.
 - Rules for single-ticket sessions: [../PLAN-OVERVIEW.md](../PLAN-OVERVIEW.md), [../ENGINEERING-RULES.md](../ENGINEERING-RULES.md)
   and [../DEFINITION-OF-DONE.md](../DEFINITION-OF-DONE.md). Mega run sessions follow their role brief.
-- Budget plan: `gm-finish`; ticket N is `plan: gm-finish, step N`.
-- **Mega run (06 close-out, then 07-09, unattended):** [mega-07-09/MEGA-TICKET.md](mega-07-09/MEGA-TICKET.md). It
-  follows this route and stops before ticket 10. Inside it, its files win over the ticket text and these notes on
-  asking the owner, budgets and handoffs. Do not pass `plan: gm-finish` in any of its prompts.
+- Tickets 10 onward run with `/feature-run` (orchestrator, builder, checker, hand-off). Its project facts are in
+  [../PIPELINE.md](../PIPELINE.md), the run order is in [BRIEF.md](BRIEF.md), and token caps come from
+  `~/.claude/skills/feature-run/LIMITS.md`. The old `gm-finish` budget plan is retired: nobody calls `budget start`.
+- **Mega run (06 close-out, then 07-09):** finished. Its folder [mega-07-09/](mega-07-09/MEGA-TICKET.md) is history, except
+  [mega-07-09/RALLY-DOGFOOD.md](mega-07-09/RALLY-DOGFOOD.md) (the Rally dev player recipe), which ticket 11f still uses.
+- Hardening and docs follow the owner's answers in DECISIONS.md, "2026-11-29: planning grill for the last tickets".
 
 ## Route (work top to bottom; take the first open, unblocked ticket)
 
@@ -35,9 +37,29 @@ runtime debugger, in-Editor docs, Rally migrated with every flow matching today'
 | 07 | [Onboarding window build (7A-build)](tickets/07-onboarding-build.md) | implement | 06 | done |
 | 08 | [Debugger overlay build (8A-build)](tickets/08-debugger-overlay-build.md) | implement | 07 | done |
 | 09 | [Game State Debugger window build (8B-build)](tickets/09-debugger-window-build.md) | implement | 08 | done |
-| 10 | [Play-mode watchdog (was 6C)](tickets/10-watchdog.md) | implement | 09 | open |
-| 11 | [Hardening walk](tickets/11-hardening-walk.md) | implement | 10 | open |
-| 12 | [In-Editor docs, samples, final review](tickets/12-docs-and-final-review.md) | docs | 11 | open |
+| 10 | [Play-mode watchdog and the setup-toggle move to Preferences](tickets/10-watchdog.md) | implement | 09 | open |
+| 11a | [Code read and scenario tables (no fixes)](tickets/11a-code-read.md) | task | 10 | open |
+| 11b | [Fixes from the code read, and random-sequence tests](tickets/11b-fixes-and-random-tests.md) | implement | 11a | open |
+| 11c | [Stranger test: a cold-start agent makes a roll-a-ball game](tickets/11c-stranger-test.md) | implement | 11b | open |
+| 11c2 | [Developer checks: break on purpose, API check, carried UI walks](tickets/11c2-developer-checks.md) | implement | 11c | open |
+| 11d | [Player walk in the Lab, domain reload off](tickets/11d-player-walk.md) | implement | 11c2 | open |
+| 11e | [Unity versions 6.3, 6.7 and 7](tickets/11e-versions.md) | implement | 11d | open |
+| 11f | [Rally in a dev player: Start leaves, Play enters](tickets/11f-rally-start-to-play.md) | implement | 11e | open |
+| 11g | [Rally: the nine break scenarios and parity](tickets/11g-rally-parity.md) | implement | 11f | open |
+| 11h | [Owner walk: what only a person can do](tickets/11h-owner-walk.md) | task, owner | 11g | open |
+| 12a | [Docs engine: move the generic services out of the Scene docs](tickets/12a-docs-engine-services.md) | implement | 11h | open |
+| 12b | [Docs engine: window shell, host split and cleanups](tickets/12b-docs-engine-shell.md) | implement | 12a | open |
+| 12c | [Game Management docs: wiring, Learn more, quality tests](tickets/12c-gm-docs-wiring.md) | implement | 12b | open |
+| 12d | [Game Management docs: guide pages with images and marks](tickets/12d-gm-docs-guides.md) | docs | 12c | open |
+| 12e | [Game Management docs: type pages and decision pages](tickets/12e-gm-docs-types.md) | docs | 12d | open |
+| 12f | [Game Management samples with tick-along pages](tickets/12f-gm-samples.md) | implement | 12e | open |
+| 12g | [Game Management docs: page-by-page improvement pass (owner gate)](tickets/12g-docs-improvement-pass.md) | docs | 12f | open |
+| 12h | [Code review and the final hand-off](tickets/12h-code-review-and-final.md) | task | 12g | open |
+
+Tickets 11 and 12 were each split into the rows above (2026-11-29) so every ticket fits the executor's token caps. The old
+single files `11-hardening-walk.md` and `12-docs-and-final-review.md` are gone, and every "From ticket NN" note in them was
+carried into the ticket that does that work. Scope: no Save System documentation migration (owner); the Scene docs are not
+reworked.
 
 Ticket 04 runs no UI and needs Unity, so it may run beside the look tickets in its own session.
 When a ticket closes: set its status here to `done`, add one line to "Decisions so far", and save its handoff in
@@ -95,12 +117,19 @@ section saying what to do next; it follows this map's order and never changes it
   (`23fa5c5` on gmr), pushed. Verified: 5 passes, 5 bugs fixed (headers, destroyed link, reactors after script reload,
   static cache warning, machine held its last requester), 259 tests. Rally Play (R7, R8, parity) and docked layout over a
   reload are NOT POSSIBLE UNATTENDED; carried to ticket 11. Names that differ only after about 28 characters are accepted.
+- [Planning grill for the last tickets (2026-11-29)](../DECISIONS.md): stable means a clean developer journey; the hardening method
+  copies the scene system's; one shared docs engine, no Save System migration, Scene docs unchanged; Game Management docs built in the
+  Scene format, then improved page by page; Rally's order is correct and Play must be requested again after Start leaves; the
+  Preferences move is part of ticket 10. Tickets 10 to 12 became 17 tickets, run by `/feature-run` ([BRIEF.md](BRIEF.md)).
 
 ## Not yet specified
 
-- Ease curve for the time effect (seconds only so far).
 - Whether Rally's own folder `Assets/[1]Project/ProjectServices/GameManagment` is renamed (owner decides).
-- Docs topic list for the documentation engine (settled in ticket 12).
+- Which Scene docs improvements become tickets (ticket 12g lists ideas; the owner decides).
+- Whether a "Play ended" hint is wanted in the debugger window (decided in ticket 11c2).
+
+Settled since the last revision: the ease curve exists (`TimeScaleEaseCurve`); the docs topic list is in tickets 12c to 12e;
+Rally's Start and Play order is in DECISIONS.md ("Rally's Start and Play order").
 
 ## Out of scope
 

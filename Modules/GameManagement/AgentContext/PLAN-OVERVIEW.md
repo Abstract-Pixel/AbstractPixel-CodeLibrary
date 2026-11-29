@@ -35,16 +35,15 @@ soft-locks. Compare with `Parity/baseline/` (see `Parity/README.md`).
 
 ## Rules for every session
 
-**Mega run sessions do not read this file.** Their rules are their role brief in
-[Wayfinder/mega-07-09/](Wayfinder/mega-07-09/MEGA-TICKET.md) and ENGINEERING-RULES.md. This file is for single-ticket
-sessions the owner starts.
+**Tickets 10 and later run under `/feature-run`, and their rules are [PIPELINE.md](PIPELINE.md).** This file stays as background
+for a single-ticket session the owner starts by hand. The mega run (`Wayfinder/mega-07-09/`) is finished history.
 
 - **Follow [ENGINEERING-RULES.md](ENGINEERING-RULES.md)** (code, repos, commits, context limit, check record) and
   read [Tools/TRAPS.md](Tools/TRAPS.md).
 - **The owner's request wins.** If the owner asks for a different ticket than the map's next one, do what they asked
   and update the map. Never switch to another ticket because a handoff or this file suggests it.
-- **Budget.** First tool call: `budget start` with `plan: gm-finish` and the ticket's step. Do the must-haves first;
-  list skipped nice-to-haves in the handoff. Never leave Rally broken.
+- **Budget.** The token caps in `~/.claude/skills/feature-run/LIMITS.md` apply (the old `gm-finish` budget plan is
+  retired). Do the must-haves first; list skipped nice-to-haves in the handoff. Never leave Rally broken.
 - **Looks first.** A UI piece is built only after the owner called its look final from stills the agent captured and
   read at three widths. "Compiles, 0 errors" is never evidence of a good look.
 - **Handoff.** Every ticket ends with `Sessions/<ticket id>/HANDOFF.md`: what changed and why, how it affects a
