@@ -83,3 +83,12 @@ Modules/GameManagement/Runtime Modules/GameManagement/Editor Modules/GameManagem
 - UNVERIFIED b10: Rally scene order for F01 (does a level's Play request fire before the active scene change). Needs a
   Rally run here. Data read in 11a: levels 5 to 13 have no `SceneStartRequester` (F30), so check levels 2 to 4 and 5 to 13
   separately.
+
+## From ticket 11b-A (stage A)
+
+- UNVERIFIED c5: F30 in Rally. Set `fireOnEverySceneChange: 1` on Rally's `SceneStartRequester` that requests Play (state
+  guid `1b00d8c8287fcd648b3602824dd362b8`) in `Assets/[1]Project/ProjectServices/GameManagment/GameManagment.prefab`, or tick
+  "Fire On Every Scene Change" on that component, then commit the prefab. Rally's Editor rewrites the value to 0 when it saves
+  the prefab, so check it after every save. Then run Rally levels 5 to 13 in Play and confirm Play is entered.
+- Before moving Rally's library clone again: take a byte copy of `TWOFOLD uncomplete DeSigN SDF.asset`, `Exo2-Bold SDF.asset`
+  and `Exo2-Regular SDF.asset`. Unity rewrote them on 11b-A's clone move (CHECKS c13 FAIL, no copy existed, cannot be restored).

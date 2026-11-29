@@ -28,7 +28,10 @@ The orchestrator takes the first open ticket whose "Blocked by" is done. All num
 |---|---|---|---|---|---|
 | 1 | 10 Watchdog and the Preferences move | medium | 160k | 150k | Opens the run |
 | 2 | 11a Code read and scenario tables | medium | 220k | 100k | Changes no code. Re-size gate below |
-| 3 | 11b Fixes and random-sequence tests | big | 260k | 300k | Two checker sessions |
+| 3.A | 11b-A State machine, scene start, destroyed objects, reload (12 rows) | big | 300k | 400k | Mega ticket 11b, stage 1 (`tickets/11b-fixes-and-random-tests.md`). Stages run one at a time, in this order |
+| 3.B | 11b-B Input, settings, undo, speed (9 rows) | big | 250k | 300k | Mega ticket 11b, stage 2 |
+| 3.C | 11b-C BroAudio package, the module works without it (1 row) | big | 200k | 200k | Mega ticket 11b, stage 3. Scratch project outside repos |
+| 3.D | 11b-D Random-sequence tests and the 11b hand-off (no rows) | big | 300k | 300k | Mega ticket 11b, stage 4. Writes `Sessions/11b-fixes-and-random-tests/HANDOFF.md` |
 | 4 | 11c Stranger test (a cold-start agent makes a roll-a-ball game) | medium | 250k | 250k | **Special loop**, see below |
 | 5 | 11c2 Developer checks (break on purpose, API check, carried UI walks) | medium | 220k | 200k | |
 | 6 | 11d Player walk in the Lab | medium | 200k | 200k | Lab Editor in the foreground |
@@ -68,8 +71,9 @@ re-size the rest (see the inbox).
 
 - **11h:** the owner walk. The orchestrator shows ticket 11h and waits until the owner reports each row. Failures become a bug list for a fix builder.
 - **12g:** the owner approves the docs stills and reads the first-setup page cold.
-- **11a re-size gate:** if the code read reports more than 18 findings of severity high or medium, stop before 11b and tell the owner to run
-  `/feature-plan` to split 11b by area.
+- **11a re-size gate (passed by a restructure):** 11a reported 22 high or medium rows (gate 18). On 2026-11-29 the owner asked for
+  fewer tickets, so 11b became one mega ticket with four stages, 3.A to 3.D ([map](map.md)). The gate counts rows, not tokens; the
+  inbox records the lesson. No owner stop is needed for this.
 
 ## What the owner decided for this run
 

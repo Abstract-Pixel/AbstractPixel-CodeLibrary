@@ -9,15 +9,17 @@ Resume: `/feature-run resume C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abst
 |---|---|
 | 10 Watchdog and the Preferences move | CLOSED 2026-11-29 (hand-off 7ec455e, map row done) |
 | 11a Code read and scenario tables | CLOSED 2026-11-29 (checker 742982e PASS, hand-off written, map row done) |
-| 11b Fixes and random-sequence tests | BLOCKED by re-size gate: 22 high+medium findings, over 18. Owner runs /feature-plan to split 11b by area, then resume |
+| 11b Fixes from the code read (mega ticket: stages 11b-A, 11b-B, 11b-C, 11b-D) | PLANNED 2026-11-29, not started. Runs after the owner's go. Resume with the command at the top of this file |
 | 11c onward | open |
 
 ## Current
 
 - Ticket: 11a-code-read (closed); next 11b is gated
-- Step: builder BUILT (commit 0b8f87a). 29 failure rows: high 10, medium 11, low 8 (21 high+medium, over the 18 gate: stop before 11b after 11a closes). 69 workflow rows. Checker DONE (742982e, VERDICT PASS): 30 failure rows (high 11, medium 11, low 8 = 22 high+medium, over the 18 gate), 71 workflow rows. Hand-off DONE (84 lines). STOP before 11b and tell owner to run /feature-plan to split 11b by area. (Ticket 10 closed.) Retro run by hand from retro/SKILL.md on 2026-11-29 (Skill tool refuses it); owner approved 7, 4, 2, 1 and they are done (PIPELINE rules v2). Open and not taken: 3, 5, 6 (IMPROVEMENTS.md). Run scope removed; resume starts at 11a.
-- Session folder: `AC/Sessions/11a-code-read/`
-- Previous hand-off: `AC/Sessions/10-watchdog/HANDOFF.md`
+- Step: builder BUILT (commit 0b8f87a). 29 failure rows: high 10, medium 11, low 8 (21 high+medium, over the 18 gate: stop before 11b after 11a closes). 69 workflow rows. Checker DONE (742982e, VERDICT PASS): 30 failure rows (high 11, medium 11, low 8 = 22 high+medium, over the 18 gate), 71 workflow rows. Hand-off DONE (84 lines). 11b was restructured on 2026-11-29 into one mega ticket with stages A to D (see the 11b row). (Ticket 10 closed.) Retro run by hand from retro/SKILL.md on 2026-11-29 (Skill tool refuses it); owner approved 7, 4, 2, 1 and they are done (PIPELINE rules v2). Open and not taken: 3, 5, 6 (IMPROVEMENTS.md). Run scope removed; resume starts at 11a.
+- RESUMED 2026-11-29 (resume command typed = owner's go on the assumed answers). Now: 11b stage A, step builder started. Plan usage at start: 5h 32%, weekly 21%. Orchestrator context 119k.
+- RESUMED again 2026-11-29 (after the 5h reset): plan usage 5h 2%, weekly 32%. Orchestrator context 108k. headless: NOT AVAILABLE (claude -p says "weekly limit, resets Dec 2, 8pm Asia/Dubai", though the app card shows weekly 32%; the app sessions still work). Starting checker part B for 11b-A.
+- Session folder: `AC/Sessions/11b-A-state-machine/`
+- Previous hand-off: `AC/Sessions/11a-code-read/HANDOFF.md`
 - Plan usage at 11a start: 5h 13%, weekly 18%. Orchestrator context 105k.
 - Plan usage at start: 5h 34%, weekly 14%. Orchestrator context 106k.
 
@@ -31,5 +33,21 @@ Resume: `/feature-run resume C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abst
 | 11a | builder | local_62e99f69 | 5h 13% | 5h 14% approx | BUILT, gate passed (docs only, no code) |
 | 11a | checker | local_7c7707e6 | 5h ~14% | 5h ~16% | DONE, PASS, F01-F05 reproduced, F30 added, push denied by classifier (nothing pushed) |
 | 11a | hand-off | local_b58a7f9b | 5h ~16% | n/a | DONE, HANDOFF.md 84 lines, b10 carried into 11f notes |
+| 11b-A | builder | local_dba0442c-cc84-49f1-82f7-c3d6fe90e05b | 5h 32% | 5h 61% | RULE BREAK: context 323k at owner's check (limit 275k), 326k after "stop" message queued. Stop message sent; cron watch 6a2a3120 every 10 min. Expect CONTINUE with a handover. Plan 5h is 61% (>= USAGE_WAIT_5H 60), but the OWNER OVERRODE the wait (2026-11-29): start the continuation builder at once when this one reports, then stop after this one ticket stage. Final: BUILT, all 12 rows FIXED, gate by files passed (lint 0, no stage code uncommitted, stale rows t1 t2 c1 c2 c3 go to the checker). Peak context 355k (over limit, rule break, logged in IMPROVEMENTS.md) |
+| 11b-A | checker A | local_2bf3f4cf-abca-46fa-a7dd-8f1d9ea8f780 | 5h 70% | pending | started 2026-11-29 (5h 70% is over the 60% wait; the owner said there is room for this stage). Context watch cron runs every 10 min. Stop after the checker reports and the stage closes (owner: one stage this window). Context watch: 147k at the first fire (under 225k, no message), 5h 73%. First cron fire worked while idle. Second fire: checker 195k (no message), 5h 83% (rising about 10% per 10 min; reset 17:50Z). Watch job is now 63f21848 (wrap-up level 250k). FINAL: TESTED, 6 of 7 passes, 1 bug found and fixed (F30, 988dc5f), BUG-LIST empty, ctx peak about 195k+, gate by files passed (lint 0, no code uncommitted; stale t3 t4 t5 t6 c4 and open c9 c10 go to part B). Cron deleted |
+| 11b-A | checker B | local_66a5696a-b38f-4f1b-8bcc-87908df6a881 | 5h 2% | 5h 9% | DONE, PASS, 9 passes, ctx 238k (under 250k warn), 329 of 329, Lab and Rally compile clean, lint 0. Gate by files: c4 and c7 STALE only from part B's three internal edits (reran tests, compile, c11 after); c5 UNVERIFIED (ticket 11f); **c13 FAIL: three owner TMP font assets in Rally rewritten by Unity, no byte copy, cannot restore** (inbox line added). Hand-off: Haiku subagent DONE, HANDOFF.md 87 lines, c5 note added to 11f, font backup note added to 11f and 11g |
 
-Next: owner runs `/feature-plan` to split 11b by area (re-size gate: 22 high+medium over 18). Then `/feature-run resume` this file.
+Next (paused 2026-11-29 for plan usage, 5h 83%): the owner resumes with the command at the top of this file after the 5h reset. Stage 11b-A is built and checker part A is done (see the ledger). The orchestrator starts, in order: (1) checker part B for 11b-A, continuing `Sessions/11b-A-state-machine/PROGRESS-CHECK.md`; (2) the 11b-A hand-off session (Haiku); (3) commit the hand-off and close stage A; (4) stage 11b-B. Ignore the "not started" card text: the proposal card was dismissed. Context rules: wrap up at 250000, hard stop at 275000, with the cron context watch (ORCHESTRATOR.md).
+
+## NEXT-PROMPT
+
+Step: waiting for owner. Start: checker part B for 11b-A (model claude-sonnet-5-5, effort high, permission auto, use_worktree false, wake_when_done true). Headless probe not run yet (new rule: run it in the first turn of the next run).
+Resume command: `/feature-run resume C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abstract_Pixel_Lab\LocalPackages\AbstractPixelLibrary\Modules\GameManagement\AgentContext\Wayfinder\ORCH-STATE.md`
+
+```text
+You are the checker part B for ticket 11b-A-state-machine.
+Read ~/.claude/skills/feature-run/CHECKER.md and follow it. Your ticket: C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abstract_Pixel_Lab\LocalPackages\AbstractPixelLibrary\Modules\GameManagement\AgentContext\Wayfinder\tickets\11b-A-state-machine.md.
+Previous hand-off: C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abstract_Pixel_Lab\LocalPackages\AbstractPixelLibrary\Modules\GameManagement\AgentContext\Sessions\11a-code-read\HANDOFF.md. Session folder: C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abstract_Pixel_Lab\LocalPackages\AbstractPixelLibrary\Modules\GameManagement\AgentContext\Sessions\11b-A-state-machine\. Report with the STATUS block from your role file.
+Context limit: read get_usage (session_id self) after every row; wrap up at 250000, hard stop at 275000 (LIMITS.md).
+Continues: C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abstract_Pixel_Lab\LocalPackages\AbstractPixelLibrary\Modules\GameManagement\AgentContext\Sessions\11b-A-state-machine\PROGRESS-CHECK.md
+```

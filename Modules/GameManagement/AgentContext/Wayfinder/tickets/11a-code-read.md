@@ -69,8 +69,8 @@ changes no code. Tickets 11b to 11g use the tables.
 - Both files exist, every area has a section, every row has a `file:line`.
 - The checker reproduces the five highest-severity rows (a failing test sketch or a Play mode run) and reports which
   are real, which are not, and which areas look too thin. It adds missed scenarios.
-- Re-size gate: the builder reports the count of high and medium rows. If it is above 18, ticket 11b is split by area
-  before it builds (planner, `/feature-plan`).
+- Re-size gate: the builder reports the count of high and medium rows. If it is above 18, ticket 11b is restructured before
+  it builds (planner, `/feature-plan`). Done 2026-11-29: 11b is one mega ticket with four stages (see `11b-fixes-and-random-tests.md`).
 - No code changed. `git status` shows only files under `Sessions/11a-code-read/`.
 
 ## Stale if

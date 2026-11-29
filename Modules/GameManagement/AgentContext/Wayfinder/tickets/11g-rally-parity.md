@@ -49,3 +49,9 @@ Modules/GameManagement/Runtime Modules/SceneManagement/Runtime Modules/SceneTran
 
 - Rally Play with the watchdog on was not run (Start outranks Play in the owner's uncommitted catalog). Run the parity
   scenarios with the watchdog on; any `[Game management]` warning in a passing scenario is a failure to fix or to report.
+
+## From ticket 11b-A (stage A)
+
+- Before moving Rally's library clone, take a byte copy of the owner's TMP font assets (`TWOFOLD uncomplete DeSigN SDF.asset`,
+  `Exo2-Bold SDF.asset`, `Exo2-Regular SDF.asset`). Unity rewrote three of them on 11b-A's clone move (CHECKS c13 FAIL).
+- The F30 Rally change (`fireOnEverySceneChange: 1`) is carried in 11f; check it is in place before the parity runs.
