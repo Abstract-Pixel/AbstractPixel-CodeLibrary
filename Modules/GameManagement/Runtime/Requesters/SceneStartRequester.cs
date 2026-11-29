@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -50,6 +51,17 @@ namespace AbstractPixel.GameManagement
 
         private void HandleActiveSceneChanged(Scene _previous, Scene _next)
         {
+            if (fireOnEverySceneChange)
+            {
+                StartCoroutine(FireAfterTheMachineLeftItsStates());
+            }
+        }
+
+        // The driver's scene-change leave and this handler run in an order Unity does not promise. Asking at once could find the state
+        // still active (nothing to do), and the leave that follows would then drop it. One frame later the leave has surely run.
+        private IEnumerator FireAfterTheMachineLeftItsStates()
+        {
+            yield return null;
             FireOnSceneChange();
         }
     }
