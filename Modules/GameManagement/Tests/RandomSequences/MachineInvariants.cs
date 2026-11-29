@@ -48,6 +48,21 @@ namespace AbstractPixel.GameManagement.Tests
             return null;
         }
 
+        /// <summary>(d) When the machine refused the requested state, it did nothing else in the same step: no state closed, none entered, nothing applied.</summary>
+        /// <remarks>
+        /// - Needed because <see cref="RefusalChangedNothing"/> compares with the last record, and a hidden change adds a record of its own.
+        /// - A refusal of another state in the same step is fine: it is a kept request that came back after the requested state was accepted.
+        /// </remarks>
+        public static string RefusedRequestDidNothingElse(IReadOnlyList<TransitionRecord> _recordsOfStep, StateSO _requested)
+        {
+            TransitionRecord other = _recordsOfStep.FirstOrDefault(_record => _record.Kind != TransitionKind.Refused);
+            if (other == null || !_recordsOfStep.Any(_record => _record.Kind == TransitionKind.Refused && _record.State == _requested))
+            {
+                return null;
+            }
+            return $"A refused request also made the machine do '{other.Kind}' on '{Name(other.State)}' in the same step. A refusal must do nothing else. Records of the step: {string.Join(", ", _recordsOfStep.Select(_record => $"{_record.Kind}({Name(_record.State)})"))}.";
+        }
+
         /// <summary>(e) The journal never holds more records than its size, and its records stay in time order.</summary>
         public static string JournalStaysWithinSize(TransitionJournal _journal, int _size)
         {

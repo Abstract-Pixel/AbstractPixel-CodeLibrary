@@ -54,6 +54,15 @@ namespace AbstractPixel.GameManagement.Tests
             runner.Run(_seed, SequencesPerRun, SequenceLength);
         }
 
+        /// <summary>Three seeds the checker picked after the builder's twenty, so the pass does not depend on one lucky set.</summary>
+        [TestCase(31337)]
+        [TestCase(90210)]
+        [TestCase(424242)]
+        public void RAND_CheckerSeeds_HoldAllFiveRules(int _seed)
+        {
+            runner.Run(_seed, SequencesPerRun, SequenceLength);
+        }
+
         [Test]
         public void RAND_Generator_ReachesNestedSubStatesRefusalsAndDelays()
         {

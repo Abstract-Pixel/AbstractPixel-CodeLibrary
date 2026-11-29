@@ -139,6 +139,54 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
+        public void RAND_Refusal_ARefusedRequestThatDidNothingElseIsFine()
+        {
+            TransitionRecord[] records = { new TransitionRecord { Kind = TransitionKind.Refused, State = settings } };
+
+            Assert.IsNull(MachineInvariants.RefusedRequestDidNothingElse(records, settings));
+        }
+
+        [Test]
+        public void RAND_Refusal_ARefusalThatAlsoLeftAStateFails()
+        {
+            TransitionRecord[] records =
+            {
+                new TransitionRecord { Kind = TransitionKind.Left, State = pause },
+                new TransitionRecord { Kind = TransitionKind.Refused, State = settings }
+            };
+
+            string problem = MachineInvariants.RefusedRequestDidNothingElse(records, settings);
+
+            StringAssert.Contains("also made the machine do 'Left'", problem);
+        }
+
+        [Test]
+        public void RAND_Refusal_AnAcceptedRequestWithManyRecordsIsFine()
+        {
+            TransitionRecord[] records =
+            {
+                new TransitionRecord { Kind = TransitionKind.Left, State = pause },
+                new TransitionRecord { Kind = TransitionKind.Entered, State = play },
+                new TransitionRecord { Kind = TransitionKind.Applied, State = play }
+            };
+
+            Assert.IsNull(MachineInvariants.RefusedRequestDidNothingElse(records, settings));
+        }
+
+        [Test]
+        public void RAND_Refusal_AKeptRequestRefusedAfterAnAcceptedOneIsFine()
+        {
+            TransitionRecord[] records =
+            {
+                new TransitionRecord { Kind = TransitionKind.Left, State = pause },
+                new TransitionRecord { Kind = TransitionKind.Entered, State = play },
+                new TransitionRecord { Kind = TransitionKind.Refused, State = settings }
+            };
+
+            Assert.IsNull(MachineInvariants.RefusedRequestDidNothingElse(records, play));
+        }
+
+        [Test]
         public void RAND_Journal_StaysWithinItsSize()
         {
             TransitionJournal journal = new TransitionJournal(8);
