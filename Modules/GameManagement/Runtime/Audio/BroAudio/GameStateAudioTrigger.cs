@@ -1,3 +1,4 @@
+#if ABSTRACTPIXEL_BROAUDIO
 using System;
 using System.Collections.Generic;
 using Ami.BroAudio;
@@ -142,3 +143,6 @@ namespace AbstractPixel.GameManagement
         }
     }
 }
+#else
+#error GameStateAudioTrigger needs the BroAudio package (com.ami.broaudio). Install it from https://github.com/man572142/Bro_Audio, or delete the folder Runtime/Audio/BroAudio from the library. The rest of Game Management works without it.
+#endif

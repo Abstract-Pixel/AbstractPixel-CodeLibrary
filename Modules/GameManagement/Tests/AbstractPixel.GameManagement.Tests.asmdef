@@ -22,15 +22,7 @@
     ],
     "autoReferenced": false,
     "defineConstraints": [
-        "UNITY_INCLUDE_TESTS",
-        "ABSTRACTPIXEL_BROAUDIO"
-    ],
-    "versionDefines": [
-        {
-            "name": "com.ami.broaudio",
-            "expression": "",
-            "define": "ABSTRACTPIXEL_BROAUDIO"
-        }
+        "UNITY_INCLUDE_TESTS"
     ],
     "noEngineReferences": false
 }

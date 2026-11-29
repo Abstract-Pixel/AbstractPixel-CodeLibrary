@@ -11,15 +11,6 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": false,
-    "defineConstraints": [
-        "ABSTRACTPIXEL_BROAUDIO"
-    ],
-    "versionDefines": [
-        {
-            "name": "com.ami.broaudio",
-            "expression": "",
-            "define": "ABSTRACTPIXEL_BROAUDIO"
-        }
-    ],
+    "defineConstraints": [],
     "noEngineReferences": false
 }
