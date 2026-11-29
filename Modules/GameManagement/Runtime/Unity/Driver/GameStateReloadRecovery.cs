@@ -7,9 +7,9 @@ namespace AbstractPixel.GameManagement
     /// - The stack is not restored. The game continues when code requests a state again.
     /// - With "No state time scale" on Keep last, time stays where it was, and the message says so.
     /// </remarks>
-    public static class GameStateReloadRecovery
+    internal static class GameStateReloadRecovery
     {
-        public static void Run(IGameEffectSink _sink, GameManagementSettings _settings)
+        internal static void Run(IGameEffectSink _sink, GameManagementSettings _settings)
         {
             NoStateTimeScale noStateTime = _settings == null ? NoStateTimeScale.KeepLast : _settings.NoStateTimeScale;
             GameEffects emptyStackWants = StateEffectResolver.Resolve(new StateSO[0], noStateTime);

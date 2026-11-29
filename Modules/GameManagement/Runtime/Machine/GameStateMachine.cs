@@ -9,7 +9,7 @@ namespace AbstractPixel.GameManagement
     /// - The stack holds at most one main state at the bottom and its open sub-states above it. The last one is the top state.
     /// - Requests and leaves made while a step runs (for example from a Changed handler) wait in a queue and run in order.
     /// - A call runs at most <see cref="MaxStepsPerCall"/> steps. Past that the machine stops, logs the loop and clears the queue.
-    /// - A request refused because a higher main state is active is kept, and tried again when that state is gone.
+    /// - A request refused because a higher main state is active becomes a pending request, tried again when that state is gone.
     /// - A handler or an effect step that throws is logged. The machine carries on.
     /// - Effects are worked out from the stack each time, never saved and restored.
     /// </remarks>
