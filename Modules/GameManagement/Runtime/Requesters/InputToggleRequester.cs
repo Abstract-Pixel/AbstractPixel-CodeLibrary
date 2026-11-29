@@ -35,8 +35,9 @@ namespace AbstractPixel.GameManagement
             if (action != null && action.action != null)
             {
                 action.action.performed -= HandlePerformed;
-                InputSystem.onAfterUpdate -= ResolvePress;
             }
+            // Always removed: the action may have been deleted since OnEnable, and a handler left behind keeps a disabled object alive.
+            InputSystem.onAfterUpdate -= ResolvePress;
             hasPendingPress = false;
         }
 
