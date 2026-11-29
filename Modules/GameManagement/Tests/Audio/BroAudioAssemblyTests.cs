@@ -1,6 +1,7 @@
 using System.IO;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine;
 
 namespace AbstractPixel.GameManagement.Tests
 {
@@ -9,6 +10,12 @@ namespace AbstractPixel.GameManagement.Tests
     {
         private const string ModulePath = "Packages/com.abstractpixel.library/Modules/GameManagement/";
         private const string BroAudioDefine = "ABSTRACTPIXEL_BROAUDIO";
+
+        [System.Serializable]
+        private class AsmdefFile
+        {
+            public string[] defineConstraints;
+        }
 
         private static string Read(string _path)
         {
@@ -45,12 +52,21 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void F03_TheTriggerLivesInTheBroAudioAssemblyAndNamesThePackageWhenItIsMissing()
+        public void F03_TheBroAudioAssemblyIsSkippedWithoutThePackageSoNoErrorBlocksTheProject()
+        {
+            string text = Read("Runtime/Audio/BroAudio/AbstractPixel.GameManagement.BroAudio.asmdef");
+
+            AsmdefFile asmdef = JsonUtility.FromJson<AsmdefFile>(text);
+
+            CollectionAssert.AreEqual(new string[] { BroAudioDefine }, asmdef.defineConstraints);
+        }
+
+        [Test]
+        public void F03_TheTriggerFileHasNoCompilerErrorBranch()
         {
             string text = Read("Runtime/Audio/BroAudio/GameStateAudioTrigger.cs");
 
-            StringAssert.Contains("#error", text);
-            StringAssert.Contains("com.ami.broaudio", text);
+            StringAssert.DoesNotContain("#error", text);
         }
 
         [Test]
