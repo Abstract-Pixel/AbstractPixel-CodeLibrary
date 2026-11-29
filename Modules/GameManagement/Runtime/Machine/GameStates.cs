@@ -7,6 +7,7 @@ namespace AbstractPixel.GameManagement
     /// <remarks>
     /// - Builds its machine from the project's settings on first use, or uses the one given to <see cref="Use"/>.
     /// - The built machine applies effects through the Unity sink, and <see cref="GameStateDriver"/> runs it each frame.
+    /// - A machine given to <see cref="Use"/> is driven the same way, and each use checks the driver still exists.
     /// - Resets at the start of every Play session, so Enter Play Mode without a domain reload starts clean.
     /// </remarks>
     public static class GameStates
@@ -35,6 +36,7 @@ namespace AbstractPixel.GameManagement
                     }
                     Use(GameStateDriver.CreateMachine(settings));
                 }
+                GameStateDriver.KeepDriving(machine);
                 return machine;
             }
         }
@@ -54,6 +56,7 @@ namespace AbstractPixel.GameManagement
             if (machine != null)
             {
                 machine.Changed += RaiseChanged;
+                GameStateDriver.KeepDriving(machine);
             }
         }
 

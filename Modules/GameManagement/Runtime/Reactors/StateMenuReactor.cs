@@ -17,6 +17,11 @@ namespace AbstractPixel.GameManagement
         private void Awake()
         {
             CreateWatch();
+            if (content == gameObject)
+            {
+                Debug.LogWarning($"[Game management] The State Menu on '{name}' uses its own object as the content, so hiding it would switch the menu itself off for good. Put the menu content on a child object and assign that child as the content. The menu stays as it is.", this);
+                return;
+            }
             Hide();
         }
 
@@ -79,7 +84,7 @@ namespace AbstractPixel.GameManagement
 
         private void Show()
         {
-            if (content != null)
+            if (content != null && content != gameObject)
             {
                 content.SetActive(true);
             }
@@ -87,7 +92,7 @@ namespace AbstractPixel.GameManagement
 
         private void Hide()
         {
-            if (content != null)
+            if (content != null && content != gameObject)
             {
                 content.SetActive(false);
             }
