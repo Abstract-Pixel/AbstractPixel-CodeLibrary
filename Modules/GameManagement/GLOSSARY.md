@@ -41,6 +41,10 @@ _Avoid_: register, activate, unregister, deactivate
 **Refusal**:
 A request the state machine turned down, with a reason.
 
+**Pending request**:
+A refusal because a higher main state is active. The machine keeps it, one per requester, and asks again when that state leaves. Other refusals (sub-state, delay, catalog) are not kept.
+_Avoid_: kept request, queued request
+
 **Requester**:
 A scene script that asks for a state to be entered or left when something happens, such as a key press or a button.
 _Avoid_: condition, trigger
