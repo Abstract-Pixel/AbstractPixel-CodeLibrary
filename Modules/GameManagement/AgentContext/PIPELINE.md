@@ -1,7 +1,8 @@
 # Pipeline: what /feature-run needs from this project
 
-Rules version: 1 (2026-11-29). Rules change only at a ticket close, and each change raises this number. Numbers
-(token caps, models, usage limits) live in `~/.claude/skills/feature-run/LIMITS.md` and are never copied here.
+Rules version: 2 (2026-11-29, from the ticket 10 retro: lint script, known-failures check, orchestrator commits the
+hand-off). Rules change only at a ticket close, and each change raises this number. Numbers (token caps, models, usage
+limits) live in `~/.claude/skills/feature-run/LIMITS.md` and are never copied here.
 
 This file covers tickets 10 and later on the game management map. Earlier tickets ran under the mega run and
 PLAN-OVERVIEW; their files stay as history. Where an older file in this folder disagrees with this one, this one wins.
@@ -51,21 +52,36 @@ Run from the Lab in Git Bash. `T=LocalPackages/AbstractPixelLibrary/Modules/Game
 | EditMode tests (Lab) | `unity command test run --mode editor --filter AbstractPixel.GameManagement.Tests --filter-type Assembly`. Stop Play mode first (`unity command editor.playmode stop`). |
 | PlayMode tests (Lab) | `unity command test run --mode playmode --filter <name> --async-tests true`, then poll with the test group's status command. Focus the Lab first (`focus_unity_project.ps1 -Project Abstract_Pixel_Lab`) or the cursor-lock test fails. |
 | Stale-check | `bash $T/check_stale.sh <session folder>/CHECKS.md` |
+| Lint | `bash $T/lint_gm.sh [--all \| --since <commit>] [path ...]`. Default: files changed since `HEAD` in the module's Runtime, Editor, Tests and Samples. A ticket that changes another module passes its folders. |
+| Known test failures | `bash $T/check_known_failures.sh <failing test name> ...` (or names on stdin). `NEW` fails the gate. The list is `T/KNOWN-FAILURES.md`. |
 | Editor window open, resize, capture, queued keys and pad | `T/EditorProbe.cs`. Never `capture editor_window` on the Lab. |
 | Pop-ups and focus | `../ProjectRallyShift/AgentScripts/Tools/` (`ReadUnityDialog.ps1`, `AcceptUnityDialog.ps1`, `focus_unity_project.ps1`) |
 | Parity scenarios | `bash AgentScripts/Probes/run_scenario.sh <name>` in Rally, compared with `AC/Parity/baseline/` |
 
 ## Lint
 
-None yet. The checker reviews the mechanical rules by hand: no `var`, one type per file, files about 400 lines or less,
-no folder with more than 8 scripts, no code crammed on one line (including `if`), no string that configures anything,
-no `GetInstanceID`, Unity 7 only APIs behind `#if UNITY_7000_0_OR_NEWER`, statics reset at SubsystemRegistration (and
-`[NoAutoStaticsCleanup]` behind the same guard for a static that only holds names). A script for these is on the
-inbox (WORKFLOW-INBOX.md).
+`T/lint_gm.sh` checks the mechanical rules. The builder runs it on the ticket's changes before reporting `BUILT`,
+the checker runs it again, and both write the result in `CHECKS.md` (a finding is fixed, not waived).
+
+| Rule | Script result |
+|---|---|
+| No `var` (not even `out var`) | ERROR |
+| No `GetInstanceID` | ERROR |
+| File 400 lines or less | ERROR |
+| No folder with more than 8 scripts | ERROR |
+| One type per file, plus at most one small type that belongs to it | ERROR for 3 or more, WARN for 2 (the checker judges "small") |
+| No code crammed on one line (`if`, `else`, `for`, `foreach`, `while` and their body, or two statements) | ERROR |
+| A mutable static has a SubsystemRegistration reset, or `[NoAutoStaticsCleanup]` behind `#if UNITY_7000_0_OR_NEWER` if it only holds names | WARN |
+
+Not scripted, so the checker reads them: no string that configures anything, and Unity 7 only APIs behind
+`#if UNITY_7000_0_OR_NEWER`. Old findings in files a ticket did not touch stay out of the ticket (use `--since`);
+`--all` lists them. Five exist today (a 443-line settings provider, a 425-line machine test file, two `var`, the
+14-script `Editor/Inspector` folder): a cleanup ticket may take them.
 
 ## Close checks (rerun at every ticket close, even when VALID)
 
-1. Full module EditMode tests in the Lab pass.
+1. Full module EditMode tests in the Lab pass, or every failing test is `KNOWN` in `check_known_failures.sh`. Any
+   `NEW` failure is a bug to fix or to explain in the ticket.
 2. Clean compile in the Lab. For a ticket that changed runtime code, also a clean compile in Rally.
 3. The parity scenarios a runtime change could affect (ticket 11g runs all nine).
 4. The owner's uncommitted files are unchanged (hashes before and after).
@@ -119,6 +135,9 @@ layout changed by hand. These go to ticket 11h, the owner's walk, where they mus
   differently, lists commits and pushes, and carries unfinished items into later tickets as `## From ticket NN` notes
   (notes add must-haves or checks only; they never change a ticket's goal or the map's order).
 - Close of a ticket: set its row on the map to `done` and add one line to "Decisions so far".
+- After the hand-off session ends, the orchestrator commits what it left (the hand-off, the `## From ticket NN` notes in
+  later tickets, `ORCH-STATE.md`) by path on library `main`, task ID first in the message, and pushes `main`. The ticket
+  is not closed until that commit exists.
 
 ## Budgets
 
