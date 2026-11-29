@@ -160,7 +160,7 @@ namespace AbstractPixel.GameManagement
             SceneManager.activeSceneChanged += HandleActiveSceneChanged;
             if (LostItsMachine)
             {
-                HandleReloadedWithoutMachine();
+                RecoverFromReload();
             }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             StartWatchdog();
@@ -175,19 +175,32 @@ namespace AbstractPixel.GameManagement
 #endif
         }
 
-        /// <summary>A script reload kept this object but not its machine. It becomes the driver again, so no second one is made, and the world is reset.</summary>
-        private void HandleReloadedWithoutMachine()
+        /// <summary>
+        /// A script reload kept this object but not its machine. The world is reset and the loss is logged, even when a reactor already
+        /// built a new machine and a new driver first. Then this object becomes the driver, or goes away if another one already is.
+        /// </summary>
+        internal void RecoverFromReload()
         {
             hasDriven = false;
+            GameManagementSettings settings = GameManagementSettingsSource.Find();
+            UnityEffectSink unitySink = new UnityEffectSink(new UnityTimeScaleTarget(), InputSourceFactory.FromSettings(settings));
+            GameStateReloadRecovery.Run(unitySink, settings);
             if (instance != null && instance != this)
+            {
+                DestroySelf();
+                return;
+            }
+            instance = this;
+        }
+
+        private void DestroySelf()
+        {
+            if (Application.isPlaying)
             {
                 Destroy(gameObject);
                 return;
             }
-            instance = this;
-            GameManagementSettings settings = GameManagementSettingsSource.Find();
-            UnityEffectSink unitySink = new UnityEffectSink(new UnityTimeScaleTarget(), InputSourceFactory.FromSettings(settings));
-            GameStateReloadRecovery.Run(unitySink, settings);
+            DestroyImmediate(gameObject);
         }
 
         private void Update()
