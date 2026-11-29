@@ -21,7 +21,7 @@ namespace AbstractPixel.GameManagement.Editor
         private static bool rebuildQueued;
         // The watcher sits outside the page, so a rebuild never makes a new one; page data is disposed on every rebuild.
         private static StateAssetWatcher watcher;
-        private static readonly SerializedObjectBag pageData = new SerializedObjectBag();
+        internal static readonly SerializedObjectBag pageData = new SerializedObjectBag();
         private static readonly StateListView stateList = new StateListView(QueueRebuild);
 
         [SettingsProvider]
@@ -69,7 +69,7 @@ namespace AbstractPixel.GameManagement.Editor
         }
 
         // Delayed, so an element is never destroyed while it is still handling its own click.
-        private static void QueueRebuild()
+        internal static void QueueRebuild()
         {
             if (rebuildQueued || page == null)
             {
@@ -99,9 +99,9 @@ namespace AbstractPixel.GameManagement.Editor
             GameManagementSettings settings = GameManagementSettingsAssets.Find();
             BuildSetup(settings);
             BuildStates(settings);
-            BuildBetweenScenes(settings);
-            BuildInput(settings);
-            BuildDebugger(settings);
+            SettingsCards.BuildBetweenScenes(settings);
+            SettingsCards.BuildInput(settings);
+            SettingsCards.BuildDebugger(settings);
             page.schedule.Execute(() => page.scrollOffset = scroll);
         }
 
@@ -123,7 +123,7 @@ namespace AbstractPixel.GameManagement.Editor
             AssetDatabase.OpenAsset(readMe);
         }
 
-        private static VisualElement Card(string _title, out VisualElement _header)
+        internal static VisualElement Card(string _title, out VisualElement _header)
         {
             _header = EditorUI.Row();
             _header.AddToClassList("gm-section-header");
@@ -139,7 +139,7 @@ namespace AbstractPixel.GameManagement.Editor
         }
 
         // Without settings, a card shows why it is off and its fields are greyed.
-        private static VisualElement Body(VisualElement _card, GameManagementSettings _settings)
+        internal static VisualElement Body(VisualElement _card, GameManagementSettings _settings)
         {
             VisualElement body = new VisualElement();
             if (_settings == null)
@@ -156,7 +156,7 @@ namespace AbstractPixel.GameManagement.Editor
             return body;
         }
 
-        private static Label Hint(string _text)
+        internal static Label Hint(string _text)
         {
             Label hint = new Label(_text);
             hint.AddToClassList("gm-hint");
@@ -347,7 +347,7 @@ namespace AbstractPixel.GameManagement.Editor
             return _count + " " + _word + (_count == 1 ? "" : "s");
         }
 
-        private static PropertyField Property(SerializedObject _data, string _name, string _label, bool _rebuildOnChange)
+        internal static PropertyField Property(SerializedObject _data, string _name, string _label, bool _rebuildOnChange)
         {
             SerializedProperty property = _data.FindProperty(_name);
             PropertyField field = new PropertyField(property, _label);
@@ -359,94 +359,6 @@ namespace AbstractPixel.GameManagement.Editor
                 field.TrackPropertyValue(property, _changed => QueueRebuild());
             }
             return field;
-        }
-
-        private static void BuildBetweenScenes(GameManagementSettings _settings)
-        {
-            VisualElement body = Body(Card("3. Between scenes", out VisualElement _), _settings);
-            DropdownField time = new DropdownField("When no state is active", new List<string> { "Keep last time scale", "Set time to 1" }, 0);
-            time.tooltip = "What happens to time while no state is active, such as between scenes.";
-            if (_settings != null)
-            {
-                time.SetValueWithoutNotify(time.choices[(int)_settings.NoStateTimeScale]);
-                time.RegisterValueChangedCallback(_change =>
-                {
-                    Undo.RecordObject(_settings, "Change time between scenes");
-                    _settings.NoStateTimeScale = (NoStateTimeScale)time.index;
-                    EditorUtility.SetDirty(_settings);
-                });
-            }
-            body.Add(time);
-            body.Add(Hint("Keep last stops loaded shared scenes running before the new level is ready."));
-        }
-
-        private static void BuildInput(GameManagementSettings _settings)
-        {
-            VisualElement body = Body(Card("4. Input", out VisualElement _), _settings);
-            DropdownField source = new DropdownField("Input source", new List<string> { "None", "Project-wide actions", "Chosen asset" }, 0);
-            source.tooltip = "Which input actions states switch on and off. None leaves input alone.";
-            body.Add(source);
-            if (_settings == null)
-            {
-                return;
-            }
-            InputSourceKind[] kinds = { InputSourceKind.None, InputSourceKind.ProjectWideActions, InputSourceKind.ChosenAsset };
-            source.SetValueWithoutNotify(source.choices[System.Array.IndexOf(kinds, _settings.InputSource)]);
-            source.RegisterValueChangedCallback(_change =>
-            {
-                Undo.RecordObject(_settings, "Change input source");
-                _settings.InputSource = kinds[source.index];
-                EditorUtility.SetDirty(_settings);
-                QueueRebuild();
-            });
-            if (_settings.InputSource == InputSourceKind.ChosenAsset)
-            {
-                body.Add(Property(pageData.Open(_settings), nameof(GameManagementSettings.InputActions), "Input actions", true));
-                if (_settings.InputActions == null)
-                {
-                    body.Add(new HelpBox("Chosen asset is selected but no asset is picked, so states leave input alone. Pick one in Input actions.", HelpBoxMessageType.Warning));
-                }
-            }
-            if (_settings.InputSource == InputSourceKind.ProjectWideActions && InputSystem.actions == null)
-            {
-                body.Add(new HelpBox("The project has no project-wide actions, so states leave input alone. Set them in Project Settings > Input System Package.", HelpBoxMessageType.Warning));
-            }
-        }
-
-        private static void BuildDebugger(GameManagementSettings _settings)
-        {
-            VisualElement body = Body(Card("5. Debugger", out VisualElement _), _settings);
-            if (_settings == null)
-            {
-                // No settings: the same three fields, empty and disabled with the card.
-                ObjectField emptyAction = new ObjectField("Show or hide debugger");
-                emptyAction.objectType = typeof(InputActionReference);
-                body.Add(new IntegerField("Journal size"));
-                body.Add(emptyAction);
-                body.Add(new Toggle("Include the debugger in release builds"));
-                body.Add(new Toggle("Warn when effects differ"));
-                return;
-            }
-            SerializedObject data = pageData.Open(_settings);
-            body.Add(Property(data, nameof(GameManagementSettings.JournalSize), "Journal size", false));
-            // A bound ObjectField, not a PropertyField: Unity draws an action reference with an IMGUI drawer whose field sits out of line with the others.
-            ObjectField action = new ObjectField("Show or hide debugger");
-            action.objectType = typeof(InputActionReference);
-            SerializedProperty actionProperty = data.FindProperty(nameof(GameManagementSettings.DebuggerToggleAction));
-            action.tooltip = actionProperty.tooltip;
-            action.BindProperty(actionProperty);
-            body.Add(action);
-            // A bound Toggle, not a PropertyField: that one draws a bool without wrapping, so this long label would be cut.
-            Toggle release = new Toggle("Include the debugger in release builds");
-            SerializedProperty releaseProperty = data.FindProperty(nameof(GameManagementSettings.IncludeDebuggerInReleaseBuilds));
-            release.tooltip = releaseProperty.tooltip;
-            release.BindProperty(releaseProperty);
-            body.Add(release);
-            Toggle warn = new Toggle("Warn when effects differ");
-            SerializedProperty warnProperty = data.FindProperty(nameof(GameManagementSettings.WarnWhenEffectsDiffer));
-            warn.tooltip = warnProperty.tooltip;
-            warn.BindProperty(warnProperty);
-            body.Add(warn);
         }
     }
 }
