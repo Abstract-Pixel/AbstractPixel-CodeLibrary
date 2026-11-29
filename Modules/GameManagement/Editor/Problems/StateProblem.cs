@@ -1,18 +1,5 @@
 namespace AbstractPixel.GameManagement.Editor
 {
-    internal enum StateProblemKind
-    {
-        EmptySlot,
-        Duplicate,
-        ParentLoop,
-        EmptyParentSlot,
-        SameParentTwice,
-        MissingParents,
-        NotInList,
-        BrokenInputAction,
-        ExtraSettingsAsset
-    }
-
     /// <summary>One thing wrong in the state list, with the words for its help box and its fix button.</summary>
     internal class StateProblem
     {
