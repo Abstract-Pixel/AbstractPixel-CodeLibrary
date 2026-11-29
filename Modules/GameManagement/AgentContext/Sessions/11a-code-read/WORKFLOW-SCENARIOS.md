@@ -113,3 +113,10 @@ Run each at all three widths with the largest realistic content (12 states, 40-c
 | W67 | Debugger window | Each width, long state and requester names. | Names ellipsize; details footer readable. | Overlap. |
 | W68 | Debugger overlay in Game view | Game view at 480, 760 and 1200 px wide. | Fits, stays readable, ignores clicks. | Off-screen content. |
 | W69 | State field drawer, Problems rows | Each width. | Message wraps, fix button visible. | Button hidden. |
+
+## Added by the 11a checker
+
+| Id | Steps | Expected | Bug looks like |
+|---|---|---|---|
+| W70 | Rally shape (11f): boot, Start state from the menu scene, pick a level that has no `SceneStartRequester` (Rally levels 5 to 13) and one that has (2 to 4). Watch the journal and `GameStates.Top` for 3 s after the load screen. | Both end in Play (F01, F30). | No state after the load, or Play refused once and never retried. |
+| W71 | Ticket 11c2 case 3 says a sub-state whose parent ranks below shows a Problems row; W35 says it must not. Run it and write which one the product does. | One agreed answer, written into `MESSAGES.md`. | The ticket and the table disagree and nobody decides. |
