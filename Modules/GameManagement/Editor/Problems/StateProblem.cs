@@ -8,7 +8,8 @@ namespace AbstractPixel.GameManagement.Editor
         EmptyParentSlot,
         SameParentTwice,
         MissingParents,
-        NotInList
+        NotInList,
+        BrokenInputAction
     }
 
     /// <summary>One thing wrong in the state list, with the words for its help box and its fix button.</summary>
@@ -21,7 +22,7 @@ namespace AbstractPixel.GameManagement.Editor
         public StateSO State;
         /// <summary>The parent the problem is about, when there is one.</summary>
         public StateSO Parent;
-        /// <summary>The catalog position of an empty slot.</summary>
+        /// <summary>The catalog position of an empty slot, or the first unusable slot of a state's input action list.</summary>
         public int Slot = -1;
         public string Message;
         public string FixLabel;

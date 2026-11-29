@@ -17,15 +17,6 @@ namespace AbstractPixel.GameManagement
         [Tooltip("Called after a back press or Back() leaves the state, for example to play a click sound.")]
         [SerializeField] private UnityEvent wentBack = new UnityEvent();
 
-        // One press goes back one step: when Settings leaves, Pause is on top, and Pause's own back must not act on the same press.
-        private static double lastHandledPressTime = -1d;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetForNewPlaySession()
-        {
-            lastHandledPressTime = -1d;
-        }
-
         /// <summary>Leaves the state if it is on top. Also callable from a Back button.</summary>
         public void Back()
         {
@@ -37,17 +28,23 @@ namespace AbstractPixel.GameManagement
 
         private void OnEnable()
         {
-            if (backAction != null)
+            if (backAction == null)
             {
-                // An action from an asset that is not project-wide starts disabled; enable it so the key works.
-                backAction.action.Enable();
-                backAction.action.performed += HandlePerformed;
+                return;
             }
+            if (backAction.action == null)
+            {
+                Debug.LogWarning($"[Game management] '{name}' has no input action: its Back Action points at an action that was deleted. Assign an action in its Back Action field.", this);
+                return;
+            }
+            // An action from an asset that is not project-wide starts disabled; enable it so the key works.
+            backAction.action.Enable();
+            backAction.action.performed += HandlePerformed;
         }
 
         private void OnDisable()
         {
-            if (backAction != null)
+            if (backAction != null && backAction.action != null)
             {
                 backAction.action.performed -= HandlePerformed;
             }
@@ -55,13 +52,19 @@ namespace AbstractPixel.GameManagement
 
         private void HandlePerformed(InputAction.CallbackContext _context)
         {
-            if (_context.time == lastHandledPressTime)
+            HandlePress(_context.time);
+        }
+
+        /// <summary>One press goes back one step, so a press another Back already used is ignored.</summary>
+        internal void HandlePress(double _pressTime)
+        {
+            if (BackPressLedger.WasHandled(_pressTime))
             {
                 return;
             }
             if (StateRequestRules.Back(state, alsoLeave, this))
             {
-                lastHandledPressTime = _context.time;
+                BackPressLedger.RecordHandled(_pressTime);
                 wentBack.Invoke();
             }
         }

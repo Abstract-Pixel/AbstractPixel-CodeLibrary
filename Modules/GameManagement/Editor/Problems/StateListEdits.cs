@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace AbstractPixel.GameManagement.Editor
 {
-    /// <summary>Changes to the state list. The page shows main states lowest priority first, so the catalog's start is the page's end.</summary>
+    /// <summary>Changes to the state list. Index 0 is the highest rank, so the last index is the lowest.</summary>
     internal static class StateListEdits
     {
-        /// <summary>Adds a state at the page's end (the lowest priority). A listed state is left where it is.</summary>
+        /// <summary>Adds a state at the end of the list (the lowest rank). A listed state is left where it is.</summary>
         public static void Add(GameStateCatalog _catalog, StateSO _state)
         {
             if (!CanWrite(_catalog))
@@ -18,7 +18,7 @@ namespace AbstractPixel.GameManagement.Editor
                 return;
             }
             Undo.RecordObject(_catalog, "Add state");
-            _catalog.States.Insert(0, _state);
+            _catalog.States.Add(_state);
             Save(_catalog);
         }
 

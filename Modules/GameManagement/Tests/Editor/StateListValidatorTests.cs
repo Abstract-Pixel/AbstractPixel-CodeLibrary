@@ -157,7 +157,7 @@ namespace AbstractPixel.GameManagement.Tests
             Assert.AreEqual("Settings opens over Pause, but Pause isn't in the state list. It still opens over Main Menu.", problem.Message);
             Assert.AreEqual("Add Pause", problem.FixLabel);
             StateListValidator.Fix(catalog, problem);
-            Assert.AreSame(pause, catalog.States[0], "a new main state shows at the bottom of the page: the lowest priority place");
+            Assert.AreSame(pause, catalog.States[catalog.States.Count - 1], "a new main state goes last in the list: the lowest rank");
         }
 
         [Test]

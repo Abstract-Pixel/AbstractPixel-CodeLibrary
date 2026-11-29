@@ -40,10 +40,10 @@ namespace AbstractPixel.GameManagement
                 wanted.HudVisible = hudOwner.HudVisible;
             }
 
-            StateEffectSettings inputOwner = FindOwner(_stack, _effects => _effects.InputSource);
+            StateSO inputOwner = FindOwnerState(_stack, _effects => _effects.InputSource);
             if (inputOwner != null)
             {
-                wanted.InputMaps = MapsOf(inputOwner.InputMaps);
+                wanted.InputMaps = MapsOf(inputOwner);
             }
             return wanted;
         }
@@ -64,29 +64,40 @@ namespace AbstractPixel.GameManagement
             return result;
         }
 
-        // Each listed action stands for its map; a map listed twice is turned on once.
-        private static InputActionMap[] MapsOf(List<InputActionReference> _actions)
+        // Each listed action stands for its map; a map listed twice is turned on once. An empty list is a choice
+        // (all maps off). A list where no action can be used is a mistake, so it returns null, which means "keep".
+        private static InputActionMap[] MapsOf(StateSO _owner)
         {
+            List<InputActionReference> actions = _owner.Effects.InputMaps;
             List<InputActionMap> maps = new List<InputActionMap>();
-            foreach (InputActionReference reference in _actions)
+            foreach (InputActionReference reference in actions)
             {
-                InputActionMap map = reference != null && reference.action != null ? reference.action.actionMap : null;
-                if (map != null && !maps.Contains(map))
+                if (InputReferenceCheck.IsUsable(reference) && !maps.Contains(reference.action.actionMap))
                 {
-                    maps.Add(map);
+                    maps.Add(reference.action.actionMap);
                 }
+            }
+            if (maps.Count == 0 && actions.Count > 0)
+            {
+                InputReferenceCheck.WarnOnce(_owner);
+                return null;
             }
             return maps.ToArray();
         }
 
         private static StateEffectSettings FindOwner(IReadOnlyList<StateSO> _stack, Func<StateEffectSettings, StateEffectSource> _sourceOf)
         {
+            StateSO owner = FindOwnerState(_stack, _sourceOf);
+            return owner != null ? owner.Effects : null;
+        }
+
+        private static StateSO FindOwnerState(IReadOnlyList<StateSO> _stack, Func<StateEffectSettings, StateEffectSource> _sourceOf)
+        {
             for (int i = _stack.Count - 1; i >= 0; i--)
             {
-                StateEffectSettings effects = _stack[i].Effects;
-                if (_sourceOf(effects) == StateEffectSource.Own)
+                if (_sourceOf(_stack[i].Effects) == StateEffectSource.Own)
                 {
-                    return effects;
+                    return _stack[i];
                 }
             }
             return null;
