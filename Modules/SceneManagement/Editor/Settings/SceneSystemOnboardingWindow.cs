@@ -37,8 +37,19 @@ namespace AbstractPixel.SceneManagement.Editor
         public static bool IsTurnedOff
         {
             get { return EditorUserSettings.GetConfigValue(TurnedOffKey) == "1"; }
-            set { EditorUserSettings.SetConfigValue(TurnedOffKey, value ? "1" : null); }
+            set
+            {
+                if (IsTurnedOff == value)
+                {
+                    return;
+                }
+                EditorUserSettings.SetConfigValue(TurnedOffKey, value ? "1" : null);
+                TurnedOffChanged?.Invoke();
+            }
         }
+
+        /// <summary>Raised when the value changes, so this window and the Preferences page stay in step while both are open.</summary>
+        public static event System.Action TurnedOffChanged;
 
         /// <summary>
         /// Opens setup. Once the project is set up, it opens only the Opening Scenes step, with Done (session 5A2),
@@ -108,6 +119,9 @@ namespace AbstractPixel.SceneManagement.Editor
             dontShow.style.marginTop = 6;
             dontShow.style.fontSize = 10;
             dontShow.RegisterValueChangedCallback(_change => IsTurnedOff = _change.newValue);
+            System.Action refresh = () => dontShow.SetValueWithoutNotify(IsTurnedOff);
+            dontShow.RegisterCallback<AttachToPanelEvent>(_event => TurnedOffChanged += refresh);
+            dontShow.RegisterCallback<DetachFromPanelEvent>(_event => TurnedOffChanged -= refresh);
             root.Add(dontShow);
         }
 

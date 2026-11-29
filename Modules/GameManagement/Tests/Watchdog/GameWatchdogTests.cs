@@ -1,0 +1,161 @@
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace AbstractPixel.GameManagement.Tests
+{
+    /// <summary>The Unity-facing watchdog with a fake world: what it reads, what it logs, and that it never writes.</summary>
+    public class GameWatchdogTests
+    {
+        private MachineTestRig rig;
+        private FakeWatchdogWorld world;
+        private GameWatchdog watchdog;
+
+        [SetUp]
+        public void SetUp()
+        {
+            rig = new MachineTestRig();
+            world = new FakeWatchdogWorld();
+            watchdog = new GameWatchdog(rig.Machine, rig.Settings, world);
+            watchdog.Start();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            watchdog.Stop();
+            rig.Dispose();
+        }
+
+        private void RunFor(float _seconds)
+        {
+            float end = world.Now + _seconds;
+            while (world.Now < end)
+            {
+                world.Now += 0.5f;
+                watchdog.Step();
+            }
+        }
+
+        [Test]
+        public void TimeStuckAtZeroWhilePlayIsOnTopWarnsOnceNamingTheState()
+        {
+            rig.Machine.Request(rig.Play);
+            world.TimeScale = 0f;
+
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"\[Game management\].*'Play'.*time scale is 0 but the state wants 1"));
+            RunFor(10f);
+        }
+
+        [Test]
+        public void ACursorShownWhilePlayHidesItWarns()
+        {
+            rig.Play.Effects.CursorSource = StateEffectSource.Own;
+            rig.Play.Effects.Cursor = GameCursorMode.LockedHidden;
+            rig.Machine.Request(rig.Play);
+            world.IsCursorVisible = true;
+            world.IsCursorLocked = false;
+
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"cursor is visible and free but the state wants hidden and locked"));
+            RunFor(10f);
+        }
+
+        [Test]
+        public void ACursorEffectTheStateLeavesAsKeepNeverWarns()
+        {
+            rig.Machine.Request(rig.Play);
+            world.IsCursorVisible = true;
+            world.IsCursorLocked = false;
+
+            RunFor(10f);
+
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void NoStateWithTimeAtZeroWarnsRuleB()
+        {
+            world.TimeScale = 0f;
+
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"Time looks stuck"));
+            RunFor(10f);
+        }
+
+        [TestCase(NoStateTimeScale.KeepLast)]
+        [TestCase(NoStateTimeScale.SetToOne)]
+        public void NoStateAndTimeStillAtZeroWarnsForBothNoStateSettings(NoStateTimeScale _setting)
+        {
+            rig.Settings.NoStateTimeScale = _setting;
+            watchdog.Start();
+            world.TimeScale = 0f;
+
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"Time looks stuck"));
+            RunFor(10f);
+        }
+
+        [Test]
+        public void AnEaseASceneChangeAndADelayAreSilent()
+        {
+            rig.Machine.Request(rig.Play);
+            world.TimeScale = 0f;
+
+            world.IsEasing = true;
+            RunFor(10f);
+            world.IsEasing = false;
+            world.IsSceneChanging = true;
+            RunFor(10f);
+            world.IsSceneChanging = false;
+            rig.GameOver.StateExecutionDelay = 100f;
+            rig.Machine.Request(rig.GameOver);
+            RunFor(10f);
+
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void ASceneEventRestartsTheGraceTimer()
+        {
+            rig.Machine.Request(rig.Play);
+            world.TimeScale = 0f;
+            RunFor(2.5f);
+            world.RaiseSceneEvent();
+
+            RunFor(3f);
+
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void TheSettingOffSilencesTheWatchdog()
+        {
+            rig.Settings.WarnWhenEffectsDiffer = false;
+            rig.Machine.Request(rig.Play);
+            world.TimeScale = 0f;
+
+            RunFor(20f);
+
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void ANewSettingsAssetWarnsByDefault()
+        {
+            Assert.IsTrue(ScriptableObject.CreateInstance<GameManagementSettings>().WarnWhenEffectsDiffer);
+        }
+
+        [Test]
+        public void TheWatchdogNeverCallsTheSinkOrAddsMachineSteps()
+        {
+            rig.Machine.Request(rig.Play);
+            int appliedBefore = rig.Sink.Applied.Count;
+            int journalBefore = rig.Machine.Journal.Version;
+            world.TimeScale = 0f;
+
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"time scale"));
+            RunFor(10f);
+
+            Assert.AreEqual(appliedBefore, rig.Sink.Applied.Count, "sink calls");
+            Assert.AreEqual(journalBefore, rig.Machine.Journal.Version, "machine steps");
+        }
+    }
+}

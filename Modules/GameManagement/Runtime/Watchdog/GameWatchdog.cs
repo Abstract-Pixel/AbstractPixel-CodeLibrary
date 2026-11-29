@@ -1,0 +1,165 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using UnityEngine;
+
+namespace AbstractPixel.GameManagement
+{
+    /// <summary>Warn-only observer: compares the real game with what the top state wants and logs one warning when they differ for too long.</summary>
+    /// <remarks>
+    /// - Writes nothing: no state, no effect, no time scale. It reads the machine and an <see cref="IWatchdogWorld"/>.
+    /// - Compiled only into the Editor and Development Builds, so a Release build pays nothing.
+    /// - <see cref="GameStateDriver"/> calls <see cref="Step"/> each frame.
+    /// - The wanted effects are worked out again only when the machine changes, never per frame.
+    /// </remarks>
+    public class GameWatchdog
+    {
+        private readonly GameStateMachine machine;
+        private readonly GameManagementSettings settings;
+        private readonly IWatchdogWorld world;
+        private readonly WatchdogRule rule;
+        private GameEffects wanted;
+
+        public GameWatchdog(GameStateMachine _machine, GameManagementSettings _settings, IWatchdogWorld _world)
+        {
+            machine = _machine;
+            settings = _settings;
+            world = _world;
+            rule = new WatchdogRule();
+        }
+
+        public void Start()
+        {
+            Stop();
+            wanted = StateEffectResolver.Resolve(machine.Stack, settings.NoStateTimeScale);
+            machine.Changed += HandleMachineChanged;
+            world.SceneEventHappened += HandleSceneEvent;
+        }
+
+        public void Stop()
+        {
+            machine.Changed -= HandleMachineChanged;
+            world.SceneEventHappened -= HandleSceneEvent;
+        }
+
+        public void Step()
+        {
+            if (!settings.WarnWhenEffectsDiffer)
+            {
+                rule.NoteEvent();
+                return;
+            }
+
+            WatchdogWarning? warning = rule.Evaluate(ReadFrame());
+            if (!warning.HasValue)
+            {
+                return;
+            }
+
+            StateSO top = machine.Top;
+            string message = WatchdogMessage.Build(warning.Value, top != null ? top.name : null, rule.GraceSeconds);
+            Debug.LogWarning(message, top);
+        }
+
+        private void HandleMachineChanged(TransitionRecord _record)
+        {
+            wanted = StateEffectResolver.Resolve(machine.Stack, settings.NoStateTimeScale);
+            rule.NoteEvent();
+        }
+
+        private void HandleSceneEvent()
+        {
+            rule.NoteEvent();
+        }
+
+        private WatchdogFrame ReadFrame()
+        {
+            WatchdogFrame frame = new WatchdogFrame
+            {
+                Now = world.Now,
+                IsSettling = machine.IsInDelay || world.IsEasing || world.IsSceneChanging,
+                HasTopState = machine.Top != null,
+                ObservedTimeScale = world.TimeScale,
+                WantedTimeScale = wanted.TimeScale,
+            };
+            if (frame.HasTopState)
+            {
+                frame.Cursor = ReadCursor();
+                frame.Hud = ReadHud();
+                frame.Maps = ReadMaps();
+            }
+            return frame;
+        }
+
+        private WatchdogReading ReadCursor()
+        {
+            if (!wanted.Cursor.HasValue)
+            {
+                return new WatchdogReading();
+            }
+
+            bool wantedVisible;
+            bool wantedLocked;
+            world.GetExpectedCursor(wanted.Cursor.Value, out wantedVisible, out wantedLocked);
+            return new WatchdogReading
+            {
+                IsWatched = true,
+                Matches = world.IsCursorVisible == wantedVisible && world.IsCursorLocked == wantedLocked,
+                Observed = DescribeCursor(world.IsCursorVisible, world.IsCursorLocked),
+                Wanted = DescribeCursor(wantedVisible, wantedLocked),
+            };
+        }
+
+        private WatchdogReading ReadHud()
+        {
+            if (!wanted.HudVisible.HasValue)
+            {
+                return new WatchdogReading();
+            }
+
+            return new WatchdogReading
+            {
+                IsWatched = true,
+                Matches = world.IsHudVisible == wanted.HudVisible.Value,
+                Observed = world.IsHudVisible ? "shown" : "hidden",
+                Wanted = wanted.HudVisible.Value ? "shown" : "hidden",
+            };
+        }
+
+        private WatchdogReading ReadMaps()
+        {
+            if (wanted.InputMaps == null)
+            {
+                return new WatchdogReading();
+            }
+
+            bool? isMatching = world.AreOnlyTheseMapsEnabled(wanted.InputMaps);
+            if (!isMatching.HasValue)
+            {
+                return new WatchdogReading();
+            }
+
+            return new WatchdogReading
+            {
+                IsWatched = true,
+                Matches = isMatching.Value,
+                Observed = world.DescribeEnabledMaps(),
+                Wanted = DescribeWantedMaps(),
+            };
+        }
+
+        private string DescribeWantedMaps()
+        {
+            string[] names = new string[wanted.InputMaps.Count];
+            for (int i = 0; i < names.Length; i++)
+            {
+                names[i] = wanted.InputMaps[i] != null ? wanted.InputMaps[i].name : "none";
+            }
+            return names.Length == 0 ? "none" : string.Join("+", names);
+        }
+
+        private static string DescribeCursor(bool _isVisible, bool _isLocked)
+        {
+            return (_isVisible ? "visible" : "hidden") + " and " + (_isLocked ? "locked" : "free");
+        }
+    }
+}
+#endif

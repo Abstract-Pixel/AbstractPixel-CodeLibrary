@@ -22,7 +22,7 @@ namespace AbstractPixel.GameManagement
             GameStateMachine newMachine = new GameStateMachine(_settings, new RealtimeGameClock(), unitySink);
             if (Application.isPlaying)
             {
-                Ensure().Drive(newMachine, unitySink);
+                Ensure().Drive(newMachine, unitySink, _settings);
             }
             return newMachine;
         }
@@ -36,11 +36,47 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-        public void Drive(GameStateMachine _machine, UnityEffectSink _sink)
+        /// <param name="_settings">Optional. With settings, the Editor and Development Builds also run the warn-only watchdog.</param>
+        public void Drive(GameStateMachine _machine, UnityEffectSink _sink, GameManagementSettings _settings = null)
         {
             machine = _machine;
             sink = _sink;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            StopWatchdog();
+            if (_settings != null)
+            {
+                watchdogWorld = new UnityWatchdogWorld(_sink);
+                watchdog = new GameWatchdog(_machine, _settings, watchdogWorld);
+                StartWatchdog();
+            }
+#endif
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // A script reload with domain reload off keeps this component but loses these plain fields: null means no watchdog, quietly.
+        private GameWatchdog watchdog;
+        private UnityWatchdogWorld watchdogWorld;
+
+        private void StartWatchdog()
+        {
+            if (watchdog == null || !isActiveAndEnabled)
+            {
+                return;
+            }
+            watchdogWorld.Hook();
+            watchdog.Start();
+        }
+
+        private void StopWatchdog()
+        {
+            if (watchdog == null)
+            {
+                return;
+            }
+            watchdog.Stop();
+            watchdogWorld.Unhook();
+        }
+#endif
 
         private static GameStateDriver Ensure()
         {
@@ -57,11 +93,17 @@ namespace AbstractPixel.GameManagement
         private void OnEnable()
         {
             SceneManager.activeSceneChanged += HandleActiveSceneChanged;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            StartWatchdog();
+#endif
         }
 
         private void OnDisable()
         {
             SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            StopWatchdog();
+#endif
         }
 
         private void Update()
@@ -78,6 +120,9 @@ namespace AbstractPixel.GameManagement
             }
             machine.Tick();
             sink.Step(_unscaledSeconds);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            watchdog?.Step();
+#endif
         }
 
         private void HandleActiveSceneChanged(Scene _previous, Scene _next)

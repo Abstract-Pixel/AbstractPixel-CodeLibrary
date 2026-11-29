@@ -228,14 +228,9 @@ namespace AbstractPixel.GameManagement.Editor
             AddSetupWindowControls(_card);
         }
 
-        private static void AddSetupWindowControls(VisualElement _card)
+        // The "show the setup window in a new project" switch lives in Preferences > Abstract Pixel > Game Management.
+        internal static void AddSetupWindowControls(VisualElement _card)
         {
-            Toggle autoOpen = new Toggle("Show the setup window in a new project");
-            autoOpen.name = "autoOpenToggle";
-            autoOpen.tooltip = "For this project: opens the setup window once per Editor session while the project has no settings of its own.";
-            autoOpen.SetValueWithoutNotify(!OnboardingAutoOpen.IsTurnedOff);
-            autoOpen.RegisterValueChangedCallback(_change => OnboardingAutoOpen.IsTurnedOff = !_change.newValue);
-            _card.Add(autoOpen);
             Button run = EditorUI.Button("Set up states...", "Opens the setup window: new projects start at the welcome page, projects with settings at Which menus?", OnboardingWindow.Open);
             run.AddToClassList("gm-left-button");
             _card.Add(run);

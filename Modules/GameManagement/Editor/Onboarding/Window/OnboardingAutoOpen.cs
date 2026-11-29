@@ -25,8 +25,19 @@ namespace AbstractPixel.GameManagement.Editor
         internal static bool IsTurnedOff
         {
             get { return EditorUserSettings.GetConfigValue(TurnedOffKey) == "1"; }
-            set { EditorUserSettings.SetConfigValue(TurnedOffKey, value ? "1" : null); }
+            set
+            {
+                if (IsTurnedOff == value)
+                {
+                    return;
+                }
+                EditorUserSettings.SetConfigValue(TurnedOffKey, value ? "1" : null);
+                TurnedOffChanged?.Invoke();
+            }
         }
+
+        /// <summary>Raised when the value changes, so the welcome page and the Preferences page stay in step while both are open.</summary>
+        internal static event System.Action TurnedOffChanged;
 
         /// <summary>The rule, apart from the Editor state it is read from, so it can be tested.</summary>
         internal static bool ShouldOpen(bool _isBatchMode, bool _isPlaying, bool _testsAreRunning, bool _shownThisSession, bool _turnedOff, bool _projectHasSettings)
