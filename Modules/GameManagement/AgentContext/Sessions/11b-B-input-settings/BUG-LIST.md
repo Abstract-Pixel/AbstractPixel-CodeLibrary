@@ -1,0 +1,12 @@
+# Bug list, 11b-B (checker parts A and B)
+
+No open bug entries. Nothing failed that could be reproduced.
+
+## Notes (judgement, not failures)
+- N1 FIXED by part B (commit 577ca71 on game-management-rework, merged into main as b240f24): `InputToggleRequester.OnDisable` now always removes its `InputSystem.onAfterUpdate` handler, also when the action was deleted after enabling. No new test: `OnEnable` and `OnDisable` do not run in EditMode and the case needs a deleted action between the two; the change is one line and the Play run (b-keys) enables and disables the toggle.
+- N2 Settings page numbers rows from the lowest rank (rank 1 at the top of the page = last list index). The hint 'Higher rank wins, so rank 4 beats rank 1' is right for that. Not a bug.
+- N3 Old finding, not this ticket: Rally warning CS0108 in `Editor/Inspector/StateInputActionList.cs` (field `panel` hides `VisualElement.panel`). For stage E with the 14-script Inspector folder.
+- N4 For 11h (owner's walk), owner decision stands (ticket 11b-fixes F16: 'puts the new state at the bottom (lowest rank). The tooltip stays.'): "Add to list" and the Add fix now append at the last list index, which the page shows at its TOP as rank 1 (the page walks the list backwards). The fix tooltip says 'Adds <state> at the bottom of the main states' and the drop box says 'Add to the end of the list'. Both read right for the list, but a developer looking at the page sees the new row at the top. The owner decides on the walk whether the wording should say 'lowest rank' instead.
+- N5 Unreproduced, for 11h or the next Play check: in the first of three key runs in Sample 01 (Play requested by code, then Esc, Esc, Esc, Backspace, Esc), the last Esc (right after Backspace closed Pause) did not open Pause. Runs 2 and 3 (same script, four open and close cycles each) opened and closed Pause every time. If it shows again, check whether `BackPressLedger` or the deferred toggle drops a press that follows a Back press.
+- N6 F17 timing: the page rebuilds with `EditorApplication.delayCall` (the next editor tick), not inside the click. A click cannot happen between an edit and that tick, so the stale-index window is closed in practice; `RemoveAt`, `Move` and `Replace` check only that the index is in range, the identity check is in the empty-slot fix (the only fix that passes an old index). If a later fix passes a stored index, it needs the identity check too.
+- N7 `GameManagementSettingsAssets.cs` and `SerializedObjectBag.cs` start with a byte order mark added in this ticket. Harmless, left.

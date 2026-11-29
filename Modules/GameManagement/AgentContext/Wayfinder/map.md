@@ -41,7 +41,7 @@ runtime debugger, in-Editor docs, Rally migrated with every flow matching today'
 | 11a | [Code read and scenario tables (no fixes)](tickets/11a-code-read.md) | task | 10 | done |
 | 11b | [Fixes from the code read: mega ticket with four stages, A to D](tickets/11b-fixes-and-random-tests.md) | orchestration | 11a | open; done when stage D closes |
 | 11b-A | [Stage A: state machine, scene start, destroyed objects, reload (12 rows)](tickets/11b-A-state-machine.md) | implement | 11a | done |
-| 11b-B | [Stage B: input, settings, undo, speed (9 rows)](tickets/11b-B-input-settings.md) | implement | 11b-A | open |
+| 11b-B | [Stage B: input, settings, undo, speed (9 rows)](tickets/11b-B-input-settings.md) | implement | 11b-A | done |
 | 11b-C | [Stage C: BroAudio package, the module works without it (1 row)](tickets/11b-C-broaudio-package.md) | implement | 11b-B | open |
 | 11b-D | [Stage D: random-sequence tests and the 11b hand-off](tickets/11b-D-random-tests.md) | implement | 11b-C | open |
 | 11c | [Stranger test: a cold-start agent makes a roll-a-ball game](tickets/11c-stranger-test.md) | implement | 11b | open |
@@ -128,6 +128,7 @@ section saying what to do next; it follows this map's order and never changes it
 - [Ticket 10 watchdog](../Sessions/10-watchdog/HANDOFF.md): warn-only watchdog (rules A and B, 3 s grace, one warning per episode, Editor and Development Builds only, off with "Warn when effects differ") and the setup-window toggle on Preferences pages (Game Management, Scenes). Verified live in Sample 01: no warning in the normal flows, one correct warning for each of the four problems, domain reload off and a real script reload. A real Esc unlock of the cursor, real gamepad and Rally Play are NOT POSSIBLE UNATTENDED; carried to 11h and 11f/11g.
 - [Ticket 11a code read](../Sessions/11a-code-read/FAILURE-SCENARIOS.md): 30 failure rows (11 high, 11 medium, 8 low; F01 to F05 reproduced by the checker), 71 workflow scenarios; Rally levels 5 to 13 have no Play requester (F30); high plus medium is 22, so the gate fired; 11b is now a four-stage mega ticket.
 - [Ticket 11b mega ticket (2026-11-29, /feature-plan)](tickets/11b-fixes-and-random-tests.md): four stages run in order, A (12 rows), B (9 rows), C (1 row), D (random tests and the hand-off); each stage has a verifier, A and B with two sessions. It replaces the ten-part split of the same day, at the owner's request (fewer tickets). Area 8 has no high or medium row, so no stage.
+- [Ticket 11b-B (2026-11-30)](../Sessions/11b-B-input-settings/VERIFY-1.md): input, settings, undo and speed rows F06, F10, F11, F16 to F21 fixed and checked (361 of 361, F11/F16/F17/F20 tests fail on the old code, Rally 6.3 clean); one review fix (toggle unsubscribe); notes N4 and N5 for the owner walk (11h); mouse, gamepad and by-eye checks NOT POSSIBLE UNATTENDED go to 11h.
 
 ## Not yet specified
 
