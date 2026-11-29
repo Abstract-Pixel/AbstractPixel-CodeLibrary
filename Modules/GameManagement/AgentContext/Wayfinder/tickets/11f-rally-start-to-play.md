@@ -77,3 +77,9 @@ Modules/GameManagement/Runtime Modules/GameManagement/Editor Modules/GameManagem
 - Rally Play with the watchdog on: not run. Rally's catalog has Start outranking Play (owner's uncommitted file). Check
   that Rally's Pause, Resume, Settings, Back and Play again give no `[Game management]` warning, and that a real Rally
   level scene reload gives none either.
+
+## From ticket 11a (code read)
+
+- UNVERIFIED b10: Rally scene order for F01 (does a level's Play request fire before the active scene change). Needs a
+  Rally run here. Data read in 11a: levels 5 to 13 have no `SceneStartRequester` (F30), so check levels 2 to 4 and 5 to 13
+  separately.
