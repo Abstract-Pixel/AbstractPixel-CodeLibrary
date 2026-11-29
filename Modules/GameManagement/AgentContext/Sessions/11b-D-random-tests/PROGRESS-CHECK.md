@@ -15,3 +15,9 @@ Pass list (why this many): the ticket changes only test code, no UI and no runti
 - [x] Commit: gmr 121cde1, main merge 1653eee. Rally clone left on 121cde1, Rally compile rerun at 121cde1 PASS, owner hashes equal.
 
 Not done in part A (part B): code review for judgement calls, close checks (push, map row).
+
+## Part B
+- [x] State: Lab `main` 4d7c478 at start; stale-check: d1 to d14 all VALID, not rerun. ctx 134k
+- [x] Code review: no big finding; one nit fixed (44d1684 on gmr, merged 696a173). ctx 140k
+- [x] Close: recompile, 419 of 419, lint 0 warnings, console groundTruth clean (d15, d16, d17). ctx 150k
+- [x] Map rows 11b, 11b-C, 11b-D set to done (11b-C was still `open` in the map although its VERIFY is PASS).
