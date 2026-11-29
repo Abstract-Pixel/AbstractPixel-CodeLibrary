@@ -62,14 +62,14 @@ namespace AbstractPixel.GameManagement.Tests
         public void LastRefusalNamesStateRequesterAndReason()
         {
             rig.Machine.Request(rig.Pause, "Pause Key");
-            Assert.AreEqual("Pause refused (Pause Key): Pause needs Play on top.", Snapshot().LastRefusal);
+            Assert.AreEqual("Pause refused (Pause Key): " + RefusalText.NeedsParentOnTop(rig.Pause), Snapshot().LastRefusal);
         }
 
         [Test]
         public void LastRefusalLeavesOutAMissingRequester()
         {
             rig.Machine.Request(rig.Pause);
-            Assert.AreEqual("Pause refused: Pause needs Play on top.", Snapshot().LastRefusal);
+            Assert.AreEqual("Pause refused: " + RefusalText.NeedsParentOnTop(rig.Pause), Snapshot().LastRefusal);
         }
 
         [Test]

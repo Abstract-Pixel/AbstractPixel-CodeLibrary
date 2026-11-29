@@ -8,25 +8,23 @@ namespace AbstractPixel.GameManagement
     /// <remarks>
     /// - The stack holds at most one main state at the bottom and its open sub-states above it. The last one is the top state.
     /// - Requests and leaves made while a step runs (for example from a Changed handler) wait in a queue and run in order.
+    /// - A call runs at most <see cref="MaxStepsPerCall"/> steps. Past that the machine stops, logs the loop and clears the queue.
+    /// - A request refused because a higher main state is active is kept, and tried again when that state is gone.
+    /// - A handler or an effect step that throws is logged. The machine carries on.
     /// - Effects are worked out from the stack each time, never saved and restored.
     /// </remarks>
     public class GameStateMachine
     {
-        private enum StepKind { Request, Leave, LeaveOnSceneChange, SkipDelay }
-
-        private struct Step
-        {
-            public StepKind Kind;
-            public StateSO State;
-            public string Requester;
-            public UnityEngine.Object RequesterObject;
-        }
+        /// <summary>The most steps one call may run. A normal call runs a handful, so only a loop reaches it.</summary>
+        internal const int MaxStepsPerCall = 200;
 
         private readonly GameManagementSettings settings;
         private readonly IGameClock clock;
         private readonly IGameEffectSink sink;
         private readonly List<StateSO> stack = new List<StateSO>();
-        private readonly Queue<Step> queue = new Queue<Step>();
+        private readonly Queue<MachineStep> queue = new Queue<MachineStep>();
+        private readonly PendingRequests pending = new PendingRequests();
+        private readonly HandlerGuard handlerGuard = new HandlerGuard();
         private bool isRunningSteps;
         private double delayEndsAt = -1;
         private GameEffects lastApplied;
@@ -66,6 +64,18 @@ namespace AbstractPixel.GameManagement
             get { return lastApplied; }
         }
 
+        /// <summary>The settings this machine was built from.</summary>
+        internal GameManagementSettings Settings
+        {
+            get { return settings; }
+        }
+
+        /// <summary>The effect sink this machine applies through.</summary>
+        internal IGameEffectSink Sink
+        {
+            get { return sink; }
+        }
+
         /// <summary>True while the top state waits for its execution delay before applying effects.</summary>
         public bool IsInDelay
         {
@@ -87,24 +97,24 @@ namespace AbstractPixel.GameManagement
         /// <param name="_requesterObject">Optional. The object that asked, so the debugger window can select it. Never kept alive by the journal.</param>
         public void Request(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Enqueue(new Step { Kind = StepKind.Request, State = _state, Requester = _requester, RequesterObject = _requesterObject });
+            Enqueue(new MachineStep { Kind = MachineStepKind.Request, State = _state, Requester = _requester, RequesterObject = _requesterObject });
         }
 
         public void Leave(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Enqueue(new Step { Kind = StepKind.Leave, State = _state, Requester = _requester, RequesterObject = _requesterObject });
+            Enqueue(new MachineStep { Kind = MachineStepKind.Leave, State = _state, Requester = _requester, RequesterObject = _requesterObject });
         }
 
         /// <summary>Called on a scene change: states marked to leave on scene change leave, and a pending delay is cancelled with them.</summary>
         public void LeaveOnSceneChange()
         {
-            Enqueue(new Step { Kind = StepKind.LeaveOnSceneChange, Requester = "Scene change" });
+            Enqueue(new MachineStep { Kind = MachineStepKind.LeaveOnSceneChange, Requester = "Scene change" });
         }
 
         /// <summary>Ends the top state's execution delay now.</summary>
         public void SkipDelay()
         {
-            Enqueue(new Step { Kind = StepKind.SkipDelay, Requester = "Skip delay" });
+            Enqueue(new MachineStep { Kind = MachineStepKind.SkipDelay, Requester = "Skip delay" });
         }
 
         /// <summary>Call every frame: applies the top state's effects once its delay is over.</summary>
@@ -116,7 +126,7 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-        private void Enqueue(Step _step)
+        private void Enqueue(MachineStep _step)
         {
             queue.Enqueue(_step);
             if (isRunningSteps)
@@ -125,12 +135,10 @@ namespace AbstractPixel.GameManagement
             }
 
             isRunningSteps = true;
+            handlerGuard.StartRun();
             try
             {
-                while (queue.Count > 0)
-                {
-                    Run(queue.Dequeue());
-                }
+                RunQueuedSteps();
             }
             finally
             {
@@ -138,21 +146,58 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-        private void Run(Step _step)
+        private void RunQueuedSteps()
+        {
+            int stepsRun = 0;
+            MachineStep lastStep = default(MachineStep);
+            while (queue.Count > 0)
+            {
+                if (stepsRun >= MaxStepsPerCall)
+                {
+                    StopRunaway(lastStep);
+                    return;
+                }
+                stepsRun++;
+                lastStep = queue.Dequeue();
+                RunGuarded(lastStep);
+            }
+        }
+
+        private void RunGuarded(MachineStep _step)
+        {
+            try
+            {
+                Run(_step);
+            }
+            catch (Exception exception)
+            {
+                stepRequesterObject = null;
+                UnityEngine.Debug.LogError($"[Game management] The step '{_step}' threw an exception inside the machine. The machine carried on with the next step. Please report it. {exception}");
+            }
+        }
+
+        private void StopRunaway(MachineStep _lastStep)
+        {
+            UnityEngine.Debug.LogError($"[Game management] Stopped after {MaxStepsPerCall} steps in one call (step limit). The last step was '{_lastStep}'. A Changed handler or a Next State rule keeps asking again, for example by answering a refusal with another Request. Fix that handler. The {queue.Count} waiting steps were dropped.");
+            queue.Clear();
+            pending.Clear();
+        }
+
+        private void Run(MachineStep _step)
         {
             stepRequesterObject = _step.RequesterObject;
             switch (_step.Kind)
             {
-                case StepKind.Request:
-                    RunRequest(_step.State, _step.Requester);
+                case MachineStepKind.Request:
+                    RunRequest(_step);
                     break;
-                case StepKind.Leave:
+                case MachineStepKind.Leave:
                     RunLeave(_step.State, _step.Requester);
                     break;
-                case StepKind.LeaveOnSceneChange:
+                case MachineStepKind.LeaveOnSceneChange:
                     RunLeaveOnSceneChange(_step.Requester);
                     break;
-                case StepKind.SkipDelay:
+                case MachineStepKind.SkipDelay:
                     if (IsInDelay)
                     {
                         delayEndsAt = -1;
@@ -161,54 +206,71 @@ namespace AbstractPixel.GameManagement
                     break;
             }
 
+            RetryPendingRequests();
+
             // Only the step being run may hold its requester, or the machine would keep the last one alive for the whole session.
             stepRequesterObject = null;
         }
 
-        private void RunRequest(StateSO _state, string _requester)
+        private void RetryPendingRequests()
         {
-            if (_state == null)
+            foreach (MachineStep step in pending.TakeReady(IsActive))
             {
-                Refuse(null, _requester, "no state was given");
+                queue.Enqueue(step);
+            }
+        }
+
+        private void RunRequest(MachineStep _step)
+        {
+            StateSO state = _step.State;
+            string requester = _step.Requester;
+            if (state == null)
+            {
+                Refuse(null, requester, RefusalText.NoState());
                 return;
             }
-            if (IsActive(_state))
+            if (IsActive(state))
             {
                 return;
             }
-            if (settings.Catalog == null || !settings.Catalog.Contains(_state))
+            if (settings.Catalog == null)
             {
-                Refuse(_state, _requester, $"{_state.name} is not in the state catalog");
+                Refuse(state, requester, RefusalText.NoCatalog());
+                return;
+            }
+            if (!settings.Catalog.Contains(state))
+            {
+                Refuse(state, requester, RefusalText.NotInCatalog(state));
                 return;
             }
             if (IsInDelay)
             {
-                Refuse(_state, _requester, $"{Top.name} is in its execution delay");
+                Refuse(state, requester, RefusalText.InDelay(Top));
                 return;
             }
 
-            bool isSubState = _state.Parents.Count > 0;
+            bool isSubState = state.Parents.Count > 0;
             if (isSubState)
             {
-                if (Top == null || !_state.Parents.Contains(Top))
+                if (Top == null || !state.Parents.Contains(Top))
                 {
-                    string parents = string.Join(" or ", _state.Parents.Where(_parent => _parent != null).Select(_parent => _parent.name));
-                    Refuse(_state, _requester, $"{_state.name} needs {parents} on top");
+                    Refuse(state, requester, RefusalText.NeedsParentOnTop(state));
                     return;
                 }
             }
             else if (stack.Count > 0)
             {
                 StateSO main = stack[0];
-                if (settings.Catalog.Outranks(main, _state))
+                if (settings.Catalog.Outranks(main, state))
                 {
-                    Refuse(_state, _requester, $"{main.name} is higher");
+                    Refuse(state, requester, RefusalText.LowerThanActive(state, main));
+                    pending.Keep(_step, main);
                     return;
                 }
-                CloseFrom(0, _requester);
+                CloseFrom(0, requester);
             }
 
-            Enter(_state, _requester);
+            Enter(state, requester);
         }
 
         private void RunLeave(StateSO _state, string _requester)
@@ -270,40 +332,39 @@ namespace AbstractPixel.GameManagement
             // "Keep" fields take the last applied value, so a state that keeps everything sends nothing to the sink,
             // but it is still applied: menus that wait for Applied must open.
             GameEffects wanted = StateEffectResolver.Resolve(stack, settings.NoStateTimeScale);
-            GameEffects result = WithKeptValues(wanted, lastApplied);
+            GameEffects result = StateEffectResolver.WithKeptValues(wanted, lastApplied);
             if (result.Equals(lastApplied))
             {
                 if (Top != null)
                 {
                     Record(TransitionKind.Applied, Top, _requester, "no effect changed", stack.ToArray(), lastApplied, lastApplied);
-                    Applied?.Invoke(Top);
+                    handlerGuard.Raise(Applied, Top, "Applied");
                 }
                 return;
             }
 
             GameEffects before = lastApplied;
-            sink.Apply(wanted);
-            lastApplied = result;
+            lastApplied = SendToSink(wanted) ? result : default(GameEffects);
             Record(TransitionKind.Applied, Top, _requester, string.Empty, stack.ToArray(), before, result);
             if (Top != null)
             {
-                Applied?.Invoke(Top);
+                handlerGuard.Raise(Applied, Top, "Applied");
             }
         }
 
-        private static GameEffects WithKeptValues(GameEffects _wanted, GameEffects _last)
+        /// <summary>Returns false when a step threw. Then nothing is remembered as applied, so the next request sends every effect again.</summary>
+        private bool SendToSink(GameEffects _wanted)
         {
-            GameEffects result = _wanted;
-            if (!result.TimeScale.HasValue)
+            try
             {
-                result.TimeScale = _last.TimeScale;
-                result.TimeScaleEaseSeconds = _last.TimeScaleEaseSeconds;
-                result.TimeScaleEaseCurve = _last.TimeScaleEaseCurve;
+                sink.Apply(_wanted);
+                return true;
             }
-            result.Cursor = result.Cursor ?? _last.Cursor;
-            result.HudVisible = result.HudVisible ?? _last.HudVisible;
-            result.InputMaps = result.InputMaps ?? _last.InputMaps;
-            return result;
+            catch (Exception exception)
+            {
+                UnityEngine.Debug.LogError($"[Game management] An effect step threw while applying the effects of {(Top == null ? "no state" : Top.name)}. The other steps ran, and the effects are sent again on the next request. Fix the code that threw, for example a HUD or input callback. {exception}");
+                return false;
+            }
         }
 
         private void Refuse(StateSO _state, string _requester, string _reason)
@@ -332,7 +393,7 @@ namespace AbstractPixel.GameManagement
             record.RememberRequesterObject(stepRequesterObject);
 #endif
             Journal.Add(record);
-            Changed?.Invoke(record);
+            handlerGuard.Raise(Changed, record, "Changed");
         }
     }
 }

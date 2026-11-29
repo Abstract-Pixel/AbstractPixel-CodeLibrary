@@ -48,6 +48,22 @@ namespace AbstractPixel.GameManagement
             return wanted;
         }
 
+        /// <summary>"Keep" fields take the last applied value, so a state that keeps everything changes nothing.</summary>
+        public static GameEffects WithKeptValues(GameEffects _wanted, GameEffects _last)
+        {
+            GameEffects result = _wanted;
+            if (!result.TimeScale.HasValue)
+            {
+                result.TimeScale = _last.TimeScale;
+                result.TimeScaleEaseSeconds = _last.TimeScaleEaseSeconds;
+                result.TimeScaleEaseCurve = _last.TimeScaleEaseCurve;
+            }
+            result.Cursor = result.Cursor ?? _last.Cursor;
+            result.HudVisible = result.HudVisible ?? _last.HudVisible;
+            result.InputMaps = result.InputMaps ?? _last.InputMaps;
+            return result;
+        }
+
         // Each listed action stands for its map; a map listed twice is turned on once.
         private static InputActionMap[] MapsOf(List<InputActionReference> _actions)
         {

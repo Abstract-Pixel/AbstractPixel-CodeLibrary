@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace AbstractPixel.GameManagement
 {
     /// <summary>Applies the machine's effects to the game: time scale (eased in realtime), cursor, HUD and input maps.</summary>
@@ -5,6 +8,7 @@ namespace AbstractPixel.GameManagement
     /// - Time eases from its value at apply time, so a script that set 0.6 just before Game Over eases from 0.6.
     /// - The cursor goes through <see cref="GameCursorController"/>, which still hides it while a controller is used.
     /// - With no input source the input maps are left alone.
+    /// - Each step runs even when an earlier one threw. The failures are thrown together at the end, so the machine can log them once and send every effect again next time.
     /// - <see cref="GameStateDriver"/> calls <see cref="Step"/> each frame with unscaled time.
     /// </remarks>
     public class UnityEffectSink : IGameEffectSink
@@ -29,25 +33,14 @@ namespace AbstractPixel.GameManagement
 
         public void Apply(GameEffects _effects)
         {
-            if (_effects.TimeScale.HasValue)
+            List<Exception> failures = new List<Exception>();
+            RunStep(ApplyTimeScale, _effects, failures);
+            RunStep(ApplyCursor, _effects, failures);
+            RunStep(ApplyHud, _effects, failures);
+            RunStep(ApplyInputMaps, _effects, failures);
+            if (failures.Count > 0)
             {
-                ease.Start(timeScale.TimeScale, _effects.TimeScale.Value, _effects.TimeScaleEaseSeconds, _effects.TimeScaleEaseCurve);
-                if (_effects.TimeScaleEaseSeconds <= 0f)
-                {
-                    timeScale.TimeScale = ease.Step(0f);
-                }
-            }
-            if (_effects.Cursor.HasValue)
-            {
-                GameCursorController.UseMachineCursor(_effects.Cursor.Value);
-            }
-            if (_effects.HudVisible.HasValue)
-            {
-                GameHud.SetVisible(_effects.HudVisible.Value);
-            }
-            if (_effects.InputMaps != null && InputSource != null)
-            {
-                InputSource.EnableOnly(_effects.InputMaps);
+                throw new AggregateException("An effect step threw. The other steps ran.", failures);
             }
         }
 
@@ -57,6 +50,55 @@ namespace AbstractPixel.GameManagement
             if (ease.IsRunning)
             {
                 timeScale.TimeScale = ease.Step(_unscaledSeconds);
+            }
+        }
+
+        private static void RunStep(Action<GameEffects> _step, GameEffects _effects, List<Exception> _failures)
+        {
+            try
+            {
+                _step(_effects);
+            }
+            catch (Exception exception)
+            {
+                _failures.Add(exception);
+            }
+        }
+
+        private void ApplyTimeScale(GameEffects _effects)
+        {
+            if (!_effects.TimeScale.HasValue)
+            {
+                return;
+            }
+            ease.Start(timeScale.TimeScale, _effects.TimeScale.Value, _effects.TimeScaleEaseSeconds, _effects.TimeScaleEaseCurve);
+            if (_effects.TimeScaleEaseSeconds <= 0f)
+            {
+                timeScale.TimeScale = ease.Step(0f);
+            }
+        }
+
+        private void ApplyCursor(GameEffects _effects)
+        {
+            if (_effects.Cursor.HasValue)
+            {
+                GameCursorController.UseMachineCursor(_effects.Cursor.Value);
+            }
+        }
+
+        private void ApplyHud(GameEffects _effects)
+        {
+            if (_effects.HudVisible.HasValue)
+            {
+                GameHud.SetVisible(_effects.HudVisible.Value);
+            }
+        }
+
+        private void ApplyInputMaps(GameEffects _effects)
+        {
+            if (_effects.InputMaps != null && InputSource != null)
+            {
+                InputSource.EnableOnly(_effects.InputMaps);
             }
         }
     }

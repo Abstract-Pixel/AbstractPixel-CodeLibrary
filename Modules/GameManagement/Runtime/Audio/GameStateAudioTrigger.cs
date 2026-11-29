@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace AbstractPixel.GameManagement
 {
-    /// <summary>Plays BroAudio sounds when a state enters or leaves; looping sounds stop on the next change.</summary>
+    /// <summary>Plays BroAudio sounds when a state enters or leaves. A looping sound stops when the state that started it leaves.</summary>
     [AddComponentMenu("AbstractPixel/Game Management/Game State Audio Trigger")]
     public class GameStateAudioTrigger : MonoBehaviour
     {
@@ -23,7 +23,7 @@ namespace AbstractPixel.GameManagement
         }
 
         [SerializeField] private List<StateAudioEntry> stateAudio = new List<StateAudioEntry>();
-        private readonly List<IAudioPlayer> loopingPlayers = new List<IAudioPlayer>();
+        private readonly StateLoopBook loops = new StateLoopBook();
 
         private void OnEnable()
         {
@@ -32,52 +32,48 @@ namespace AbstractPixel.GameManagement
             StateSO currentState = GameStates.Top;
             if (currentState != null)
             {
-                HandleStateRegistered(currentState);
+                HandleStateRegistered(new TransitionRecord { Kind = TransitionKind.Entered, State = currentState });
             }
         }
 
         private void OnDisable()
         {
             GameStates.Changed -= HandleGameStatesChanged;
-            StopLoopingSounds();
+            loops.StopEverything();
         }
 
         private void HandleGameStatesChanged(TransitionRecord _record)
         {
             if (_record.Kind == TransitionKind.Entered)
             {
-                HandleStateRegistered(_record.State);
+                HandleStateRegistered(_record);
             }
             else if (_record.Kind == TransitionKind.Left)
             {
-                HandleStateUnregistered(_record.State);
+                loops.Update(_record, PlayActivationSounds, PlayDeactivationSounds);
             }
         }
 
-        private void HandleStateRegistered(StateSO state)
+        private void HandleStateRegistered(TransitionRecord _record)
         {
             // A nested state change can supersede this registration before our listener runs.
-            if (!GameStates.IsActive(state))
+            if (!GameStates.IsActive(_record.State))
             {
                 return;
             }
-
-            StopLoopingSounds();
-            StateAudioEntry entry = FindEntry(state);
-            if (entry != null)
-            {
-                PlaySounds(entry.ActivationSounds);
-            }
+            loops.Update(_record, PlayActivationSounds);
         }
 
-        private void HandleStateUnregistered(StateSO state)
+        private IEnumerable<ILoopHandle> PlayActivationSounds(StateSO _state)
         {
-            StopLoopingSounds();
-            StateAudioEntry entry = FindEntry(state);
-            if (entry != null)
-            {
-                PlaySounds(entry.DeactivationSounds);
-            }
+            StateAudioEntry entry = FindEntry(_state);
+            return entry == null ? new List<ILoopHandle>() : PlaySounds(entry.ActivationSounds);
+        }
+
+        private IEnumerable<ILoopHandle> PlayDeactivationSounds(StateSO _state)
+        {
+            StateAudioEntry entry = FindEntry(_state);
+            return entry == null ? new List<ILoopHandle>() : PlaySounds(entry.DeactivationSounds);
         }
 
         private StateAudioEntry FindEntry(StateSO state)
@@ -98,11 +94,12 @@ namespace AbstractPixel.GameManagement
             return null;
         }
 
-        private void PlaySounds(List<SoundID> sounds)
+        private List<ILoopHandle> PlaySounds(List<SoundID> sounds)
         {
+            List<ILoopHandle> started = new List<ILoopHandle>();
             if (sounds == null)
             {
-                return;
+                return started;
             }
 
             foreach (SoundID sound in sounds)
@@ -112,27 +109,36 @@ namespace AbstractPixel.GameManagement
                     continue;
                 }
 
-                bool isLooping = BroAudio.TryGetEntityInfo(sound, out var info)
+                bool isLooping = BroAudio.TryGetEntityInfo(sound, out IReadOnlyAudioEntity info)
                     && info is IAudioEntity entity && entity.HasLoop(out _, out _);
                 IAudioPlayer player = BroAudio.Play(sound);
                 if (isLooping && player != null && player.IsActive)
                 {
-                    loopingPlayers.Add(player);
+                    started.Add(new BroAudioLoop(player));
                 }
             }
+
+            return started;
         }
 
-        private void StopLoopingSounds()
+        private class BroAudioLoop : ILoopHandle
         {
-            foreach (IAudioPlayer player in loopingPlayers)
+            private readonly IAudioPlayer player;
+
+            public BroAudioLoop(IAudioPlayer _player)
             {
-                if (player.IsActive)
-                {
-                    player.Stop();
-                }
+                player = _player;
             }
 
-            loopingPlayers.Clear();
+            public bool IsActive
+            {
+                get { return player.IsActive; }
+            }
+
+            public void Stop()
+            {
+                player.Stop();
+            }
         }
     }
 }
