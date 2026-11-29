@@ -19,6 +19,9 @@ namespace AbstractPixel.GameManagement.Editor
 
         private static ScrollView page;
         private static bool rebuildQueued;
+        // The watcher sits outside the page, so a rebuild never makes a new one; page data is disposed on every rebuild.
+        private static StateAssetWatcher watcher;
+        private static readonly SerializedObjectBag pageData = new SerializedObjectBag();
         private static readonly StateListView stateList = new StateListView(QueueRebuild);
 
         [SettingsProvider]
@@ -47,6 +50,8 @@ namespace AbstractPixel.GameManagement.Editor
                 Debug.LogError("[Game management] The settings page style sheet is missing at " + StyleSheetPath + ". Reimport the library.");
             }
             _root.Add(page);
+            watcher = new StateAssetWatcher(QueueRebuild);
+            _root.Add(watcher);
             Undo.undoRedoPerformed += QueueRebuild;
             EditorApplication.projectChanged += QueueRebuild;
             Rebuild();
@@ -56,7 +61,10 @@ namespace AbstractPixel.GameManagement.Editor
         {
             Undo.undoRedoPerformed -= QueueRebuild;
             EditorApplication.projectChanged -= QueueRebuild;
+            watcher.Release();
+            watcher = null;
             page = null;
+            pageData.DisposeAll();
             rebuildQueued = false;
         }
 
@@ -80,6 +88,7 @@ namespace AbstractPixel.GameManagement.Editor
             }
             Vector2 scroll = page.scrollOffset;
             page.Clear();
+            pageData.DisposeAll();
 
             VisualElement title = EditorUI.Row();
             title.AddToClassList("gm-page-title");
@@ -286,19 +295,19 @@ namespace AbstractPixel.GameManagement.Editor
             VisualElement body = Body(card, _settings);
             if (_settings == null)
             {
+                watcher.Release();
                 return;
             }
-            SerializedObject data = new SerializedObject(_settings);
+            SerializedObject data = pageData.Open(_settings);
             body.Add(Property(data, nameof(GameManagementSettings.CheckStatesBeforeBuild), "Check states before a build", false));
             body.Add(Property(data, nameof(GameManagementSettings.Catalog), "Catalog", true));
             if (catalog == null)
             {
                 body.Add(new HelpBox("The settings have no state list. Pick a State Catalog above.", HelpBoxMessageType.Error));
+                watcher.Release();
                 return;
             }
             body.Add(stateList.Build(_settings, problems));
-            StateAssetWatcher watcher = new StateAssetWatcher(QueueRebuild);
-            body.Add(watcher);
             watcher.Watch(catalog.States.Cast<Object>().Append(catalog));
             body.Add(Hint("NOTE: To change what a state does, select it and edit it in the Inspector."));
         }
@@ -392,7 +401,7 @@ namespace AbstractPixel.GameManagement.Editor
             });
             if (_settings.InputSource == InputSourceKind.ChosenAsset)
             {
-                body.Add(Property(new SerializedObject(_settings), nameof(GameManagementSettings.InputActions), "Input actions", true));
+                body.Add(Property(pageData.Open(_settings), nameof(GameManagementSettings.InputActions), "Input actions", true));
                 if (_settings.InputActions == null)
                 {
                     body.Add(new HelpBox("Chosen asset is selected but no asset is picked, so states leave input alone. Pick one in Input actions.", HelpBoxMessageType.Warning));
@@ -418,7 +427,7 @@ namespace AbstractPixel.GameManagement.Editor
                 body.Add(new Toggle("Warn when effects differ"));
                 return;
             }
-            SerializedObject data = new SerializedObject(_settings);
+            SerializedObject data = pageData.Open(_settings);
             body.Add(Property(data, nameof(GameManagementSettings.JournalSize), "Journal size", false));
             // A bound ObjectField, not a PropertyField: Unity draws an action reference with an IMGUI drawer whose field sits out of line with the others.
             ObjectField action = new ObjectField("Show or hide debugger");
