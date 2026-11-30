@@ -101,11 +101,14 @@ namespace AbstractPixel.GameManagement.Editor
             if (!_isSubState)
             {
                 data.Update();
-                data.FindProperty(nameof(StateSO.Parents)).ClearArray();
+                SerializedProperty parents = data.FindProperty(nameof(StateSO.Parents));
+                info.NoteRemovedParents(parents.arraySize);
+                parents.ClearArray();
                 data.ApplyModifiedProperties();
             }
             else
             {
+                info.NoteRemovedParents(0);
                 info.OpenParents();
             }
             Refresh();
