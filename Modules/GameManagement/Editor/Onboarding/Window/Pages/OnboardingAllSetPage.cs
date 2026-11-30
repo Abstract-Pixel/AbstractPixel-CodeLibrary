@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.GameManagement.Editor
@@ -40,15 +41,15 @@ namespace AbstractPixel.GameManagement.Editor
             string tmpWarning = OnboardingPlan.TextMeshProWarning(TextMeshProEssentials.AreMissing());
             if (tmpWarning != null && _context.Choices.NewMenus().Count > 0)
             {
-                container.Add(Warning(tmpWarning));
+                container.Add(TextMeshProWarningCard(tmpWarning));
             }
             foreach (string note in result.Renamed)
             {
-                container.Add(Warning(note));
+                container.Add(OnboardingWarningRow.Create(note));
             }
             foreach (string note in result.Skipped)
             {
-                container.Add(Warning(note));
+                container.Add(OnboardingWarningRow.Create(note));
             }
         }
 
@@ -68,18 +69,48 @@ namespace AbstractPixel.GameManagement.Editor
             VisualElement card = new VisualElement();
             card.AddToClassList("gm-card");
             card.AddToClassList("gm-card-flat");
-            Label heading = new Label("Still yours to do (no setup window can do these)");
+            Label heading = new Label("Still yours to do");
             heading.AddToClassList("gm-all-set-name");
-            heading.style.whiteSpace = WhiteSpace.Normal;
             card.Add(heading);
-            foreach (string line in OnboardingPlan.StillYoursLines())
-            {
-                Label text = new Label("- " + line);
-                text.AddToClassList("gm-note-text");
-                text.style.whiteSpace = WhiteSpace.Normal;
-                card.Add(text);
-            }
+            Label sub = new Label("No setup window can do these.");
+            sub.AddToClassList("gm-note-text");
+            card.Add(sub);
+            AddSteps(card, OnboardingPlan.StillYoursSteps());
             return card;
+        }
+
+        // One numbered block per step: the number, the name in bold, then one short line.
+        private static void AddSteps(VisualElement _parent, List<OnboardingStep> _steps)
+        {
+            for (int i = 0; i < _steps.Count; i++)
+            {
+                VisualElement block = new VisualElement();
+                block.AddToClassList("gm-hand-step");
+                Label number = new Label((i + 1) + ".");
+                number.AddToClassList("gm-ready-index");
+                block.Add(number);
+                VisualElement words = new VisualElement();
+                words.AddToClassList("gm-hand-step-words");
+                Label name = new Label(_steps[i].Name);
+                name.AddToClassList("gm-hand-step-name");
+                words.Add(name);
+                Label text = new Label(_steps[i].Text);
+                text.AddToClassList("gm-note-text");
+                words.Add(text);
+                block.Add(words);
+                _parent.Add(block);
+            }
+        }
+
+        private static VisualElement TextMeshProWarningCard(string _heading)
+        {
+            VisualElement body;
+            VisualElement row = OnboardingWarningRow.Create(out body);
+            Label heading = new Label(_heading);
+            heading.AddToClassList("gm-hand-step-name");
+            body.Add(heading);
+            AddSteps(body, OnboardingPlan.TextMeshProSteps());
+            return row;
         }
 
         private static VisualElement ToDoCard(OnboardingToDo _item)
@@ -112,14 +143,6 @@ namespace AbstractPixel.GameManagement.Editor
             learnMore.AddToClassList("gm-inline-link");
             card.Add(learnMore);
             return card;
-        }
-
-        private static VisualElement Warning(string _text)
-        {
-            VisualElement row = new VisualElement();
-            row.AddToClassList("gm-warning-row");
-            row.Add(new Label(_text));
-            return row;
         }
     }
 }

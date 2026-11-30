@@ -32,7 +32,7 @@ namespace AbstractPixel.GameManagement.Editor
             VisualElement card = _root.Q<VisualElement>("readyCard");
             foreach (string note in OnboardingClashes.Find(_context.Choices, _context.Folder, _context.PlayExists))
             {
-                card.parent.Insert(card.parent.IndexOf(card) + 1, Warning(note));
+                card.parent.Insert(card.parent.IndexOf(card) + 1, OnboardingWarningRow.Create(note));
             }
             errorHost = new VisualElement();
             card.parent.Insert(card.parent.IndexOf(card) + 1, errorHost);
@@ -66,14 +66,6 @@ namespace AbstractPixel.GameManagement.Editor
             Label text = new Label(_text);
             text.AddToClassList("gm-ready-text");
             row.Add(text);
-            return row;
-        }
-
-        private static VisualElement Warning(string _text)
-        {
-            VisualElement row = new VisualElement();
-            row.AddToClassList("gm-warning-row");
-            row.Add(new Label(_text));
             return row;
         }
     }

@@ -165,14 +165,18 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void StillYoursLines_NameThePauseKeyTheMenusInTheSceneAndTheStartRequester()
+        public void StillYoursSteps_NameThePauseKeyTheMenusInTheSceneAndTheStartRequester()
         {
-            List<string> lines = OnboardingPlan.StillYoursLines();
-            Assert.AreEqual(3, lines.Count);
-            StringAssert.Contains("Toggle with this action", lines[0]);
-            StringAssert.Contains("Pause", lines[0]);
-            StringAssert.Contains("scene", lines[1]);
-            StringAssert.Contains("Scene Start Requester", lines[2]);
+            List<OnboardingStep> steps = OnboardingPlan.StillYoursSteps();
+            Assert.AreEqual(3, steps.Count);
+            StringAssert.Contains("Toggle with this action", steps[0].Text);
+            StringAssert.Contains("Pause", steps[0].Name);
+            StringAssert.Contains("scene", steps[1].Text);
+            Assert.AreEqual("Scene Start Requester", steps[2].Name);
+            foreach (OnboardingStep step in steps)
+            {
+                Assert.Less(step.Text.Length, 100, "one short line per step: " + step.Name);
+            }
         }
 
         [Test]
@@ -186,7 +190,8 @@ namespace AbstractPixel.GameManagement.Tests
         public void TextMeshProWarning_IsOnlyShownWhenTheEssentialsAreMissing()
         {
             Assert.IsNull(OnboardingPlan.TextMeshProWarning(false));
-            StringAssert.Contains("Import TMP Essential Resources", OnboardingPlan.TextMeshProWarning(true));
+            StringAssert.Contains("will not show", OnboardingPlan.TextMeshProWarning(true));
+            StringAssert.Contains("Import TMP Essential Resources", OnboardingPlan.TextMeshProSteps()[0].Text);
         }
     }
 }
