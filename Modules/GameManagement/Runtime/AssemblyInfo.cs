@@ -6,5 +6,7 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("AbstractPixel.GameManagement.Debugger")]
 // The BroAudio trigger lives in its own assembly and uses the loop book and loop handle.
 [assembly: InternalsVisibleTo("AbstractPixel.GameManagement.BroAudio")]
+// The BroAudio PlayMode test hands the trigger a fake loop handle.
+[assembly: InternalsVisibleTo("AbstractPixel.GameManagement.BroAudioPlayModeTests")]
 // The tests build the watchdog and read the effects it compares.
 [assembly: InternalsVisibleTo("AbstractPixel.GameManagement.Tests")]
