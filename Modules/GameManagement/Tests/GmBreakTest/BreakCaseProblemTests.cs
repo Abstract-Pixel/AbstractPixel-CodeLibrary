@@ -51,6 +51,18 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
+        public void Case7_OwnChoiceTellsTheDeveloperToDragAnAssetNotToChooseOwn()
+        {
+            state.Effects.InputMapRules.Add(new InputMapRule { MapName = "Player", Switch = InputMapSwitch.On });
+            state.Effects.InputAssetChoice = InputAssetChoice.Own;
+
+            StateProblem problem = StateInputProblems.FindNoAsset(state, asset);
+
+            StringAssert.Contains("Drag an input asset into this state's Own input asset field", problem.Message);
+            StringAssert.DoesNotContain("set this state's input asset to Own", problem.Message);
+        }
+
+        [Test]
         public void Case7_AnAssetOrNoRulesGivesNoRow()
         {
             Assert.IsNull(StateInputProblems.FindNoAsset(state, null), "no rules, nothing to find");

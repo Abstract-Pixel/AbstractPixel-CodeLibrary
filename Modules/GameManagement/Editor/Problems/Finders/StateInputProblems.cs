@@ -52,13 +52,15 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 return null;
             }
+            string how = _state.Effects.InputAssetChoice == InputAssetChoice.Own
+                ? "Drag an input asset into this state's Own input asset field, or switch it to the project default and choose a project input asset in Setup."
+                : "Choose a project input asset in Setup, or set this state's input asset to Own and drag one in.";
             return new StateProblem
             {
                 Kind = StateProblemKind.NoInputAsset,
                 IsError = false,
                 State = _state,
-                Message = _state.name + " has input map rules, but no input asset to find the maps in, so the rules are ignored. "
-                    + "Choose a project input asset in Setup, or set this state's input asset to Own and drag one in.",
+                Message = _state.name + " has input map rules, but no input asset to find the maps in, so the rules are ignored. " + how,
                 FixLabel = "Open settings",
                 FixTooltip = "Opens the Game Management settings page, where the project input asset is chosen"
             };
