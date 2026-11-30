@@ -48,3 +48,9 @@ Left, in this order:
 5. Dev player (BuildOneLevelPlayer.Run Dev) P1-P8, R1-R8, owner additions 2 and 2b: Pause by state Toggle actions, Esc, queued Start, Back/O closes Pause and Settings only.
 6. At the end: restore GameManagment.prefab if Unity changed UniqueId, ProjectSettings diff empty, lint --since 77a2ae7.
 Uncommitted Rally paths: 4 fonts, catalog (now = committed HEAD, owner reorder saved), MainMenu.unity (Unity mesh churn), slnx, BuildOneLevelPlayer.cs (untracked).
+
+## Orchestrator request (after b0b7b32): dev player first
+The owner wants proof in a DEVELOPMENT player, not only the Editor. Every CHECKS row must say "dev player" or "Editor". All rows so far (S2-3 to S2-5) are Editor runs. Next builder:
+1. Build with `unity command run_script --file AgentScripts/GameManagementRework/BuildOneLevelPlayer.cs --entry BuildOneLevelPlayer.Run --args '["Dev"]'` (Mono, Dev only, never Release). Steam guard covers DEVELOPMENT_BUILD; no -allowSteamWrites.
+2. Run P1-P8, R1-R8, input proofs (Esc, queued Start, Back/O, F30) in that player. Check whether run_scenario.sh can drive a player (it uses run_script in the Editor); if not, run parity in the Editor and write "Editor, because <reason>" in the row.
+3. At the very end restore the OWNER's catalog from Logs/owner-backup-13-2 (Assets/.../RallyGameStateCatalog.asset, hash 89e0195e6071) and check the hash. Until then the committed order stays in place (owner agreed in chat).
