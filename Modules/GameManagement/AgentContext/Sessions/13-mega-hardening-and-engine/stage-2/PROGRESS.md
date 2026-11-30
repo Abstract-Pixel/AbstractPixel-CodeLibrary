@@ -1,3 +1,4 @@
+START-READ (builder 2): 86628 tokens (context at start, before reading notes)
 START-READ: 146k (includes the ticket, stage-1 hand-off, 11f/11g must-haves, PIPELINE parts; reading 3 big console dumps cost ~30k)
 
 # Stage 2 progress (builder 1)
@@ -54,3 +55,35 @@ The owner wants proof in a DEVELOPMENT player, not only the Editor. Every CHECKS
 1. Build with `unity command run_script --file AgentScripts/GameManagementRework/BuildOneLevelPlayer.cs --entry BuildOneLevelPlayer.Run --args '["Dev"]'` (Mono, Dev only, never Release). Steam guard covers DEVELOPMENT_BUILD; no -allowSteamWrites.
 2. Run P1-P8, R1-R8, input proofs (Esc, queued Start, Back/O, F30) in that player. Check whether run_scenario.sh can drive a player (it uses run_script in the Editor); if not, run parity in the Editor and write "Editor, because <reason>" in the row.
 3. At the very end restore the OWNER's catalog from Logs/owner-backup-13-2 (Assets/.../RallyGameStateCatalog.asset, hash 89e0195e6071) and check the hash. Until then the committed order stays in place (owner agreed in chat).
+
+## Builder 2 report (ctx about 255k at hand-over)
+START-READ (builder 2): 86628 tokens.
+
+Done:
+1. SetToOne for scenarios 1 and 5 (parity_gameover) and 2 (parity_win), Editor, library 6c79128: PASS 60/60 and 48/48, 0 errors. Compared step by step with the default (KeepLast) runs: same top states, maps, cursor, time scale. Only differences are single sampled frames. Files: b2-evidence/*_setToOne.txt.
+2. Same two scenarios on pre-stage-1 code (1741864, default mode): both PASS. Game over ease on old code: 0.6, 0.51, 0. New code samples 0.6, 0.52, 0.01, 0. Same shape: the 0.01 is one sampled frame of the same ease. Win cursor: Locked on both. The earlier "cursorLock None in win" was only the first snapshot of one run (Editor state before parity start), never in the win menu.
+3. Watchdog and log, Editor runs: no watchdog line except the probe's own time scale 6 line. Dev player: NOT silent, see findings.
+4. F30 needs NO Rally change. Scenario f30_level_replay (b2-evidence; also in Rally AgentScripts/Probes/Scenarios, untracked): main menu, level 3, win, Next Level to level 6 (no requester): top state Play; Pause, Main Menu, start a level again: Play. PASS in the Editor with the stage 1 library. Setting fireOnEverySceneChange on the manager prefab is not needed and is wrong (reverted, prefab diff empty). Dev player: level 6 is NOT in the one-level player (log: Scene 'level 6' is not in the build), so F30 for levels 5 to 13 is Editor-only unless the player build is widened. Level 3 (has a requester) works in the player.
+5. Dev player (Mono, Development, Pipeline runtime on), real input: queued virtual gamepad events and simulated keyboard (driver b2-evidence/dev-player-driver-rt.sh, log dev-player-flows.log). PASS: P1 (overlay hidden by default, then shown), P2 main menu to level select to level 3 through loading, P3 driving (Play, time 1, cursor locked, maps UI+Player), P4 keyboard (Esc opens and closes Pause) and gamepad (Start opens, down to Settings, South opens Settings, East closes Settings, East closes Pause, East in Play does nothing, Start closes Pause), P5 Start refused on game over, P6 game over from the bomb timer (time scale 6 only to shorten the wait) then Retry, P7 win through the real finish trigger (Steam switched off for the session), Start refused on the win menu. Owner addition 2b with Rally's committed setup: Esc, Start, East behave as required in the dev player.
+   NOT done: the same with NO Input Toggle Requester (scratch scene), P8 (overlay hidden repeat), R1 to R8.
+6. Nine parity scenarios in the dev player: not possible, the harness (run_scenario.sh) runs in the Editor. Row says "Editor, because the runner is Editor code".
+
+Findings from the dev player log (Rally Logs/b2/player2.log):
+ a. WATCHDOG WARNS AT THE MAIN MENU: "The game differs from state 'StartStateSO' for more than 3 s: input maps is UI+Player but the state wants UI". The Editor runs show maps UI only and no warning. Player shows UI+Player until the first press. Cause not found: check who enables the Player map at boot (Rally GlobalInput or a boot script) against the Start state's input rule.
+ b. "'PlayState' asked for PlayStateSO, but PlayStateSO is not in the state catalog" once when level 3 loads in the player. Not seen in the Editor. Suspect: the level scene (Addressables bundle) holds its own copy of PlayStateSO, not the catalog's asset (duplicated asset). Play was still reached through the boot prefab requester.
+ c. HUD Toggle warning on 'Container' (uses its own object as the HUD) at every level load, also in the Editor: Rally data, the HUD toggle does nothing.
+ d. BroAudio "Invalid target player" exceptions (3) in the player: BroAudio, not Game Management.
+
+Build notes: BuildOneLevelPlayer.cs needed 3 edits (untracked Rally file): set EditorUserBuildSettings.development (the Pipeline build step ignores the BuildPlayer options), managed stripping off for the Dev build (stripping High removed the Pipeline commands; restored in finally), and a hand-written ProjectSettings/Packages/com.unity.pipeline/RuntimePipelineConfig.json (enableInBuilds true; deleted after). The player's runtime descriptor lacks pid and port, so the CLI cannot connect: use HTTP directly (port 7900, Bearer token from the descriptor), see the driver. Eval has no references to the library assemblies or InputSystem: the driver uses reflection.
+
+FINAL RESTORE done (2026-11-30 about 20:45): no player running; real save restored, 6 of 6 hashes equal Logs/save-backup-13-2; owner RallyGameStateCatalog.asset restored from Logs/owner-backup-13-2, sha256 89e0195e6071... equals the recorded one (still equal after the recompile); four TMP font assets restored from the backup (hashes equal); MainMenu.unity equals the backup; GameManagment.prefab and RallyGameManagementSettings.asset reverted to committed (Unity churn only); ProjectSettings diff empty; SteamWriteGuard diff empty; Assets/Settings and the pipeline config deleted. Rally library clone: branch rally-save-v1 at 6c79128 (local only, pointer untouched). Compile: recompile_status up_to_date, failed false, 0 errors.
+Rally uncommitted now: owner catalog, four fonts, two skybox materials (Unity churn), slnx, library pointer (clone branch), untracked BuildOneLevelPlayer.cs and Scenarios/f30_level_replay.json.
+
+## Handover (builder 2)
+Left, in this order:
+1. Finding a (watchdog at the main menu in the player): find who enables the Player map; decide Rally versus library fix; re-check in a player.
+2. Finding b (PlayState not in catalog in the player): compare the level 3 scene's PlayState requester asset GUID with the catalog (Addressables duplicate).
+3. Owner additions 2 and 2b with NO Input Toggle Requester: scratch scene or copy with the Pause state's own Toggle action; Esc and queued Start; East closes Pause and Settings, never opens. Leave Rally's committed scenes as they are.
+4. P8 (repeat with overlay hidden) and R1 to R8 in the Editor; mark rows.
+5. F30 for levels 5 to 13 in a dev player needs a wider player build (only Level3 is built). Widen or leave Editor-only.
+6. If the dev player is rebuilt: put the pipeline config back and delete it after; restore the owner files again at the end (catalog, fonts, save).

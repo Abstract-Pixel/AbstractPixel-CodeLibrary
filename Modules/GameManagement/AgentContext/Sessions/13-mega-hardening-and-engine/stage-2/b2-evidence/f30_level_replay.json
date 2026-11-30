@@ -1,0 +1,373 @@
+{
+ "name": "f30_level_replay",
+ "start": "mainMenu",
+ "timeoutSeconds": 600,
+ "useThrowawaySave": true,
+ "notProven": "how it looks, audio, Steam",
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 8,
+   "note": "main menu entrance"
+  },
+  {
+   "do": "parityStart"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp",
+   "note": "the gamepad takes control"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "main menu to level select"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "menu",
+    "equals": "level select"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 3,
+   "note": "tablet entrance"
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "start the level"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 45,
+   "note": "the bomb runs"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "TransitionActions",
+    "member": "ScreenState",
+    "equals": "Visible"
+   },
+   "timeout": 30
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "SceneActions",
+    "member": "IsLoadingSceneGroup",
+    "equals": false
+   },
+   "timeout": 40
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "finishLevel"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "GameWin"
+   },
+   "timeout": 20
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "NextLevel Button"
+   },
+   "timeout": 40
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "Next Level (to a level with no requester)"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 45,
+   "note": "the bomb runs"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "TransitionActions",
+    "member": "ScreenState",
+    "equals": "Visible"
+   },
+   "timeout": 30
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "SceneActions",
+    "member": "IsLoadingSceneGroup",
+    "equals": false
+   },
+   "timeout": 40
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   },
+   "note": "F30: Play after Next Level"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 45,
+   "note": "the bomb runs"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "TransitionActions",
+    "member": "ScreenState",
+    "equals": "Visible"
+   },
+   "timeout": 30,
+   "note": "the screen is visible again"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "SceneActions",
+    "member": "IsLoadingSceneGroup",
+    "equals": false
+   },
+   "timeout": 40,
+   "note": "the scene change ended"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "press",
+   "button": "Start",
+   "note": "pause"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5,
+   "note": "pause menu settled"
+  },
+  {
+   "do": "repeat",
+   "count": 3,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    }
+   ]
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "MainMenuButton"
+   },
+   "timeout": 3
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "Main Menu from the pause menu"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "activeScene",
+    "equals": "MainMenu"
+   },
+   "timeout": 40
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "SceneActions",
+    "member": "IsLoadingSceneGroup",
+    "equals": false
+   },
+   "timeout": 40,
+   "note": "the scene change ended"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "TransitionActions",
+    "member": "ScreenState",
+    "equals": "Visible"
+   },
+   "timeout": 30,
+   "note": "the screen is visible again"
+  },
+  {
+   "do": "wait",
+   "seconds": 7,
+   "note": "menu entrance"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 10
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "main menu to level select (second time)"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "menu",
+    "equals": "level select"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "start a level again from the menu"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 45,
+   "note": "the bomb runs"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "TransitionActions",
+    "member": "ScreenState",
+    "equals": "Visible"
+   },
+   "timeout": 30
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "SceneActions",
+    "member": "IsLoadingSceneGroup",
+    "equals": false
+   },
+   "timeout": 40
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   },
+   "note": "F30: Play on the second start from the menu"
+  },
+  {
+   "do": "parityStart"
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "playMode",
+    "equals": "playing"
+   }
+  }
+ ]
+}

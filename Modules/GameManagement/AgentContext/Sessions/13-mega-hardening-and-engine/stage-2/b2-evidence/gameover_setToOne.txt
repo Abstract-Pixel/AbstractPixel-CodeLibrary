@@ -1,0 +1,3 @@
+PASS parity_gameover 60/60 steps 95.2s asserts=1
+state: playing scenes=ManagerBootScene,LevelSelectionScene,MainMenu* selected=Button_PLAY menu=main menu timeScale=1
+input: last device=ProbeGamepad editor focused=no
