@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using UnityEditor;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.EditorModules.Documentation
@@ -190,13 +189,7 @@ namespace AbstractPixel.EditorModules.Documentation
 
         private static void SelectFolder(string _folder)
         {
-            UnityEngine.Object asset = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(_folder);
-            if (asset == null)
-            {
-                return;
-            }
-            Selection.activeObject = asset;
-            EditorGUIUtility.PingObject(asset);
+            DocsActions.SelectAsset(_folder, false);
         }
     }
 }

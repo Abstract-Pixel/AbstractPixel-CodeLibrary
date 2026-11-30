@@ -28,6 +28,9 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
             }
         }
 
+        #if UNITY_7000_0_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+        #endif
         private class TestWindow : DocsWindowBase
         {
             public static DocsModule TestModule;

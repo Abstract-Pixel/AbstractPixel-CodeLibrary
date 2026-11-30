@@ -8,6 +8,9 @@ namespace AbstractPixel.EditorModules.Documentation
     /// - A name is looked up once in Core's namespaces, the ones a module added and Unity's and .NET's, then remembered.
     /// - An unknown name gets the class colour, the most common case.
     /// </remarks>
+    #if UNITY_7000_0_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class DocsTypeColours
     {
         private readonly Dictionary<string, Type> found = new Dictionary<string, Type>();

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -100,6 +101,17 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
             DocsHelpOpener opener = new DocsHelpOpener("[Test docs]");
             LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"^\[Test docs\] .*guide/one"));
             opener.Open("guide/one");
+        }
+
+        [Test]
+        public void SelectingAFolderSelectsItAndSaysSo()
+        {
+            string folder = "Packages/com.abstractpixel.library/EditorModules/Documentation";
+            Selection.activeObject = null;
+            string result = DocsActions.SelectAsset(folder, false);
+            Assert.AreEqual("selected " + folder, result);
+            Assert.AreEqual(folder, AssetDatabase.GetAssetPath(Selection.activeObject));
+            Selection.activeObject = null;
         }
     }
 }
