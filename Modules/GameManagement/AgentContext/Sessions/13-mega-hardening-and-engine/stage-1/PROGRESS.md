@@ -70,3 +70,20 @@
 4. Duplicate action in a list, or the same action in Toggle and Leave: a Problems-style hint with a fix is not built (tests show runtime is safe: one press acts once).
 5. For B2d (as the owner's task said): Setup defaults (Pause Toggle Esc + gamepad Start, Leave with Back + gamepad B/East), stills for Own/Project default, empty list, long map name, 12 maps, Setup state defaults, README for maps, real key check in Play (Esc, Start, Back, and the stacked case: Play key while Pause is open).
 **Commit method notes:** `codecommit.sh` (copy in B2c scratchpad: `branch -f game-management-rework main`, worktree, copy paths, commit, merge). For a **folder**, pass the folder path (the script replaces it whole; deleted files vanish). Do not pass a path twice or a nested copy appears (this happened to `Editor/Help`, fixed in 0968682). Revert `Samples/01 Minimal Game/States/Pause.asset` before every commit. Editor idle, not in Play, no temp assets left in the Lab.
+
+# Batch B2d progress (fix builder)
+- [x] 1 foldout panels with count and numbered rows for both lists (`StateActionRowsList` is now a `StateListPanel`; `viewDataKey` `gm-state-<field>`); + and − footer above rows; per row Action line, Map line, Remove. Commits eb47bdd, a6bdd4c.
+- [x] 2 sub-state teal pills: `.si-substate .si-action-row .si-rank`.
+- [x] 3 duplicate hint with fix: `StateOpenCloseDuplicates` (Find, Fix with Undo) shown in the group as Problems-style boxes.
+- [x] 4 stills read at 480 (several, empty, dup, help closed), 760 (one list closed), 1200 (sub-state teal, help closed). Fixed: USS has no `+` sibling selector (it broke the whole sheet), remove button alignment, per-row warning box with icon under the empty row, map shown under each action.
+- [x] 5 Setup defaults: `OnboardingInputDefaults` (Pause Toggle with action named "Pause" and Leave with "Back"; Settings Leave with "Back"; Play Player On/UI Off; menus reverse; Project default; only maps/actions the asset has; a missing action adds a Skipped note on the last page). Setup input page line and last-page `OnboardingPlan.InputNote`. Commit 616b837.
+- [x] owner requests mid-run: one help box per list; lists renamed **Toggle input actions** and **Leave State input actions** (UI, README, log texts, tests). Commit 7c5773d.
+- Checks at the last commit: 525 module EditMode tests pass, lint `--since eee63f6` 0 errors, Lab compile clean.
+
+## Handover (B2d, ctx ~257k)
+**Not done:**
+1. **Real key check in Play (step 6 end)** with the Editor focused (`focus_unity_project.ps1 -Project Abstract_Pixel_Lab`, TRAPS.md, `Tools/EscProof.cs.txt`): Esc opens and closes Pause, a queued gamepad Start does the same, Back leaves Settings, and the stacked case (a Play key while Pause is open leaves Play alone). Record it in CHECKS.md with evidence. Not run at all.
+2. README: the iron rule line, the two groups and "Which key does what when states are stacked" already exist; check that the stacked example reads "Play key while Pause is open does nothing". GLOSSARY and NAMING carry the old word "Leave with" for the list: rename to "Leave State input actions" if wanted (UI title already changed).
+3. Setup defaults assume the asset has actions named "Pause" and "Back". The Lab's `InputSystem_Actions` has neither (it has UI/Cancel), so Setup in the Lab adds two Skipped notes and no keys. Decide: add Pause/Back actions to the sample input asset, or accept the notes. Stills of Setup pages not taken.
+4. Known gap: the "over each parent" cell shows rule text, never looked at on screen.
+**Method notes:** commit with `/tmp/commit.sh`-style: revert `Samples/01 Minimal Game/States/Pause.asset`, `git add`/`git commit -- <paths>` on main, then `git branch -f game-management-rework main`. Unity only recompiles new test files while the Lab is in front (`wait_compile.sh` reports STALE otherwise): run the focus script and wait. Stills probe `GmStill2.cs` is in the B2d scratchpad only; temp assets are deleted. Editor idle, not in Play.
