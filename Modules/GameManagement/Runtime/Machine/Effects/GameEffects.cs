@@ -13,7 +13,13 @@ namespace AbstractPixel.GameManagement
         public UnityEngine.AnimationCurve TimeScaleEaseCurve;
         public GameCursorMode? Cursor;
         public bool? HudVisible;
+        /// <summary>The legacy input list: only these maps on, every other map of the input source off.</summary>
         public IReadOnlyList<InputActionMap> InputMaps;
+        /// <summary>The maps a state's input map rules turn on. Null together with MapsOff means "no rules, keep".</summary>
+        public IReadOnlyList<InputActionMap> MapsOn;
+        public IReadOnlyList<InputActionMap> MapsOff;
+        /// <summary>Which state set the rules and what it set, for the journal and the watchdog ("Pause: UI on, Player off").</summary>
+        public string InputRuleText;
 
         public bool Equals(GameEffects _other)
         {
@@ -22,7 +28,9 @@ namespace AbstractPixel.GameManagement
                 && TimeScaleEaseCurve == _other.TimeScaleEaseCurve
                 && Cursor == _other.Cursor
                 && HudVisible == _other.HudVisible
-                && SameMaps(InputMaps, _other.InputMaps);
+                && SameMaps(InputMaps, _other.InputMaps)
+                && SameMaps(MapsOn, _other.MapsOn)
+                && SameMaps(MapsOff, _other.MapsOff);
         }
 
         public override bool Equals(object _other)
@@ -38,6 +46,10 @@ namespace AbstractPixel.GameManagement
         public override string ToString()
         {
             string maps = InputMaps == null ? "keep" : string.Join("+", MapNames(InputMaps));
+            if (MapsOn != null || MapsOff != null)
+            {
+                maps = InputRuleText ?? "rules";
+            }
             return $"time {Show(TimeScale)}, cursor {Show(Cursor)}, HUD {Show(HudVisible)}, input {maps}";
         }
 

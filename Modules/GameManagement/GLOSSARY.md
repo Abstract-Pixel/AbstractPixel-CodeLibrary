@@ -34,6 +34,14 @@ _Avoid_: evicted
 Something a state controls: time scale, cursor, HUD or input maps.
 _Avoid_: configuration
 
+**Input map rule**:
+One row in a state's input group: one map of the state's input asset and a choice, On or Off. A map with no rule is left as it was (Game Management never changes a map a state did not list).
+_Avoid_: input mask, map filter
+
+**Legacy input list**:
+The old `InputMaps` list on a state: one action per map to turn on, every other map of the project's input source off. It still works for states that have no input map rules.
+_Avoid_: old list, input list
+
 **Request / Leave**:
 Asking the state machine to enter or to exit a state.
 _Avoid_: register, activate, unregister, deactivate

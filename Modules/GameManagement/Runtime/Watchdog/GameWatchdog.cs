@@ -38,7 +38,7 @@ namespace AbstractPixel.GameManagement
         public void Start()
         {
             Stop();
-            wanted = StateEffectResolver.Resolve(machine.Stack, settings.NoStateTimeScale);
+            wanted = StateEffectResolver.Resolve(machine.Stack, settings.NoStateTimeScale, InputSourceFactory.ProjectAssetOf(settings));
             machine.Changed += HandleMachineChanged;
             world.SceneEventHappened += HandleSceneEvent;
         }
@@ -70,7 +70,7 @@ namespace AbstractPixel.GameManagement
 
         private void HandleMachineChanged(TransitionRecord _record)
         {
-            wanted = StateEffectResolver.Resolve(machine.Stack, settings.NoStateTimeScale);
+            wanted = StateEffectResolver.Resolve(machine.Stack, settings.NoStateTimeScale, InputSourceFactory.ProjectAssetOf(settings));
             rule.NoteEvent();
         }
 

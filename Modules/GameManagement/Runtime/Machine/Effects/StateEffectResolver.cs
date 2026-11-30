@@ -8,7 +8,8 @@ namespace AbstractPixel.GameManagement
     /// <summary>Works out the wanted effects from a stack, top state first. Pure.</summary>
     public static class StateEffectResolver
     {
-        public static GameEffects Resolve(IReadOnlyList<StateSO> _stack, NoStateTimeScale _noStateTime)
+        /// <param name="_projectAsset">The project's input asset (from the settings), used by states whose input asset choice is Project default. Null when there is none.</param>
+        public static GameEffects Resolve(IReadOnlyList<StateSO> _stack, NoStateTimeScale _noStateTime, InputActionAsset _projectAsset = null)
         {
             GameEffects wanted = new GameEffects();
             if (_stack.Count == 0)
@@ -43,7 +44,14 @@ namespace AbstractPixel.GameManagement
             StateSO inputOwner = FindOwnerState(_stack, _effects => _effects.InputSource);
             if (inputOwner != null)
             {
-                wanted.InputMaps = MapsOf(inputOwner);
+                if (InputMapRuleResolver.UsesRules(inputOwner.Effects))
+                {
+                    InputMapRuleResolver.Resolve(inputOwner, _projectAsset, ref wanted);
+                }
+                else
+                {
+                    wanted.InputMaps = MapsOf(inputOwner);
+                }
             }
             return wanted;
         }
@@ -60,7 +68,14 @@ namespace AbstractPixel.GameManagement
             }
             result.Cursor = result.Cursor ?? _last.Cursor;
             result.HudVisible = result.HudVisible ?? _last.HudVisible;
-            result.InputMaps = result.InputMaps ?? _last.InputMaps;
+            // The input group is kept as a whole: a state that sets rules never inherits the last legacy list, and the other way round.
+            if (result.InputMaps == null && result.MapsOn == null && result.MapsOff == null)
+            {
+                result.InputMaps = _last.InputMaps;
+                result.MapsOn = _last.MapsOn;
+                result.MapsOff = _last.MapsOff;
+                result.InputRuleText = _last.InputRuleText;
+            }
             return result;
         }
 
