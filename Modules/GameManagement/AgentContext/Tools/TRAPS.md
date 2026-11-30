@@ -81,3 +81,5 @@ saved under `Sessions/` or `Tools/` may point at a scratchpad path.
 ## Shell traps
 
 - Long Bash heredocs fail on some quote patterns. Write files with the Write tool.
+- A Lab player build (even a failed one) rewrites `Assets/Settings/PC_RPAsset.asset` and adds `Assets/AddressableAssetsData/link.xml` and `ProfileDataSourceSettings.asset`; revert/delete them. An Addressables dialog "Enable Build Report" can block every command: press Cancel with `AcceptUnityDialog.ps1 -Buttons Cancel -RealClick` (plain Invoke does not reach it).
+- A full module test run adds a dead preload line (a guid with no asset) to the Lab's `ProjectSettings.asset`; hash it before and after, do not mistake it for the owner's edit.

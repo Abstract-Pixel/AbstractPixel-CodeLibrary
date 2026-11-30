@@ -31,6 +31,11 @@ public static class PlayChecks11bE
         return Start(EscCycleSteps(cycles));
     }
 
+    public static string DebuggerFirstShow()
+    {
+        return Start(DebuggerFirstShowSteps());
+    }
+
     public static string CopyMenuKeys()
     {
         return Start(CopyMenuSteps());
@@ -362,5 +367,45 @@ public static class PlayChecks11bE
         Debug.Log("PC11E CopyMenuKeys DONE failures=" + failures + " of " + steps.Length);
         yield return ExitPlay();
         EditorSceneManager.OpenScene(SCENE);
+    }
+
+    private static object OverlayInstance()
+    {
+        Type overlay = Type.GetType("AbstractPixel.GameManagement.Debugging.DebuggerOverlay, AbstractPixel.GameManagement.Debugger");
+        return overlay.GetProperty("Instance", BindingFlags.Public | BindingFlags.Static).GetValue(null);
+    }
+
+    private static string OverlayState()
+    {
+        object instance = OverlayInstance();
+        if (instance == null)
+        {
+            return "no overlay object";
+        }
+        Type type = instance.GetType();
+        bool built = (bool)type.GetProperty("HasBuiltView").GetValue(instance);
+        bool shown = (bool)type.GetProperty("IsShown").GetValue(instance);
+        bool hasDocument = ((Component)instance).GetComponent<UnityEngine.UIElements.UIDocument>() != null;
+        return "builtView=" + built + " shown=" + shown + " uiDocument=" + hasDocument;
+    }
+
+    // Row 16: nothing is built at start; the real F8 key (Game view focused) builds and shows it; F8 again hides it.
+    private static IEnumerator DebuggerFirstShowSteps()
+    {
+        yield return EnterPlay();
+        if (!Application.isFocused)
+        {
+            AllowUnfocusedKeys();
+        }
+        Debug.Log("PC11E overlay at start: " + OverlayState());
+        yield return PressKey(Key.F8, 45);
+        Debug.Log("PC11E overlay after F8 once: " + OverlayState());
+        yield return PressKey(Key.F8, 45);
+        Debug.Log("PC11E overlay after F8 twice: " + OverlayState());
+        yield return PressKey(Key.F8, 45);
+        Debug.Log("PC11E overlay after F8 three times: " + OverlayState());
+        Debug.Log("PC11E DebuggerFirstShow DONE");
+        RestoreInput();
+        yield return ExitPlay();
     }
 }
