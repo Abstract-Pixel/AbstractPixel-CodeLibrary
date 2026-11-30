@@ -37,7 +37,7 @@ Library main c734a71, clean except owner/orchestrator file `AgentContext/Wayfind
 START-READ: 115k (same session start-up as batch A; row 13 started at ctx 126k)
 
 ## Built (one answer per row)
-- Row 13 OWNER, message + README (no code behaviour change): the Input actions list of a state only picks which action maps are ON while the state is active (`UnityEffectSink.ApplyInputMaps` -> `EnableOnly`); it never sends a request. So a key in the list cannot open or toggle the state, and a disabled PauseKey object means nothing can enter Pause. Now: `StateInputActionList.Note` shows as an info box in the list and in its tooltip, the `InputMaps` field tooltip says it, README "The pause key" step 4 says the Pause action must be in the Input actions of Play and Pause, GM README Setup bullet, Setup last page line. Wrong way not made impossible (an unused-action Problems row needs a scene scan: known gap).
+- Row 13 OWNER, API (owner decision 2026-11-30 replaced my first answer, a note): new `StateSO.ToggleAction` ("Toggle with this action", off by default, new field so no saved data moves). `StateToggleInput` (Runtime/Requesters/Shared) is started by `GameStateDriver.Drive` for every state of the catalog: a press waits for the end of the input update (so a Back requester can use it first), then sends the same Toggle request an Input Toggle Requester sends (`StateRequestRules.Perform`: same refusals, rank rules, journal, watchdog). `StateTogglePressLedger` makes one press one request when an Input Toggle Requester sits on the same key. `StateEffectResolver.MapsOf` adds the toggle actions' maps to every map list, so the key works in states that switch maps off (watchdog, debugger and sink all see the same list). A deleted action logs one warning naming the state. Inspector: field in the Input actions panel with the info note. README "The pause key" and the Setup last page now say the simple way.
 - Row 6 D21, NOT A DEFECT: the text "NO ACTIVE BUTTON NAMED ..." is not in the library (Grep over all .cs and .md finds it only in the stranger report), it comes from the stranger's own click tool; the menu had not shown its button yet on the first frame in Play.
 - Row 7 D18-20, message: Scene system "no settings asset" and SaveSystem "no config" are now one line of information (Debug.Log), not an error, with "if your game uses ..." wording. A save call without a config still logs its own error (GameProfileList). BroAudio line comes from the BroAudio package: README says remove the package if unused.
 - Row 8 D04, one help sentence on the Setup Input page and in the Settings Input card (what None, Project-wide actions, Chosen asset mean).
@@ -51,13 +51,14 @@ Module EditMode tests in the Lab (Unity 7): 453/453. SaveSystem tests 396 pass, 
 Setup last page looked at by eye (setup-last-page.png in this folder): all cards read well, TMP warning shows (the Lab really lacks TMP essentials).
 
 ## Known gaps
-- Row 13 not proven with a real key press in a roll-a-ball Play session (UNVERIFIED): the inspector note was not looked at by eye either; only the Setup page was. Esc toggle itself was proven earlier (11b-E 18 of 18).
+- Owner addition NOT DONE: format the Setup last page "Still yours to do" and TMP card as a short list (heading, one line per step, bold names, spacing) and read stills at narrow and normal width. Read UI-STYLE.md cards and text parts only. No logic needed.
+- Row 13 NOT PROVEN with a real Esc key in Play (UNVERIFIED): both attempts had `appFocused=False` (Editor without keyboard focus), so no key reached the game. Proven by EditMode tests (6) and a Play diagnostic: Pause has the action, the action is enabled, the driver exists, one always-on map. NEXT: focus the Lab (see TRAPS focus lesson), set Pause `Toggle with this action` to Menus/Pause in Sample 01, disable the PauseKey object, press Esc twice, read Top and timeScale; then once with the PauseKey object on (must stay one toggle per press). Inspector field not looked at by eye.
 - No Problems row for "action listed on a state but used by no requester".
 - SaveSystem change exists on main only: gmr keeps save v1 for Rally, which has no such code path.
 - Rally not recompiled with batch B (scene `StartUpRule` message changed only).
 
 ## Decisions made without you
-- Row 13: explain loudly instead of making the list open the state. Reason: the list is "which maps are on", a state-by-state setting; making it also request the state would double what InputToggleRequester does and break the rank rules (the request could be refused).
+- Row 13: owner chose a state-level setting. A separate field next to the list (not the list itself), because the list means "maps on while active"; same request path as the requester.
 - Row 7: information, not silence, so a developer who does use the module still sees the hint.
 - SaveSystem tests changed to expect the Log line (they asserted the old Error).
 

@@ -14,3 +14,6 @@ START-READ: 114905
 | B5 | Row 13 real key in Play | UNVERIFIED | b828afd | 7.0 | none | Modules/GameManagement/Editor/Inspector | text only, no Play run |
 | B6 | Inspector note by eye | UNVERIFIED | b828afd | 7.0 | none | Modules/GameManagement/Editor/Inspector/Lists | not looked at |
 | B7 | Lint on changed files | PASS | b828afd | n/a | none | Modules/GameManagement/Editor | only old folder-size errors |
+| B8 | Row 13 state toggle: 6 EditMode tests (open and leave, rank refusal, no action no listening, requester plus state one press, always-on map, broken action warns) and module tests 458/458 | PASS | see git log | 7.0 | code call | Modules/GameManagement/Runtime/Requesters Modules/GameManagement/Runtime/Unity/Driver | test run |
+| B9 | Row 13 real Esc in Play opens and leaves Pause with the state setting only | UNVERIFIED | see git log | 7.0 | none | Modules/GameManagement/Runtime/Requesters | appFocused False twice, no key reached the game |
+| B10 | Setup last page list formatting (owner addition) | NOT DONE | see git log | 7.0 | none | Modules/GameManagement/Editor/Onboarding | out of budget |
