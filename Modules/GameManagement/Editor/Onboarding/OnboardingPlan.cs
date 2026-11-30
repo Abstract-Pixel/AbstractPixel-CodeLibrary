@@ -79,6 +79,9 @@ namespace AbstractPixel.GameManagement.Editor
         /// <summary>What the order of the state catalog means, shown on the last page.</summary>
         public const string RankNote = "The catalog list is a rank. A state higher in the list outranks the ones below it, and a request for a lower state is refused while a higher one is active (Game Over, Game Win and Pause outrank Play). Drag states in the catalog to change the order.";
 
+        /// <summary>What input the new states got, shown on the last page.</summary>
+        public const string InputNote = "Every state Setup made uses the input asset you chose (Project default). Play switches Player on and UI off, the menus the reverse, Pause opens and closes with its Pause action and Back leaves it. A state can pick its own asset in its Input maps group.";
+
         /// <summary>The steps no setup window can do for the developer, shown on the last page whatever was picked.</summary>
         public static List<OnboardingStep> StillYoursSteps()
         {

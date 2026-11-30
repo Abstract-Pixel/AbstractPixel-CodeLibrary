@@ -6,6 +6,7 @@ namespace AbstractPixel.GameManagement.Editor
     {
         public const string PlayStateName = "Play";
         public const string SettingsStateName = "Settings";
+        public const string PauseStateName = "Pause";
         public const string MenuFolderName = "Menus";
         public const string StateFolderName = "States";
         private const string PrefabFolder = "Packages/com.abstractpixel.library/Modules/GameManagement/Runtime/MenuPrefabs/";

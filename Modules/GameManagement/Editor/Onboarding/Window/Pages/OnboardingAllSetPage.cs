@@ -37,6 +37,10 @@ namespace AbstractPixel.GameManagement.Editor
                 container.Add(ToDoCard(item));
             }
             container.Add(StillYoursCard());
+            if (_context.Choices.InputSource != InputSourceKind.None)
+            {
+                container.Add(PlainCard(OnboardingPlan.InputNote));
+            }
             container.Add(PlainCard(OnboardingPlan.RankNote));
             string tmpWarning = OnboardingPlan.TextMeshProWarning(TextMeshProEssentials.AreMissing());
             if (tmpWarning != null && _context.Choices.NewMenus().Count > 0)

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace AbstractPixel.GameManagement.Editor
 {
@@ -11,13 +12,17 @@ namespace AbstractPixel.GameManagement.Editor
         private readonly string folder;
         private readonly GameStateCatalog catalog;
         private readonly OnboardingResult result;
+        private readonly InputActionAsset inputAsset;
+        private readonly List<InputActionReference> inputReferences;
         private readonly Dictionary<StateSO, int> ranks = new Dictionary<StateSO, int>();
 
-        internal OnboardingStateMaker(string _folder, GameStateCatalog _catalog, OnboardingResult _result)
+        internal OnboardingStateMaker(string _folder, GameStateCatalog _catalog, OnboardingResult _result, InputActionAsset _inputAsset)
         {
             folder = _folder;
             catalog = _catalog;
             result = _result;
+            inputAsset = _inputAsset;
+            inputReferences = OnboardingInputDefaults.ReferencesOf(_inputAsset);
         }
 
         /// <summary>The listed state with this name (spacing and capitals ignored), or null.</summary>
@@ -52,6 +57,7 @@ namespace AbstractPixel.GameManagement.Editor
         {
             StateSO state = ScriptableObject.CreateInstance<StateSO>();
             ApplyDefaults(state, _name);
+            OnboardingInputDefaults.Apply(state, _name, inputAsset, inputReferences, result.Skipped);
             state.Parents.AddRange(_parents);
             string wanted = folder + "/" + _name + ".asset";
             string path = AssetDatabase.GenerateUniqueAssetPath(wanted);

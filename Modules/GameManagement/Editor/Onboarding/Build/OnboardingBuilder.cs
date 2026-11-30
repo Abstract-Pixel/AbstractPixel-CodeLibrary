@@ -53,7 +53,7 @@ namespace AbstractPixel.GameManagement.Editor
             _result.Settings = settings;
 
             string stateFolder = MakeFolder(folder + "/" + OnboardingMenuInfo.StateFolderName, _result);
-            OnboardingStateMaker states = new OnboardingStateMaker(stateFolder, settings.Catalog, _result);
+            OnboardingStateMaker states = new OnboardingStateMaker(stateFolder, settings.Catalog, _result, InputSourceFactory.ProjectAssetOf(settings));
             Dictionary<OnboardingMenuKind, StateSO> menuStates = MakeStates(_choices, settings.Catalog, states, out StateSO play, out StateSO settingsState);
 
             bool copiesAny = _choices.NewMenus().Exists(_menu => !_menu.UseOwnMenu) || (_choices.MakesSettingsMenu && !_choices.UseOwnSettingsMenu);
