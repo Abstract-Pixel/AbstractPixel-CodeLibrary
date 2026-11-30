@@ -17,6 +17,7 @@ namespace AbstractPixel.GameManagement.Tests
         {
             state = ScriptableObject.CreateInstance<StateSO>();
             section = new StateInfoSection(new SerializedObject(state), _ticked => { });
+            section.Refresh(false);
         }
 
         [TearDown]
@@ -38,7 +39,9 @@ namespace AbstractPixel.GameManagement.Tests
         public void TheLineIsNotSplitIntoACaptionAndAWord()
         {
             // Two labels side by side leave a double space between "over" and "nothing".
-            Assert.IsNull(section.Query<Label>(className: "si-opens-caption").Where(_label => _label.parent.Q<Label>(className: "si-opens-none") != null).First());
+            Label caption = section.Query<Label>(className: "si-opens-caption").First();
+
+            Assert.IsNull(caption, "A state with no parents shows no separate caption.");
         }
     }
 }
