@@ -185,7 +185,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void WithNoConfig_GameProfilesIsAnEmptyList_WhoseMethodsLogOneClearError()
         {
-            SaveLogAssert.Expect(LogType.Error, new Regex("SaveSystemConfig"));
+            SaveLogAssert.Expect(LogType.Log, new Regex("SaveSystemConfig"));
             SaveStartup.Start(null, null, scene, clock.Now);
 
             Assert.IsNotNull(SaveActions.GameProfiles);

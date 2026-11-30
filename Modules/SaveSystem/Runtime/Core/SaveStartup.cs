@@ -39,13 +39,14 @@ namespace AbstractPixel.SaveSystem
             Start(config, storage, new UnitySceneInfo(), () => Time.realtimeSinceStartupAsDouble);
         }
 
-        /// <summary>Builds the save system's parts and starts it. With no config it logs one error and stays inactive.</summary>
+        /// <summary>Builds the save system's parts and starts it. With no config it logs one line of information and stays inactive.</summary>
         internal static bool Start(SaveSystemConfigSO config, IDataStorageService storage, ISceneInfo sceneInfo, Func<double> unscaledTime)
         {
             Stop();
             if (config == null)
             {
-                SaveLog.Error($"[SaveSystem] No save system config named '{ConfigResourceName}' was found in a Resources folder, so saving is off and every save system call does nothing. Create one with {SaveSystemConfigName.CreateConfigMenuPath}.");
+                // Only information: a game that does not use saving has no config. A save call without one still logs its own error.
+                SaveLog.Info($"[SaveSystem] No save system config named '{ConfigResourceName}' was found in a Resources folder, so saving is off and every save system call does nothing. If your game saves, create one with {SaveSystemConfigName.CreateConfigMenuPath}.");
                 return false;
             }
 

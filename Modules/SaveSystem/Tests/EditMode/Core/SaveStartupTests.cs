@@ -37,9 +37,9 @@ namespace AbstractPixel.SaveSystem.Tests
         bool StartWith(SaveSystemConfigSO config) => SaveStartup.Start(config, storage, scene, clock.Now);
 
         [Test]
-        public void MissingConfig_LogsOneError_AndSaveSystemCallsAreSafeNoOps()
+        public void MissingConfig_LogsOneInfoLine_AndSaveSystemCallsAreSafeNoOps()
         {
-            SaveLogAssert.Expect(LogType.Error, new Regex("SaveSystemConfig"));
+            SaveLogAssert.Expect(LogType.Log, new Regex("SaveSystemConfig"));
 
             Assert.IsFalse(SaveStartup.Start(null, null, scene, clock.Now));
 
