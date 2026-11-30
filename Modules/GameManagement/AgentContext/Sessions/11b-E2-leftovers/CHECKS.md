@@ -1,0 +1,16 @@
+START-READ: 109k
+# 11b-E2 checks (builder, one pass)
+
+| Row | What | Result | Commit | Evidence |
+|---|---|---|---|---|
+| 1 | F22 to F29 cells set FIXED | FIXED | c9366bd | each commit found in `git log` (62aa6f1, 634ac67, ab642c4, 29c4414, 104daae, 1fefd8c, 3c2cd08) |
+| 2 e11 | F23: a throwing handler on a real `StateMenuReactor` in Lab Play | PASS | 634ac67 | Play (Main Menu active). Reactor made, handler added to its own watch, component switched off and on (runs `OnEnable`). 1 error logged ("A Entered handler ... threw ... component still enabled"), the reactor's own menu content turned on, the handler after the thrower ran, `OnEnable` did not fail. The thrower was added by script; the reactor is real. |
+| 3 e10 | Settings PlayMode tests with BroAudio, Lab focused | PASS | 9cc3812 | `AbstractPixel.Settings.PlayModeTests` 1 of 1 passed. |
+| 4 | Rally clone to gmr tip, compile, owner files back | FIXED | clone at 4b836e1 | Backup `ActiveProjects/_gm-backups/rally-11bE2` (manifest, porcelain). 11 untracked `.meta` moved aside to `clone-untracked-metas`. Compiled: GameManagement, Editor, Debugger, Core, SaveSystem DLLs all newer than source (13:12). `ProjectRallyShift.slnx` was rewritten and restored from backup. Manifest all OK, porcelain equal to before. Old CS errors in the console are from before the move (paths that no longer exist). UNVERIFIED: I could not clear Rally's console to prove the count is 0; the fresh DLLs prove it compiled. |
+| 5 | Lint `--all` GameManagement | FIXED | 6478cff, f2a5b9e (merge 54ddd39) | `lint_gm.sh --all`: 246 files, 0 errors, 0 warnings. Test file split into `MachineDelayAndSceneChangeTests.cs`; `var` removed; `StateRowKind`, `WatchdogRuleKind` own files; folders `Settings/Rows`, `Watchdog/Rules`, `Machine/Support` keep each folder at 8 scripts or fewer. |
+| 6 | SaveSystem `Samples/Tests` split | FIXED | 64f06d6 (main only) | `SampleTests/` (8) and `Support/` (2), same assembly, GUIDs kept (`git mv` with `.meta`). PlayMode `AbstractPixel.SaveSystem.Samples.Tests` 13 of 13 passed (twice). Two earlier full runs failed 1 test (`TheCrateLampAndCoin...`); it passes alone and 13 of 13 passed 4 times before and after, so it is flaky, not caused by the move (I tested the move reverted and restored). Old lint findings in `Support/ExpectedSaveLogs.cs` (one `var`, 2 types) were not in the ticket: Known gaps. |
+| 7 | Debugger fits at 480, 760, 1200; "Opens over nothing" | FIXED | b91561f to 4b836e1 | Tests first: compile failed on `ApplyWidth` (red). Stills `stills/row7c-480.png`, `row7c-760.png`, `row7c-1200.png` (real Play, two refusals): at 480 no side scroll, the Reason sits under the other columns and is fully on screen; 760 and 1200 keep the columns. The line is one label "Opens over nothing" (tests `OpensOverLineTests` 2 of 2; no still of the Inspector). |
+| 8 | Hand-off table | FIXED | main | `11b-E-leftovers/HANDOFF.md`: 7 closed rows removed, "Round 2" line added. |
+
+Suite: module EditMode 447 of 447 passed (442 + 5 new). Lab compile 0 errors. Lint `--all` 0 and 0.
+Owner hashes (`owner-hashes-before.txt`): all equal except `ProjectSettings/ProjectSettings.asset`, which the test runs rewrote again (the same two preload lines A and B that were in the working copy before; line B is a test-run asset). Not reverted: owner file.

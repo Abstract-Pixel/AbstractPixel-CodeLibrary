@@ -44,21 +44,12 @@ runtime debugger, in-Editor docs, Rally migrated with every flow matching today'
 | 11b-B | [Stage B: input, settings, undo, speed (9 rows)](tickets/11b-B-input-settings.md) | implement | 11b-A | done |
 | 11b-C | [Stage C: BroAudio package, the module works without it (1 row)](tickets/11b-C-broaudio-package.md) | implement | 11b-B | done |
 | 11b-D | [Stage D: random-sequence tests and the 11b hand-off](tickets/11b-D-random-tests.md) | implement | 11b-C | done |
-| 11c | [Stranger test: a cold-start agent makes a roll-a-ball game](tickets/11c-stranger-test.md) | implement | 11b | open |
-| 11c2 | [Developer checks: break on purpose, API check, carried UI walks](tickets/11c2-developer-checks.md) | implement | 11c | open |
-| 11d | [Player walk in the Lab, domain reload off](tickets/11d-player-walk.md) | implement | 11c2 | open |
-| 11e | [Unity versions 6.3, 6.7 and 7](tickets/11e-versions.md) | implement | 11d | open |
-| 11f | [Rally in a dev player: Start leaves, Play enters](tickets/11f-rally-start-to-play.md) | implement | 11e | open |
-| 11g | [Rally: the nine break scenarios and parity](tickets/11g-rally-parity.md) | implement | 11f | open |
-| 11h | [Owner walk: what only a person can do](tickets/11h-owner-walk.md) | task, owner | 11g | open |
-| 12a | [Docs engine: move the generic services out of the Scene docs](tickets/12a-docs-engine-services.md) | implement | 11h | open |
-| 12b | [Docs engine: window shell, host split and cleanups](tickets/12b-docs-engine-shell.md) | implement | 12a | open |
-| 12c | [Game Management docs: wiring, Learn more, quality tests](tickets/12c-gm-docs-wiring.md) | implement | 12b | open |
-| 12d | [Game Management docs: guide pages with images and marks](tickets/12d-gm-docs-guides.md) | docs | 12c | open |
-| 12e | [Game Management docs: type pages and decision pages](tickets/12e-gm-docs-types.md) | docs | 12d | open |
-| 12f | [Game Management samples with tick-along pages](tickets/12f-gm-samples.md) | implement | 12e | open |
-| 12g | [Game Management docs: page-by-page improvement pass (owner gate)](tickets/12g-docs-improvement-pass.md) | docs | 12f | open |
-| 12h | [Code review and the final hand-off](tickets/12h-code-review-and-final.md) | task | 12g | open |
+| 11b-E | [Stage E: leftovers of stages A to D, 20 rows (PASS, main 84f1206)](tickets/11b-E-leftovers.md) | implement | 11b-D | done |
+| 11b-E2 | [Stage E2: last doable leftovers, 8 rows (builder checked, no checker by owner order)](tickets/11b-E2-leftovers-round-2.md) | implement | 11b-E | done |
+| 13 | [Mega ticket A: stranger run, break on purpose, Rally, shared docs engine, owner walk sheet](tickets/13-mega-hardening-and-engine.md) (folds 11c, 11c2, 11f, 11g, 11h, 12a, 12b; 11d cut) | orchestration | 11b-E | open |
+| 14 | [Mega ticket B: Game Management docs, API section, versions, code review, final hand-off](tickets/14-mega-docs-and-final.md) (folds 12c, 12d, 12e reshaped, 11e, 12g small, 12h; 12f cut) | orchestration | 13 | open |
+
+**Replan 2026-11-30 (owner, weekly usage):** the open tickets 11c to 12h were cut and merged into the two mega tickets 13 and 14. Their old files stay in `tickets/` as detail sources only. Cut: 11d player walk (covered by earlier tests and the owner sheet), 12f new samples and tick-along pages, the eight decision pages of 12e, the page-by-page pass of 12g. Added by the owner: separate Requesters and Reactors pages and a docs section for every public API. The owner walk is a sheet the run writes, not a stop.
 
 Tickets 11 and 12 were each split into the rows above (2026-11-29) so every ticket fits the executor's token caps. The old
 single files `11-hardening-walk.md` and `12-docs-and-final-review.md` are gone, and every "From ticket NN" note in them was
@@ -130,6 +121,12 @@ section saying what to do next; it follows this map's order and never changes it
 - [Ticket 11b mega ticket (2026-11-29, /feature-plan)](tickets/11b-fixes-and-random-tests.md): four stages run in order, A (12 rows), B (9 rows), C (1 row), D (random tests and the hand-off); each stage has a verifier, A and B with two sessions. It replaces the ten-part split of the same day, at the owner's request (fewer tickets). Area 8 has no high or medium row, so no stage.
 - [Ticket 11b-B (2026-11-30)](../Sessions/11b-B-input-settings/VERIFY-1.md): input, settings, undo and speed rows F06, F10, F11, F16 to F21 fixed and checked (361 of 361, F11/F16/F17/F20 tests fail on the old code, Rally 6.3 clean); one review fix (toggle unsubscribe); notes N4 and N5 for the owner walk (11h); mouse, gamepad and by-eye checks NOT POSSIBLE UNATTENDED go to 11h.
 - [Ticket 11b-D (2026-11-30)](../Sessions/11b-D-random-tests/VERIFY-1.md): seeded random-sequence tests (2000 sequences of 30 steps, 10 states, five rules (a) to (e)), 20 builder seeds plus 3 checker seeds pass; one rule hole found and fixed in the tests (a refusal that also closed a state); no machine bug found; all four breaks caught. 419 of 419 module tests. This closes the mega ticket 11b.
+- [Ticket 11b-E and E2 (2026-11-30)](../Sessions/11b-E-leftovers/HANDOFF.md): leftovers stage: 20 rows built in 4 batches, checker PASS on main 84f1206 (bug B1 fixed), then round E2 (8 rows, lint --all 0, narrow debugger layout, Rally clone on gmr tip). Still open (a person must do it): mouse, gamepad, ear, Steam Deck, cancelled-build click, Rally save v2 (11f), Rally font loss, Lab owner files, N4 wording.
+
+## Decisions 2026-11-30
+
+- Weekly budget left is about 47%. Plan: mega A about 21%, mega B about 15%, stage E about 4% (estimates, rough).
+- Owner gates 11h and 12g no longer stop the run. They are files the owner reads and answers later: `OWNER-WALK.md` (ticket 13) and `DOCS-REVIEW.md` (ticket 14).
 
 ## Not yet specified
 
