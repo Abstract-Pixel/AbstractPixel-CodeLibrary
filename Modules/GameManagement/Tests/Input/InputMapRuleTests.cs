@@ -18,6 +18,7 @@ namespace AbstractPixel.GameManagement.Tests
         [SetUp]
         public void SetUp()
         {
+            InputMapRuleResolver.ResetWarnings();
             projectAsset = ScriptableObject.CreateInstance<InputActionAsset>();
             projectAsset.name = "ProjectActions";
             player = projectAsset.AddActionMap("Player");
