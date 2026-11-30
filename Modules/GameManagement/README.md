@@ -26,7 +26,7 @@ the `GameStates.Changed` event. From a scene, add components:
 - One `StateSO` asset per state: delay, leave on scene change, parents (a state with parents is a sub-state) and
   effects (time with ease, cursor, HUD, input maps). Each effect can follow the parent.
 - The catalog's order is the rank: a state higher in the list outranks a lower one, and a request for a lower state is refused while a higher one is active. The Setup window makes the order Game Win, Game Over, Settings, Pause, Play, Main Menu, so an end screen cannot be covered by Pause or Play.
-- A state's **Input actions** list only chooses which action maps are on while that state is active. It does not open or close the state. To open a state with a key, use an Input Toggle Requester (see "The pause key"), and list its action in the other states too, because a key works only while its map is on.
+- A state's **Input actions** list chooses which action maps are on while that state is active. It does not open the state by itself: for that, set **Toggle with this action** on the same state (see "The pause key").
 
 `GameCursorController` is the only writer of the cursor. It hides it while a gamepad is in use.
 
@@ -47,13 +47,13 @@ the project has no settings of its own (never in batch mode, Play mode or tests;
 
 ### The pause key
 
-The Setup window cannot add this for you. In your scene:
+The Setup window cannot choose your key. Do this once, with no object in your scene:
 
 1. In the Project window, open your Input Actions asset (**Window > Input System > Input Actions** edits it). Make an action named Pause bound to Escape and press **Save Asset**. An asset that was written by hand and never saved in that editor has no actions to drag.
 2. Select the asset in the Project window and open its arrow: each action shows as a small asset under it (Pause).
-3. Make an empty object in your scene, add **Input Toggle Requester**, and drag Pause into its **Action** field. Leave the kind on Toggle and drag your Pause state into the state field.
-4. Pressing the key does nothing if its action map is off in the current state. Put the Pause action in the **Input actions** of Play and of Pause (a state turns every map that is not listed off).
-5. If the Action is empty, the Console says `'<name>' has no input action` when the scene starts: that is this step missing.
+3. Select your Pause state, open **Input actions**, and drag Pause into **Toggle with this action**.
+
+Pressing the key opens Pause from Play, and pressing it again leaves Pause. The same rank rules apply as for any request, so Pause is refused over Game Over. The key works in every state, even a state that turns other action maps off. Without the setting, you can still add an **Input Toggle Requester** to a scene object (its Action field and a state): if both use the same key, one press sends one request.
 
 ## In-game debugger
 
