@@ -100,13 +100,14 @@ namespace AbstractPixel.GameManagement.Editor
         private void RefreshOpensOver(bool _showsSubState)
         {
             opensOver.Clear();
-            opensOver.Add(Text("Opens over", "si-opens-caption", null));
             List<StateSO> parents = StateStacks.Parents(state);
             if (!_showsSubState || parents.Count == 0)
             {
-                opensOver.Add(Text(_showsSubState ? "no parent yet" : "nothing", "si-opens-none", null));
+                // One label, so the words keep a single space between them.
+                opensOver.Add(Text(_showsSubState ? "Opens over no parent yet" : "Opens over nothing", "si-opens-none", null));
                 return;
             }
+            opensOver.Add(Text("Opens over", "si-opens-caption", null));
             foreach (StateSO parent in parents)
             {
                 Label chip = Text(parent.name, "si-opens-chip", parent.name);

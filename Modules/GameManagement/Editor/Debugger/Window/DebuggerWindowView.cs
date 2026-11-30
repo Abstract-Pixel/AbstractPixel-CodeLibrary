@@ -20,10 +20,15 @@ namespace AbstractPixel.GameManagement.Editor
         // Links grey out when their requester is destroyed or renamed; the journal does not move then, so rows are rebound on a timer.
         private const int PollsBetweenLinkChecks = 5;
 
+        // The rows need about 740 px for all columns. Below that the Reason goes on its own line instead of off-screen.
+        private const float NarrowBelowWidth = 740f;
+        private const string NarrowClass = "gm-narrow";
+
         /// <summary>Raised when the person changes the filter or the order, so the window can remember them.</summary>
         public Action<JournalOutcomes, bool> ViewChanged;
 
         private readonly ListView list;
+        private readonly VisualElement debuggerRoot;
         private readonly VisualElement detailsPane;
         private readonly VisualElement journalHeader;
         private readonly Label emptyLabel;
@@ -55,6 +60,7 @@ namespace AbstractPixel.GameManagement.Editor
             }
 
             tree.CloneTree(_root);
+            debuggerRoot = _root.Q<VisualElement>(className: "gm-debugger");
             list = _root.Q<ListView>("journalList");
             detailsPane = _root.Q<VisualElement>("detailsPane");
             journalHeader = _root.Q<VisualElement>("journalHeader");
@@ -65,7 +71,14 @@ namespace AbstractPixel.GameManagement.Editor
             oldestButton = _root.Q<Button>("sortOldest");
             SetUpList();
             SetUpToolbar(_root);
+            debuggerRoot.RegisterCallback<GeometryChangedEvent>(_event => ApplyWidth(_event.newRect.width));
             DetailsFooter.Show(detailsPane, RowDetails.NothingSelected());
+        }
+
+        /// <summary>Picks the layout for the window width: all columns on one line, or the narrow layout with the Reason below.</summary>
+        public void ApplyWidth(float _width)
+        {
+            debuggerRoot.EnableInClassList(NarrowClass, _width < NarrowBelowWidth);
         }
 
         /// <summary>Redraws only when a Play session started or ended, or the journal got a new record.</summary>

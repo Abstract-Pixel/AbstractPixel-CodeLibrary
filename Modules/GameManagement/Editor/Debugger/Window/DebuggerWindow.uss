@@ -39,6 +39,12 @@
 .gm-event-left { color: rgb(154, 154, 154); }
 .gm-event-refused { color: rgb(245, 189, 48); -unity-font-style: bold; }
 
+/* Narrow window (under 740 px, set by DebuggerWindowView.ApplyWidth): no side scroll. The header is hidden and the Reason sits under the other columns. */
+.gm-narrow .gm-j-head { display: none; }
+.gm-narrow .gm-j-row { flex-wrap: wrap; min-width: 0; }
+.gm-narrow .gm-c-req { width: 130px; }
+.gm-narrow .gm-c-reason { flex-grow: 0; flex-basis: 100%; min-width: 0; margin-left: 24px; }
+
 /* Click to navigate. A greyed link has nothing to select; its tooltip says why. */
 .gm-j-link { cursor: link; }
 .gm-j-link:hover { color: var(--gm-blue); -unity-font-style: bold; }
