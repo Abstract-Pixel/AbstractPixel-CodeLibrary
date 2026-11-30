@@ -6,3 +6,10 @@
 - [x] row 4 done
 - [x] row 5 done (not a defect) ctx 173k
 - [x] checks, notes, commit c734a71 ctx ~185k
+
+# Stage 1b batch B progress (rows 13, 6, 7, 8, 9-12)
+- [x] row 13 done ctx 168k
+- [x] rows 6, 7, 8 done
+- [x] rows 9-12 text done (README, Setup rank note)
+- [x] Setup last page still read
+- [x] checks, notes, commit

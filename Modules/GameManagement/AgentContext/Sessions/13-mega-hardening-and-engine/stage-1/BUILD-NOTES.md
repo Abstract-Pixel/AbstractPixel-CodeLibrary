@@ -31,3 +31,36 @@ Library main c734a71, clean except owner/orchestrator file `AgentContext/Wayfind
 
 ## Traps found
 - `git worktree remove` needs `--force` here because of Unity metas; none new beyond TRAPS.md.
+
+---
+# Batch B (rows 13, 6, 7, 8, 9 to 12)
+START-READ: 115k (same session start-up as batch A; row 13 started at ctx 126k)
+
+## Built (one answer per row)
+- Row 13 OWNER, message + README (no code behaviour change): the Input actions list of a state only picks which action maps are ON while the state is active (`UnityEffectSink.ApplyInputMaps` -> `EnableOnly`); it never sends a request. So a key in the list cannot open or toggle the state, and a disabled PauseKey object means nothing can enter Pause. Now: `StateInputActionList.Note` shows as an info box in the list and in its tooltip, the `InputMaps` field tooltip says it, README "The pause key" step 4 says the Pause action must be in the Input actions of Play and Pause, GM README Setup bullet, Setup last page line. Wrong way not made impossible (an unused-action Problems row needs a scene scan: known gap).
+- Row 6 D21, NOT A DEFECT: the text "NO ACTIVE BUTTON NAMED ..." is not in the library (Grep over all .cs and .md finds it only in the stranger report), it comes from the stranger's own click tool; the menu had not shown its button yet on the first frame in Play.
+- Row 7 D18-20, message: Scene system "no settings asset" and SaveSystem "no config" are now one line of information (Debug.Log), not an error, with "if your game uses ..." wording. A save call without a config still logs its own error (GameProfileList). BroAudio line comes from the BroAudio package: README says remove the package if unused.
+- Row 8 D04, one help sentence on the Setup Input page and in the Settings Input card (what None, Project-wide actions, Chosen asset mean).
+- Rows 9 to 12 (text): 9 and 11 were already answered in batch A (root README 6.7 beta note and the `.meta` note). 10 not a defect: key events drop while the Editor has no focus; TRAPS.md already has the focus lesson (lines 36 to 47). 12: GM README spells out the rank and the Setup order; Setup last page has a rank card (`OnboardingPlan.RankNote`).
+
+## Commits (library)
+- b828afd on game-management-rework (code, tests, Setup text), merged into main; README and SaveSystem on main only (see git log). Not pushed.
+
+## My one check
+Module EditMode tests in the Lab (Unity 7): 453/453. SaveSystem tests 396 pass, 1 old failure (`SaveSystemDocsTests.GlossaryData_MatchesGlossaryMd`, stale glossary-data.js, not touched by me: NEW to KNOWN-FAILURES, listed). Scene StartUpRule tests pass. Lint on changed files: clean except old folder-size errors (SaveSystem/Runtime/Core 18, SceneManagement/Tests/Editor 34).
+Setup last page looked at by eye (setup-last-page.png in this folder): all cards read well, TMP warning shows (the Lab really lacks TMP essentials).
+
+## Known gaps
+- Row 13 not proven with a real key press in a roll-a-ball Play session (UNVERIFIED): the inspector note was not looked at by eye either; only the Setup page was. Esc toggle itself was proven earlier (11b-E 18 of 18).
+- No Problems row for "action listed on a state but used by no requester".
+- SaveSystem change exists on main only: gmr keeps save v1 for Rally, which has no such code path.
+- Rally not recompiled with batch B (scene `StartUpRule` message changed only).
+
+## Decisions made without you
+- Row 13: explain loudly instead of making the list open the state. Reason: the list is "which maps are on", a state-by-state setting; making it also request the state would double what InputToggleRequester does and break the rank rules (the request could be refused).
+- Row 7: information, not silence, so a developer who does use the module still sees the hint.
+- SaveSystem tests changed to expect the Log line (they asserted the old Error).
+
+## Traps found
+- `git checkout` of a scene file that the Lab has open raises a "modified externally" dialog that blocks `unity command`; dismiss it before running tests.
+- Counting "Failed  " in test output also matches test names ending in "Failed".
