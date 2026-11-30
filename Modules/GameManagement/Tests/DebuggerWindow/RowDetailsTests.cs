@@ -1,4 +1,5 @@
 using System.Linq;
+using AbstractPixel.GameManagement.Debugging;
 using AbstractPixel.GameManagement.Editor;
 using NUnit.Framework;
 using UnityEngine;
@@ -123,6 +124,52 @@ namespace AbstractPixel.GameManagement.Tests
             CollectionAssert.AreEqual(new[] { "UI" }, input.MapsOn);
             player.Dispose();
             ui.Dispose();
+        }
+
+        [Test]
+        public void MapRulesShowTheRuleTextAndOnlyTheMapsThatChanged()
+        {
+            InputActionMap player = new InputActionMap("Player");
+            InputActionMap ui = new InputActionMap("UI");
+            TransitionRecord record = new TransitionRecord { Kind = TransitionKind.Applied, State = rig.Pause };
+            record.EffectsBefore.MapsOn = new[] { player };
+            record.EffectsBefore.MapsOff = new InputActionMap[0];
+            record.EffectsBefore.InputRuleText = "Play: Player on";
+            record.EffectsAfter.MapsOn = new[] { ui };
+            record.EffectsAfter.MapsOff = new[] { player };
+            record.EffectsAfter.InputRuleText = "Pause: UI on, Player off";
+            ChangeLine input = DetailsOf(record).Changes.Single(_line => _line.Name == "Input");
+            CollectionAssert.AreEqual(new[] { "UI" }, input.MapsOn);
+            CollectionAssert.AreEqual(new[] { "Player" }, input.MapsOff);
+            Assert.AreEqual("Play: Player on", input.Before);
+            Assert.AreEqual("Pause: UI on, Player off", input.After);
+            player.Dispose();
+            ui.Dispose();
+        }
+
+        [Test]
+        public void TheSameMapRulesAreNotListed()
+        {
+            InputActionMap player = new InputActionMap("Player");
+            TransitionRecord record = new TransitionRecord { Kind = TransitionKind.Applied, State = rig.Pause };
+            record.EffectsBefore.MapsOn = new[] { player };
+            record.EffectsBefore.MapsOff = new InputActionMap[0];
+            record.EffectsBefore.InputRuleText = "Play: Player on";
+            record.EffectsAfter = record.EffectsBefore;
+            Assert.IsFalse(DetailsOf(record).Changes.Any(_line => _line.Name == "Input"));
+            player.Dispose();
+        }
+
+        [Test]
+        public void TheSnapshotPrintsTheMapRuleTextAndTheLegacyWordingForALegacyState()
+        {
+            InputActionMap player = new InputActionMap("Player");
+            GameEffects rules = new GameEffects { MapsOn = new[] { player }, MapsOff = new InputActionMap[0], InputRuleText = "Play: Player on" };
+            GameEffects legacy = new GameEffects { InputMaps = new[] { player } };
+            Assert.AreEqual("Play: Player on", DebuggerSnapshot.InputTextOf(rules));
+            Assert.AreEqual("Player", DebuggerSnapshot.InputTextOf(legacy));
+            Assert.AreEqual(DebuggerSnapshot.Unset, DebuggerSnapshot.InputTextOf(new GameEffects()));
+            player.Dispose();
         }
 
         [Test]

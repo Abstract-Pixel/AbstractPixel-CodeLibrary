@@ -31,5 +31,8 @@ namespace AbstractPixel.GameManagement
         bool? AreOnlyTheseMapsEnabled(IReadOnlyList<InputActionMap> _wanted);
 
         string DescribeEnabledMaps();
+
+        /// <summary>For a state with map rules: null when every map in _on is enabled and every map in _off is disabled, else the broken ones ("UI is off, Player is on"). Maps no rule lists are never checked.</summary>
+        string DescribeBrokenMapRules(IReadOnlyList<InputActionMap> _on, IReadOnlyList<InputActionMap> _off);
     }
 }

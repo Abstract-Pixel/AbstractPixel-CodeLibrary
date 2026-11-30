@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
 
 namespace AbstractPixel.GameManagement.Tests
@@ -95,6 +96,54 @@ namespace AbstractPixel.GameManagement.Tests
 
             LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"cursor is visible and free but the state wants hidden and locked"));
             RunFor(10f);
+        }
+
+        [Test]
+        public void AMapRuleBrokenWhilePauseIsOnTopWarnsNamingTheStateTheMapAndTheRule()
+        {
+            InputActionAsset asset = ScriptableObject.CreateInstance<InputActionAsset>();
+            InputActionMap ui = asset.AddActionMap("UI");
+            ui.AddAction("Click");
+            InputActionMap player = asset.AddActionMap("Player");
+            player.AddAction("Move");
+            rig.Settings.InputSource = InputSourceKind.ChosenAsset;
+            rig.Settings.InputActions = asset;
+            rig.Pause.Effects.InputSource = StateEffectSource.Own;
+            rig.Pause.Effects.UseInputMapRules = true;
+            rig.Pause.Effects.InputMapRules.Add(new InputMapRule(ui.id.ToString(), "UI", InputMapSwitch.On));
+            rig.Pause.Effects.InputMapRules.Add(new InputMapRule(player.id.ToString(), "Player", InputMapSwitch.Off));
+            watchdog.Start();
+            rig.Machine.Request(rig.Play);
+            rig.Machine.Request(rig.Pause);
+            world.MapRuleBreaks = "UI is off, Player is on";
+
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"'Pause'.*input maps is UI is off, Player is on but the state wants Pause: UI on, Player off"));
+            RunFor(10f);
+
+            Object.DestroyImmediate(asset);
+        }
+
+        [Test]
+        public void MapRulesThatAreKeptNeverWarn()
+        {
+            InputActionAsset asset = ScriptableObject.CreateInstance<InputActionAsset>();
+            InputActionMap ui = asset.AddActionMap("UI");
+            ui.AddAction("Click");
+            rig.Settings.InputSource = InputSourceKind.ChosenAsset;
+            rig.Settings.InputActions = asset;
+            rig.Pause.Effects.InputSource = StateEffectSource.Own;
+            rig.Pause.Effects.UseInputMapRules = true;
+            rig.Pause.Effects.InputMapRules.Add(new InputMapRule(ui.id.ToString(), "UI", InputMapSwitch.On));
+            watchdog.Start();
+            rig.Machine.Request(rig.Play);
+            rig.Machine.Request(rig.Pause);
+            world.MapRuleBreaks = null;
+            world.TimeScale = 0f;
+
+            RunFor(10f);
+
+            LogAssert.NoUnexpectedReceived();
+            Object.DestroyImmediate(asset);
         }
 
         [Test]

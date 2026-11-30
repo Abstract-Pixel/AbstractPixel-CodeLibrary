@@ -1,5 +1,7 @@
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace AbstractPixel.GameManagement
 {
@@ -145,6 +147,10 @@ namespace AbstractPixel.GameManagement
 
         private WatchdogReading ReadMaps(bool _withText)
         {
+            if (wanted.MapsOn != null || wanted.MapsOff != null)
+            {
+                return ReadMapRules(_withText);
+            }
             if (wanted.InputMaps == null)
             {
                 return new WatchdogReading();
@@ -162,6 +168,21 @@ namespace AbstractPixel.GameManagement
                 Matches = isMatching.Value,
                 Observed = _withText ? world.DescribeEnabledMaps() : null,
                 Wanted = _withText ? DescribeWantedMaps() : null,
+            };
+        }
+
+        // Map rules: each map the state turns On must be enabled and each it turns Off disabled. A map no rule lists is never checked.
+        private WatchdogReading ReadMapRules(bool _withText)
+        {
+            IReadOnlyList<InputActionMap> on = wanted.MapsOn ?? new InputActionMap[0];
+            IReadOnlyList<InputActionMap> off = wanted.MapsOff ?? new InputActionMap[0];
+            string broken = world.DescribeBrokenMapRules(on, off);
+            return new WatchdogReading
+            {
+                IsWatched = true,
+                Matches = broken == null,
+                Observed = _withText ? broken : null,
+                Wanted = _withText ? wanted.InputRuleText : null,
             };
         }
 

@@ -68,11 +68,22 @@ namespace AbstractPixel.GameManagement.Debugging
             {
                 Hud = _effects.HudVisible.Value ? "Shown" : "Hidden";
             }
-            if (_effects.InputMaps != null)
+            Input = InputTextOf(_effects);
+        }
+
+        /// <summary>The map rule text ("Pause: UI on, Player off"), or the old "these maps only" wording for a legacy state.</summary>
+        public static string InputTextOf(GameEffects _effects)
+        {
+            if (_effects.MapsOn != null || _effects.MapsOff != null)
             {
-                string names = string.Join(" + ", _effects.InputMaps.Where(_map => _map != null).Select(_map => _map.name));
-                Input = names.Length == 0 ? "None" : names;
+                return _effects.InputRuleText ?? "input map rules";
             }
+            if (_effects.InputMaps == null)
+            {
+                return Unset;
+            }
+            string names = string.Join(" + ", _effects.InputMaps.Where(_map => _map != null).Select(_map => _map.name));
+            return names.Length == 0 ? "None" : names;
         }
 
         private void ReadLastRefusal(List<TransitionRecord> _records)

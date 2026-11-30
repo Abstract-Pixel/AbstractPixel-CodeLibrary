@@ -13,6 +13,9 @@ namespace AbstractPixel.GameManagement.Editor
         public List<string> MapsOff = new List<string>();
         public List<string> MapsOn = new List<string>();
 
+        /// <summary>For a state with map rules: the state's own words, "Pause: UI on, Player off". Null for a legacy state.</summary>
+        public string RuleText;
+
         public bool IsInput
         {
             get { return Name == RowDetails.InputName; }

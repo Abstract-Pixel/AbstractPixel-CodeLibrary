@@ -9,6 +9,8 @@ namespace AbstractPixel.GameManagement.Editor
     {
         private const string InputTooltip = "This state's Input effect calls EnableOnly: only the listed Input Action Maps turn on, and every other map that was on turns off.";
 
+        private const string RuleTooltip = "This state's input map rules switched these Input Action Maps. Maps the state does not list are never changed.";
+
         public static void Show(VisualElement _pane, RowDetails _details)
         {
             _pane.Clear();
@@ -59,7 +61,7 @@ namespace AbstractPixel.GameManagement.Editor
                 return row;
             }
 
-            row.tooltip = InputTooltip;
+            row.tooltip = _change.RuleText != null ? RuleTooltip : InputTooltip;
             VisualElement chips = new VisualElement();
             chips.AddToClassList("gm-chip-row");
             AddChips(chips, _change.MapsOff, " map off", "gm-chip-remove");
@@ -73,6 +75,10 @@ namespace AbstractPixel.GameManagement.Editor
                 chips.Add(Text(_change.Before + " → " + _change.After));
             }
             row.Add(chips);
+            if (_change.RuleText != null)
+            {
+                row.Add(Text(_change.RuleText, "gm-d-wrap", "gm-dim"));
+            }
             return row;
         }
 

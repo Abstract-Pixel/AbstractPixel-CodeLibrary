@@ -89,7 +89,32 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 AddChange(HudName, HudText(_before.HudVisible), HudText(_after.HudVisible));
             }
+            if (_before.MapsOn != null || _after.MapsOn != null || _before.MapsOff != null || _after.MapsOff != null)
+            {
+                ReadMapRules(_before, _after);
+                return;
+            }
             ReadInput(_before.InputMaps, _after.InputMaps);
+        }
+
+        // Map rules: show the state's own words and only the maps whose switch changed. Unlisted maps are never touched, so never shown.
+        private void ReadMapRules(GameEffects _before, GameEffects _after)
+        {
+            List<string> on = MapNames(_after.MapsOn).Where(_name => !MapNames(_before.MapsOn).Contains(_name)).ToList();
+            List<string> off = MapNames(_after.MapsOff).Where(_name => !MapNames(_before.MapsOff).Contains(_name)).ToList();
+            string beforeText = RuleText(_before);
+            string afterText = RuleText(_after);
+            if (on.Count == 0 && off.Count == 0 && beforeText == afterText)
+            {
+                return;
+            }
+
+            Changes.Add(new ChangeLine { Name = InputName, Before = beforeText, After = afterText, MapsOff = off, MapsOn = on, RuleText = afterText });
+        }
+
+        private static string RuleText(GameEffects _effects)
+        {
+            return DebuggerSnapshot.InputTextOf(_effects);
         }
 
         private void AddChange(string _name, string _before, string _after)
