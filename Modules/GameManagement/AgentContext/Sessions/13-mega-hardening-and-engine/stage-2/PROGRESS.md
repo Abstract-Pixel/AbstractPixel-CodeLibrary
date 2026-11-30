@@ -29,11 +29,22 @@ Run: `bash AgentScripts/Probes/run_scenario.sh parity_menu` -> TIMEOUT at step 4
 Suspect: the owner's uncommitted reorder of RallyGameStateCatalog.asset (diff: guid 6b45bffe moved to the front, dceb69f8 moved last). 11f allows replacing it with the committed order after a byte copy (copy exists: Logs/owner-backup-13-2). The auto-mode check refused `git show HEAD:<catalog> > catalog` (overwrite of an owner file). Not worked around. Catalog is unchanged.
 Also possible: stage 1 changes (input maps, Start state's request). Not tested.
 
-## Handover (builder 1, ctx ~195k, clean state)
-Done: step 0 (compile 0 errors, branch rally-save-v1 6c79128 in Rally's library clone); Steam guard read; one parity_menu run (FAIL, above).
-F30 line removed again, so Rally's prefab equals HEAD (Unity may add `fireOnEverySceneChange: 0`; it did earlier).
-Next, in order:
-1. Orchestrator/owner decides: may the committed catalog order replace the uncommitted one (11f says yes, byte copy exists)? Then: `git show HEAD:<catalog> > catalog`, wait for compile, focus Rally Editor, rerun parity_menu. If still Play: it is a real regression, find it (Start/Play request order, stage 1 input rules).
-2. F30 properly: levels 5 to 13 have no SceneStartRequester. Do NOT turn the prefab's fireOnEverySceneChange on globally unless proven (it requests Play on every scene incl. main menu; test it with the catalog fixed first).
-3. Then parity 9 scenarios, dev player P1-P8, R1-R8, owner additions 2, 2b, 3, restore, lint.
-Uncommitted Rally paths: owner files (4 fonts, catalog), MainMenu.unity (Unity mesh churn), ProjectRallyShift.slnx, GameManagment.prefab if Unity rewrote it, untracked BuildOneLevelPlayer.cs.
+## Parity results (Editor, default KeepLast, library rally-save-v1 6c79128, committed catalog order)
+Owner said in chat (2026-11-30): parity or better, working pause, main menu, settings, game over, win, no freeze, pause on controller is enough. So the committed catalog order replaced the owner's reorder (his version is byte-copied in Rally Logs/owner-backup-13-2).
+Cause of the first FAIL: the owner's reorder made Play the first state, so the main menu started in Play. With the committed order, main menu starts in Start.
+All nine PASS (parity_pause_quit failed once at step 14, Resume not selected, passed on rerun: timing, editor focus was off in the first run).
+Diff vs Parity/baseline (old system): Settings is one merged state (intended, Session 4); Settings menu listed twice in visibleMenus in 2 scenarios (recorder or two reactors, minor, check); inputMaps ['UI'] in main menu (old ['UI','Player']); timeScale 0.01 in gameover (ease, new); cursorLock None in win (new); topState 'none' gone in loading_pause_spam and lone_level (better, a state is always on).
+Owner addition 3 PROVED for menu and pause: I ran parity_menu and parity_pause on the code before stage 1 (library 1741864, Rally compiles on it) and compared: topState, inputMaps, timeScale, cursorLock, visibleMenus are all SAME as with stage 1. So old-list Rally states enable and disable the same maps as before. The baseline difference ['UI'] vs ['UI','Player'] is older than stage 1.
+Clone switched back to rally-save-v1 (needed `checkout -f` because Unity's untracked .meta files blocked it), DLL fresh, parity_lone_level PASS.
+Real save hashes equal the backup. Steam guard and ProjectSettings diffs empty.
+
+## Handover (builder 1, ctx ~230k, clean state)
+Done: step 0, Steam guard, nine parity scenarios default mode, owner addition 3 (menu + pause).
+Left, in this order:
+1. SetToOne for scenarios 1, 2, 5 (parity_gameover for 1 and 5, parity_win for 2) and compare.
+2. gameover/win/win-cursor: confirm cursorLock None in parity_win and timeScale 0.01 in gameover are the same on the pre-stage-1 code (rerun those two on 1741864 like above, use `git checkout -q --detach 1741864`, back with `git checkout -q -f rally-save-v1`, focus the Editor before every run).
+3. Watchdog silent + player log clean (check the console of a normal run for [GameWatchdog] lines; run output showed no watchdog warnings in the visible warn lists).
+4. F30: levels 5 to 13 need a SceneStartRequester (data) or test fireOnEverySceneChange on a level-only requester; do NOT set it on the manager prefab (requests Play at the main menu).
+5. Dev player (BuildOneLevelPlayer.Run Dev) P1-P8, R1-R8, owner additions 2 and 2b: Pause by state Toggle actions, Esc, queued Start, Back/O closes Pause and Settings only.
+6. At the end: restore GameManagment.prefab if Unity changed UniqueId, ProjectSettings diff empty, lint --since 77a2ae7.
+Uncommitted Rally paths: 4 fonts, catalog (now = committed HEAD, owner reorder saved), MainMenu.unity (Unity mesh churn), slnx, BuildOneLevelPlayer.cs (untracked).
