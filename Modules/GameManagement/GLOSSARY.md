@@ -38,6 +38,12 @@ _Avoid_: configuration
 One row in a state's input group: one map of the state's input asset and a choice, On or Off. A map with no rule is left as it was (Game Management never changes a map a state did not list).
 _Avoid_: input mask, map filter
 
+**Open and close** (group):
+The first input group on a state: the actions that open or toggle it and the actions that only close it (Leave with). It never switches input maps.
+
+**Input maps** (group):
+The second input group on a state: the input asset (Project default or Own) and each map as Leave, On or Off. It never opens or closes the state.
+
 **Legacy input list**:
 The old `InputMaps` list on a state: one action per map to turn on, every other map of the project's input source off. It still works for states that have no input map rules.
 _Avoid_: old list, input list

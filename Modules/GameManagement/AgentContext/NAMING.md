@@ -77,3 +77,10 @@ and the two plain-C# helpers).
 | `InputMapRuleResolver` | same | Turns a state's rules and its input asset into the maps to switch on and off. |
 | `StateEffectSettings.UseInputMapRules`, `InputAssetChoice`, `OwnInputAsset`, `InputMapRules` | `Runtime/Machine/Effects/` | New fields; their defaults change nothing for saved states. The old `InputMaps` is the legacy input list and stays unchanged. |
 | `GameEffects.MapsOn`, `MapsOff`, `InputRuleText` | same | The resolved result. `InputMaps` stays for the legacy list. |
+
+## Added in 13-1bB2c (state inspector group names)
+
+| Name | Where | Meaning |
+|---|---|---|
+| "Open and close" | `StateOpenCloseGroup.GroupTitle` | Group 1 on a state: what opens, toggles or only closes it (Toggle with these actions, Leave with). Never about input maps. |
+| "Input maps" | `StateInputMapsPanel.GroupTitle` | Group 2 on a state: Project default or Own asset, then each map Leave / On / Off. Never opens or closes the state. |
