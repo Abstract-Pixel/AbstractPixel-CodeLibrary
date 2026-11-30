@@ -1,0 +1,122 @@
+using System;using System.Runtime.InteropServices;using System.Collections;
+using System.Collections.Generic;
+using AbstractPixel.GameManagement;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+
+public static class EscProof
+{
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+    [DllImport("user32.dll")] static extern void keybd_event(byte k, byte s, uint f, UIntPtr e);
+    static string Fg() { uint pid; GetWindowThreadProcessId(GetForegroundWindow(), out pid); try { return System.Diagnostics.Process.GetProcessById((int)pid).ProcessName + "#" + pid; } catch { return "?" + pid; } }
+
+    private const string SCENE = "Packages/com.abstractpixel.library/Modules/GameManagement/Samples/01 Minimal Game/Scenes/Minimal Game.unity";
+    private static readonly Stack<IEnumerator> running = new Stack<IEnumerator>();
+
+    public static string Run(bool pauseKeyOn)
+    {
+        running.Clear();
+        running.Push(Steps(pauseKeyOn));
+        EditorApplication.update -= Step;
+        EditorApplication.update += Step;
+        return "started";
+    }
+
+    private static void Step()
+    {
+        if (running.Count == 0) { EditorApplication.update -= Step; return; }
+        IEnumerator top = running.Peek();
+        if (!top.MoveNext()) { running.Pop(); return; }
+        if (top.Current is IEnumerator inner) running.Push(inner);
+    }
+
+    private static IEnumerator Frames(int n) { for (int i = 0; i < n; i++) yield return null; }
+
+    private static string Stack()
+    {
+        if (!GameStates.HasMachine) return "(no machine)";
+        string t = "";
+        foreach (StateSO s in GameStates.Machine.Stack) t += (t.Length == 0 ? "" : ">") + s.name;
+        return t;
+    }
+
+    private static IEnumerator Press(Key key)
+    {
+        Keyboard kb = Keyboard.current;
+        for (int w = 0; w < 300 && !Application.isFocused; w++)
+        {
+            if (w % 30 == 0)
+            {
+                Debug.Log("ESC pre-press wait fg=" + Fg());
+                keybd_event(0x12, 0, 0, UIntPtr.Zero); keybd_event(0x12, 0, 2, UIntPtr.Zero);
+                SetForegroundWindow(System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle);
+                EditorWindow.GetWindow(System.Type.GetType("UnityEditor.GameView,UnityEditor")).Focus();
+            }
+            yield return null;
+        }
+        Debug.Log("ESC pre-press isFocused=" + Application.isFocused + " fg=" + Fg());
+        InputSystem.QueueStateEvent(kb, new KeyboardState(key));
+        yield return Frames(45);
+        Debug.Log("ESC held: pressed=" + kb[key].IsActuated() + " appFocused=" + Application.isFocused);
+        InputSystem.QueueStateEvent(kb, new KeyboardState());
+        yield return Frames(25);
+    }
+
+    private static IEnumerator Steps(bool pauseKeyOn)
+    {
+        EditorSceneManager.OpenScene(SCENE);
+        InputToggleRequester[] reqs = UnityEngine.Object.FindObjectsByType<InputToggleRequester>(FindObjectsInactive.Include);
+        InputActionReference action = null;
+        foreach (InputToggleRequester r in reqs)
+        {
+            InputActionReference a = (InputActionReference)new SerializedObject(r).FindProperty("action").objectReferenceValue;
+            if (a != null && a.action != null && a.action.name == "Pause") { action = a; r.gameObject.SetActive(pauseKeyOn); Debug.Log("ESC requester " + r.name + " active=" + pauseKeyOn); }
+        }
+        StateSO pause = null; StateSO play = null;
+        foreach (StateSO s in GameManagementSettingsSource.Find().Catalog.States)
+        {
+            if (s.name == "Pause") pause = s;
+            if (s.name == "Play") play = s;
+        }
+        Debug.Log("ESC action=" + (action == null ? "none" : action.name) + " pause=" + (pause != null) + " play=" + (play != null));
+        pause.ToggleAction = action; // in memory only, not saved
+        EditorApplication.isPlaying = true;
+        while (!EditorApplication.isPlaying) yield return null;
+        yield return Frames(150);
+        System.Type gv = System.Type.GetType("UnityEditor.GameView,UnityEditor");
+        EditorWindow gw = EditorWindow.GetWindow(gv);
+        gw.Focus();
+        Debug.Log("ESC focused game view; isFocused=" + Application.isFocused);
+        for (int w = 0; w < 600 && !Application.isFocused; w++)
+        {
+            if (w % 60 == 0)
+            {
+                Debug.Log("ESC wait fg=" + Fg() + " me=" + System.Diagnostics.Process.GetCurrentProcess().Id);
+                keybd_event(0x12, 0, 0, UIntPtr.Zero); keybd_event(0x12, 0, 2, UIntPtr.Zero);
+                SetForegroundWindow(System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle);
+            }
+            yield return null;
+        }
+        yield return Frames(30);
+        Debug.Log("ESC play started appFocused=" + Application.isFocused + " window=" + (EditorWindow.focusedWindow == null ? "none" : EditorWindow.focusedWindow.GetType().Name));
+        if (!Application.isFocused) { Debug.Log("ESC ABORT not focused"); EditorApplication.isPlaying = false; yield break; }
+        GameStates.Request(play, "ESC");
+        for (int q = 0; q < 6; q++) { yield return Frames(20); Debug.Log("ESC t" + q + " isFocused=" + Application.isFocused + " fg=" + Fg()); }
+        Debug.Log("ESC before: " + Stack() + " timeScale " + Time.timeScale);
+        yield return Press(Key.Escape);
+        Debug.Log("ESC press1 -> " + Stack() + " timeScale " + Time.timeScale);
+        yield return Press(Key.Escape);
+        Debug.Log("ESC press2 -> " + Stack() + " timeScale " + Time.timeScale);
+        yield return Press(Key.Escape);
+        Debug.Log("ESC press3 -> " + Stack() + " timeScale " + Time.timeScale);
+        Debug.Log("ESC DONE");
+        EditorApplication.isPlaying = false;
+        while (EditorApplication.isPlaying) yield return null;
+        pause.ToggleAction = null;
+    }
+}

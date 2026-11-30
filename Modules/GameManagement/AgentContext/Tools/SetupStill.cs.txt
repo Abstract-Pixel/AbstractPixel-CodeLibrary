@@ -1,0 +1,42 @@
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+
+public static class SetupStill
+{
+    const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+
+    public static string Show(int width, int height)
+    {
+        System.Type t = System.Type.GetType("AbstractPixel.GameManagement.Editor.OnboardingWindow, AbstractPixel.GameManagement.Editor");
+        t.GetMethod("Open").Invoke(null, null);
+        EditorWindow w = null;
+        foreach (EditorWindow x in Resources.FindObjectsOfTypeAll<EditorWindow>()) if (x.GetType() == t) w = x;
+        System.Type resultType = System.Type.GetType("AbstractPixel.GameManagement.Editor.OnboardingResult, AbstractPixel.GameManagement.Editor");
+        object result = System.Activator.CreateInstance(resultType, true);
+        object context = t.GetField("context", All).GetValue(w);
+        context.GetType().GetField("Result", All).SetValue(context, result);
+        System.Collections.IList pages = (System.Collections.IList)t.GetField("pages", All).GetValue(w);
+        t.GetField("pageIndex", All).SetValue(w, pages.Count - 1);
+        t.GetMethod("ShowPage", All).Invoke(w, null);
+        w.position = new Rect(300, 100, width, height);
+        w.Focus();
+        return "shown " + pages.Count;
+    }
+
+    public static string Grab(string path)
+    {
+        System.Type t = System.Type.GetType("AbstractPixel.GameManagement.Editor.OnboardingWindow, AbstractPixel.GameManagement.Editor");
+        EditorWindow w = null;
+        foreach (EditorWindow x in Resources.FindObjectsOfTypeAll<EditorWindow>()) if (x.GetType() == t) w = x;
+        w.Focus(); w.Repaint(); System.Threading.Thread.Sleep(1500);
+        float scale = EditorGUIUtility.pixelsPerPoint;
+        Rect r = w.position;
+        int wi = Mathf.RoundToInt(r.width * scale), he = Mathf.RoundToInt(r.height * scale);
+        Color[] px = UnityEditorInternal.InternalEditorUtility.ReadScreenPixel(new Vector2(r.x * scale, r.y * scale), wi, he);
+        Texture2D tex = new Texture2D(wi, he, TextureFormat.RGB24, false);
+        tex.SetPixels(px); tex.Apply();
+        System.IO.File.WriteAllBytes(path, tex.EncodeToPNG());
+        return "saved " + wi + "x" + he + " pos " + r + " focused " + (EditorWindow.focusedWindow == w);
+    }
+}
