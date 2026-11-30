@@ -1,0 +1,35 @@
+using AbstractPixel.EditorModules.Documentation;
+
+namespace AbstractPixel.SceneManagement.Documentation
+{
+    /// <summary>
+    /// The scene documentation's settings for the shared docs engine, and the one set of engine services built from
+    /// them. The other Scene docs classes are thin: they pass the Scene's own values to these services.
+    /// </summary>
+    #if UNITY_7000_0_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
+    public static class SceneDocsModule
+    {
+        public const string LogPrefix = "[Scene documentation]";
+
+        public static readonly DocsModule Instance = new DocsModule(CreateSettings());
+
+        private static DocsModuleSettings CreateSettings()
+        {
+            DocsModuleSettings settings = new DocsModuleSettings();
+            settings.LibraryRoot = SceneDocsPaths.Library;
+            settings.PagesRoot = SceneDocsPaths.Pages;
+            settings.ContentsPath = SceneDocsPaths.Contents;
+            settings.GlossaryPath = SceneDocsPaths.Glossary;
+            settings.SourceFolders = new[] { SceneDocsPaths.Module, SceneDocsPaths.Library + "Modules/SceneTransitionSystem/" };
+            settings.LogPrefix = LogPrefix;
+            settings.KnownDirectives = SceneDocsDirectives.Known;
+            settings.ExtraFileFor = SceneDocsTopics.ExtraFileFor;
+            settings.ExtraTopicFor = SceneDocsTopics.ExtraTopicFor;
+            settings.CategoryByPagePrefix.Add("types/", "Types");
+            settings.CategoryByPagePrefix.Add("samples", "Samples");
+            return settings;
+        }
+    }
+}

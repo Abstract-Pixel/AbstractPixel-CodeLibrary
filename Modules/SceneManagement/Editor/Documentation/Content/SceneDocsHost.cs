@@ -49,7 +49,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             {
                 return _target;
             }
-            if (_target.StartsWith(SceneDocsTypeIndex.Scheme))
+            if (_target.StartsWith(DocsTypeIndex.Scheme))
             {
                 return TypeTopic(_target);
             }
@@ -72,14 +72,14 @@ namespace AbstractPixel.SceneManagement.Documentation
         {
             string typeName;
             string memberName;
-            SceneDocsTypeIndex.Split(_target, out typeName, out memberName);
+            DocsTypeIndex.Split(_target, out typeName, out memberName);
             string page = "types/" + typeName.ToLowerInvariant();
-            return memberName.Length == 0 ? page : page + "#" + SceneDocsMember.AnchorFor(memberName);
+            return memberName.Length == 0 ? page : page + "#" + DocsMember.AnchorFor(memberName);
         }
 
         public string CodeLinkTarget(string _code, string _fromPagePath)
         {
-            return SceneDocsTypeIndex.TargetFor(_code, TypeOfPage(_fromPagePath));
+            return SceneDocsModule.Instance.Types.TargetFor(_code, TypeOfPage(_fromPagePath));
         }
 
         // "types/sceneactions.md" is the SceneActions page; any other page has no type of its own.
@@ -112,11 +112,11 @@ namespace AbstractPixel.SceneManagement.Documentation
             }
             string where = topic.StartsWith("http") ? "Opens " + topic + " in your browser." : "Opens " + PageTitleOf(topic) + " in the docs.";
             // A type link names the type page and the member by their real names.
-            if (_target.StartsWith(SceneDocsTypeIndex.Scheme))
+            if (_target.StartsWith(DocsTypeIndex.Scheme))
             {
                 string typeName;
                 string memberName;
-                SceneDocsTypeIndex.Split(_target, out typeName, out memberName);
+                DocsTypeIndex.Split(_target, out typeName, out memberName);
                 where = memberName.Length > 0 ? "Opens the " + typeName + " page, at " + memberName + "." : "Opens the " + typeName + " page.";
             }
             return string.IsNullOrEmpty(what) ? where : what + "\n" + where;
@@ -150,7 +150,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             {
                 return SceneGlossary.TooltipFor(_target.Substring(5));
             }
-            if (_target != null && _target.StartsWith(SceneDocsTypeIndex.Scheme))
+            if (_target != null && _target.StartsWith(DocsTypeIndex.Scheme))
             {
                 return TypeTooltip(_target);
             }
@@ -162,19 +162,24 @@ namespace AbstractPixel.SceneManagement.Documentation
         {
             string typeName;
             string memberName;
-            SceneDocsTypeIndex.Split(_target, out typeName, out memberName);
-            Type type = SceneDocsTypeIndex.TypeNamed(typeName);
+            DocsTypeIndex.Split(_target, out typeName, out memberName);
+            Type type = SceneDocsModule.Instance.Types.TypeNamed(typeName);
             if (type == null)
             {
                 return null;
             }
             if (memberName.Length == 0)
             {
-                string file = SceneDocsSource.FileDeclaring(type.Name);
-                return file == null ? null : SceneDocsSource.FirstSentence(SceneDocsSource.SummaryAbove(file, type.Name));
+                string file = SceneDocsModule.Instance.Source.FileDeclaring(type.Name);
+                return file == null ? null : DocsSource.FirstSentence(DocsSource.SummaryAbove(file, type.Name));
             }
-            SceneDocsMember member = SceneDocsMemberReader.Read(type).Find(_member => _member.Name == memberName);
+            DocsMember member = DocsMemberReader.Read(type, SceneDocsModule.Instance.Source).Find(_member => _member.Name == memberName);
             return member == null ? null : DocsInline.ToPlainText(member.Summary);
+        }
+
+        public DocsModule Module
+        {
+            get { return SceneDocsModule.Instance; }
         }
 
         public Texture2D LoadImage(string _imagePath, string _fromPagePath)
@@ -227,11 +232,11 @@ namespace AbstractPixel.SceneManagement.Documentation
                 case "action": return ActionChip(_directive);
                 case "timeline": return new SceneDocsTimelineView(navigate);
                 case "your-project": return SceneDocsYourProject.Render(_directive.Argument(0));
-                case "members": return SceneDocsMemberTables.Render(_directive.Argument(0), _context);
-                case "type-header": return SceneDocsTypeHeader.Render(_directive.Argument(0), _context);
-                case "decision": return SceneDocsReference.DecisionHeader(_context.Page.Path);
+                case "members": return DocsMemberTables.Render(_directive.Argument(0), _context);
+                case "type-header": return DocsTypeHeader.Render(_directive.Argument(0), _context);
+                case "decision": return DocsDecisions.DecisionHeader(_context.Page.Path, SceneDocsModule.Instance.Topics, SceneDocsTopics.AdrPrefix);
                 case "code-map": return SceneDocsDiagram.CodeMap();
-                case "adr-list": return SceneDocsReference.DecisionList(navigate);
+                case "adr-list": return DocsDecisions.DecisionList(navigate, SceneDocsTopics.AdrPaths(), SceneDocsModule.Instance.Topics, SceneDocsTopics.AdrPrefix);
                 case "diagram": return SceneDocsDiagram.Parts(navigate);
                 case "scene-status-demo": return SceneDocsStatusDemo.Render();
                 case "locate": return SceneDocsLocate.Render(_directive.Argument(0), _directive.Argument(1), _directive.Argument(2));

@@ -1,16 +1,12 @@
-using AbstractPixel.EditorModules.Documentation;
 using System.Collections.Generic;
 
-namespace AbstractPixel.SceneManagement.Documentation
+namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>
     /// The search index: page titles, headings, glossary terms and type names, each with the topic it opens and its
     /// category. Built once per domain load, on the first search.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
-    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
-    #endif
-    public static class SceneDocsSearch
+    public class DocsSearch
     {
         public class Result
         {
@@ -19,36 +15,50 @@ namespace AbstractPixel.SceneManagement.Documentation
             public string Category;
         }
 
-        private static List<Result> index;
+        private List<Result> index;
+        private int builtAtVersion = -1;
+        private readonly DocsModuleSettings settings;
+        private readonly DocsContents contents;
+        private readonly DocsGlossary glossary;
+        private readonly DocsPageCache pages;
 
-        public static List<Result> Index()
+        public DocsSearch(DocsModuleSettings _settings, DocsContents _contents, DocsGlossary _glossary, DocsPageCache _pages)
         {
-            if (index != null)
+            settings = _settings;
+            contents = _contents;
+            glossary = _glossary;
+            pages = _pages;
+        }
+
+        public List<Result> Index()
+        {
+            if (index != null && builtAtVersion == DocsAssetWatcher.Version)
             {
                 return index;
             }
             index = new List<Result>();
-            foreach (DocsContentsEntry entry in SceneDocsContents.Flatten())
+            builtAtVersion = DocsAssetWatcher.Version;
+            foreach (DocsContentsEntry entry in contents.Flatten())
             {
                 AddPage(entry);
             }
-            foreach (KeyValuePair<string, string> term in SceneDocsContents.TermTopics())
+            foreach (KeyValuePair<string, string> term in contents.TermTopics())
             {
                 KeyValuePair<string, string> glossaryEntry;
-                string name = SceneGlossary.Terms.TryGetValue(term.Key, out glossaryEntry) ? glossaryEntry.Key : term.Key;
+                string name = glossary.Terms.TryGetValue(term.Key, out glossaryEntry) ? glossaryEntry.Key : term.Key;
                 index.Add(new Result { Text = name, Topic = term.Value, Category = "Glossary" });
             }
             return index;
         }
 
-        private static void AddPage(DocsContentsEntry _entry)
+        private void AddPage(DocsContentsEntry _entry)
         {
             string page;
             string anchor;
             DocsTopicId.Split(_entry.Topic, out page, out anchor);
-            string category = page.StartsWith("types/") ? "Types" : page.StartsWith("samples") ? "Samples" : "Pages";
+            string category = CategoryOf(page);
             index.Add(new Result { Text = _entry.Title, Topic = _entry.Topic, Category = category });
-            DocsPage parsed = SceneDocsPageCache.Get(page);
+            DocsPage parsed = pages.Get(page);
             if (parsed == null)
             {
                 return;
@@ -59,8 +69,20 @@ namespace AbstractPixel.SceneManagement.Documentation
             }
         }
 
+        private string CategoryOf(string _page)
+        {
+            foreach (KeyValuePair<string, string> pair in settings.CategoryByPagePrefix)
+            {
+                if (_page.StartsWith(pair.Key))
+                {
+                    return pair.Value;
+                }
+            }
+            return "Pages";
+        }
+
         /// <summary>Results whose text has every word of the query, titles and types first.</summary>
-        public static List<Result> Find(string _query)
+        public List<Result> Find(string _query)
         {
             List<Result> found = new List<Result>();
             string[] words = (_query ?? "").ToLowerInvariant().Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);

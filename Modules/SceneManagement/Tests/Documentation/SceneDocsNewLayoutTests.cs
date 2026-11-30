@@ -45,13 +45,13 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
         [Test]
         public void CodeSpansResolveToTypesAndMembers()
         {
-            Assert.AreEqual("type:SceneActions", SceneDocsTypeIndex.TargetFor("SceneActions"));
-            Assert.AreEqual("type:SceneActions.LoadingProgress", SceneDocsTypeIndex.TargetFor("SceneActions.LoadingProgress"));
-            Assert.AreEqual("type:SceneActions.ChangeTo", SceneDocsTypeIndex.TargetFor("SceneActions.ChangeTo(group)"));
-            Assert.AreEqual("type:ILoadingProgressDisplay.PlayFull", SceneDocsTypeIndex.TargetFor("ILoadingProgressDisplay.PlayFull"));
-            Assert.IsNull(SceneDocsTypeIndex.TargetFor("SceneActions.NoSuchMember"));
-            Assert.IsNull(SceneDocsTypeIndex.TargetFor("MMProgressBar.UpdateBar01"));
-            Assert.IsNull(SceneDocsTypeIndex.TargetFor("Modules/SceneManagement/SceneScreens"));
+            Assert.AreEqual("type:SceneActions", SceneDocsModule.Instance.Types.TargetFor("SceneActions"));
+            Assert.AreEqual("type:SceneActions.LoadingProgress", SceneDocsModule.Instance.Types.TargetFor("SceneActions.LoadingProgress"));
+            Assert.AreEqual("type:SceneActions.ChangeTo", SceneDocsModule.Instance.Types.TargetFor("SceneActions.ChangeTo(group)"));
+            Assert.AreEqual("type:ILoadingProgressDisplay.PlayFull", SceneDocsModule.Instance.Types.TargetFor("ILoadingProgressDisplay.PlayFull"));
+            Assert.IsNull(SceneDocsModule.Instance.Types.TargetFor("SceneActions.NoSuchMember"));
+            Assert.IsNull(SceneDocsModule.Instance.Types.TargetFor("MMProgressBar.UpdateBar01"));
+            Assert.IsNull(SceneDocsModule.Instance.Types.TargetFor("Modules/SceneManagement/SceneScreens"));
         }
 
         [Test]
@@ -89,8 +89,8 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
         [Test]
         public void ADecisionsStatusComesFromItsText()
         {
-            Assert.AreEqual("Accepted", SceneDocsReference.StatusOf("# A\n\nText.\n\n## Consequences\n\nMore."));
-            Assert.AreEqual("Amended", SceneDocsReference.StatusOf("# A\n\nText.\n\n## Amended by the 4C grill, 2026-11-21\n"));
+            Assert.AreEqual("Accepted", DocsDecisions.StatusOf("# A\n\nText.\n\n## Consequences\n\nMore."));
+            Assert.AreEqual("Amended", DocsDecisions.StatusOf("# A\n\nText.\n\n## Amended by the 4C grill, 2026-11-21\n"));
         }
 
         [Test]
@@ -109,8 +109,8 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
                 {
                     string span = code.Groups[1].Value;
                     string typeName = span.Split('.', '(')[0];
-                    bool namesADocumentedType = SceneDocsTypeIndex.TargetFor(typeName) != null;
-                    if (namesADocumentedType && SceneDocsTypeIndex.TargetFor(span) == null)
+                    bool namesADocumentedType = SceneDocsModule.Instance.Types.TargetFor(typeName) != null;
+                    if (namesADocumentedType && SceneDocsModule.Instance.Types.TargetFor(span) == null)
                     {
                         broken.Add(topic + ": `" + span + "`");
                     }

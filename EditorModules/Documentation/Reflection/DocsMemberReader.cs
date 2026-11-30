@@ -1,4 +1,3 @@
-using AbstractPixel.EditorModules.Documentation;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -6,7 +5,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace AbstractPixel.SceneManagement.Documentation
+namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>
     /// Reads a type's public and protected members for its member tables: one row per overload, with modifiers taken
@@ -15,7 +14,7 @@ namespace AbstractPixel.SceneManagement.Documentation
     #if UNITY_7000_0_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
-    public static class SceneDocsMemberReader
+    public static class DocsMemberReader
     {
         private const BindingFlags Declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
         private static readonly string[] KindOrder = { "property", "field", "method", "event", "value" };
@@ -28,12 +27,12 @@ namespace AbstractPixel.SceneManagement.Documentation
         };
 
         /// <summary>Every member a game can reach, sorted by kind (properties, fields, methods, events) and then by name.</summary>
-        public static List<SceneDocsMember> Read(Type _type)
+        public static List<DocsMember> Read(Type _type, DocsSource _source)
         {
-            List<SceneDocsMember> members = new List<SceneDocsMember>();
+            List<DocsMember> members = new List<DocsMember>();
             if (_type.IsEnum)
             {
-                AddEnumValues(_type, members);
+                AddEnumValues(_type, members, _source);
                 return members;
             }
             foreach (PropertyInfo property in _type.GetProperties(Declared))
@@ -53,12 +52,12 @@ namespace AbstractPixel.SceneManagement.Documentation
             {
                 AddIfVisible(members, Event(item), Visible(item.AddMethod));
             }
-            ReadSource(_type, members);
+            ReadSource(_type, members, _source);
             members.Sort(Compare);
             return members;
         }
 
-        private static void AddIfVisible(List<SceneDocsMember> _members, SceneDocsMember _member, bool _isVisible)
+        private static void AddIfVisible(List<DocsMember> _members, DocsMember _member, bool _isVisible)
         {
             if (_isVisible)
             {
@@ -71,15 +70,15 @@ namespace AbstractPixel.SceneManagement.Documentation
             return _method != null && (_method.IsPublic || _method.IsFamily || _method.IsFamilyOrAssembly);
         }
 
-        private static int Compare(SceneDocsMember _a, SceneDocsMember _b)
+        private static int Compare(DocsMember _a, DocsMember _b)
         {
             int kind = Array.IndexOf(KindOrder, _a.Kind).CompareTo(Array.IndexOf(KindOrder, _b.Kind));
             return kind != 0 ? kind : string.CompareOrdinal(_a.Name, _b.Name);
         }
 
-        private static SceneDocsMember Property(PropertyInfo _property)
+        private static DocsMember Property(PropertyInfo _property)
         {
-            SceneDocsMember member = new SceneDocsMember("property", _property.Name);
+            DocsMember member = new DocsMember("property", _property.Name);
             member.TypeText = FriendlyName(_property.PropertyType);
             // A property with a hidden getter and no setter still needs an accessor to read its modifiers from.
             MethodInfo widest = Visible(_property.GetMethod) ? _property.GetMethod : _property.SetMethod;
@@ -105,9 +104,9 @@ namespace AbstractPixel.SceneManagement.Documentation
             return separator + prefix + _word + ";";
         }
 
-        private static SceneDocsMember Field(FieldInfo _field)
+        private static DocsMember Field(FieldInfo _field)
         {
-            SceneDocsMember member = new SceneDocsMember("field", _field.Name);
+            DocsMember member = new DocsMember("field", _field.Name);
             member.TypeText = FriendlyName(_field.FieldType);
             member.Modifiers.Add(_field.IsPublic ? "public" : "protected");
             if (_field.IsLiteral)
@@ -126,9 +125,9 @@ namespace AbstractPixel.SceneManagement.Documentation
             return member;
         }
 
-        private static SceneDocsMember Method(MethodInfo _method)
+        private static DocsMember Method(MethodInfo _method)
         {
-            SceneDocsMember member = new SceneDocsMember("method", _method.Name);
+            DocsMember member = new DocsMember("method", _method.Name);
             member.TypeText = FriendlyName(_method.ReturnType);
             member.Modifiers.AddRange(MethodModifiers(_method));
             List<string> parameters = new List<string>();
@@ -141,26 +140,26 @@ namespace AbstractPixel.SceneManagement.Documentation
             return member;
         }
 
-        private static SceneDocsMember Event(EventInfo _event)
+        private static DocsMember Event(EventInfo _event)
         {
-            SceneDocsMember member = new SceneDocsMember("event", _event.Name);
+            DocsMember member = new DocsMember("event", _event.Name);
             member.TypeText = FriendlyName(_event.EventHandlerType);
             member.Modifiers.AddRange(MethodModifiers(_event.AddMethod));
             return member;
         }
 
-        private static void AddEnumValues(Type _type, List<SceneDocsMember> _members)
+        private static void AddEnumValues(Type _type, List<DocsMember> _members, DocsSource _source)
         {
-            string[] lines = SceneDocsDeclarations.LinesOf(SceneDocsSource.FileDeclaring(_type.Name));
+            string[] lines = DocsDeclarations.LinesOf(_source.FileDeclaring(_type.Name));
             foreach (string name in Enum.GetNames(_type))
             {
-                SceneDocsMember member = new SceneDocsMember("value", name);
-                int line = SceneDocsDeclarations.MemberLine(lines, name, null, true);
+                DocsMember member = new DocsMember("value", name);
+                int line = DocsDeclarations.MemberLine(lines, name, null, true);
                 if (line >= 0)
                 {
                     string summary;
                     List<string> remarks;
-                    SceneDocsDeclarations.CommentAbove(lines, line, out summary, out remarks);
+                    DocsDeclarations.CommentAbove(lines, line, out summary, out remarks);
                     member.Summary = summary;
                     member.Remarks.AddRange(remarks);
                 }
@@ -211,18 +210,18 @@ namespace AbstractPixel.SceneManagement.Documentation
         }
 
         // Modifiers as written and the comment, from the line that declares each member.
-        private static void ReadSource(Type _type, List<SceneDocsMember> _members)
+        private static void ReadSource(Type _type, List<DocsMember> _members, DocsSource _source)
         {
-            string[] lines = SceneDocsDeclarations.LinesOf(SceneDocsSource.FileDeclaring(_type.Name));
-            foreach (SceneDocsMember member in _members)
+            string[] lines = DocsDeclarations.LinesOf(_source.FileDeclaring(_type.Name));
+            foreach (DocsMember member in _members)
             {
                 List<string> names = member.Kind == "method" ? member.ParameterNames : null;
-                int line = SceneDocsDeclarations.MemberLine(lines, member.Name, names, _type.IsInterface);
+                int line = DocsDeclarations.MemberLine(lines, member.Name, names, _type.IsInterface);
                 if (line < 0)
                 {
                     continue;
                 }
-                List<string> written = SceneDocsDeclarations.ModifiersOn(lines[line]);
+                List<string> written = DocsDeclarations.ModifiersOn(lines[line]);
                 if (written.Count > 0)
                 {
                     member.Modifiers.Clear();
@@ -230,7 +229,7 @@ namespace AbstractPixel.SceneManagement.Documentation
                 }
                 string summary;
                 List<string> remarks;
-                SceneDocsDeclarations.CommentAbove(lines, line, out summary, out remarks);
+                DocsDeclarations.CommentAbove(lines, line, out summary, out remarks);
                 member.Summary = summary;
                 member.Remarks.AddRange(remarks);
             }
@@ -280,7 +279,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             return Convert.ToString(_value, CultureInfo.InvariantCulture);
         }
 
-        /// <summary>A type as C# writes it: "void", "Task&lt;SceneChangeResult&gt;", "string[]", "int?".</summary>
+        /// <summary>A type as C# writes it: "void", "Task&lt;AddResult&gt;", "string[]", "int?".</summary>
         public static string FriendlyName(Type _type)
         {
             if (_type.IsByRef)

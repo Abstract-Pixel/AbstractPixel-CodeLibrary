@@ -43,7 +43,7 @@ namespace AbstractPixel.SceneManagement.Documentation
         private DocsRenderContext renderContext;
         private string shownPage;
         private System.DateTime contentsWriteTime;
-        private List<SceneDocsSearch.Result> shownResults = new List<SceneDocsSearch.Result>();
+        private List<DocsSearch.Result> shownResults = new List<DocsSearch.Result>();
 
         /// <summary>The topic shown now (null on a new window).</summary>
         public string CurrentTopic
@@ -349,7 +349,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             };
             list.bindItem = (_element, _index) =>
             {
-                SceneDocsSearch.Result result = shownResults[_index];
+                DocsSearch.Result result = shownResults[_index];
                 _element.Q<Label>(className: "docs-result-text").text = result.Text;
                 _element.Q<Label>(className: "docs-result-category").text = result.Category;
                 _element.tooltip = "Opens " + result.Text;
@@ -363,7 +363,7 @@ namespace AbstractPixel.SceneManagement.Documentation
         {
             foreach (object item in _items)
             {
-                SceneDocsSearch.Result result = item as SceneDocsSearch.Result;
+                DocsSearch.Result result = item as DocsSearch.Result;
                 if (result != null)
                 {
                     Navigate(result.Topic);
@@ -380,7 +380,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             shownResults.Clear();
             if (searching)
             {
-                shownResults.AddRange(SceneDocsSearch.Find(_query));
+                shownResults.AddRange(SceneDocsModule.Instance.Search.Find(_query));
                 if (sidebarHidden)
                 {
                     sidebarHidden = false;
@@ -560,7 +560,7 @@ namespace AbstractPixel.SceneManagement.Documentation
                 // A member row sits in a member list that starts closed.
                 if (parent.ClassListContains("docs-member-table"))
                 {
-                    SceneDocsMemberTables.SetOpen(parent, true);
+                    DocsMemberTables.SetOpen(parent, true);
                 }
             }
             row.AddToClassList("docs-flash");

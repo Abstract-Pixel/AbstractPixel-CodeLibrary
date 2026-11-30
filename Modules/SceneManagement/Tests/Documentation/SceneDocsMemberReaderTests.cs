@@ -32,7 +32,7 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
             }
         }
 
-        private static SceneDocsMember Find(List<SceneDocsMember> _members, string _name)
+        private static DocsMember Find(List<DocsMember> _members, string _name)
         {
             return _members.Find(_member => _member.Name == _name);
         }
@@ -40,8 +40,8 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
         [Test]
         public void EachOverloadIsItsOwnRow()
         {
-            List<SceneDocsMember> members = SceneDocsMemberReader.Read(typeof(Sample));
-            List<SceneDocsMember> overloads = members.FindAll(_member => _member.Name == "Do");
+            List<DocsMember> members = DocsMemberReader.Read(typeof(Sample), SceneDocsModule.Instance.Source);
+            List<DocsMember> overloads = members.FindAll(_member => _member.Name == "Do");
             Assert.AreEqual(2, overloads.Count);
             CollectionAssert.AreEquivalent(new[] { "int _count", "string _name" }, overloads.ConvertAll(_member => _member.Parameters));
         }
@@ -49,7 +49,7 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
         [Test]
         public void APropertyShowsItsAccessorsWithTheirAccess()
         {
-            SceneDocsMember count = Find(SceneDocsMemberReader.Read(typeof(Sample)), "Count");
+            DocsMember count = Find(DocsMemberReader.Read(typeof(Sample), SceneDocsModule.Instance.Source), "Count");
             Assert.AreEqual("property", count.Kind);
             Assert.AreEqual("int", count.TypeText);
             Assert.AreEqual("get; private set;", count.Accessors);
@@ -58,7 +58,7 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
         [Test]
         public void ModifiersComeFromReflectionWhenThereIsNoSource()
         {
-            List<SceneDocsMember> members = SceneDocsMemberReader.Read(typeof(Sample));
+            List<DocsMember> members = DocsMemberReader.Read(typeof(Sample), SceneDocsModule.Instance.Source);
             CollectionAssert.AreEqual(new[] { "public", "readonly" }, Find(members, "Speed").Modifiers);
             CollectionAssert.AreEqual(new[] { "public", "static" }, Find(members, "Changed").Modifiers);
             Assert.AreEqual("event", Find(members, "Changed").Kind);
@@ -67,7 +67,7 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
         [Test]
         public void ChangeToReadsItsSignatureAndComment()
         {
-            SceneDocsMember changeTo = Find(SceneDocsMemberReader.Read(typeof(SceneActions)), "ChangeTo");
+            DocsMember changeTo = Find(DocsMemberReader.Read(typeof(SceneActions), SceneDocsModule.Instance.Source), "ChangeTo");
             Assert.AreEqual("method", changeTo.Kind);
             CollectionAssert.AreEqual(new[] { "public", "static" }, changeTo.Modifiers);
             Assert.AreEqual("Task<SceneChangeResult>", changeTo.TypeText);
@@ -80,7 +80,7 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
         public void EveryMemberOfSceneActionsHasAOneLineSummary()
         {
             List<string> problems = new List<string>();
-            foreach (SceneDocsMember member in SceneDocsMemberReader.Read(typeof(SceneActions)))
+            foreach (DocsMember member in DocsMemberReader.Read(typeof(SceneActions), SceneDocsModule.Instance.Source))
             {
                 bool hasOneLine = member.Summary.Length > 0 && !member.Summary.Contains(". ");
                 if (!hasOneLine)
@@ -94,17 +94,17 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
         [Test]
         public void TheTypeDeclarationKeepsItsModifiers()
         {
-            Assert.AreEqual("public static class SceneActions", SceneDocsDeclarations.TypeDeclaration(typeof(SceneActions)));
+            Assert.AreEqual("public static class SceneActions", DocsDeclarations.TypeDeclaration(typeof(SceneActions), SceneDocsModule.Instance.Source));
         }
 
         [Test]
         public void TypeNamesReadAsCSharp()
         {
-            Assert.AreEqual("void", SceneDocsMemberReader.FriendlyName(typeof(void)));
-            Assert.AreEqual("Task<SceneChangeResult>", SceneDocsMemberReader.FriendlyName(typeof(Task<SceneChangeResult>)));
-            Assert.AreEqual("List<int>", SceneDocsMemberReader.FriendlyName(typeof(List<int>)));
-            Assert.AreEqual("string[]", SceneDocsMemberReader.FriendlyName(typeof(string[])));
-            Assert.AreEqual("Dictionary<string, bool>", SceneDocsMemberReader.FriendlyName(typeof(Dictionary<string, bool>)));
+            Assert.AreEqual("void", DocsMemberReader.FriendlyName(typeof(void)));
+            Assert.AreEqual("Task<SceneChangeResult>", DocsMemberReader.FriendlyName(typeof(Task<SceneChangeResult>)));
+            Assert.AreEqual("List<int>", DocsMemberReader.FriendlyName(typeof(List<int>)));
+            Assert.AreEqual("string[]", DocsMemberReader.FriendlyName(typeof(string[])));
+            Assert.AreEqual("Dictionary<string, bool>", DocsMemberReader.FriendlyName(typeof(Dictionary<string, bool>)));
         }
     }
 }

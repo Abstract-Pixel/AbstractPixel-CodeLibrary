@@ -6,9 +6,8 @@ using System.IO;
 namespace AbstractPixel.SceneManagement.Documentation
 {
     /// <summary>
-    /// Topic ids and the files behind them. A topic is a page path under Pages/ without ".md", lowercase ("guide/preload",
-    /// "types/sceneactions", "home"); "samples" and "samples/05" are the sample READMEs; "adr/0003" is a design decision.
-    /// An id may end in "#" and a heading id.
+    /// The scene documentation's topics. Pages under Pages/ are the engine's; this adds "samples" and "samples/05" (the
+    /// sample READMEs) and "adr/0003" (a design decision). An id may end in "#" and a heading id.
     /// </summary>
     public static class SceneDocsTopics
     {
@@ -19,10 +18,24 @@ namespace AbstractPixel.SceneManagement.Documentation
         /// <summary>The asset path of a page topic (no anchor), or null when no file has it.</summary>
         public static string FileFor(string _page)
         {
-            if (string.IsNullOrEmpty(_page))
-            {
-                return null;
-            }
+            return SceneDocsModule.Instance.Topics.FileFor(_page);
+        }
+
+        /// <summary>The topic of a file, or null when the file is not part of the documentation.</summary>
+        public static string TopicFor(string _assetPath)
+        {
+            return SceneDocsModule.Instance.Topics.TopicFor(_assetPath);
+        }
+
+        /// <summary>Every Markdown page under Pages/, as asset paths (pages starting with "_" included).</summary>
+        public static List<string> AllPagePaths()
+        {
+            return SceneDocsModule.Instance.Topics.AllPagePaths();
+        }
+
+        // The engine asks this first, for the topics that do not live under Pages/.
+        internal static string ExtraFileFor(string _page)
+        {
             if (_page == SamplesTopic)
             {
                 return SceneDocsPaths.Samples + "README.md";
@@ -35,58 +48,26 @@ namespace AbstractPixel.SceneManagement.Documentation
             {
                 return AdrFile(_page.Substring(AdrPrefix.Length));
             }
-            foreach (string pagePath in AllPagePaths())
-            {
-                if (TopicFor(pagePath) == _page)
-                {
-                    return pagePath;
-                }
-            }
             return null;
         }
 
-        /// <summary>The topic of a file, or null when the file is not part of the documentation.</summary>
-        public static string TopicFor(string _assetPath)
+        internal static string ExtraTopicFor(string _path)
         {
-            string path = _assetPath.Replace('\\', '/');
-            if (path.StartsWith(SceneDocsPaths.Pages) && path.EndsWith(".md"))
-            {
-                string relative = path.Substring(SceneDocsPaths.Pages.Length);
-                return relative.Substring(0, relative.Length - 3).ToLowerInvariant();
-            }
-            if (path == SceneDocsPaths.Samples + "README.md")
+            if (_path == SceneDocsPaths.Samples + "README.md")
             {
                 return SamplesTopic;
             }
-            if (path.StartsWith(SceneDocsPaths.Samples) && path.EndsWith("/README.md"))
+            if (_path.StartsWith(SceneDocsPaths.Samples) && _path.EndsWith("/README.md"))
             {
-                string folder = path.Substring(SceneDocsPaths.Samples.Length).Split('/')[0];
+                string folder = _path.Substring(SceneDocsPaths.Samples.Length).Split('/')[0];
                 return SamplePrefix + folder.Split(' ')[0];
             }
-            if (path.StartsWith(SceneDocsPaths.Adr) && path.EndsWith(".md"))
+            if (_path.StartsWith(SceneDocsPaths.Adr) && _path.EndsWith(".md"))
             {
-                string name = Path.GetFileName(path);
+                string name = Path.GetFileName(_path);
                 return AdrPrefix + name.Split('-')[0];
             }
             return null;
-        }
-
-        /// <summary>Every Markdown page under Pages/, as asset paths (pages starting with "_" included).</summary>
-        public static List<string> AllPagePaths()
-        {
-            List<string> paths = new List<string>();
-            string root = DocsFiles.Physical(SceneDocsPaths.Pages);
-            if (!Directory.Exists(root))
-            {
-                return paths;
-            }
-            foreach (string file in Directory.GetFiles(root, "*.md", SearchOption.AllDirectories))
-            {
-                string relative = file.Substring(root.Length).Replace('\\', '/').TrimStart('/');
-                paths.Add(SceneDocsPaths.Pages + relative);
-            }
-            paths.Sort(StringComparer.Ordinal);
-            return paths;
         }
 
         /// <summary>Every sample folder number ("01" to "10") with a README.</summary>

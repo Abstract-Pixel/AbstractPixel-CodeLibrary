@@ -1,15 +1,14 @@
-using AbstractPixel.EditorModules.Documentation;
 using System;
 using System.Text;
 using UnityEngine.UIElements;
 
-namespace AbstractPixel.SceneManagement.Documentation
+namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>
-    /// The top of a type page in the new layout: the declaration as written ("public static class SceneActions"), then
+    /// The top of a type page in the new layout: the declaration as written ("public static class Inventory"), then
     /// its namespace, assembly and file as fact rows.
     /// </summary>
-    public static class SceneDocsTypeHeader
+    public static class DocsTypeHeader
     {
         public static VisualElement Render(string _fullName, DocsRenderContext _context)
         {
@@ -21,7 +20,8 @@ namespace AbstractPixel.SceneManagement.Documentation
                 header.Add(new Label("No loaded type named " + _fullName));
                 return header;
             }
-            Label declaration = new Label(DeclarationRich(SceneDocsDeclarations.TypeDeclaration(type), type.Name));
+            DocsSource source = _context.Host.Module.Source;
+            Label declaration = new Label(DeclarationRich(DocsDeclarations.TypeDeclaration(type, source), type.Name));
             declaration.enableRichText = true;
             declaration.selection.isSelectable = true;
             declaration.AddToClassList("docs-type-declaration");
@@ -31,10 +31,10 @@ namespace AbstractPixel.SceneManagement.Documentation
             facts.AddToClassList("docs-facts");
             facts.Add(DocsFactRows.Row("Namespace", "`" + type.Namespace + "`", _context));
             facts.Add(DocsFactRows.Row("Assembly", "`" + type.Assembly.GetName().Name + "`", _context));
-            string file = SceneDocsSource.FileDeclaring(type.Name);
+            string file = source.FileDeclaring(type.Name);
             if (file != null)
             {
-                facts.Add(DocsFactRows.Row("File", "`" + file.Substring(SceneDocsPaths.Library.Length) + "`", _context));
+                facts.Add(DocsFactRows.Row("File", "`" + file.Substring(_context.Host.Module.Settings.LibraryRoot.Length) + "`", _context));
             }
             header.Add(facts);
             return header;

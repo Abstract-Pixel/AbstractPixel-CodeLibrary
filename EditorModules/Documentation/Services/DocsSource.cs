@@ -1,39 +1,43 @@
-using AbstractPixel.EditorModules.Documentation;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace AbstractPixel.SceneManagement.Documentation
+namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>
     /// Reads the library's C# files for the reference pages: which file declares a type, and the /// summary above a
     /// declaration. Files are listed once per domain load.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
-    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
-    #endif
-    public static class SceneDocsSource
+    public class DocsSource
     {
-        private static List<string> files;
+        private List<string> files;
+        private readonly DocsModuleSettings settings;
         private static readonly Regex TagPattern = new Regex(@"<see cref=""(?:[A-Z]:)?([^""]+)""\s*/>|<[^>]+>");
 
-        /// <summary>Every .cs file of the scene system and the transitions module, as asset paths (no tests, no samples).</summary>
-        public static List<string> Files()
+        public DocsSource(DocsModuleSettings _settings)
+        {
+            settings = _settings;
+        }
+
+        /// <summary>Every .cs file in the module's source folders, as asset paths (no tests, no samples).</summary>
+        public List<string> Files()
         {
             if (files != null)
             {
                 return files;
             }
             files = new List<string>();
-            AddFolder(SceneDocsPaths.Module);
-            AddFolder(SceneDocsPaths.Library + "Modules/SceneTransitionSystem/");
+            foreach (string folder in settings.SourceFolders)
+            {
+                AddFolder(folder);
+            }
             files.Sort(StringComparer.Ordinal);
             return files;
         }
 
-        private static void AddFolder(string _assetFolder)
+        private void AddFolder(string _assetFolder)
         {
             string root = DocsFiles.Physical(_assetFolder);
             if (!Directory.Exists(root))
@@ -52,7 +56,7 @@ namespace AbstractPixel.SceneManagement.Documentation
         }
 
         /// <summary>The asset path of the file that declares a type by this name, or null.</summary>
-        public static string FileDeclaring(string _typeName)
+        public string FileDeclaring(string _typeName)
         {
             Regex declaration = new Regex(@"\b(class|struct|enum|interface)\s+" + Regex.Escape(_typeName) + @"\b");
             string sameName = null;

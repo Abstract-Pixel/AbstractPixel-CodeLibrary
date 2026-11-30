@@ -1,11 +1,10 @@
-using AbstractPixel.EditorModules.Documentation;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 using UnityEngine.UIElements;
 
-namespace AbstractPixel.SceneManagement.Documentation
+namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>
     /// A type page's members in the new layout: one headed table per kind (Properties, Fields, Methods, Events,
@@ -15,7 +14,7 @@ namespace AbstractPixel.SceneManagement.Documentation
     #if UNITY_7000_0_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
-    public static class SceneDocsMemberTables
+    public static class DocsMemberTables
     {
         private static readonly string[] Kinds = { "property", "field", "method", "event", "value" };
         private static readonly string[] Titles = { "Properties", "Fields", "Methods", "Events", "Values" };
@@ -32,10 +31,10 @@ namespace AbstractPixel.SceneManagement.Documentation
                 box.Add(new Label("No loaded type named " + _fullName));
                 return box;
             }
-            List<SceneDocsMember> members = SceneDocsMemberReader.Read(type);
+            List<DocsMember> members = DocsMemberReader.Read(type, _context.Host.Module.Source);
             for (int index = 0; index < Kinds.Length; index++)
             {
-                List<SceneDocsMember> ofKind = members.FindAll(_member => _member.Kind == Kinds[index]);
+                List<DocsMember> ofKind = members.FindAll(_member => _member.Kind == Kinds[index]);
                 if (ofKind.Count > 0)
                 {
                     box.Add(Section(Titles[index], Kinds[index], ofKind, type, _context));
@@ -44,7 +43,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             return box;
         }
 
-        private static VisualElement Section(string _title, string _kind, List<SceneDocsMember> _members, Type _type, DocsRenderContext _context)
+        private static VisualElement Section(string _title, string _kind, List<DocsMember> _members, Type _type, DocsRenderContext _context)
         {
             VisualElement section = new VisualElement();
             section.AddToClassList("docs-section");
@@ -66,7 +65,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             VisualElement table = new VisualElement();
             table.AddToClassList("docs-member-table");
             int number = 0;
-            foreach (SceneDocsMember member in _members)
+            foreach (DocsMember member in _members)
             {
                 number++;
                 VisualElement row = Row(member, _type, number, _context);
@@ -113,12 +112,12 @@ namespace AbstractPixel.SceneManagement.Documentation
 
         // One line: fold arrow, "1.", return type and signature. The summary sits under it; the arrow opens a box
         // with the remarks (More), so no column or row is spent on them while closed.
-        private static VisualElement Row(SceneDocsMember _member, Type _type, int _number, DocsRenderContext _context)
+        private static VisualElement Row(DocsMember _member, Type _type, int _number, DocsRenderContext _context)
         {
             VisualElement row = new VisualElement();
             row.AddToClassList("docs-mrow");
             row.AddToClassList("docs-kind-" + _member.Kind);
-            string anchor = SceneDocsMember.AnchorFor(_member.Name);
+            string anchor = DocsMember.AnchorFor(_member.Name);
             if (!_context.HeadingRows.ContainsKey(anchor))
             {
                 _context.HeadingRows[anchor] = row;
@@ -139,7 +138,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             Label number = new Label(_number + ".");
             number.AddToClassList("docs-mrow-number");
             line.Add(number);
-            line.Add(RichLabel(Signature(_member, true), "docs-mrow-signature", _context));
+            line.Add(RichLabel(Signature(_member, true, _context.Host.Module.Types), "docs-mrow-signature", _context));
             row.Add(line);
 
             if (_member.Summary.Length > 0)
@@ -165,7 +164,7 @@ namespace AbstractPixel.SceneManagement.Documentation
         }
 
         // The remarks in one inset box with a "More" header row.
-        private static VisualElement MoreBox(SceneDocsMember _member, DocsRenderContext _context)
+        private static VisualElement MoreBox(DocsMember _member, DocsRenderContext _context)
         {
             VisualElement box = new VisualElement();
             box.AddToClassList("docs-mrow-morebox");
@@ -209,7 +208,7 @@ namespace AbstractPixel.SceneManagement.Documentation
         }
 
         // "Done | The scene change ran to its end.", written as Type.Value so it reads like code.
-        private static VisualElement ValueRow(VisualElement _row, SceneDocsMember _member, Type _type, DocsRenderContext _context)
+        private static VisualElement ValueRow(VisualElement _row, DocsMember _member, Type _type, DocsRenderContext _context)
         {
             _row.AddToClassList("docs-mrow-value");
             string name = "<color=" + DocsTypeColours.ColourOf(_type) + ">" + _type.Name + "</color>.<b>" + _member.Name + "</b>";
@@ -222,14 +221,9 @@ namespace AbstractPixel.SceneManagement.Documentation
             return _row;
         }
 
-        // public static ChangeTo(SceneGroup _sceneGroup)   or   public static LoadingProgress { get; }
-        private static string Signature(SceneDocsMember _member)
-        {
-            return Signature(_member, false);
-        }
 
-        // With the type: "public static Task<SceneChangeResult> ChangeTo(SceneGroup _sceneGroup)", in C# order.
-        private static string Signature(SceneDocsMember _member, bool _withType)
+        // With the type: "public static Task<AddResult> Add(Item _item)", in C# order.
+        private static string Signature(DocsMember _member, bool _withType, DocsTypeIndex _types)
         {
             StringBuilder text = new StringBuilder();
             if (_member.Modifiers.Count > 0)
@@ -238,7 +232,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             }
             if (_withType && !string.IsNullOrEmpty(_member.TypeText))
             {
-                text.Append(TypeRich(_member.TypeText)).Append(" ");
+                text.Append(TypeRich(_member.TypeText, _types)).Append(" ");
             }
             // Methods get the IDE's method colour; properties, fields and events keep the plain text colour.
             bool isMethod = _member.Parameters != null;
@@ -252,7 +246,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             }
             if (_member.Parameters != null)
             {
-                text.Append("(").Append(ParametersRich(_member.Parameters)).Append(")");
+                text.Append("(").Append(ParametersRich(_member.Parameters, _types)).Append(")");
             }
             if (!string.IsNullOrEmpty(_member.Accessors))
             {
@@ -261,7 +255,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             return text.ToString();
         }
 
-        private static string ParametersRich(string _parameters)
+        private static string ParametersRich(string _parameters, DocsTypeIndex _types)
         {
             if (_parameters.Length == 0)
             {
@@ -278,13 +272,13 @@ namespace AbstractPixel.SceneManagement.Documentation
                 }
                 string typePart = space < 0 ? parameter : parameter.Substring(0, space);
                 string rest = space < 0 ? "" : parameter.Substring(space);
-                parts.Add(TypeRich(typePart) + "<noparse>" + rest + "</noparse>");
+                parts.Add(TypeRich(typePart, _types) + "<noparse>" + rest + "</noparse>");
             }
             return string.Join(", ", parts);
         }
 
         /// <summary>A type as rich text: documented types link, keywords take the keyword colour, others the type colour.</summary>
-        public static string TypeRich(string _typeText)
+        public static string TypeRich(string _typeText, DocsTypeIndex _types)
         {
             StringBuilder text = new StringBuilder();
             foreach (Match token in Tokens.Matches(_typeText ?? ""))
@@ -303,9 +297,9 @@ namespace AbstractPixel.SceneManagement.Documentation
                 }
                 // Each type takes its kind's colour (an enum never looks like a class); a documented one is also a link.
                 string kindColour = DocsTypeColours.For(value) ?? DocsTheme.Class;
-                if (SceneDocsTypeIndex.TypeNamed(value) != null)
+                if (_types.TypeNamed(value) != null)
                 {
-                    text.Append("<link=\"").Append(SceneDocsTypeIndex.Scheme).Append(value).Append("\"><color=").Append(kindColour).Append(">").Append(value).Append("</color></link>");
+                    text.Append("<link=\"").Append(DocsTypeIndex.Scheme).Append(value).Append("\"><color=").Append(kindColour).Append(">").Append(value).Append("</color></link>");
                     continue;
                 }
                 text.Append("<color=").Append(kindColour).Append(">").Append(value).Append("</color>");

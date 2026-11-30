@@ -33,6 +33,9 @@ namespace AbstractPixel.EditorModules.Documentation
         /// <summary>The image a page names, or null when it is missing.</summary>
         Texture2D LoadImage(string _imagePath, string _fromPagePath);
 
+        /// <summary>The services of the module that owns the pages: topics, source reader, type index and so on.</summary>
+        DocsModule Module { get; }
+
         /// <summary>The asset path of the script a code block names (source=...), or null.</summary>
         string ResolveSourcePath(string _source, string _fromPagePath);
     }

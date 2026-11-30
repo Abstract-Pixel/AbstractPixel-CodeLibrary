@@ -1,40 +1,45 @@
-using AbstractPixel.EditorModules.Documentation;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-namespace AbstractPixel.SceneManagement.Documentation
+namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>
     /// Which inline code names a documented type or one of its members, so it can link to the type's page. The
     /// documented types are the ones with a page under types/, found by that page's members line. Built once per
     /// domain load.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
-    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
-    #endif
-    public static class SceneDocsTypeIndex
+    public class DocsTypeIndex
     {
         public const string Scheme = "type:";
         private const BindingFlags AnyMember = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
         private static readonly Regex MembersLine = new Regex(@"<!--\s*members\s+(\S+)\s*-->");
         private static readonly Regex Identifier = new Regex(@"^[A-Za-z_]\w*$");
-        private static Dictionary<string, Type> types;
+        private Dictionary<string, Type> types;
+        private int builtAtVersion = -1;
+        private readonly DocsTopics topics;
+        private readonly DocsModuleSettings settings;
 
-        /// <summary>The documented type with this short name ("SceneActions"), or null.</summary>
-        public static Type TypeNamed(string _shortName)
+        public DocsTypeIndex(DocsTopics _topics, DocsModuleSettings _settings)
+        {
+            topics = _topics;
+            settings = _settings;
+        }
+
+        /// <summary>The documented type with this short name ("Inventory"), or null.</summary>
+        public Type TypeNamed(string _shortName)
         {
             Type type;
             return Types().TryGetValue(_shortName ?? "", out type) ? type : null;
         }
 
         /// <summary>
-        /// The link target for a code span: "type:SceneActions" or "type:SceneActions.LoadingProgress", or null when it
-        /// names nothing documented. A call's arguments are ignored ("SceneActions.ChangeTo(group)"). A bare member
+        /// The link target for a code span: "type:Inventory" or "type:Inventory.Count", or null when it
+        /// names nothing documented. A call's arguments are ignored ("Inventory.Add(item)"). A bare member
         /// name links when <paramref name="_currentType"/> (the type page it is written on) has that member.
         /// </summary>
-        public static string TargetFor(string _code, string _currentType = null)
+        public string TargetFor(string _code, string _currentType = null)
         {
             string code = (_code ?? "").Trim();
             int call = code.IndexOf('(');
@@ -64,7 +69,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             return Scheme + owner + "." + last;
         }
 
-        /// <summary>Splits "type:SceneActions.LoadingProgress" into its type and member (empty when none).</summary>
+        /// <summary>Splits "type:Inventory.Count" into its type and member (empty when none).</summary>
         public static void Split(string _target, out string _typeName, out string _memberName)
         {
             string body = _target.StartsWith(Scheme) ? _target.Substring(Scheme.Length) : _target;
@@ -82,16 +87,17 @@ namespace AbstractPixel.SceneManagement.Documentation
             return _type.GetMember(_name, AnyMember).Length > 0;
         }
 
-        private static Dictionary<string, Type> Types()
+        private Dictionary<string, Type> Types()
         {
-            if (types != null)
+            if (types != null && builtAtVersion == DocsAssetWatcher.Version)
             {
                 return types;
             }
             types = new Dictionary<string, Type>();
-            foreach (string path in SceneDocsTopics.AllPagePaths())
+            builtAtVersion = DocsAssetWatcher.Version;
+            foreach (string path in topics.AllPagePaths())
             {
-                bool isTypePage = path.StartsWith(SceneDocsPaths.Pages + "types/");
+                bool isTypePage = path.StartsWith(settings.PagesRoot + "types/");
                 if (!isTypePage)
                 {
                     continue;

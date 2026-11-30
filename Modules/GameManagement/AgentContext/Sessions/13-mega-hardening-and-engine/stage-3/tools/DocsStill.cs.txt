@@ -1,0 +1,71 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.UIElements;
+using UnityEditorInternal;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+// Scratch probe for the Scene docs stills (stage 3 guard). Reflection only, so it compiles before and after the move.
+public static class DocsStill
+{
+    static Type WindowType()
+    {
+        foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            Type t = a.GetType("AbstractPixel.SceneManagement.Documentation.SceneDocumentationWindow");
+            if (t != null) return t;
+        }
+        return null;
+    }
+
+    public static string Show(string topic, int width, int height)
+    {
+        Type t = WindowType();
+        if (t == null) return "no window type";
+        foreach (UnityEngine.Object o in Resources.FindObjectsOfTypeAll(t))
+            ((EditorWindow)o).Close();
+        MethodInfo open = t.GetMethod("OpenAt", BindingFlags.Public | BindingFlags.Static);
+        EditorWindow w = (EditorWindow)open.Invoke(null, new object[] { topic });
+        w.position = new Rect(60, 80, width, height);
+        w.Focus();
+        return "shown " + topic + " " + w.position;
+    }
+
+    public static string Search(string text)
+    {
+        EditorWindow w = (EditorWindow)Resources.FindObjectsOfTypeAll(WindowType()).FirstOrDefault();
+        if (w == null) return "no window";
+        VisualElement field = w.rootVisualElement.Q<ToolbarSearchField>();
+        if (field == null) return "no search field";
+        w.position = new Rect(60, 80, 760, 900);
+        ((ToolbarSearchField)field).value = text;
+        return "searched " + text;
+    }
+
+    public static string Grab(string outPath)
+    {
+        EditorWindow w = (EditorWindow)Resources.FindObjectsOfTypeAll(WindowType()).FirstOrDefault();
+        if (w == null) return "no window";
+        float scale = EditorGUIUtility.pixelsPerPoint;
+        Rect rect = w.position;
+        int width = Mathf.RoundToInt(rect.width * scale);
+        int height = Mathf.RoundToInt(rect.height * scale);
+        Color[] pixels = InternalEditorUtility.ReadScreenPixel(new Vector2(rect.x * scale, rect.y * scale), width, height);
+        Texture2D tex = new Texture2D(width, height, TextureFormat.RGB24, false);
+        tex.SetPixels(pixels);
+        tex.Apply();
+        File.WriteAllBytes(outPath, tex.EncodeToPNG());
+        UnityEngine.Object.DestroyImmediate(tex);
+        return "saved " + outPath + " " + width + "x" + height;
+    }
+
+    public static string Close()
+    {
+        foreach (UnityEngine.Object o in Resources.FindObjectsOfTypeAll(WindowType()))
+            ((EditorWindow)o).Close();
+        return "closed";
+    }
+}

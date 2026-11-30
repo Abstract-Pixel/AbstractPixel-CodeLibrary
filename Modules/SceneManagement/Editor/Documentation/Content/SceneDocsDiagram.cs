@@ -112,7 +112,7 @@ namespace AbstractPixel.SceneManagement.Documentation
         {
             DocsGraph graph = new DocsGraph(_title);
             List<string> scripts = new List<string>();
-            foreach (string path in SceneDocsSource.Files())
+            foreach (string path in SceneDocsModule.Instance.Source.Files())
             {
                 if (DocsFiles.FolderOf(path) == _assetFolder || DocsFiles.FolderOf(path).StartsWith(_assetFolder + "/"))
                 {
@@ -123,7 +123,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             foreach (string path in scripts)
             {
                 string name = Path.GetFileNameWithoutExtension(path);
-                string summary = SceneDocsSource.FirstSentence(SceneDocsSource.SummaryAbove(path, name));
+                string summary = DocsSource.FirstSentence(DocsSource.SummaryAbove(path, name));
                 DocsGraphNode node = graph.Add(name, name, Shorten(summary));
                 string scriptPath = path;
                 node.Clicked = () => OpenScript(scriptPath);

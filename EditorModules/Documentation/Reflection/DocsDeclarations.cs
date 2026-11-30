@@ -1,10 +1,9 @@
-using AbstractPixel.EditorModules.Documentation;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace AbstractPixel.SceneManagement.Documentation
+namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>
     /// Reads declarations from the library's source files: the line that declares a type or a member, the modifiers
@@ -13,7 +12,7 @@ namespace AbstractPixel.SceneManagement.Documentation
     #if UNITY_7000_0_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
-    public static class SceneDocsDeclarations
+    public static class DocsDeclarations
     {
         private static readonly HashSet<string> ModifierWords = new HashSet<string>
         {
@@ -95,12 +94,12 @@ namespace AbstractPixel.SceneManagement.Documentation
         }
 
         /// <summary>
-        /// The type's declaration as written, from its modifiers to its name: "public static class SceneActions". Falls
+        /// The type's declaration as written, from its modifiers to its name: "public static class Inventory". Falls
         /// back to reflection when the source cannot be found.
         /// </summary>
-        public static string TypeDeclaration(Type _type)
+        public static string TypeDeclaration(Type _type, DocsSource _source)
         {
-            string[] lines = LinesOf(SceneDocsSource.FileDeclaring(_type.Name));
+            string[] lines = LinesOf(_source.FileDeclaring(_type.Name));
             Regex declaration = new Regex(@"\b(class|struct|enum|interface)\s+" + Regex.Escape(_type.Name) + @"\b");
             foreach (string line in lines)
             {
