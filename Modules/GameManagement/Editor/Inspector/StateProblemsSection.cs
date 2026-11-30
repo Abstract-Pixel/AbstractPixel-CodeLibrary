@@ -39,12 +39,17 @@ namespace AbstractPixel.GameManagement.Editor
 
             List<StateProblem> found = StateListValidator.FindForState(_catalog, state);
             bool isLegacy = StateInputMapRuleEditing.IsLegacy(state.Effects);
-            int count = found.Count + (isLegacy ? 1 : 0);
+            StateProblem noAsset = StateInputProblems.FindNoAsset(state, InputSourceFactory.ProjectAssetOf(_settings));
+            int count = found.Count + (isLegacy ? 1 : 0) + (noAsset != null ? 1 : 0);
             style.display = count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             text = "Problems (" + count + ")";
             if (isLegacy)
             {
                 Add(LegacyInputBox(_settings));
+            }
+            if (noAsset != null)
+            {
+                Add(StateProblemBox.Create(noAsset, () => SettingsService.OpenProjectSettings(GameManagementSettingsProvider.PagePath)));
             }
             foreach (StateProblem problem in found)
             {

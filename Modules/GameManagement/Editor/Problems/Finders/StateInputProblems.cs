@@ -42,6 +42,28 @@ namespace AbstractPixel.GameManagement.Editor
             };
         }
 
+        /// <summary>
+        /// The row for a state that has input map rules but no asset to find the maps in, or null. The machine ignores such rules
+        /// and keeps the last ones, so this is a warning. The fix is a choice the developer makes, so the button opens the settings page.
+        /// </summary>
+        public static StateProblem FindNoAsset(StateSO _state, InputActionAsset _projectAsset)
+        {
+            if (_state.Effects.InputMapRules.Count == 0 || InputMapRuleResolver.AssetOf(_state.Effects, _projectAsset) != null)
+            {
+                return null;
+            }
+            return new StateProblem
+            {
+                Kind = StateProblemKind.NoInputAsset,
+                IsError = false,
+                State = _state,
+                Message = _state.name + " has input map rules, but no input asset to find the maps in, so the rules are ignored. "
+                    + "Choose a project input asset in Setup, or set this state's input asset to Own and drag one in.",
+                FixLabel = "Open settings",
+                FixTooltip = "Opens the Game Management settings page, where the project input asset is chosen"
+            };
+        }
+
         public static void RemoveBroken(StateSO _state)
         {
             _state.Effects.InputMaps.RemoveAll(_reference => !InputReferenceCheck.IsUsable(_reference));

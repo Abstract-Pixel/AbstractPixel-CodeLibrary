@@ -19,7 +19,7 @@ namespace AbstractPixel.GameManagement.Editor
             foreach (int slot in _catalog.FindEmptySlots())
             {
                 StateProblem empty = Make(StateProblemKind.EmptySlot, false, null, null,
-                    "Rank " + StateListEdits.PageRank(_catalog, slot) + " in the state list is empty. It does nothing.", "Remove slot", "Removes the empty slot from the list");
+                    "Rank " + StateListEdits.PageRank(_catalog, slot) + " in the state list is empty: a state asset was deleted from the project, or the slot was never filled. It does nothing; remove the slot, then pick the state again wherever it was used.", "Remove slot", "Removes the empty slot from the list");
                 empty.Slot = slot;
                 problems.Add(empty);
             }
@@ -69,6 +69,11 @@ namespace AbstractPixel.GameManagement.Editor
                 FindMissingParents(_catalog, _state, problems);
             }
             AddInputProblem(_state, problems);
+            StateProblem stuckTime = StateTimeProblems.FindStuckTime(_state);
+            if (stuckTime != null)
+            {
+                problems.Add(stuckTime);
+            }
             return problems;
         }
 

@@ -61,7 +61,7 @@ namespace AbstractPixel.GameManagement.Tests
             catalog.States.Add(null);
             StateProblem problem = Only();
             Assert.IsFalse(problem.IsError);
-            Assert.AreEqual("Rank 1 in the state list is empty. It does nothing.", problem.Message);
+            Assert.AreEqual("Rank 1 in the state list is empty: a state asset was deleted from the project, or the slot was never filled. It does nothing; remove the slot, then pick the state again wherever it was used.", problem.Message);
             StateListValidator.Fix(catalog, problem);
             Assert.IsEmpty(catalog.States);
         }
@@ -75,7 +75,7 @@ namespace AbstractPixel.GameManagement.Tests
             StateSO menu = State("Main Menu", true);
             State("Settings", true, menu);
             // The page counts from the list's end and skips sub-states: Main Menu is 1, the empty row is 2.
-            Assert.AreEqual("Rank 2 in the state list is empty. It does nothing.", Only().Message);
+            Assert.AreEqual("Rank 2 in the state list is empty: a state asset was deleted from the project, or the slot was never filled. It does nothing; remove the slot, then pick the state again wherever it was used.", Only().Message);
         }
 
         [TestCase("Assets/Game/Settings.asset", "Assets/Game/States")]

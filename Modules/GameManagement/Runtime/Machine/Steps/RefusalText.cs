@@ -26,6 +26,11 @@ namespace AbstractPixel.GameManagement
         }
 
         /// <summary>Logged when a reactor (State Menu, State Audio) starts with no state set: it would never react.</summary>
+        public static string MenuHasNoContent(string _name)
+        {
+            return $"[Game management] The State Menu on '{_name}' has no content assigned, so it can never show a menu. Drag the menu's object (a child of this one) into its Content field.";
+        }
+
         public static string ReactorHasNoState(string _name, string _componentType)
         {
             return $"[Game management] '{_name}' ({_componentType}) has no state assigned, so it never reacts. Assign a state in its State field.";

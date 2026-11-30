@@ -103,3 +103,8 @@ State assets are in `Assets/[1]Project/ProjectServices/GameManagment/States/`, w
   https://github.com/man572142/Bro_Audio) is not installed. Only `GameStateAudioTrigger` needs it: it lives in its own
   assembly, `AbstractPixel.GameManagement.BroAudio`, which Unity skips without the package. Install BroAudio and the
   component comes back. The Editor logs one warning that names the package when such a scene opens.
+- **A button or menu does nothing and the Console shows a line starting `[Game management]`.** Each of these lines names the object and the
+  fix. They appear for: a state that is not in the state catalog, a requester or State Menu with no state, a State Menu with no content,
+  an Input Toggle Requester with no action, and settings missing from Preloaded Assets. A state's inspector lists the same mistakes under
+  **Problems** (also: input map rules with no input asset, a state that stops time with no key to leave it, and a state list slot left
+  empty after a state asset was deleted).

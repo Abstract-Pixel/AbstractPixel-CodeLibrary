@@ -11,6 +11,8 @@ namespace AbstractPixel.GameManagement.Editor
         MissingParents,
         NotInList,
         BrokenInputAction,
-        ExtraSettingsAsset
+        ExtraSettingsAsset,
+        NoInputAsset,
+        TimeStopsForever
     }
 }

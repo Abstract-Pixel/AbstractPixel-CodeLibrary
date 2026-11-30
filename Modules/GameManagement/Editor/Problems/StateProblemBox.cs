@@ -13,9 +13,12 @@ namespace AbstractPixel.GameManagement.Editor
             box.AddToClassList("gm-problem");
             VisualElement actions = new VisualElement();
             actions.AddToClassList("gm-help-actions");
-            Button fix = EditorUI.Button(_problem.FixLabel, _problem.FixTooltip, _fix);
-            fix.AddToClassList("gm-fix-button");
-            actions.Add(fix);
+            if (_problem.FixLabel != null)
+            {
+                Button fix = EditorUI.Button(_problem.FixLabel, _problem.FixTooltip, _fix);
+                fix.AddToClassList("gm-fix-button");
+                actions.Add(fix);
+            }
             Button learnMore = EditorUI.Button("Learn more", "Opens the Game Management read-me", GameManagementSettingsProvider.OpenReadMe);
             learnMore.AddToClassList("gm-link");
             actions.Add(learnMore);
