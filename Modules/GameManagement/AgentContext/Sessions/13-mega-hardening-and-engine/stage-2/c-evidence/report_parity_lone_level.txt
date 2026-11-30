@@ -1,0 +1,12 @@
+PASS parity_lone_level 12/12 steps 12.1s asserts=1
+state: playing scenes=level 2*,ManagerBootScene,GameBootScene selected=none menu=not in main menu scene timeScale=1
+input: last device=ProbeGamepad editor focused=yes
+console since start: 0 errors, 26 warnings
+  warn x14 BoxCollider does not support negative scale or size.
+  warn x7 TerrainCollider: MeshCollider is not supported on terrain at the moment.
+  warn x1 Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Sourc...
+  warn x1 Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Sourc...
+  warn x1 DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+  +2 more kinds in details file
+shots: Recordings/Probes/parity_lone_level_before_pause.png Recordings/Probes/parity_lone_level_after_unpause.png
+not proven: audio output, how it looks, physical hardware, Steam | details: Temp/ProbeRuns/parity_lone_level.txt

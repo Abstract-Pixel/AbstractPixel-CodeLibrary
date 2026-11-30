@@ -1,0 +1,11 @@
+PASS parity_pause_quit 46/46 steps 57.0s asserts=1
+state: playing scenes=ManagerBootScene,LevelSelectionScene,MainMenu* selected=Button_PLAY menu=main menu timeScale=1
+input: last device=ProbeGamepad editor focused=yes
+console since start: 0 errors, 73 warnings
+  warn x48 BoxCollider does not support negative scale or size.
+  warn x14 TerrainCollider: MeshCollider is not supported on terrain at the moment.
+  warn x2 Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Sourc...
+  warn x2 Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Sourc...
+  warn x2 Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Sourc...
+  +4 more kinds in details file
+not proven: audio output, how it looks, physical hardware, Steam | details: Temp/ProbeRuns/parity_pause_quit.txt

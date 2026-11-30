@@ -1,0 +1,11 @@
+PASS parity_pause 40/40 steps 46.9s asserts=1
+state: playing scenes=ManagerBootScene,GameBootScene,level 3* selected=ResumeButton menu=not in main menu scene timeScale=0
+input: last device=ProbeGamepad editor focused=yes
+console since start: 0 errors, 44 warnings
+  warn x24 BoxCollider does not support negative scale or size.
+  warn x7 TerrainCollider: MeshCollider is not supported on terrain at the moment.
+  warn x1 DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+  warn x1 ServiceLocator: Attempted to unregister MainMenuTag, but it was not found.
+  warn x1 The type Assembly-CSharp CarDampingPhysicsModule is being serialized by [SerializeReference], but is missing the [Serializable] attribute. To suppress this w...
+  +10 more kinds in details file
+not proven: audio output, how it looks, physical hardware, Steam | details: Temp/ProbeRuns/parity_pause.txt

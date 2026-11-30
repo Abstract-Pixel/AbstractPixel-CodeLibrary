@@ -1,0 +1,8 @@
+PASS parity_menu_spam 21/21 steps 19.5s asserts=1
+state: playing scenes=MainMenu*,ManagerBootScene,LevelSelectionScene selected=Button_PLAY menu=main menu timeScale=1
+input: last device=ProbeGamepad editor focused=yes
+console since start: 0 errors, 4 warnings
+  warn x2 <b><color=#F3E9D7>[BroAudio] </color></b>One of the plays of Audio:<color=#FFFFFF><b>Thunder</b></color> was rejected by the [Comb Filtering Time] rule.
+  warn x1 DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+  warn x1 <b><color=#F3E9D7>[BroAudio] </color></b>One of the plays of Audio:<color=#FFFFFF><b>LevelSelectionClick</b></color> was rejected by the [Comb Filtering Time...
+not proven: audio output, how it looks, physical hardware, Steam | details: Temp/ProbeRuns/parity_menu_spam.txt

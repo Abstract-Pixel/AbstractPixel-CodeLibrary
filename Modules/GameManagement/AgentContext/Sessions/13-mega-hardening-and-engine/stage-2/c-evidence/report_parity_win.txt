@@ -1,0 +1,11 @@
+PASS parity_win 48/48 steps 80.6s asserts=1
+state: playing scenes=ManagerBootScene,GameBootScene,level 6* selected=RestartButton menu=not in main menu scene timeScale=0
+input: last device=ProbeGamepad editor focused=no
+console since start: 0 errors, 42 warnings
+  warn x24 BoxCollider does not support negative scale or size.
+  warn x7 TerrainCollider: MeshCollider is not supported on terrain at the moment.
+  warn x3 Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Sourc...
+  warn x3 [Game management] The HUD Toggle on 'Container' uses its own object as the HUD, so hiding the HUD would switch the toggle itself off for good. Put the HUD on...
+  warn x1 DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+  +4 more kinds in details file
+not proven: audio output, how it looks, physical hardware, Steam | details: Temp/ProbeRuns/parity_win.txt

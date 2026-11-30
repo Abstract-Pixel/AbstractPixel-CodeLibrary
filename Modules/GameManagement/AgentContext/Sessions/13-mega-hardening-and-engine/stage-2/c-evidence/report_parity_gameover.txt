@@ -1,0 +1,11 @@
+PASS parity_gameover 60/60 steps 93.1s asserts=1
+state: playing scenes=ManagerBootScene,LevelSelectionScene,MainMenu* selected=Button_PLAY menu=main menu timeScale=1
+input: last device=ProbeGamepad editor focused=yes
+console since start: 0 errors, 128 warnings
+  warn x48 BoxCollider does not support negative scale or size.
+  warn x46 <b><color=#F3E9D7>[BroAudio] </color></b>One of the plays of Audio:<color=#FFFFFF><b>Thunder</b></color> was rejected by the [Comb Filtering Time] rule.
+  warn x14 TerrainCollider: MeshCollider is not supported on terrain at the moment.
+  warn x6 [SceneCoordinator] A scene change is already in progress. Ignoring the request.
+  warn x2 Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Sourc...
+  +7 more kinds in details file
+not proven: audio output, how it looks, physical hardware, Steam | details: Temp/ProbeRuns/parity_gameover.txt
