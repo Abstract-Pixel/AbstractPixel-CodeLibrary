@@ -37,6 +37,8 @@
 /* tag colours are the Project Settings badge colours */
 .si-tag { height: 18px; margin: 0 8px 0 0; padding: 0 8px; border-radius: 3px; font-size: 11px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(255, 255, 255, 0.08); }
 .si-substate .si-tag { background-color: rgba(70, 140, 150, 0.55); color: white; }
+.si-show-help { flex-grow: 0; flex-shrink: 0; margin: 0 8px 0 0; }
+.si-show-help > .unity-base-field__label { min-width: 0; width: auto; margin-right: 4px; }
 .si-open-button { margin: 0 0 0 auto; flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* "Opens over": a quiet caption, then one chip per parent in the Project Settings sub-state outline */
 .si-opens-over { flex-direction: row; flex-wrap: wrap; align-items: center; margin: 6px 0 6px 0; }
@@ -77,7 +79,6 @@
 .si-no-parents .unity-help-box__label { flex-shrink: 1; min-width: 0; white-space: normal; }
 
 /* the bordered table (shaded head, alternating rows) with the numbered pills joined to the names */
-.si-table-hint { font-size: 11px; color: var(--gm-muted); margin: 0 0 8px 0; padding: 0; white-space: normal; }
 .si-table { border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 3px; overflow: hidden; }
 /* cells stretch to the row height, so the column separators run unbroken from the head to the last row */
 .si-table-row { flex-direction: row; align-items: stretch; min-height: 26px; padding: 0 6px; }

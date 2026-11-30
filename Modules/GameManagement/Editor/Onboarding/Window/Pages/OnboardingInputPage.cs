@@ -14,6 +14,9 @@ namespace AbstractPixel.GameManagement.Editor
 
         internal override void Wire(VisualElement _root, OnboardingContext _context)
         {
+            VisualElement helpHost = _root.Q<VisualElement>("inputHelpHost");
+            helpHost.Add(new ShowHelpToggle());
+            helpHost.Add(new ClosableHelpBox("gm-help-setup-input", "Which action maps each state switches on and off. None: states leave input alone (pick this if you do not use the Input System maps). Project-wide actions: use the actions asset set in Project Settings > Input System. Chosen asset: use an Input Actions asset you pick here."));
             OnboardingChoices choices = _context.Choices;
             DropdownField dropdown = _root.Q<DropdownField>("inputSourceDropdown");
             ObjectField assetField = _root.Q<ObjectField>("inputasset-chosen");

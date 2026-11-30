@@ -30,7 +30,7 @@ namespace AbstractPixel.GameManagement.Editor
             list = new StateReferenceList(_data, ListPath, typeof(InputActionReference), "input action",
                 "No actions listed, so every action map is turned off.", ShowAction, BuildEntry);
             list.AddToClassList("si-action-list");
-            listPanel.Body.Add(new HelpBox(Note, HelpBoxMessageType.Info));
+            listPanel.Body.Add(new ClosableHelpBox("gm-help-legacy-input-list", Note));
             listPanel.Body.Add(list);
             Add(listPanel);
         }

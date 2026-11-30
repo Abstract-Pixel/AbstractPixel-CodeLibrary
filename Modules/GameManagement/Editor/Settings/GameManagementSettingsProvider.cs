@@ -186,6 +186,7 @@ namespace AbstractPixel.GameManagement.Editor
             dotRow.Add(field);
             dotRow.Add(dot);
             card.Add(dotRow);
+            card.Add(new ShowHelpToggle());
 
             if (_settings == null || GameManagementSettingsAssets.IsPackageAsset(_settings))
             {

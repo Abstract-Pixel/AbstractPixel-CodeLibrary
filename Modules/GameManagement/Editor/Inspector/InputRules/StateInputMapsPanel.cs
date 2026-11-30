@@ -35,9 +35,7 @@ namespace AbstractPixel.GameManagement.Editor
             state = (StateSO)_data.targetObject;
             changed = _changed;
 
-            Label explanation = new Label(Explanation);
-            explanation.AddToClassList("si-inherited");
-            panel.Body.Add(explanation);
+            panel.Body.Add(new ClosableHelpBox("gm-help-input-maps", Explanation));
 
             assetChoice.choices = new List<string> { "Project default", "Own" };
             assetChoice.AddToClassList("si-switch");

@@ -23,9 +23,7 @@ namespace AbstractPixel.GameManagement.Editor
             tooltip = Explanation;
             AddToClassList("si-section");
 
-            Label explanation = new Label(Explanation);
-            explanation.AddToClassList("si-inherited");
-            Add(explanation);
+            Add(new ClosableHelpBox("gm-help-open-close", Explanation));
 
             PropertyField toggleAction = new PropertyField(_data.FindProperty(nameof(StateSO.ToggleAction)), "Toggle with this action");
             toggleAction.AddToClassList("si-property");

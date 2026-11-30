@@ -19,7 +19,8 @@ namespace AbstractPixel.GameManagement.Editor
         private int removedParentCount;
         private readonly StateParentList parentList;
         private readonly StateParentTable table = new StateParentTable();
-        private readonly Label tableNote = new Label("<b>NOTE:</b> The values the game uses while this state is open over each parent. Teal values are changed by this state.");
+        private readonly ClosableHelpBox tableNote = new ClosableHelpBox("gm-help-over-parents",
+            "<b>NOTE:</b> The values the game uses while this state is open over each parent. Teal values are changed by this state.");
         private readonly HelpBox noParents = new HelpBox(
             "No parents have been added, so there is no real difference between this sub-state and a parent.", HelpBoxMessageType.Warning);
 
@@ -32,6 +33,9 @@ namespace AbstractPixel.GameManagement.Editor
             titleRow.AddToClassList("si-title-row");
             typeTag.AddToClassList("si-tag");
             titleRow.Add(typeTag);
+            ShowHelpToggle showHelp = new ShowHelpToggle();
+            showHelp.AddToClassList("si-show-help");
+            titleRow.Add(showHelp);
             Button open = EditorUI.Button("Open in Project Settings", "Opens the state list, where this state's rank is set",
                 () => SettingsService.OpenProjectSettings(GameManagementSettingsProvider.PagePath));
             open.AddToClassList("si-open-button");
@@ -57,7 +61,6 @@ namespace AbstractPixel.GameManagement.Editor
             over.AddToClassList("si-panel-foldout");
             noParents.AddToClassList("si-no-parents");
             over.Add(noParents);
-            tableNote.AddToClassList("si-table-hint");
             over.Add(tableNote);
             over.Add(table);
             over.Add(table.Legend);
