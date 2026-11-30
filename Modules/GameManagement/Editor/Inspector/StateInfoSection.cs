@@ -14,7 +14,9 @@ namespace AbstractPixel.GameManagement.Editor
         private readonly VisualElement opensOver = new VisualElement();
         private readonly Toggle isSubState = new Toggle("Is sub-state");
         private readonly Label notSavedHint = new Label("NOTE: Add a parent. Without one this stays a main state.");
+        private readonly Label removedNote = new Label();
         private readonly VisualElement parentPanels = new VisualElement();
+        private int removedParentCount;
         private readonly StateParentList parentList;
         private readonly StateParentTable table = new StateParentTable();
         private readonly Label tableNote = new Label("<b>NOTE:</b> The values the game uses while this state is open over each parent. Teal values are changed by this state.");
@@ -45,6 +47,8 @@ namespace AbstractPixel.GameManagement.Editor
             Add(isSubState);
             notSavedHint.AddToClassList("si-inherited");
             Add(notSavedHint);
+            removedNote.AddToClassList("si-inherited");
+            Add(removedNote);
 
             parentList = new StateParentList(_data);
             parentPanels.Add(parentList);
@@ -69,12 +73,21 @@ namespace AbstractPixel.GameManagement.Editor
             parentList.Open();
         }
 
+        /// <summary>Turning the sub-state box off removes the parents without asking, so the Inspector says what went. Zero clears the note.</summary>
+        public void NoteRemovedParents(int _count)
+        {
+            removedParentCount = _count;
+            string noun = _count == 1 ? "1 parent was" : _count + " parents were";
+            removedNote.text = "NOTE: " + noun + " removed. Undo (Ctrl+Z) brings them back.";
+        }
+
         public void Refresh(bool _showsSubState)
         {
             typeTag.text = _showsSubState ? "Sub-state" : "Main state";
             isSubState.SetValueWithoutNotify(_showsSubState);
             Show(parentPanels, _showsSubState);
             Show(notSavedHint, _showsSubState && state.Parents.Count == 0);
+            Show(removedNote, !_showsSubState && removedParentCount > 0);
             RefreshOpensOver(_showsSubState);
             parentList.Refresh();
             table.Rebuild(state);

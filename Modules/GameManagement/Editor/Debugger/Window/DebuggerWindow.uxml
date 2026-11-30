@@ -20,7 +20,7 @@
                     <ui:Label text="Requester" class="gm-c-req" />
                     <ui:Label text="Reason" class="gm-c-reason" />
                 </ui:VisualElement>
-                <ui:ListView name="journalList" fixed-item-height="20" virtualization-method="FixedHeight" horizontal-scrolling="true" selection-type="Single" show-alternating-row-backgrounds="ContentOnly" show-border="false" class="gm-journal-list" />
+                <ui:ListView name="journalList" virtualization-method="DynamicHeight" horizontal-scrolling="true" selection-type="Single" show-alternating-row-backgrounds="ContentOnly" show-border="false" class="gm-journal-list" />
                 <ui:Label name="emptyLabel" class="gm-empty" />
             </ui:VisualElement>
             <ui:VisualElement name="detailsPane" class="gm-details" />
