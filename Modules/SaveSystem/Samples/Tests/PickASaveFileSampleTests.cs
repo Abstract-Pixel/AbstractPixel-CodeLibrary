@@ -13,7 +13,7 @@ namespace AbstractPixel.SaveSystem.Samples.PickASaveFile.Tests
 
         static Chest FirstChest()
         {
-            foreach (Chest chest in Object.FindObjectsByType<Chest>(FindObjectsInactive.Exclude))
+            foreach (Chest chest in Object.FindObjectsByType<Chest>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
             {
                 if (chest.name == "Chest 1")
                 {
