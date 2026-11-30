@@ -13,8 +13,9 @@ namespace AbstractPixel.GameManagement
     {
         private static readonly HashSet<string> warned = new HashSet<string>();
 
+        // Internal so a test can start with no warning already used up (the set survives between test runs when domain reload is off).
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetWarnings()
+        internal static void ResetWarnings()
         {
             warned.Clear();
         }
