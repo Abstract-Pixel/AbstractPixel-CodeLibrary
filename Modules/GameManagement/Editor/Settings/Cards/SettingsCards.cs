@@ -35,6 +35,7 @@ namespace AbstractPixel.GameManagement.Editor
             DropdownField source = new DropdownField("Input source", new List<string> { "None", "Project-wide actions", "Chosen asset" }, 0);
             source.tooltip = "Which input actions states switch on and off. None leaves input alone.";
             body.Add(source);
+            body.Add(GameManagementSettingsProvider.Hint("None: states leave input alone. Project-wide actions: use the actions asset set in Project Settings > Input System. Chosen asset: use an Input Actions asset you pick here."));
             if (_settings == null)
             {
                 return;

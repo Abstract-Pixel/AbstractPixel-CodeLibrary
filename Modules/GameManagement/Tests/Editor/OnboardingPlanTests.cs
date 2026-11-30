@@ -176,6 +176,13 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
+        public void RankNote_SaysAHigherStateOutranksALowerOne()
+        {
+            StringAssert.Contains("outranks", OnboardingPlan.RankNote);
+            StringAssert.Contains("Game Over", OnboardingPlan.RankNote);
+        }
+
+        [Test]
         public void TextMeshProWarning_IsOnlyShownWhenTheEssentialsAreMissing()
         {
             Assert.IsNull(OnboardingPlan.TextMeshProWarning(false));

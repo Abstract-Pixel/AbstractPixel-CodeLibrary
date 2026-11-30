@@ -23,7 +23,7 @@ namespace AbstractPixel.GameManagement
         public bool HudVisible = false;
 
         public StateEffectSource InputSource = StateEffectSource.SameAsParent;
-        [Tooltip("Drag one action from each input action map this state turns on. Every other map of the input source is turned off.")]
+        [Tooltip("Drag one action from each input action map this state turns on. Every other map of the input source is turned off. This does not open or close the state: use an Input Toggle Requester for that.")]
         public List<InputActionReference> InputMaps = new List<InputActionReference>();
 
         // Editor only: one bit per effect whose Own value the developer picked, so switching to Own never writes over it.

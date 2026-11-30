@@ -76,11 +76,14 @@ namespace AbstractPixel.GameManagement.Editor
             return items;
         }
 
+        /// <summary>What the order of the state catalog means, shown on the last page.</summary>
+        public const string RankNote = "The catalog list is a rank. A state higher in the list outranks the ones below it, and a request for a lower state is refused while a higher one is active (Game Over, Game Win and Pause outrank Play). Drag states in the catalog to change the order.";
+
         /// <summary>The steps no setup window can do for the developer, shown on the last page whatever was picked.</summary>
         public static List<string> StillYoursLines()
         {
             List<string> lines = new List<string>();
-            lines.Add("A key to open Pause: add an Input Toggle Requester to an object in your scene and set its Action field (README, \"The pause key\").");
+            lines.Add("A key to open Pause: add an Input Toggle Requester to an object in your scene and set its Action field (README, \"The pause key\"). Its action must also be listed in the Input actions of the states where the key should work.");
             lines.Add("Put each menu prefab in your scene (or in the scene that loads first).");
             lines.Add("Start the game in a state: add a Scene Start Requester to the scene and pick Play.");
             return lines;

@@ -127,7 +127,8 @@ namespace AbstractPixel.SceneManagement.Tests
 
             Assert.AreEqual(StartUpChoiceKind.DoNothing, choice.Kind);
             Assert.IsNull(choice.Group);
-            StringAssert.Contains("settings", choice.ErrorMessage);
+            StringAssert.Contains("settings", choice.InfoMessage);
+            Assert.IsEmpty(choice.ErrorMessage, "a game that does not use the scene system must not see an error");
         }
 
         [Test]
