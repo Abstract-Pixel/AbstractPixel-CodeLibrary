@@ -29,11 +29,17 @@ namespace AbstractPixel.GameManagement.Editor
             if (result.ToDo.Count == 0)
             {
                 bool madeMenus = _context.Choices.NewMenus().Count > 0;
-                container.Add(PlainCard(madeMenus ? "Nothing left: every menu you picked is copied from the library." : "Nothing left: no menu was picked, so only the Play state was made."));
+                container.Add(PlainCard(madeMenus ? "Every menu you picked is copied from the library, so no menu needs work." : "No menu was picked, so only the Play state was made."));
             }
             foreach (OnboardingToDo item in result.ToDo)
             {
                 container.Add(ToDoCard(item));
+            }
+            container.Add(StillYoursCard());
+            string tmpWarning = OnboardingPlan.TextMeshProWarning(TextMeshProEssentials.AreMissing());
+            if (tmpWarning != null && _context.Choices.NewMenus().Count > 0)
+            {
+                container.Add(Warning(tmpWarning));
             }
             foreach (string note in result.Renamed)
             {
@@ -53,6 +59,25 @@ namespace AbstractPixel.GameManagement.Editor
             Label text = new Label(_text);
             text.AddToClassList("gm-note-text");
             card.Add(text);
+            return card;
+        }
+
+        private static VisualElement StillYoursCard()
+        {
+            VisualElement card = new VisualElement();
+            card.AddToClassList("gm-card");
+            card.AddToClassList("gm-card-flat");
+            Label heading = new Label("Still yours to do (no setup window can do these)");
+            heading.AddToClassList("gm-all-set-name");
+            heading.style.whiteSpace = WhiteSpace.Normal;
+            card.Add(heading);
+            foreach (string line in OnboardingPlan.StillYoursLines())
+            {
+                Label text = new Label("- " + line);
+                text.AddToClassList("gm-note-text");
+                text.style.whiteSpace = WhiteSpace.Normal;
+                card.Add(text);
+            }
             return card;
         }
 

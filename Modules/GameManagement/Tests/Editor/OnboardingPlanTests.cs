@@ -163,5 +163,23 @@ namespace AbstractPixel.GameManagement.Tests
         {
             Assert.AreEqual(0, OnboardingPlan.ToDoItems(new OnboardingChoices()).Count);
         }
+
+        [Test]
+        public void StillYoursLines_NameThePauseKeyTheMenusInTheSceneAndTheStartRequester()
+        {
+            List<string> lines = OnboardingPlan.StillYoursLines();
+            Assert.AreEqual(3, lines.Count);
+            StringAssert.Contains("Input Toggle Requester", lines[0]);
+            StringAssert.Contains("Action", lines[0]);
+            StringAssert.Contains("scene", lines[1]);
+            StringAssert.Contains("Scene Start Requester", lines[2]);
+        }
+
+        [Test]
+        public void TextMeshProWarning_IsOnlyShownWhenTheEssentialsAreMissing()
+        {
+            Assert.IsNull(OnboardingPlan.TextMeshProWarning(false));
+            StringAssert.Contains("Import TMP Essential Resources", OnboardingPlan.TextMeshProWarning(true));
+        }
     }
 }

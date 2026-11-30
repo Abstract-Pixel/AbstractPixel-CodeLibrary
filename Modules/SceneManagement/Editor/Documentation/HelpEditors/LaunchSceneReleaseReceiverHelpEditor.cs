@@ -1,3 +1,5 @@
+#if ABSTRACTPIXEL_TIMELINE
+// Only compiled when the Timeline package is installed: the receiver it edits only exists then.
 using AbstractPixel.EditorModules.Documentation;
 using AbstractPixel.SceneManagement.Editor;
 using UnityEditor;
@@ -19,3 +21,4 @@ namespace AbstractPixel.SceneManagement.Documentation
         }
     }
 }
+#endif
