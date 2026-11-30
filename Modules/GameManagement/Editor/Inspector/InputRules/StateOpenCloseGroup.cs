@@ -7,16 +7,18 @@ using UnityEngine.UIElements;
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>
-    /// The group "Open and close": everything that triggers this state. Two lists, "Toggle with these actions" (open and close) and
-    /// "Leave with" (close only). It is separate from the input maps group on purpose, so the two jobs are never mixed up.
+    /// The group "Open and close": everything that triggers this state. Two lists, "Toggle input actions" (open and close) and
+    /// "Leave State input actions" (close only). It is separate from the input maps group on purpose, so the two jobs are never mixed up.
     /// </summary>
     internal class StateOpenCloseGroup : Foldout
     {
         internal const string GroupTitle = "Open and close";
         internal const string ShortLine = "Which inputs open this state and which close it.";
-        internal const string Explanation = "A Toggle action opens this state, and pressing it again closes it while this state is on top. "
-            + "A Leave with action only closes it, never opens it (for example Back). "
-            + "One action can have several bindings, for example Esc and a gamepad button. "
+        internal const string ToggleHelp = "Pressing one of these opens this state. Pressing it again closes it, but only while this state is on top. "
+            + "One action can have several bindings, for example Esc and a gamepad button.";
+        internal const string LeaveHelp = "Pressing one of these closes this state and never opens it, for example Back. "
+            + "Use it for a second button that should only close.";
+        internal const string Explanation = "Toggle input actions open and close this state. Leave State input actions only close it. "
             + "This is separate from the input maps below, which only switch maps on or off.";
 
         private readonly StateActionRowsList toggles;
@@ -38,15 +40,16 @@ namespace AbstractPixel.GameManagement.Editor
             Label shortLine = new Label(ShortLine);
             shortLine.AddToClassList("si-inherited");
             Add(shortLine);
-            Add(new ClosableHelpBox("gm-help-open-close", Explanation));
 
             MoveOldAction((StateSO)_data.targetObject);
             _data.Update();
-            toggles = new StateActionRowsList(_data, nameof(StateSO.ToggleActions), "Toggle with these actions",
+            toggles = new StateActionRowsList(_data, nameof(StateSO.ToggleActions), "Toggle input actions",
                 "No toggle action, so no key opens this state. Click + and pick an input action, for example Pause.", _changed);
-            leaves = new StateActionRowsList(_data, nameof(StateSO.LeaveActions), "Leave with",
+            leaves = new StateActionRowsList(_data, nameof(StateSO.LeaveActions), "Leave State input actions",
                 "No leave action. Click + to close this state with a button that never opens it, for example Back.", _changed);
+            Add(new ClosableHelpBox("gm-help-open-close-toggle", ToggleHelp));
             Add(toggles);
+            Add(new ClosableHelpBox("gm-help-open-close-leave", LeaveHelp));
             Add(leaves);
             Add(hints);
             ShowHints();

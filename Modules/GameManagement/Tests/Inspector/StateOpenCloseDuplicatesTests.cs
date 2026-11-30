@@ -52,7 +52,7 @@ namespace AbstractPixel.GameManagement.Tests
             System.Collections.Generic.List<string> found = StateOpenCloseDuplicates.Find(state);
 
             Assert.AreEqual(1, found.Count);
-            StringAssert.Contains("Leave with", found[0]);
+            StringAssert.Contains("Leave State input actions", found[0]);
             StringAssert.Contains("Back", found[0]);
             Assert.AreEqual(1, StateOpenCloseDuplicates.Fix(state));
             Assert.AreEqual(1, state.LeaveActions.Count);

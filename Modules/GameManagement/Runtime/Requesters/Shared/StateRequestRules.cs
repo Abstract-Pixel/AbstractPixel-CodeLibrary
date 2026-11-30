@@ -38,7 +38,7 @@ namespace AbstractPixel.GameManagement
         /// <summary>
         /// What a Toggle press does. Inactive: enter. Active and on top: leave. Active with another state on top of it: nothing,
         /// so the Play key never takes Play away from under an open Pause. Same for every toggle: a button, an Input Toggle
-        /// Requester and a state's own "Toggle with these actions".
+        /// Requester and a state's own "Toggle input actions".
         /// </summary>
         internal static ToggleOutcome JudgeToggle(StateSO _state, bool _isActive, StateSO _top)
         {

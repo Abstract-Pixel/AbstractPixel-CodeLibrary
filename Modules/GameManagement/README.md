@@ -51,15 +51,15 @@ The Setup window cannot choose your key. Do this once, with no object in your sc
 
 1. In the Project window, open your Input Actions asset (**Window > Input System > Input Actions** edits it). Make an action named Pause bound to Escape and press **Save Asset**. An asset that was written by hand and never saved in that editor has no actions to drag.
 2. Select the asset in the Project window and open its arrow: each action shows as a small asset under it (Pause).
-3. Select your Pause state, open the **Open and close** group, and add Pause to **Toggle with these actions** (the **+** button), and add Back to **Leave with**.
+3. Select your Pause state, open the **Open and close** group, and add Pause to **Toggle input actions** (the **+** button), and add Back to **Leave State input actions**.
 
 Pressing the key opens Pause from Play, and pressing it again leaves Pause. The same rank rules apply as for any request, so Pause is refused over Game Over. The key works in every state, even a state that turns other action maps off. Without the setting, you can still add an **Input Toggle Requester** to a scene object (its Action field and a state): if both use the same key, one press sends one request.
 
 ### Which key does what when states are stacked
 
-- A state can have several **Toggle with these actions** (for example Esc and a gamepad Start button) and a **Leave with** list (for example Back and gamepad B). Both are in the **Open and close** group of the state.
+- A state can have several **Toggle input actions** (for example Esc and a gamepad Start button) and a **Leave State input actions** list (for example Back and gamepad B). Both are in the **Open and close** group of the state.
 - A **Toggle** press opens the state when it is not active, and leaves it only while it is **on top**. If the state is active but another state is above it (Play with Pause open over it), the press does nothing, and the Console says why in one line. So the Play key never takes Play away from under Pause.
-- A **Leave with** press only closes the state while it is on top. It never opens the state.
+- A **Leave State input actions** press only closes the state while it is on top. It never opens the state.
 - One press goes one step: if Pause and Settings both list Back, one Back press closes Settings, not Pause as well. If one action is listed on two states, each state is judged on the stack as it was when the key was pressed.
 - This is the same for a State Button set to Toggle, an Input Toggle Requester and the state's own list.
 - Why the state holds the keys: Pause needs Esc, Start and Back, and three components that do the same job are harder to find than one list on the state.

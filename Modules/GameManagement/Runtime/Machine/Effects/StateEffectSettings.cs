@@ -23,7 +23,7 @@ namespace AbstractPixel.GameManagement
         public bool HudVisible = false;
 
         public StateEffectSource InputSource = StateEffectSource.SameAsParent;
-        [Tooltip("Drag one action from each input action map this state turns on. Every other map of the input source is turned off. This does not open or close the state: set Toggle with these actions in the Open and close group of the state for that.")]
+        [Tooltip("Drag one action from each input action map this state turns on. Every other map of the input source is turned off. This does not open or close the state: set Toggle input actions in the Open and close group of the state for that.")]
         public List<InputActionReference> InputMaps = new List<InputActionReference>();
 
         [Tooltip("On: this state uses the input map rules below, and maps it does not list are left alone. Off: it uses the legacy list above (only those maps on, every other map off). Old states read as off.")]

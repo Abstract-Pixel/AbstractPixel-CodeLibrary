@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Linq;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.GameManagement.Tests
@@ -104,6 +105,7 @@ namespace AbstractPixel.GameManagement.Tests
             Assert.AreEqual("2", pills[1].text);
         }
 
+[Test]        public void EachListHasItsOwnHelpBoxAboveIt()        {            StateOpenCloseGroup group = new StateOpenCloseGroup(new SerializedObject(state), () => { });            System.Collections.Generic.List<VisualElement> order = group.Children().ToList();            int toggleHelp = order.FindIndex(_element => _element is ClosableHelpBox);            Assert.Greater(toggleHelp, -1);            Assert.IsInstanceOf<StateActionRowsList>(order[toggleHelp + 1]);            Assert.AreEqual("Toggle input actions", order[toggleHelp + 1].Q<Foldout>().text);            Assert.IsInstanceOf<ClosableHelpBox>(order[toggleHelp + 2]);            Assert.AreEqual("Leave State input actions", order[toggleHelp + 3].Q<Foldout>().text);            StringAssert.DoesNotContain("Leave", ToggleHelpText(order[toggleHelp]));        }        private static string ToggleHelpText(VisualElement _box)        {            return _box.Q<Label>().text;        }
         [Test]
         public void TheCountFollowsAddAndRemove()
         {

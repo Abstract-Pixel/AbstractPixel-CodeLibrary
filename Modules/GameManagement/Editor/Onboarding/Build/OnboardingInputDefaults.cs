@@ -47,11 +47,11 @@ namespace AbstractPixel.GameManagement.Editor
             }
             if (_stateName == OnboardingMenuInfo.PauseStateName)
             {
-                AddAction(_state.ToggleActions, _state, "Toggle with these actions", PauseActionName, _references, _notes);
+                AddAction(_state.ToggleActions, _state, "Toggle input actions", PauseActionName, _references, _notes);
             }
             if (_stateName == OnboardingMenuInfo.PauseStateName || _stateName == OnboardingMenuInfo.SettingsStateName)
             {
-                AddAction(_state.LeaveActions, _state, "Leave with", BackActionName, _references, _notes);
+                AddAction(_state.LeaveActions, _state, "Leave State input actions", BackActionName, _references, _notes);
             }
             if (_stateName != OnboardingMenuInfo.SettingsStateName)
             {

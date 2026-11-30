@@ -105,7 +105,7 @@ namespace AbstractPixel.GameManagement
 #endif
         }
 
-        // The "Toggle with these actions" and "Leave with" keys of each state in the catalog. Plain field: lost on a script reload, like the machine.
+        // The "Toggle input actions" and "Leave with" keys of each state in the catalog. Plain field: lost on a script reload, like the machine.
         private StateToggleInput toggleKeys;
 
         private void StartStateToggleKeys(GameManagementSettings _settings)

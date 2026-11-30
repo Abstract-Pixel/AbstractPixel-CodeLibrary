@@ -11,8 +11,8 @@ namespace AbstractPixel.GameManagement.Editor
     /// </summary>
     internal static class StateOpenCloseDuplicates
     {
-        private const string ToggleName = "Toggle with these actions";
-        private const string LeaveName = "Leave with";
+        private const string ToggleName = "Toggle input actions";
+        private const string LeaveName = "Leave State input actions";
 
         /// <summary>One plain sentence per duplicate. Empty rows are never duplicates.</summary>
         internal static List<string> Find(StateSO _state)
@@ -28,7 +28,7 @@ namespace AbstractPixel.GameManagement.Editor
                     continue;
                 }
                 reported.Add(leave);
-                found.Add("\"" + NameOf(leave) + "\" is in both Toggle with these actions and Leave with. Toggle already closes the state, so Leave with can drop it.");
+                found.Add("\"" + NameOf(leave) + "\" is in both Toggle input actions and Leave State input actions. Toggle already closes the state, so the Leave list can drop it.");
             }
             return found;
         }

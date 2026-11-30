@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace AbstractPixel.GameManagement
 {
     /// <summary>
-    /// Listens to the "Toggle with these actions" and "Leave with" lists of every state in the catalog, so a key opens a state and a
+    /// Listens to the "Toggle input actions" and "Leave with" lists of every state in the catalog, so a key opens a state and a
     /// second press leaves it with no requester in the scene. A toggle sends the same request an Input Toggle Requester sends, so the
     /// rank rules and the watchdog are unchanged. A Leave press only closes a state that is on top.
     /// </summary>
@@ -52,7 +52,7 @@ namespace AbstractPixel.GameManagement
                 {
                     continue;
                 }
-                ListenToAll(state, StateInputActions.TogglesOf(state), StateRequestKind.Toggle, "Toggle with these actions");
+                ListenToAll(state, StateInputActions.TogglesOf(state), StateRequestKind.Toggle, "Toggle input actions");
                 ListenToAll(state, StateInputActions.LeavesOf(state), StateRequestKind.Leave, "Leave with");
             }
             if (entries.Count > 0)
@@ -153,7 +153,7 @@ namespace AbstractPixel.GameManagement
                     LeaveIfOnTop(press, topBefore);
                     continue;
                 }
-                StateRequestRules.SendToggle(press.State, "Toggle with these actions on " + press.State.name, null, wasActive[i], topBefore);
+                StateRequestRules.SendToggle(press.State, "Toggle input actions on " + press.State.name, null, wasActive[i], topBefore);
             }
             pending.Clear();
         }

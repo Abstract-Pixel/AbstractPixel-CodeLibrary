@@ -86,7 +86,7 @@ namespace AbstractPixel.GameManagement.Editor
         public static List<OnboardingStep> StillYoursSteps()
         {
             List<OnboardingStep> steps = new List<OnboardingStep>();
-            steps.Add(new OnboardingStep("Pause key", "On your Pause state, add your Pause action to Toggle with these actions."));
+            steps.Add(new OnboardingStep("Pause key", "On your Pause state, add your Pause action to Toggle input actions."));
             steps.Add(new OnboardingStep("Menus", "Put each menu prefab in your scene, or in the scene that loads first."));
             steps.Add(new OnboardingStep("Scene Start Requester", "Add one to the scene and pick Play, so the game starts in a state."));
             return steps;

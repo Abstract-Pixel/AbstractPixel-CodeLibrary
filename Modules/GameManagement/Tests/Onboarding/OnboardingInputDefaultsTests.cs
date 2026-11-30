@@ -150,7 +150,7 @@ namespace AbstractPixel.GameManagement.Tests
             Assert.AreEqual(0, state.LeaveActions.Count);
             Assert.AreEqual(2, notes.Count);
             StringAssert.Contains("Pause", notes[0]);
-            StringAssert.Contains("Toggle with these actions", notes[0]);
+            StringAssert.Contains("Toggle input actions", notes[0]);
             Object.DestroyImmediate(state);
         }
 

@@ -6,7 +6,7 @@ namespace AbstractPixel.GameManagement
     /// <summary>Reads the input actions a state listens to: the ones that toggle it and the ones that only close it.</summary>
     internal static class StateInputActions
     {
-        /// <summary>The "Toggle with these actions" list, then the old single action of a state saved before the list existed.</summary>
+        /// <summary>The "Toggle input actions" list, then the old single action of a state saved before the list existed.</summary>
         public static List<InputActionReference> TogglesOf(StateSO _state)
         {
             List<InputActionReference> toggles = new List<InputActionReference>();
