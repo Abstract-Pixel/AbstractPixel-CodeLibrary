@@ -42,6 +42,8 @@ namespace AbstractPixel.GameManagement.Editor
             Label reason = _element.Q<Label>("reason");
             reason.text = record.Reason ?? string.Empty;
             reason.tooltip = reason.text;
+            // An empty Reason would still take its own line in the narrow layout.
+            reason.style.display = reason.text.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         private static void BindEvent(VisualElement _element, TransitionKind _kind)
