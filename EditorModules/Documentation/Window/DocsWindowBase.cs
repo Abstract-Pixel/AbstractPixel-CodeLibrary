@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEditor;
-using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -29,12 +28,7 @@ namespace AbstractPixel.EditorModules.Documentation
         [SerializeField] private float scrollY;
         [SerializeField] private bool sidebarHidden;
 
-        private ToolbarButton backButton;
-        private ToolbarButton forwardButton;
-        private Label crumbs;
-        private DocsTrail trail;
-        private ToolbarMenu onThisPage;
-        private ToolbarSearchField searchField;
+        private DocsToolbar toolbar;
         private TwoPaneSplitView split;
         private VisualElement sidebar;
         private DocsContentsTree tree;
@@ -85,7 +79,7 @@ namespace AbstractPixel.EditorModules.Documentation
         /// <summary>True while the search field has text (sample following waits then).</summary>
         public bool IsSearching
         {
-            get { return searchField != null && !string.IsNullOrEmpty(searchField.value); }
+            get { return toolbar != null && !string.IsNullOrEmpty(toolbar.SearchField.value); }
         }
 
         /// <summary>Shows the window, sets its title and size, and opens a topic.</summary>
@@ -154,54 +148,8 @@ namespace AbstractPixel.EditorModules.Documentation
 
         private VisualElement BuildToolbar()
         {
-            Toolbar toolbar = new Toolbar();
-            toolbar.AddToClassList("docs-toolbar");
-            if (Module.Settings.Accent.HasValue)
-            {
-                toolbar.style.borderBottomWidth = 2;
-                toolbar.style.borderBottomColor = Module.Settings.Accent.Value;
-            }
-            backButton = IconButton(DocsIcons.GlyphBack, "Go back to the page you read before", GoBack);
-            forwardButton = IconButton(DocsIcons.GlyphForward, "Go forward again", GoForward);
-            ToolbarButton homeButton = new ToolbarButton(() => Navigate(HomeTopic));
-            homeButton.text = "Home";
-            homeButton.tooltip = "Open the Home page";
-            ToolbarButton sidebarButton = IconButton(DocsIcons.GlyphSidebar, "Show or hide the contents", ToggleSidebar);
-            sidebarButton.AddToClassList("docs-sidebar-toggle");
-            toolbar.Add(backButton);
-            toolbar.Add(forwardButton);
-            toolbar.Add(homeButton);
-            toolbar.Add(sidebarButton);
-
-            // Left: the page and where it sits in the contents. Right: the history trail.
-            crumbs = new Label();
-            crumbs.AddToClassList("docs-crumbs");
-            toolbar.Add(crumbs);
-            trail = new DocsTrail(Navigate, Module.Pages.TitleOf);
-            toolbar.Add(trail.Root);
-
-            onThisPage = new ToolbarMenu();
-            onThisPage.text = "On this page";
-            onThisPage.tooltip = "Jump to a section of this page";
-            onThisPage.AddToClassList("docs-on-this-page");
-            toolbar.Add(onThisPage);
-
-            searchField = new ToolbarSearchField();
-            searchField.tooltip = "Search titles, headings, glossary terms and type names";
-            searchField.AddToClassList("docs-search");
-            searchField.RegisterValueChangedCallback(_change => ShowSearch(_change.newValue));
-            searchField.RegisterCallback<KeyDownEvent>(OnSearchKey, TrickleDown.TrickleDown);
-            toolbar.Add(searchField);
-            return toolbar;
-        }
-
-        private static ToolbarButton IconButton(string _glyph, string _tooltip, System.Action _clicked)
-        {
-            ToolbarButton button = new ToolbarButton(_clicked);
-            button.tooltip = _tooltip;
-            button.text = _glyph;
-            button.AddToClassList("docs-toolbar-icon");
-            return button;
+            toolbar = new DocsToolbar(Module.Settings, HomeTopic, Navigate, Module.Pages.TitleOf, GoBack, GoForward, ToggleSidebar, ShowSearch, OnSearchKey);
+            return toolbar.Root;
         }
 
         private VisualElement BuildBody()
@@ -275,7 +223,7 @@ namespace AbstractPixel.EditorModules.Documentation
             }
             if (tree.RebuildIfContentsChanged())
             {
-                tree.View.EnableInClassList("docs-hidden", !string.IsNullOrEmpty(searchField.value));
+                tree.View.EnableInClassList("docs-hidden", !string.IsNullOrEmpty(toolbar.SearchField.value));
             }
             RefreshHistoryButtons();
             if (string.IsNullOrEmpty(_topicId))
@@ -293,12 +241,12 @@ namespace AbstractPixel.EditorModules.Documentation
                 if (parsed == null)
                 {
                     ShowEmpty();
-                    crumbs.text = "No page for " + _topicId;
+                    toolbar.Crumbs.text = "No page for " + _topicId;
                     return;
                 }
                 RenderPage(page, parsed);
             }
-            trail.Refresh(history.RecentPages(DocsTrail.MaxPages), crumbs.text);
+            toolbar.Trail.Refresh(history.RecentPages(DocsTrail.MaxPages), toolbar.Crumbs.text);
             tree.Follow(_topicId);
             if (!string.IsNullOrEmpty(anchor))
             {
@@ -321,8 +269,8 @@ namespace AbstractPixel.EditorModules.Documentation
             pageColumn.Add(DocsPagerCards.Create(Module, _page, Navigate));
             rail.Build(pageColumn);
             rootVisualElement.AddToClassList("docs-has-rail");
-            crumbs.text = CrumbsFor(_page, _parsed.Title);
-            trail.Refresh(history.RecentPages(DocsTrail.MaxPages), crumbs.text);
+            toolbar.Crumbs.text = CrumbsFor(_page, _parsed.Title);
+            toolbar.Trail.Refresh(history.RecentPages(DocsTrail.MaxPages), toolbar.Crumbs.text);
             BuildOnThisPage(_parsed);
             OnPageDrawn();
         }
@@ -335,8 +283,8 @@ namespace AbstractPixel.EditorModules.Documentation
             Label empty = new Label("Pick a page on the left");
             empty.AddToClassList("docs-empty");
             pageColumn.Add(empty);
-            crumbs.text = "";
-            onThisPage.menu.ClearItems();
+            toolbar.Crumbs.text = "";
+            toolbar.OnThisPage.menu.ClearItems();
         }
 
         private static string CrumbsFor(string _page, string _title)
@@ -353,7 +301,7 @@ namespace AbstractPixel.EditorModules.Documentation
 
         private void BuildOnThisPage(DocsPage _parsed)
         {
-            onThisPage.menu.ClearItems();
+            toolbar.OnThisPage.menu.ClearItems();
             foreach (DocsHeading heading in _parsed.Headings)
             {
                 if (heading.Level > 2)
@@ -361,9 +309,9 @@ namespace AbstractPixel.EditorModules.Documentation
                     continue;
                 }
                 string id = heading.Id;
-                onThisPage.menu.AppendAction(heading.Text, _action => ScrollToHeading(id));
+                toolbar.OnThisPage.menu.AppendAction(heading.Text, _action => ScrollToHeading(id));
             }
-            onThisPage.SetEnabled(_parsed.Headings.Count > 0);
+            toolbar.OnThisPage.SetEnabled(_parsed.Headings.Count > 0);
         }
 
         /// <summary>Scrolls a heading into view and flashes its row. Returns false when the page has no such heading.</summary>
@@ -383,8 +331,8 @@ namespace AbstractPixel.EditorModules.Documentation
 
         private void RefreshHistoryButtons()
         {
-            backButton.SetEnabled(history.CanGoBack);
-            forwardButton.SetEnabled(history.CanGoForward);
+            toolbar.BackButton.SetEnabled(history.CanGoBack);
+            toolbar.ForwardButton.SetEnabled(history.CanGoForward);
         }
 
         private void ToggleSidebar()
@@ -438,13 +386,13 @@ namespace AbstractPixel.EditorModules.Documentation
             }
             if (isFind)
             {
-                searchField.Focus();
+                toolbar.SearchField.Focus();
                 _event.StopPropagation();
                 return;
             }
-            if (isEscape && !string.IsNullOrEmpty(searchField.value))
+            if (isEscape && !string.IsNullOrEmpty(toolbar.SearchField.value))
             {
-                searchField.value = "";
+                toolbar.SearchField.value = "";
                 _event.StopPropagation();
             }
         }

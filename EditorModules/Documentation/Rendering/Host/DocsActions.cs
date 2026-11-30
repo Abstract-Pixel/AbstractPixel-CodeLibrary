@@ -44,14 +44,23 @@ namespace AbstractPixel.EditorModules.Documentation
         /// <summary>Runs a generic action and says what it did. Returns false for a kind the engine does not know.</summary>
         public static bool TryRun(DocsDirective _directive, out string _result)
         {
+            _result = null;
             switch (_directive.Argument(0))
             {
-                case "select": _result = SelectAsset(_directive.Argument(1), false); return true;
-                case "ping": _result = SelectAsset(_directive.Argument(1), true); return true;
-                case "play": _result = SetPlay(true); return true;
-                case "stop": _result = SetPlay(false); return true;
-                default: _result = null; return false;
+                case "select":
+                    _result = SelectAsset(_directive.Argument(1), false);
+                    break;
+                case "ping":
+                    _result = SelectAsset(_directive.Argument(1), true);
+                    break;
+                case "play":
+                    _result = SetPlay(true);
+                    break;
+                case "stop":
+                    _result = SetPlay(false);
+                    break;
             }
+            return _result != null;
         }
 
         public static string SelectAsset(string _assetPath, bool _pingOnly)
