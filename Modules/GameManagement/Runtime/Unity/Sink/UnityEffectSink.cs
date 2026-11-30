@@ -38,6 +38,7 @@ namespace AbstractPixel.GameManagement
             RunStep(ApplyCursor, _effects, failures);
             RunStep(ApplyHud, _effects, failures);
             RunStep(ApplyInputMaps, _effects, failures);
+            RunStep(ApplyInputMapRules, _effects, failures);
             if (failures.Count > 0)
             {
                 throw new AggregateException("An effect step threw. The other steps ran.", failures);
@@ -91,6 +92,25 @@ namespace AbstractPixel.GameManagement
             if (_effects.HudVisible.HasValue)
             {
                 GameHud.SetVisible(_effects.HudVisible.Value);
+            }
+        }
+
+        // Acts on the maps themselves, so it needs no input source. Maps that are in neither list are never touched.
+        private static void ApplyInputMapRules(GameEffects _effects)
+        {
+            if (_effects.MapsOn != null)
+            {
+                foreach (UnityEngine.InputSystem.InputActionMap map in _effects.MapsOn)
+                {
+                    map.Enable();
+                }
+            }
+            if (_effects.MapsOff != null)
+            {
+                foreach (UnityEngine.InputSystem.InputActionMap map in _effects.MapsOff)
+                {
+                    map.Disable();
+                }
             }
         }
 

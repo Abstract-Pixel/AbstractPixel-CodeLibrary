@@ -66,3 +66,14 @@ have meant touching test assembly visibility, deferred), `IInputSource`, `InputS
 The folder that was over the limit, `Runtime/Adapters/` (12 scripts), is now `Runtime/Requesters/` (7 scripts:
 the trigger components) and `Runtime/Requesters/Shared/` (5 scripts: the base class, the enum, the static rules
 and the two plain-C# helpers).
+
+## Added in 13-1bB2a (row 14, input map rules)
+
+| New name | Where | What it is |
+|---|---|---|
+| `InputMapRule` | `Runtime/Machine/InputRules/` | One row: a map id, its name for display, and On or Off. |
+| `InputMapSwitch` | same | The enum On, Off. "Leave" is not stored: no row means leave. |
+| `InputAssetChoice` | same | ProjectDefault or Own, the same shape as `StateEffectSource`. |
+| `InputMapRuleResolver` | same | Turns a state's rules and its input asset into the maps to switch on and off. |
+| `StateEffectSettings.UseInputMapRules`, `InputAssetChoice`, `OwnInputAsset`, `InputMapRules` | `Runtime/Machine/Effects/` | New fields; their defaults change nothing for saved states. The old `InputMaps` is the legacy input list and stays unchanged. |
+| `GameEffects.MapsOn`, `MapsOff`, `InputRuleText` | same | The resolved result. `InputMaps` stays for the legacy list. |
