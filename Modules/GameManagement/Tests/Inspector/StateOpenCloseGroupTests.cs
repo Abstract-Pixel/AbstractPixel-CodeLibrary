@@ -83,5 +83,50 @@ namespace AbstractPixel.GameManagement.Tests
             Assert.AreEqual("Open and close", group.text);
             Assert.IsNotNull(group.Q<Label>(className: "si-inherited"));
         }
+
+        [Test]
+        public void EachListIsItsOwnFoldoutPanelWithACountAndNumberedRows()
+        {
+            state.ToggleActions.Add(pause);
+            state.ToggleActions.Add(null);
+            SerializedObject data = new SerializedObject(state);
+            StateOpenCloseGroup group = new StateOpenCloseGroup(data, () => { });
+
+            Assert.AreEqual(2, group.Query<StateListPanel>().ToList().Count, "one panel per list, each opens and closes alone");
+            StateActionRowsList toggles = group.Query<StateActionRowsList>().ToList()[0];
+            Assert.AreEqual("gm-state-ToggleActions", toggles.Q<Foldout>().viewDataKey);
+            Assert.AreEqual(2, toggles.Q<IntegerField>(className: "si-count").value);
+            System.Collections.Generic.List<Label> pills = toggles.Query<Label>(className: "si-rank").ToList();
+            Assert.AreEqual(2, pills.Count);
+            Assert.AreEqual("1", pills[0].text);
+            Assert.AreEqual("2", pills[1].text);
+        }
+
+        [Test]
+        public void TheCountFollowsAddAndRemove()
+        {
+            SerializedObject data = new SerializedObject(state);
+            StateActionRowsList list = new StateActionRowsList(data, nameof(StateSO.LeaveActions), "Leave with", "none", () => { });
+
+            list.AddRow();
+            list.AddRow();
+
+            Assert.AreEqual(2, list.Q<IntegerField>(className: "si-count").value);
+        }
+
+        [Test]
+        public void ADuplicateActionShowsAHintWithAFixInTheGroup()
+        {
+            state.LeaveActions.Add(pause);
+            state.LeaveActions.Add(pause);
+            SerializedObject data = new SerializedObject(state);
+            StateOpenCloseGroup group = new StateOpenCloseGroup(data, () => { });
+
+            Assert.AreEqual(1, group.Query<HelpBox>(className: "si-duplicate-hint").ToList().Count);
+            StateOpenCloseDuplicates.Fix(state);
+            data.Update();
+            group.Refresh();
+            Assert.AreEqual(0, group.Query<HelpBox>(className: "si-duplicate-hint").ToList().Count);
+        }
     }
 }

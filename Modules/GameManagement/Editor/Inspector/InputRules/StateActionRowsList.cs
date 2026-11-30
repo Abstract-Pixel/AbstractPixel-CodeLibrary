@@ -8,10 +8,11 @@ using UnityEngine.UIElements;
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>
-    /// A captioned list of input actions: an Add action button, then one row per action with its own Remove button. An empty list says
-    /// so and names the fix. Used twice in the "Open and close" group.
+    /// A foldout panel of input actions (the same panel as Parents): the list name and a count in the header, then an Add action
+    /// button and one numbered row per action with its own Remove button. An empty list says so and names the fix. Used twice in the
+    /// "Open and close" group, and each panel opens and closes on its own.
     /// </summary>
-    internal class StateActionRowsList : VisualElement
+    internal class StateActionRowsList : StateListPanel
     {
         private readonly SerializedObject data;
         private readonly string path;
@@ -21,6 +22,7 @@ namespace AbstractPixel.GameManagement.Editor
         private int shownCount = -1;
 
         public StateActionRowsList(SerializedObject _data, string _path, string _caption, string _emptyText, Action _changed)
+            : base(_caption, _emptyText, "gm-state-" + _path)
         {
             data = _data;
             path = _path;
@@ -29,18 +31,15 @@ namespace AbstractPixel.GameManagement.Editor
 
             VisualElement header = new VisualElement();
             header.AddToClassList("si-action-rows-header");
-            Label caption = new Label(_caption);
-            caption.AddToClassList("si-action-rows-caption");
-            header.Add(caption);
             Button add = new Button(AddRow) { text = "Add action", tooltip = "Adds an empty row. Drag an input action into it." };
             add.AddToClassList("si-action-rows-add");
             header.Add(add);
-            Add(header);
+            Body.Add(header);
 
             emptyNote = new Label(_emptyText);
             emptyNote.AddToClassList("si-inherited");
-            Add(emptyNote);
-            Add(rows);
+            Body.Add(emptyNote);
+            Body.Add(rows);
             Refresh();
         }
 
@@ -49,6 +48,7 @@ namespace AbstractPixel.GameManagement.Editor
         {
             data.Update();
             SerializedProperty list = data.FindProperty(path);
+            ShowCount(list.arraySize);
             emptyNote.style.display = list.arraySize == 0 ? DisplayStyle.Flex : DisplayStyle.None;
             if (list.arraySize == shownCount)
             {
@@ -67,6 +67,10 @@ namespace AbstractPixel.GameManagement.Editor
             SerializedProperty element = data.FindProperty(path).GetArrayElementAtIndex(_index);
             VisualElement row = new VisualElement();
             row.AddToClassList("si-action-row");
+
+            Label index = new Label((_index + 1).ToString());
+            index.AddToClassList("si-rank");
+            row.Add(index);
 
             ObjectField field = new ObjectField { objectType = typeof(InputActionReference), allowSceneObjects = false };
             field.AddToClassList("si-action-row-field");

@@ -182,10 +182,12 @@
 .si-map-rules { margin-top: 6px; }
 /* Open and close group: a captioned list, one row per action with its own Remove button */
 .si-action-rows { margin-top: 8px; }
-.si-action-rows-header { flex-direction: row; align-items: center; justify-content: space-between; }
-.si-action-rows-caption { flex-grow: 1; flex-shrink: 1; min-width: 0; margin: 0; padding: 0; -unity-font-style: bold; white-space: normal; }
+.si-action-rows .si-inherited { margin: 0 0 2px 0; white-space: normal; }
+.si-action-rows-header { flex-direction: row; justify-content: flex-end; }
 .si-action-rows-add { flex-shrink: 0; height: 18px; margin: 0 0 0 4px; padding: 0 8px; }
 .si-action-row { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 4px; }
 .si-action-row-field { flex-grow: 1; flex-shrink: 1; flex-basis: 120px; min-width: 60px; height: 18px; margin: 0 4px 0 0; }
+.si-action-row-field .unity-object-field__input { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.si-substate .si-action-row .si-rank { background-color: rgba(70, 140, 150, 0.55); color: white; }
 .si-action-row-remove { flex-shrink: 0; height: 18px; margin: 0; padding: 0 6px; }
 .si-action-row-empty { flex-basis: 100%; margin: 2px 0 0 0; padding: 0; font-size: 11px; color: rgb(220, 170, 60); white-space: normal; }
