@@ -34,3 +34,6 @@ Builder 1 stopped at 258665 tokens, clean and committed (library main 5fe8a96, n
 ## Traps hit
 - Long bash heredocs with backslashes lose them (`'\'` became `'\'`): use the Write or Edit tool for C# files.
 - `unity command console get` prints huge JSON; filter with `grep -o 'error CS[0-9]*: [^"]*'` and run `console clear` first.
+
+## Inventory result (owner rule 2026-11-30, see INVENTORY.md)
+Move only what the engine lacks. Already in the engine: 12a (done), DocsHelpButtons (help bases item 5 mostly), DocsHistory/DocsTrail/DocsPageRail/DocsRailResizer (window helpers), log prefix, search refresh, FileFor. Still to build from the Remaining list: the window SHELL only (reuse the four helper classes), generic host part (implements `IDocsHost`), generic actions out of `SceneDocsActions`, core directive names, `SceneSystemDocs` handler base and `SceneDocsHelpEditor` base (leave `SceneSystemHelp` thin as is), three Scene-word strings (RailWidth key in DocsRailResizer, foldout key in DocsNewLayout:146, tooltip in DocsStepList:43), `SearchNamespaces` per host, title/prefs prefix/accent added to the existing `DocsModuleSettings`.
