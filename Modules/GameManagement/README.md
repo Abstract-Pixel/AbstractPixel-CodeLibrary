@@ -4,7 +4,7 @@ Controls which named situation the game is in (main menu, play, pause, game over
 time, cursor, HUD and input maps. Words: [GLOSSARY.md](GLOSSARY.md). Design and decisions:
 [AgentContext/README.md](AgentContext/README.md). A working example: `Samples/01 Minimal Game/`.
 
-Needs the Input System. `GameStateAudioTrigger` also needs the BroAudio package; without it the rest of the module works (see Troubleshooting).
+Needs the Input System, and the menus need Unity UI and TextMeshPro (see "Packages your project needs" in the library's `README.md`; import the TMP Essential Resources once, or menu text does not show). `GameStateAudioTrigger` also needs the BroAudio package; without it the rest of the module works (see Troubleshooting).
 
 ## Daily use
 
@@ -43,6 +43,15 @@ the project has no settings of its own (never in batch mode, Play mode or tests;
 - Copied menus: Restart and Main Menu leave the end state first (Game Over and Game Win outrank Play and Main Menu).
   Buttons that need your scenes (Restart from Pause, Next Scene) are removed. A key to open Pause (Input Toggle Requester)
   and a Back key (Back Requester) are yours to add.
+
+### The pause key
+
+The Setup window cannot add this for you. In your scene:
+
+1. In the Project window, open your Input Actions asset (**Window > Input System > Input Actions** edits it). Make an action named Pause bound to Escape and press **Save Asset**. An asset that was written by hand and never saved in that editor has no actions to drag.
+2. Select the asset in the Project window and open its arrow: each action shows as a small asset under it (Pause).
+3. Make an empty object in your scene, add **Input Toggle Requester**, and drag Pause into its **Action** field. Leave the kind on Toggle and drag your Pause state into the state field.
+4. If the Action is empty, the Console says `'<name>' has no input action` when the scene starts: that is this step missing.
 
 ## In-game debugger
 
