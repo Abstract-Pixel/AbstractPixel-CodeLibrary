@@ -30,6 +30,12 @@ namespace AbstractPixel.GameManagement.Editor
             }
         }
 
+        /// <summary>The "Show closed help boxes again" button: switch on, every closed box back.</summary>
+        internal static void ShowAgain()
+        {
+            ShowHelp = true;
+        }
+
         /// <summary>True when the switch is on and the developer did not close this box. The key must never change between versions.</summary>
         internal static bool IsVisible(string _key)
         {

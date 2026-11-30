@@ -14,7 +14,7 @@ namespace AbstractPixel.GameManagement.Tests
         [Test]
         public void TheNoteNamesTheSettingThatDoesOpenAState()
         {
-            StringAssert.Contains("Toggle with this action", StateInputActionList.Note);
+            StringAssert.Contains("Toggle with these actions", StateInputActionList.Note);
         }
     }
 }

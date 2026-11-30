@@ -91,5 +91,21 @@ namespace AbstractPixel.GameManagement.Tests
 
             Assert.IsFalse(toggle.value);
         }
+
+        [Test]
+        public void ThePreferencesPageHasTheSwitchAndAButtonThatBringsClosedBoxesBack()
+        {
+            VisualElement page = GameManagementPreferencesProvider.BuildPage();
+            Toggle toggle = page.Q<Toggle>(GameManagementPreferencesProvider.HelpToggleName);
+            Button again = page.Q<Button>(GameManagementPreferencesProvider.HelpResetName);
+            Assert.IsNotNull(toggle, "the switch is on the Preferences page");
+            Assert.IsNotNull(again);
+            HelpBoxPreferences.Close("gm-help-test-a");
+            HelpBoxPreferences.ShowHelp = false;
+
+            HelpBoxPreferences.ShowAgain();
+            Assert.IsTrue(HelpBoxPreferences.IsVisible("gm-help-test-a"));
+            Assert.IsTrue(toggle.value);
+        }
     }
 }

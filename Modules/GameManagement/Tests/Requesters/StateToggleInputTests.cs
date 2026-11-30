@@ -6,7 +6,7 @@ using UnityEngine.TestTools;
 
 namespace AbstractPixel.GameManagement.Tests
 {
-    /// <summary>The "Toggle with this action" setting on a state: the key opens and leaves the state with no requester in the scene.</summary>
+    /// <summary>The "Toggle with these actions" setting on a state: the key opens and leaves the state with no requester in the scene.</summary>
     public class StateToggleInputTests
     {
         private MachineTestRig rig;
@@ -120,7 +120,7 @@ namespace AbstractPixel.GameManagement.Tests
             created.Add(broken);
             rig.Play.ToggleAction = broken;
 
-            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Play.*Toggle with this action"));
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Play.*Toggle with these actions"));
             new StateToggleInput(new List<StateSO> { rig.Play }).Start();
         }
     }

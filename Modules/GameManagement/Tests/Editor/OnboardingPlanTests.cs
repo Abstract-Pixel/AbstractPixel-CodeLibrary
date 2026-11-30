@@ -169,7 +169,7 @@ namespace AbstractPixel.GameManagement.Tests
         {
             List<OnboardingStep> steps = OnboardingPlan.StillYoursSteps();
             Assert.AreEqual(3, steps.Count);
-            StringAssert.Contains("Toggle with this action", steps[0].Text);
+            StringAssert.Contains("Toggle with these actions", steps[0].Text);
             StringAssert.Contains("Pause", steps[0].Name);
             StringAssert.Contains("scene", steps[1].Text);
             Assert.AreEqual("Scene Start Requester", steps[2].Name);

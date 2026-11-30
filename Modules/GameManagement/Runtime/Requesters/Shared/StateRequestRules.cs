@@ -22,14 +22,51 @@ namespace AbstractPixel.GameManagement
                 UnityEngine.Debug.LogWarning($"[Game management] '{_requester}' has no state assigned, so its request was ignored. Assign a state in its inspector.");
                 return;
             }
-            bool shouldLeave = _kind == StateRequestKind.Leave
-                || (_kind == StateRequestKind.Toggle && GameStates.IsActive(_state));
-            if (shouldLeave)
+            if (_kind == StateRequestKind.Toggle)
+            {
+                SendToggle(_state, _requester, _requesterObject, GameStates.IsActive(_state), GameStates.Top);
+                return;
+            }
+            if (_kind == StateRequestKind.Leave)
             {
                 GameStates.Leave(_state, _requester, _requesterObject);
                 return;
             }
             GameStates.Request(_state, _requester, _requesterObject);
+        }
+
+        /// <summary>
+        /// What a Toggle press does. Inactive: enter. Active and on top: leave. Active with another state on top of it: nothing,
+        /// so the Play key never takes Play away from under an open Pause. Same for every toggle: a button, an Input Toggle
+        /// Requester and a state's own "Toggle with these actions".
+        /// </summary>
+        internal static ToggleOutcome JudgeToggle(StateSO _state, bool _isActive, StateSO _top)
+        {
+            if (!_isActive)
+            {
+                return ToggleOutcome.Enter;
+            }
+            return _top == _state ? ToggleOutcome.Leave : ToggleOutcome.Covered;
+        }
+
+        /// <summary>
+        /// Toggle with the stack as it was when the press began. One press that reaches several states passes the same
+        /// snapshot to each, so the first state leaving never makes the next one look like it is on top.
+        /// </summary>
+        internal static void SendToggle(StateSO _state, string _requester, UnityEngine.Object _requesterObject, bool _wasActive, StateSO _topBefore)
+        {
+            switch (JudgeToggle(_state, _wasActive, _topBefore))
+            {
+                case ToggleOutcome.Enter:
+                    GameStates.Request(_state, _requester, _requesterObject);
+                    break;
+                case ToggleOutcome.Leave:
+                    GameStates.Leave(_state, _requester, _requesterObject);
+                    break;
+                default:
+                    UnityEngine.Debug.Log($"[Game management] '{_requester}' did nothing: {_state.name} is active, but {_topBefore.name} is on top of it. Close {_topBefore.name} first, then this key works on {_state.name}.");
+                    break;
+            }
         }
 
         /// <summary>No gate means always open; otherwise the gate state must be active.</summary>

@@ -16,7 +16,7 @@ namespace AbstractPixel.GameManagement.Editor
 
         /// <summary>Said in the panel and its tooltip. The old list is only for states made before map rules.</summary>
         internal const string Note = "This is the old action list: each action stands for its whole map, and every map you do not list is turned off. "
-            + "It does not open or close the state: set Toggle with this action in the group above for that. "
+            + "It does not open or close the state: set Toggle with these actions in the Open and close group above for that. "
             + "Use Convert to map rules in Problems to change to the new list.";
 
         private readonly StateSO state;

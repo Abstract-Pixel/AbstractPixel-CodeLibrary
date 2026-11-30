@@ -21,6 +21,7 @@ namespace AbstractPixel.GameManagement.Editor
         private readonly List<StateEffectRow> effects = new List<StateEffectRow>();
         private readonly StateInputActionList inputActions;
         private readonly StateInputMapsPanel inputMaps;
+        private readonly StateOpenCloseGroup openClose;
         private readonly StateAssetWatcher watcher;
         private bool refreshQueued;
 
@@ -54,7 +55,8 @@ namespace AbstractPixel.GameManagement.Editor
             problems = new StateProblemsSection(state, QueueRefresh);
             Add(problems);
 
-            Add(new StateOpenCloseGroup(_data));
+            openClose = new StateOpenCloseGroup(_data, QueueRefresh);
+            Add(openClose);
             Foldout software = Section("Software Effects", "effects", "What the game does while this state is on top.");
             inputActions = new StateInputActionList(_data);
             inputMaps = new StateInputMapsPanel(_data, QueueRefresh);
@@ -158,6 +160,7 @@ namespace AbstractPixel.GameManagement.Editor
             inputMaps.style.display = isLegacy ? DisplayStyle.None : DisplayStyle.Flex;
             inputActions.Refresh();
             inputMaps.Refresh(settings);
+            openClose.Refresh();
             watcher.Watch(AssetsShown(settings, catalog));
         }
 

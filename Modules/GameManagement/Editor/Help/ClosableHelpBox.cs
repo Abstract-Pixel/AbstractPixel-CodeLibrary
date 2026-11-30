@@ -40,7 +40,7 @@ namespace AbstractPixel.GameManagement.Editor
             label.style.color = new Color(0.78f, 0.78f, 0.78f, 1f);
             Content.Add(label);
 
-            Button close = new Button(Close) { text = "\u00D7", tooltip = "Hide this help. Turn on Show help to see it again." };
+            Button close = new Button(Close) { text = "\u00D7", tooltip = "Hide this help. Turn on Show help to see it again (Edit > Preferences > Abstract Pixel > Game Management, or the Show help switch at the top of the state inspector)." };
             close.style.flexShrink = 0;
             close.style.width = 18;
             close.style.height = 18;

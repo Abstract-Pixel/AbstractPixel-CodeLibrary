@@ -7,7 +7,7 @@ namespace AbstractPixel.GameManagement.Editor
     {
         public ShowHelpToggle() : base("Show help")
         {
-            tooltip = "On: long help texts show as small boxes you can close. Off: they are all hidden. Turning it on again brings back the ones you closed.";
+            tooltip = "On: long help texts show as small boxes you can close. Off: they are all hidden. Turning it on again brings back the ones you closed. Also in Edit > Preferences > Abstract Pixel > Game Management.";
             SetValueWithoutNotify(HelpBoxPreferences.ShowHelp);
             this.RegisterValueChangedCallback(_change => HelpBoxPreferences.ShowHelp = _change.newValue);
             HelpBoxPreferences.Changed += Follow;
