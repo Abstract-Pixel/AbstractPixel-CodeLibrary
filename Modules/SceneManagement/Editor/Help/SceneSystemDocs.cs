@@ -1,5 +1,5 @@
 using System;
-using UnityEngine;
+using AbstractPixel.EditorModules.Documentation;
 
 namespace AbstractPixel.SceneManagement.Editor
 {
@@ -13,8 +13,14 @@ namespace AbstractPixel.SceneManagement.Editor
     #endif
     public static class SceneSystemDocs
     {
+        private static readonly DocsHelpOpener Opener = new DocsHelpOpener("[Scene documentation]");
+
         /// <summary>Opens the scene documentation at a topic id. Set by the docs assembly at load.</summary>
-        public static Action<string> Handler { get; set; }
+        public static Action<string> Handler
+        {
+            get { return Opener.Handler; }
+            set { Opener.Handler = value; }
+        }
 
         /// <summary>The menu item that opens the scene documentation at Home.</summary>
         public const string MenuPath = "Tools/External Project Tools/Scene System/Open Scene Documentation";
@@ -22,12 +28,7 @@ namespace AbstractPixel.SceneManagement.Editor
         /// <summary>Opens the scene documentation at this topic (a page path, then "#" and a heading id).</summary>
         public static void Open(string _topicId)
         {
-            if (Handler == null)
-            {
-                Debug.LogWarning("[Scene documentation] The docs window is not loaded, so topic '" + _topicId + "' cannot open. Check the Console for compile errors.");
-                return;
-            }
-            Handler(_topicId);
+            Opener.Open(_topicId);
         }
     }
 }

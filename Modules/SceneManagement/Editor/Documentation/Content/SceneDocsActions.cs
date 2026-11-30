@@ -17,23 +17,15 @@ namespace AbstractPixel.SceneManagement.Documentation
     #endif
     public static class SceneDocsActions
     {
-        /// <summary>The label a chip shows: the last argument.</summary>
-        public static string LabelOf(DocsDirective _directive)
-        {
-            return _directive.Argument(_directive.Arguments.Count - 1);
-        }
-
+        /// <summary>The icon of a kind: the scene kinds here, the engine's for the rest.</summary>
         public static string IconOf(string _kind)
         {
             switch (_kind)
             {
                 case "open-sample": return DocsIcons.GlyphPlay;
-                case "ping": return DocsIcons.GlyphPing;
                 case "open-settings": return DocsIcons.GlyphSettings;
                 case "open-preferences": return DocsIcons.GlyphSettings;
-                case "play": return DocsIcons.GlyphPlay;
-                case "stop": return DocsIcons.GlyphStop;
-                default: return DocsIcons.GlyphSelect;
+                default: return DocsActions.IconOf(_kind);
             }
         }
 
@@ -43,16 +35,12 @@ namespace AbstractPixel.SceneManagement.Documentation
             switch (kind)
             {
                 case "open-sample": return "Opens sample " + _directive.Argument(1) + "'s first scene with its scene group.";
-                case "select": return "Selects " + _directive.Argument(1) + " in the Project window.";
-                case "ping": return "Shows " + _directive.Argument(1) + " in the Project window.";
                 case "select-in-scene": return "Selects " + _directive.Argument(2) + " in the Hierarchy and frames it in the Scene view.";
                 case "open-settings": return "Opens Project Settings > Abstract Pixel > Scene System at " + _directive.Argument(1) + ".";
                 case "open-preferences": return "Opens Preferences > Abstract Pixel > Scenes.";
                 case "open-picker": return "Opens the scene picker from the main toolbar.";
-                case "play": return "Enters Play mode.";
-                case "stop": return "Leaves Play mode.";
                 case "highlight": return "Shows the " + _directive.Argument(2) + " field in the " + _directive.Argument(1) + " window.";
-                default: return "";
+                default: return DocsActions.TooltipOf(_directive) ?? "";
             }
         }
 
@@ -70,43 +58,18 @@ namespace AbstractPixel.SceneManagement.Documentation
             }
         }
 
-        /// <summary>The script asset at a path, or null when there is none.</summary>
-        public static MonoScript ScriptAt(string _assetPath)
-        {
-            if (string.IsNullOrEmpty(_assetPath))
-            {
-                return null;
-            }
-            return AssetDatabase.LoadAssetAtPath<MonoScript>(_assetPath);
-        }
-
-        /// <summary>Opens a script in the external script editor set in Preferences; does nothing when it is missing.</summary>
-        public static void OpenScript(string _assetPath)
-        {
-            MonoScript script = ScriptAt(_assetPath);
-            if (script == null)
-            {
-                return;
-            }
-            AssetDatabase.OpenAsset(script);
-        }
-
         private static string RunAction(DocsDirective _directive)
         {
             string kind = _directive.Argument(0);
             switch (kind)
             {
                 case "open-sample": return OpenSample(_directive.Argument(1));
-                case "select": return SelectAsset(_directive.Argument(1), false);
-                case "ping": return SelectAsset(_directive.Argument(1), true);
                 case "select-in-scene": return SelectInScene(_directive.Argument(1), _directive.Argument(2));
                 case "open-settings": return OpenSettings(_directive.Argument(1));
                 case "open-preferences": return OpenPreferences();
                 case "open-picker": return OpenPicker();
-                case "play": return SetPlay(true);
-                case "stop": return SetPlay(false);
                 case "highlight": return Highlight(_directive);
-                default: return "unknown action " + kind;
+                default: return RunGenericAction(_directive, kind);
             }
         }
 
@@ -197,21 +160,6 @@ namespace AbstractPixel.SceneManagement.Documentation
             return AssetDatabase.LoadAssetAtPath<SceneGroup>(paths[0]);
         }
 
-        public static string SelectAsset(string _assetPath, bool _pingOnly)
-        {
-            Object asset = AssetDatabase.LoadMainAssetAtPath(_assetPath);
-            if (asset == null)
-            {
-                return "missing asset " + _assetPath;
-            }
-            if (!_pingOnly)
-            {
-                Selection.activeObject = asset;
-            }
-            EditorGUIUtility.PingObject(asset);
-            return (_pingOnly ? "pinged " : "selected ") + _assetPath;
-        }
-
         // Opens the scene additively when it is not open yet (no save prompt needed), then selects and frames the object.
         public static string SelectInScene(string _scenePath, string _hierarchyPath)
         {
@@ -287,19 +235,11 @@ namespace AbstractPixel.SceneManagement.Documentation
             return "opened the scene picker";
         }
 
-        private static string SetPlay(bool _play)
+        private static string RunGenericAction(DocsDirective _directive, string _kind)
         {
-            if (_play && !EditorApplication.isPlaying)
-            {
-                EditorApplication.EnterPlaymode();
-                return "entering Play";
-            }
-            if (!_play && EditorApplication.isPlaying)
-            {
-                EditorApplication.ExitPlaymode();
-                return "leaving Play";
-            }
-            return "Play already " + (_play ? "on" : "off");
+            string result;
+            bool wasRun = DocsActions.TryRun(_directive, out result);
+            return wasRun ? result : "unknown action " + _kind;
         }
 
         // highlight "<window title>" "<field label>" "<chip label>" ["<asset to select first>"]
@@ -311,7 +251,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             string assetPath = hasAsset ? _directive.Argument(3) : null;
             if (hasAsset)
             {
-                SelectAsset(assetPath, false);
+                DocsActions.SelectAsset(assetPath, false);
             }
             if (windowTitle == "Project Settings")
             {
@@ -329,7 +269,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             {
                 return;
             }
-            SelectAsset(_fallbackAsset, false);
+            DocsActions.SelectAsset(_fallbackAsset, false);
         }
 
         /// <summary>Whether the last highlight found its field (read by probes).</summary>

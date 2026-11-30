@@ -209,7 +209,7 @@ namespace AbstractPixel.SceneManagement.Documentation
 
         public string ActionLabel(DocsDirective _directive)
         {
-            return SceneDocsActions.LabelOf(_directive);
+            return DocsActions.LabelOf(_directive);
         }
 
         public string SampleFolder(string _number)
@@ -239,7 +239,7 @@ namespace AbstractPixel.SceneManagement.Documentation
         private static VisualElement ActionChip(DocsDirective _directive)
         {
             string kind = _directive.Argument(0);
-            string label = SceneDocsActions.LabelOf(_directive);
+            string label = DocsActions.LabelOf(_directive);
             Button chip = DocsChip.Create(SceneDocsActions.IconOf(kind), label, SceneDocsActions.TooltipOf(_directive), () => SceneDocsActions.Run(_directive));
             chip.userData = _directive;
             chip.AddToClassList("docs-action");
@@ -311,9 +311,9 @@ namespace AbstractPixel.SceneManagement.Documentation
             _selectChip.RemoveFromClassList("docs-action");
             row.Add(_selectChip);
 
-            Button openChip = DocsChip.Create(DocsIcons.GlyphOpen, "Open script in IDE", "Opens " + System.IO.Path.GetFileName(scriptPath) + " in your code editor", () => SceneDocsActions.OpenScript(scriptPath));
+            Button openChip = DocsChip.Create(DocsIcons.GlyphOpen, "Open script in IDE", "Opens " + System.IO.Path.GetFileName(scriptPath) + " in your code editor", () => DocsActions.OpenScript(scriptPath));
             // A missing script leaves the button greyed out, so a click never fails.
-            bool scriptExists = SceneDocsActions.ScriptAt(scriptPath) != null;
+            bool scriptExists = DocsActions.ScriptAt(scriptPath) != null;
             openChip.SetEnabled(scriptExists);
             row.Add(openChip);
             return row;

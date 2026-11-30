@@ -46,8 +46,8 @@ namespace AbstractPixel.EditorModules.Documentation
         /// <summary>Namespaces (each ending in ".") searched first for the types the pages name, so a type name finds its kind colour.</summary>
         public string[] TypeNamespaces = new string[0];
 
-        /// <summary>The directive names the module's pages may use. Any other name is reported where it is written.</summary>
-        public HashSet<string> KnownDirectives = new HashSet<string>();
+        /// <summary>The directive names the module's pages may use: the engine's core names to start with, and the module adds its own. Any other name is reported where it is written.</summary>
+        public HashSet<string> KnownDirectives = new HashSet<string>(DocsCoreDirectives.Names);
 
         /// <summary>Gives the file of a topic the module keeps outside the pages folder (its samples, say), or null.</summary>
         public Func<string, string> ExtraFileFor;

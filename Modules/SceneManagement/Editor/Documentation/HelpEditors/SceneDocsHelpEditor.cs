@@ -1,7 +1,5 @@
 using AbstractPixel.EditorModules.Documentation;
 using AbstractPixel.SceneManagement.Editor;
-using UnityEditor;
-using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.SceneManagement.Documentation
@@ -10,17 +8,11 @@ namespace AbstractPixel.SceneManagement.Documentation
     /// A UI Toolkit inspector for a scene system component or asset that has none of its own: a help row (a one-line
     /// summary and the help button) above Unity's default inspector, which is drawn unchanged.
     /// </summary>
-    public abstract class SceneDocsHelpEditor : UnityEditor.Editor
+    public abstract class SceneDocsHelpEditor : DocsHelpEditor
     {
-        protected abstract string Summary { get; }
-        protected abstract string TopicId { get; }
-
-        public override VisualElement CreateInspectorGUI()
+        protected override VisualElement CreateHelpRow(string _summary, string _topicId)
         {
-            VisualElement root = new VisualElement();
-            root.Add(SceneSystemHelp.HelpRow(Summary, TopicId));
-            InspectorElement.FillDefaultInspector(root, serializedObject, this);
-            return root;
+            return SceneSystemHelp.HelpRow(_summary, _topicId);
         }
     }
 }
