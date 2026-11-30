@@ -76,6 +76,27 @@ namespace AbstractPixel.GameManagement.Editor
             return items;
         }
 
+        /// <summary>The steps no setup window can do for the developer, shown on the last page whatever was picked.</summary>
+        public static List<string> StillYoursLines()
+        {
+            List<string> lines = new List<string>();
+            lines.Add("A key to open Pause: add an Input Toggle Requester to an object in your scene and set its Action field (README, \"The pause key\").");
+            lines.Add("Put each menu prefab in your scene (or in the scene that loads first).");
+            lines.Add("Start the game in a state: add a Scene Start Requester to the scene and pick Play.");
+            return lines;
+        }
+
+        /// <summary>The words for the missing-TextMesh-Pro warning, or null when the essentials are there.</summary>
+        public static string TextMeshProWarning(bool _essentialsMissing)
+        {
+            if (!_essentialsMissing)
+            {
+                return null;
+            }
+            return "The menu text uses TextMesh Pro and its essentials are not imported, so the text will not show. "
+                + "Open Window > TextMeshPro > Import TMP Essential Resources, then reload the scene.";
+        }
+
         private static OnboardingToDo ToDoFor(string _name, bool _hasPrefab)
         {
             if (_hasPrefab)

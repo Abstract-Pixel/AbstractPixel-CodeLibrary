@@ -21,7 +21,7 @@ namespace AbstractPixel.GameManagement
         {
             if (action == null || action.action == null)
             {
-                Debug.LogWarning($"[Game management] '{name}' has no input action, so it never sends a request. Assign one in its Action field.", this);
+                Debug.LogWarning($"[Game management] '{name}' has no input action, so it never sends a request. Assign one in its Action field: drag an action (for example Pause) from your Input Actions asset in the Project window. See the README, \"The pause key\".", this);
                 return;
             }
             // An action from an asset that is not project-wide starts disabled; enable it so the key works. Never disabled here, since other code may share it.
