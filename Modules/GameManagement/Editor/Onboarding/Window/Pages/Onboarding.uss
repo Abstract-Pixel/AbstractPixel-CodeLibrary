@@ -91,8 +91,14 @@
 .gm-problem-text.gm-shown { display: flex; }
 .gm-choice-card.gm-locked { opacity: 0.6; }
 .gm-note-text { white-space: normal; }
-.gm-warning-row { margin-top: 8px; padding: 6px 8px; border-left-width: 3px; border-left-color: var(--gm-yellow); background-color: var(--gm-card); border-radius: 3px; }
-.gm-warning-row > Label { white-space: normal; }
+.gm-hand-step { flex-direction: row; align-items: flex-start; margin-top: 8px; }
+.gm-hand-step-words { flex-grow: 1; flex-shrink: 1; }
+/* every box on the last page sits 10 px under the one above it */
+#allSetContainer > VisualElement { margin-top: 10px; }
+.gm-hand-step-name { -unity-font-style: bold; white-space: normal; }
+.gm-warning-row { flex-direction: row; align-items: flex-start; margin-top: 8px; padding: 8px 10px; border-left-width: 3px; border-left-color: var(--gm-yellow); background-color: var(--gm-card); border-radius: 3px; }
+.gm-warning-body { flex-grow: 1; flex-shrink: 1; }
+.gm-warning-icon { width: 18px; height: 18px; flex-shrink: 0; margin-right: 10px; border-radius: 9px; background-color: var(--gm-yellow); color: #1e1e1e; font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-center; }
 .gm-path-text { white-space: normal; -unity-text-align: middle-left; }
 /* the folder row wraps its button below the field on a narrow window, so a long path keeps room to be read */
 .gm-row.gm-folder-row { flex-wrap: wrap; }

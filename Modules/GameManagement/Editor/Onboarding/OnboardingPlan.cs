@@ -80,24 +80,28 @@ namespace AbstractPixel.GameManagement.Editor
         public const string RankNote = "The catalog list is a rank. A state higher in the list outranks the ones below it, and a request for a lower state is refused while a higher one is active (Game Over, Game Win and Pause outrank Play). Drag states in the catalog to change the order.";
 
         /// <summary>The steps no setup window can do for the developer, shown on the last page whatever was picked.</summary>
-        public static List<string> StillYoursLines()
+        public static List<OnboardingStep> StillYoursSteps()
         {
-            List<string> lines = new List<string>();
-            lines.Add("A key to open Pause: open your Pause state and put your Pause action in Toggle with this action (README, \"The pause key\").");
-            lines.Add("Put each menu prefab in your scene (or in the scene that loads first).");
-            lines.Add("Start the game in a state: add a Scene Start Requester to the scene and pick Play.");
-            return lines;
+            List<OnboardingStep> steps = new List<OnboardingStep>();
+            steps.Add(new OnboardingStep("Pause key", "Open your Pause state and drag your Pause action into Toggle with this action."));
+            steps.Add(new OnboardingStep("Menus", "Put each menu prefab in your scene, or in the scene that loads first."));
+            steps.Add(new OnboardingStep("Scene Start Requester", "Add one to the scene and pick Play, so the game starts in a state."));
+            return steps;
         }
 
-        /// <summary>The words for the missing-TextMesh-Pro warning, or null when the essentials are there.</summary>
+        /// <summary>The heading of the missing-TextMesh-Pro warning, or null when the essentials are there.</summary>
         public static string TextMeshProWarning(bool _essentialsMissing)
         {
-            if (!_essentialsMissing)
-            {
-                return null;
-            }
-            return "The menu text uses TextMesh Pro and its essentials are not imported, so the text will not show. "
-                + "Open Window > TextMeshPro > Import TMP Essential Resources, then reload the scene.";
+            return _essentialsMissing ? "TextMesh Pro is not set up, so the menu text will not show." : null;
+        }
+
+        /// <summary>The two things to do about missing TextMesh Pro essentials, in order.</summary>
+        public static List<OnboardingStep> TextMeshProSteps()
+        {
+            List<OnboardingStep> steps = new List<OnboardingStep>();
+            steps.Add(new OnboardingStep("Import the essentials", "Window > TextMeshPro > Import TMP Essential Resources."));
+            steps.Add(new OnboardingStep("Reload the scene", "So the menu text picks them up."));
+            return steps;
         }
 
         private static OnboardingToDo ToDoFor(string _name, bool _hasPrefab)
