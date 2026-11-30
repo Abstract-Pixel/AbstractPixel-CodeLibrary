@@ -37,3 +37,28 @@ Builder 1 stopped at 258665 tokens, clean and committed (library main 5fe8a96, n
 
 ## Inventory result (owner rule 2026-11-30, see INVENTORY.md)
 Move only what the engine lacks. Already in the engine: 12a (done), DocsHelpButtons (help bases item 5 mostly), DocsHistory/DocsTrail/DocsPageRail/DocsRailResizer (window helpers), log prefix, search refresh, FileFor. Still to build from the Remaining list: the window SHELL only (reuse the four helper classes), generic host part (implements `IDocsHost`), generic actions out of `SceneDocsActions`, core directive names, `SceneSystemDocs` handler base and `SceneDocsHelpEditor` base (leave `SceneSystemHelp` thin as is), three Scene-word strings (RailWidth key in DocsRailResizer, foldout key in DocsNewLayout:146, tooltip in DocsStepList:43), `SearchNamespaces` per host, title/prefs prefix/accent added to the existing `DocsModuleSettings`.
+
+## Batch 2 (builder 2) - done
+
+Library main commits (not pushed): 42d1e58, d7de977, c71dde5, 5f382e9, 52516de (all start `13-3b:`).
+
+Done:
+- 12a guard (c): "?" from five Scene places and "Learn more": PASS (CHECKS rows 6, 7).
+- Game Management module tests: 552 of 552 PASS (Lab focused, `--timeout 590`; a first run at 500 s timed out because the Editor was not in front, so run it with a focus loop).
+- 12b item 1 window base: `Window/DocsWindowBase.cs` (400 lines) + `Window/Panes/` (DocsToolbar, DocsContentsTree, DocsSearchResults, DocsPagerCards, DocsHeadingScroller). `SceneDocumentationWindow` keeps its name, namespace and serialized fields (`history`, `scrollY`, `sidebarHidden`, now in the base class); saved layout check PASS.
+- 12b item 2 host base: `Rendering/Host/DocsHostBase.cs`, `DocsActionChips.cs`. `SceneDocsHost` is about 110 lines: scene action kinds, decision paths, sample folder, timeline, your-project, code-map, diagram, scene-status-demo, locate.
+- 12b item 3 generic actions: `Rendering/Host/DocsActions.cs` (label, icon, tooltip, select, ping, play, stop, open script). `SceneDocsActions` keeps open-sample, select-in-scene, open-settings, open-preferences, open-picker, highlight.
+- 12b item 4 core directives: `Rendering/DocsCoreDirectives.cs`; `DocsModuleSettings.KnownDirectives` starts with them; `SceneDocsDirectives.Known` = core + timeline, your-project, code-map, diagram, scene-status-demo.
+- 12b item 5 help bases: `Window/DocsHelpOpener.cs` (SceneSystemDocs uses it), `Window/DocsHelpEditor.cs` (SceneDocsHelpEditor derives; the 8 help editors untouched). `SceneSystemHelp` left thin as the inventory said.
+- Cleanups: `DocsModuleSettings` got Title, PrefsKeyPrefix, ViewKeyPrefix, Accent (null = engine look; a 2 px line under the toolbar when set), ReporterName, TypeNamespaces. Old Scene keys kept through the Scene settings (rail width `AbstractPixel.SceneDocs.RailWidth`, `scene-docs-split`, `scene-docs-tree`, `scene-docs-foldout:`). `DocsTypeColours` is now an instance per module (owned by `DocsTypeIndex.Colours`), so there is no shared namespace list. The log line in `DocsCodeBlock`, the step tooltip and the foldout key no longer say "Scene". The boundary test now also scans engine string literals (allow-list: DocsLocate and DocsIcons, which name Unity's own scene things).
+- `DocsNewLayout.cs` split into DocsNewLayout, DocsFlow, DocsSessionFoldout (lint: 3 types in one file).
+
+Not done / notes:
+- Skipped on purpose: 12b item 6, USS rule move, EDITOR-DOCS-UI-GUIDE fixes.
+- The timeline and `SceneDocsTimelineView` stay in the Scene (item 6 skipped).
+- Closing and reopening the whole Editor with the saved layout was not tried, only dock + script reload.
+- Folder-count lint stays at 3 old findings (Rendering 35, Content 16, HelpEditors 9).
+- The test runs changed the Lab's `ProjectSettings/GraphicsSettings.asset` and `MultiplayerManager.asset`. I did not touch or commit them.
+- Trap: a compile while Windows was short on memory crashed the Lab Editor ("GC heap initialization failed"); `editor_recover.sh <Lab path>` run from the Rally folder relaunched it in 1 minute.
+- Trap: `unity command test run` needs the Lab in front for the whole run; keep a `focus_unity_project.ps1` loop going.
+- Trap: a Bash heredoc with three single quotes inside fails with "unexpected EOF"; write the Python or C# with the Write tool.
