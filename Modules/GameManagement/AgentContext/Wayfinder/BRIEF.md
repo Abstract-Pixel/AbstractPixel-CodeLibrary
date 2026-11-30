@@ -20,33 +20,17 @@ misconfigured state. Then extract the shared docs engine, then write the Game Ma
 | Inbox | `.../AgentContext/WORKFLOW-INBOX.md` |
 | Orchestrator state | `.../AgentContext/Wayfinder/ORCH-STATE.md` (the orchestrator creates it) |
 
-## Order
+## Order (replanned 2026-11-30: two mega tickets)
 
-The orchestrator takes the first open ticket whose "Blocked by" is done. All numbers are tokens and come from LIMITS.md names.
+The weekly limit forced a cut. Old tickets 11c to 12h are now two mega tickets, each run by `/feature-run run <file>` with a fresh orchestrator. The old ticket files are detail sources; the mega tickets say which parts to read.
 
-| # | Ticket | Risk | Builder | Checker | Notes |
-|---|---|---|---|---|---|
-| 1 | 10 Watchdog and the Preferences move | medium | 160k | 150k | Opens the run |
-| 2 | 11a Code read and scenario tables | medium | 220k | 100k | Changes no code. Re-size gate below |
-| 3.A | 11b-A State machine, scene start, destroyed objects, reload (12 rows) | big | 300k | 400k | Mega ticket 11b, stage 1 (`tickets/11b-fixes-and-random-tests.md`). Stages run one at a time, in this order |
-| 3.B | 11b-B Input, settings, undo, speed (9 rows) | big | 250k | 300k | Mega ticket 11b, stage 2 |
-| 3.C | 11b-C BroAudio package, the module works without it (1 row) | big | 200k | 200k | Mega ticket 11b, stage 3. Scratch project outside repos |
-| 3.D | 11b-D Random-sequence tests and the 11b hand-off (no rows) | big | 300k | 300k | Mega ticket 11b, stage 4. Writes `Sessions/11b-fixes-and-random-tests/HANDOFF.md` |
-| 4 | 11c Stranger test (a cold-start agent makes a roll-a-ball game) | medium | 250k | 250k | **Special loop**, see below |
-| 5 | 11c2 Developer checks (break on purpose, API check, carried UI walks) | medium | 220k | 200k | |
-| 6 | 11d Player walk in the Lab | medium | 200k | 200k | Lab Editor in the foreground |
-| 7 | 11e Unity versions | medium | 180k | 150k | Needs a 6.7 Editor |
-| 8 | 11f Rally in a dev player | big | 290k | 350k | Rally Editor, owner's files, no release build |
-| 9 | 11g Rally break scenarios and parity | medium | 150k | 200k | |
-| 10 | 11h Owner walk | small | none | none | **Owner gate** |
-| 11 | 12a Docs engine services | big | 260k | 300k | Scene docs must not change |
-| 12 | 12b Docs engine shell and cleanups | big | 260k | 300k | Scene docs must not change |
-| 13 | 12c Game Management docs wiring | medium | 220k | 180k | |
-| 14 | 12d Guide pages with images | medium | 280k | 220k | Quality bar |
-| 15 | 12e Type and decision pages | medium | 240k | 150k | |
-| 16 | 12f Samples with tick-along pages | medium | 250k | 220k | Lab Editor in the foreground |
-| 17 | 12g Page-by-page improvement pass | medium | 220k | 200k | **Owner gate** |
-| 18 | 12h Code review and the final hand-off | medium | 200k | 150k | |
+| # | Ticket | Notes |
+|---|---|---|
+| 1 | 10, 11a, 11b (A to E) | done, 11b-E closing |
+| 2 | [13 Mega A](tickets/13-mega-hardening-and-engine.md) | Stranger run, break on purpose, Rally, docs engine, owner walk sheet. About 2.1 million tokens at the caps |
+| 3 | [14 Mega B](tickets/14-mega-docs-and-final.md) | Docs wiring, seven guides, API section, versions, code review, final hand-off. About 1.6 million tokens at the caps |
+
+Run rules for cheaper runs (one checker session per stage, no per-stage retro, no cron watch, one fix round, owner steps as files) are written in ticket 13 and apply to 14. The old milestone and gate rules below are replaced: the architecture pass is offered once, at the end of 14; the owner walk and the docs review are files, not stops.
 
 **Special loop for 11c (owner, 2026-11-29).** The builder is a cold-start "stranger": a Sonnet medium session that gets only
 `Wayfinder/STRANGER-PROMPT.md` and builds a roll-a-ball game from nothing in a new project outside every repo. Start it with that prompt and

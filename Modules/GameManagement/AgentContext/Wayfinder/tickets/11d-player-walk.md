@@ -1,5 +1,7 @@
 # 11d Player walk in the Lab, domain reload off
 
+> **2026-11-30: CUT.** Not run. See ticket 13 for why.
+
 Type: implement      Blocked by: 11c2
 Risk: medium
 Models: builder claude-sonnet-5-5 medium · checker claude-sonnet-5-5 high · hand-off claude-haiku-5-5 high (defaults)

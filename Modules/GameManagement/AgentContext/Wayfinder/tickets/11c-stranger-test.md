@@ -1,5 +1,7 @@
 # 11c Stranger test: a cold-start agent makes a roll-a-ball game
 
+> **2026-11-30: folded into mega ticket 13.** This file is a detail source only. Read only the parts that ticket names; its trims win over this file.
+
 Type: implement (special loop)      Blocked by: 11b
 Risk: medium
 Models: builder (the stranger) claude-sonnet-5-5 medium (owner's choice) · fix builder claude-sonnet-5-5 medium · checker (a second stranger) claude-sonnet-5-5 medium, not high, so both strangers are the same kind of agent · hand-off claude-haiku-5-5 high

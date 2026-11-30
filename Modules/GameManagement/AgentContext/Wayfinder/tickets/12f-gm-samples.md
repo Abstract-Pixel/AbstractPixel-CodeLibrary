@@ -1,5 +1,7 @@
 # 12f Game Management samples with tick-along pages
 
+> **2026-11-30: CUT.** Not run. See ticket 14 for why.
+
 Type: implement      Blocked by: 12e
 Risk: medium
 Models: builder claude-sonnet-5-5 medium · checker claude-sonnet-5-5 high · hand-off claude-haiku-5-5 high (defaults)

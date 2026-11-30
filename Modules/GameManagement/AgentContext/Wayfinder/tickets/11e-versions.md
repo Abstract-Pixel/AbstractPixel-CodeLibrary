@@ -1,5 +1,7 @@
 # 11e Unity versions: 6.3, 6.7 and 7
 
+> **2026-11-30: folded into mega ticket 14.** This file is a detail source only. Read only the parts that ticket names; its trims win over this file.
+
 Type: implement      Blocked by: 11d
 Risk: medium
 Models: builder claude-sonnet-5-5 medium · checker claude-sonnet-5-5 high · hand-off claude-haiku-5-5 high (defaults)

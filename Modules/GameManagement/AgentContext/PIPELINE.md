@@ -1,6 +1,6 @@
 # Pipeline: what /feature-run needs from this project
 
-Rules version: 2 (2026-11-29, from the ticket 10 retro: lint script, known-failures check, orchestrator commits the
+Rules version: 3 (2026-11-30: two-tier reading, see "Rules every role follows"). Version 2 (2026-11-29, from the ticket 10 retro: lint script, known-failures check, orchestrator commits the
 hand-off). Rules change only at a ticket close, and each change raises this number. Numbers (token caps, models, usage
 limits) live in `~/.claude/skills/feature-run/LIMITS.md` and are never copied here.
 
@@ -26,15 +26,34 @@ All paths are from the Lab root (`C:\Users\avig7\Desktop\AllUnity\ActiveProjects
 
 ## Rules every role follows
 
-Read these, do not restate them in a ticket:
+Do not restate these in a ticket. **Read them in two tiers** (rules version 3, 2026-11-30): the start-up reading was about 100000
+tokens, and the owner will not lower the handover limits, so only what every step needs is read at the start. The rest is read at the
+step that needs it. Read a named section by finding its heading with Grep and reading about 60 lines, never the whole file.
 
-1. The library `CLAUDE.md` and `CODING_STANDARDS.md`.
-2. [ENGINEERING-RULES.md](ENGINEERING-RULES.md) (code, repos, commits, check record).
-3. [DEFINITION-OF-DONE.md](DEFINITION-OF-DONE.md) (what finished means for a task).
-4. [NAMING.md](NAMING.md) and [UI-STYLE.md](UI-STYLE.md) for names and editor looks.
-5. [DECISIONS.md](DECISIONS.md), section "2026-11-29: planning grill for the last tickets", and the glossary in
-   `LIB/Modules/GameManagement/GLOSSARY.md`.
-6. For docs tickets (12c to 12h) also [DOCS-QUALITY-BAR.md](DOCS-QUALITY-BAR.md).
+**Read at the start (all roles)**
+
+1. Your ticket, all of it. For a mega ticket: the run rules and your stage only.
+2. The library `CLAUDE.md` (it already carries the key coding rules) and [ENGINEERING-RULES.md](ENGINEERING-RULES.md).
+3. This file: Paths, Commands, Lint, "The owner's files". Skip the other sections until their step.
+4. `T/TRAPS.md`, and the glossary `LIB/Modules/GameManagement/GLOSSARY.md`.
+5. The previous hand-off: only its "Next session", "Not done" or "For stage E" heading, not the whole file.
+
+**Read when you reach that step (not before)**
+
+| File | Read it when | Never |
+|---|---|---|
+| [DEFINITION-OF-DONE.md](DEFINITION-OF-DONE.md) | the close step, before you report | at the start |
+| `CODING_STANDARDS.md` | a rule in `CLAUDE.md` is not enough or the lint names one | whole, at the start |
+| [NAMING.md](NAMING.md) | you add or rename a name | |
+| [UI-STYLE.md](UI-STYLE.md) (24 KB) | the ticket builds or changes editor UI. Docs tickets use `EditorModules/Documentation/EDITOR-DOCS-UI-GUIDE.md` instead | for code-only or docs-text tickets |
+| [DECISIONS.md](DECISIONS.md) | the ticket names a section; read that section only | the whole file |
+| [DOCS-QUALITY-BAR.md](DOCS-QUALITY-BAR.md) | you write or check docs pages | |
+| This file: "Edge-case table", "Check record", "Unattended limits" | the checker, at its checking pass. "The stranger test projects": stage 1 of ticket 13 only | builders at the start |
+| `FLOWS.md`, `DESIGN.md`, `ANALYSIS.md`, `PLAN-OVERVIEW.md`, `ORCH-STATE.md` | a ticket row names one row or section of it | `ORCH-STATE.md` by builders or checkers: never |
+| Other hand-offs, `FAILURE-SCENARIOS.md`, `CHECKS.md` of other tickets | the ticket names a row or id (Grep the id) | whole |
+
+**Measure it.** Right after the start-up reading, every builder and checker reads `get_usage` and writes one line, `START-READ: <tokens>`, at the top of its
+BUILD-NOTES.md or CHECKS.md. The retro compares the numbers, so the next plan is sized from facts and not from guesses.
 
 The owner's request in a ticket wins over any hand-off. A builder or checker never asks the owner anything. An unwritten
 choice goes to "Decisions made without you" and follows DECISIONS.md.

@@ -1,5 +1,7 @@
 # 11h Owner walk: what only a person can do
 
+> **2026-11-30: folded into mega ticket 13.** This file is a detail source only. Read only the parts that ticket names; its trims win over this file.
+
 Type: task (the owner runs it)      Blocked by: 11g
 Risk: small
 Models: none. The orchestrator stops here and shows the owner this ticket. Hand-off claude-haiku-5-5 high writes the result.

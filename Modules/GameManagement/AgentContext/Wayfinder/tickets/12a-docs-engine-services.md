@@ -1,5 +1,7 @@
 # 12a Docs engine: move the generic services out of the Scene docs
 
+> **2026-11-30: folded into mega ticket 13.** This file is a detail source only. Read only the parts that ticket names; its trims win over this file.
+
 Type: implement      Blocked by: 11h (hardening is finished, so the Game Management API no longer moves)
 Risk: big (touches the Scene System, which works today)
 Models: builder claude-sonnet-5-5 medium · checker claude-sonnet-5-5 high · hand-off claude-haiku-5-5 high (defaults)

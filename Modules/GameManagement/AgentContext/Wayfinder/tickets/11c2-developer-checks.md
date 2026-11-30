@@ -1,5 +1,7 @@
 # 11c2 Developer checks: break on purpose, API check, carried UI walks
 
+> **2026-11-30: folded into mega ticket 13.** This file is a detail source only. Read only the parts that ticket names; its trims win over this file.
+
 Type: implement      Blocked by: 11c
 Risk: medium
 Models: builder claude-sonnet-5-5 medium · checker claude-sonnet-5-5 high · hand-off claude-haiku-5-5 high (defaults)
