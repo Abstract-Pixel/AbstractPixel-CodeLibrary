@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AbstractPixel.GameManagement
 {
     /// <summary>
-    /// Remembers which key press already toggled a state. An Input Toggle Requester and the state's own "Toggle input actions" and "Leave with"
+    /// Remembers which key press already toggled a state. An Input Toggle Requester and the state's own "Toggle input actions" and "Leave State input actions"
     /// can sit on the same key: whichever runs first takes the press, so one press sends one request.
     /// </summary>
     internal static class StateTogglePressLedger

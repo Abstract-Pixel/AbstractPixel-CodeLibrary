@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace AbstractPixel.GameManagement
 {
     /// <summary>
-    /// Listens to the "Toggle input actions" and "Leave with" lists of every state in the catalog, so a key opens a state and a
+    /// Listens to the "Toggle input actions" and "Leave State input actions" lists of every state in the catalog, so a key opens a state and a
     /// second press leaves it with no requester in the scene. A toggle sends the same request an Input Toggle Requester sends, so the
     /// rank rules and the watchdog are unchanged. A Leave press only closes a state that is on top.
     /// </summary>
@@ -53,7 +53,7 @@ namespace AbstractPixel.GameManagement
                     continue;
                 }
                 ListenToAll(state, StateInputActions.TogglesOf(state), StateRequestKind.Toggle, "Toggle input actions");
-                ListenToAll(state, StateInputActions.LeavesOf(state), StateRequestKind.Leave, "Leave with");
+                ListenToAll(state, StateInputActions.LeavesOf(state), StateRequestKind.Leave, "Leave State input actions");
             }
             if (entries.Count > 0)
             {
@@ -164,7 +164,7 @@ namespace AbstractPixel.GameManagement
             {
                 return;
             }
-            GameStates.Leave(_press.State, "Leave with on " + _press.State.name, null);
+            GameStates.Leave(_press.State, "Leave State input actions on " + _press.State.name, null);
             // The same press must not also close the state under it, for example Back closing Settings and then Pause.
             BackPressLedger.RecordHandled(_press.Time);
         }

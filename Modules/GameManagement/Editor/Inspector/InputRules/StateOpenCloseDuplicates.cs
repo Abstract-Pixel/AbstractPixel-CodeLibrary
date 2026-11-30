@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>
-    /// Finds an action that is listed twice in one list, or in both Toggle and Leave with, and removes the extra one.
+    /// Finds an action that is listed twice in one list, or in both Toggle and Leave State input actions, and removes the extra one.
     /// At runtime one press still acts once, so this is a tidy-up hint and never a block.
     /// </summary>
     internal static class StateOpenCloseDuplicates
@@ -33,7 +33,7 @@ namespace AbstractPixel.GameManagement.Editor
             return found;
         }
 
-        /// <summary>Removes later repeats in each list, then removes from Leave with whatever Toggle already has. Returns how many rows went.</summary>
+        /// <summary>Removes later repeats in each list, then removes from Leave State input actions whatever Toggle already has. Returns how many rows went.</summary>
         internal static int Fix(StateSO _state)
         {
             Undo.RecordObject(_state, "Remove duplicate actions");

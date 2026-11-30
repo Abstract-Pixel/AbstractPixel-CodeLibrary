@@ -8,7 +8,7 @@ namespace AbstractPixel.GameManagement.Tests
 {
     /// <summary>
     /// Which key does what when states are stacked: a Toggle press leaves a state only while it is on top, and a state with several
-    /// toggle actions and a "Leave with" list listens to all of them.
+    /// toggle actions and a "Leave State input actions" list listens to all of them.
     /// </summary>
     public class StackedToggleKeyTests
     {
@@ -250,7 +250,7 @@ namespace AbstractPixel.GameManagement.Tests
         {
             rig.Pause.LeaveActions.Add(null);
 
-            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Pause.*Leave with"));
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Pause.*Leave State input actions"));
             input = new StateToggleInput(new List<StateSO> { rig.Pause });
             input.Start();
         }

@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace AbstractPixel.GameManagement.Tests
 {
-    /// <summary>The same action twice in one list, or in both Toggle and Leave with: found, described, and fixed by removing the extra one.</summary>
+    /// <summary>The same action twice in one list, or in both Toggle and Leave State input actions: found, described, and fixed by removing the extra one.</summary>
     public class StateOpenCloseDuplicatesTests
     {
         private StateSO state;

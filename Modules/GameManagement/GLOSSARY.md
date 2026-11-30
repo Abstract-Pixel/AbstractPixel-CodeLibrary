@@ -39,7 +39,7 @@ One row in a state's input group: one map of the state's input asset and a choic
 _Avoid_: input mask, map filter
 
 **Open and close** (group):
-The first input group on a state: the actions that open or toggle it and the actions that only close it (Leave with). It never switches input maps.
+The first input group on a state: the actions that open or toggle it and the actions that only close it (Leave State input actions). It never switches input maps.
 
 **Input maps** (group):
 The second input group on a state: the input asset (Project default or Own) and each map as Leave, On or Off. It never opens or closes the state.

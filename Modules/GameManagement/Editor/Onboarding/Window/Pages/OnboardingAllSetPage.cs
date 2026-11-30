@@ -55,6 +55,19 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 container.Add(OnboardingWarningRow.Create(note));
             }
+            AddPauseButton(container, _context);
+        }
+
+        // Only when Setup made a Pause state that has no key and the asset has no Pause action. Clicking adds the action, then fills the state.
+        private static void AddPauseButton(VisualElement _container, OnboardingContext _context)
+        {
+            GameManagementSettings settings = _context.Result.Settings;
+            StateSO pause = settings != null ? OnboardingStateMaker.FindListed(settings.Catalog, OnboardingMenuInfo.PauseStateName) : null;
+            if (pause == null || pause.ToggleActions.Count > 0)
+            {
+                return;
+            }
+            _container.Add(OnboardingPauseButton.Create(OnboardingPauseAction.AssetOf(_context.Choices), _added => OnboardingPauseAction.FillToggle(pause, _added)));
         }
 
         private static VisualElement PlainCard(string _text)

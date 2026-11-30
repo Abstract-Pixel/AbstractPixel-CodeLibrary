@@ -58,7 +58,7 @@ Pressing the key opens Pause from Play, and pressing it again leaves Pause. The 
 ### Which key does what when states are stacked
 
 - A state can have several **Toggle input actions** (for example Esc and a gamepad Start button) and a **Leave State input actions** list (for example Back and gamepad B). Both are in the **Open and close** group of the state.
-- A **Toggle** press opens the state when it is not active, and leaves it only while it is **on top**. If the state is active but another state is above it (Play with Pause open over it), the press does nothing, and the Console says why in one line. So the Play key never takes Play away from under Pause.
+- A **Toggle** press opens the state when it is not active, and leaves it only while it is **on top**. If the state is active but another state is above it, the press does nothing, and the Console says why in one line. Example: a Play key while Pause is open does nothing, so it never takes Play away from under Pause.
 - A **Leave State input actions** press only closes the state while it is on top. It never opens the state.
 - One press goes one step: if Pause and Settings both list Back, one Back press closes Settings, not Pause as well. If one action is listed on two states, each state is judged on the stack as it was when the key was pressed.
 - This is the same for a State Button set to Toggle, an Input Toggle Requester and the state's own list.

@@ -18,6 +18,13 @@ namespace AbstractPixel.GameManagement.Editor
             helpHost.Add(new ShowHelpToggle());
             helpHost.Add(new ClosableHelpBox("gm-help-setup-input", "Which action maps each state switches on and off. None: states leave input alone (pick this if you do not use the Input System maps). Project-wide actions: use the actions asset set in Project Settings > Input System. Chosen asset: use an Input Actions asset you pick here."));
             OnboardingChoices choices = _context.Choices;
+            VisualElement pauseRow = new VisualElement();
+            _root.Q<VisualElement>("inputHelpHost").parent.Add(pauseRow);
+            System.Action refreshPause = () =>
+            {
+                pauseRow.Clear();
+                pauseRow.Add(OnboardingPauseButton.Create(OnboardingPauseAction.AssetOf(choices), _added => { }));
+            };
             DropdownField dropdown = _root.Q<DropdownField>("inputSourceDropdown");
             ObjectField assetField = _root.Q<ObjectField>("inputasset-chosen");
             assetField.objectType = typeof(InputActionAsset);
@@ -25,15 +32,18 @@ namespace AbstractPixel.GameManagement.Editor
             assetField.SetValueWithoutNotify(choices.InputActions);
             dropdown.index = (int)choices.InputSource;
             Show(assetField, choices.InputSource, _context);
+            refreshPause();
             dropdown.RegisterValueChangedCallback(_change =>
             {
                 choices.InputSource = (InputSourceKind)dropdown.index;
                 Show(assetField, choices.InputSource, _context);
+                refreshPause();
             });
             assetField.RegisterValueChangedCallback(_change =>
             {
                 choices.InputActions = _change.newValue as InputActionAsset;
                 Show(assetField, choices.InputSource, _context);
+                refreshPause();
             });
         }
 

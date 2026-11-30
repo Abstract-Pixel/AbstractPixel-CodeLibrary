@@ -61,7 +61,7 @@ namespace AbstractPixel.GameManagement.Tests
         public void AnEmptyListSaysSoAndNamesTheFixAndAddingARowShowsARowThatSaysItIsEmpty()
         {
             SerializedObject data = new SerializedObject(state);
-            StateActionRowsList list = new StateActionRowsList(data, nameof(StateSO.LeaveActions), "Leave with", "No leave action. Click + to start.", () => { });
+            StateActionRowsList list = new StateActionRowsList(data, nameof(StateSO.LeaveActions), "Leave State input actions", "No leave action. Click + to start.", () => { });
 
             Label note = list.Q<Label>(className: "si-list-empty");
             Assert.AreEqual(DisplayStyle.Flex, note.style.display.value);
@@ -110,7 +110,7 @@ namespace AbstractPixel.GameManagement.Tests
         public void TheCountFollowsAddAndRemove()
         {
             SerializedObject data = new SerializedObject(state);
-            StateActionRowsList list = new StateActionRowsList(data, nameof(StateSO.LeaveActions), "Leave with", "none", () => { });
+            StateActionRowsList list = new StateActionRowsList(data, nameof(StateSO.LeaveActions), "Leave State input actions", "none", () => { });
 
             list.AddRow();
             list.AddRow();

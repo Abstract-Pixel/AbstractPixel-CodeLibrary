@@ -82,5 +82,5 @@ and the two plain-C# helpers).
 
 | Name | Where | Meaning |
 |---|---|---|
-| "Open and close" | `StateOpenCloseGroup.GroupTitle` | Group 1 on a state: what opens, toggles or only closes it (Toggle with these actions, Leave with). Never about input maps. |
+| "Open and close" | `StateOpenCloseGroup.GroupTitle` | Group 1 on a state: what opens, toggles or only closes it (Toggle input actions, Leave State input actions). Never about input maps. |
 | "Input maps" | `StateInputMapsPanel.GroupTitle` | Group 2 on a state: Project default or Own asset, then each map Leave / On / Off. Never opens or closes the state. |
