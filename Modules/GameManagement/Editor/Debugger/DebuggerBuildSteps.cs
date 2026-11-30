@@ -24,23 +24,20 @@ namespace AbstractPixel.GameManagement.Editor
 
         public void OnPreprocessBuild(BuildReport _report)
         {
-            Object[] preloaded = WithoutDebuggerAssets(PlayerSettings.GetPreloadedAssets());
+            Object[] preloaded = DebuggerPreloadCleanup.WithoutDebuggerAssets(PlayerSettings.GetPreloadedAssets());
             if (Includes(_report.summary.options))
             {
                 DebuggerOverlayAssets assets = DebuggerEditorHookup.LoadAssets();
                 preloaded = preloaded.Append(assets).ToArray();
             }
             PlayerSettings.SetPreloadedAssets(preloaded);
+            // The post step below runs only after a build that worked. This covers a failed or cancelled one.
+            DebuggerPreloadCleanup.CleanWhenBuildEnds();
         }
 
         public void OnPostprocessBuild(BuildReport _report)
         {
-            PlayerSettings.SetPreloadedAssets(WithoutDebuggerAssets(PlayerSettings.GetPreloadedAssets()));
-        }
-
-        private static Object[] WithoutDebuggerAssets(Object[] _preloaded)
-        {
-            return _preloaded.Where(_item => !(_item is DebuggerOverlayAssets)).ToArray();
+            PlayerSettings.SetPreloadedAssets(DebuggerPreloadCleanup.WithoutDebuggerAssets(PlayerSettings.GetPreloadedAssets()));
         }
 
         private static bool Includes(BuildOptions _options)

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.GameManagement.Debugging
@@ -8,6 +9,7 @@ namespace AbstractPixel.GameManagement.Debugging
     /// <summary>The in-game debugger: one hidden object, kept across scenes, that starts closed.</summary>
     /// <remarks>
     /// - Shown and hidden by the settings' show or hide action, and in the Editor by a shortcut (F8).
+    /// - Its UI is built the first time it is shown, so a game that never opens it pays only for the key listener.
     /// - It only reads the machine of <see cref="GameStates"/> and never makes one.
     /// </remarks>
     [AddComponentMenu("")]
@@ -36,12 +38,12 @@ namespace AbstractPixel.GameManagement.Debugging
 
         private static DebuggerOverlay instance;
 
-        private GameManagementSettings settings;
-        private DebuggerToggleInput toggle;
+        private DebuggerSettingsLink link;
         private DebuggerOverlayView view;
         private GameStateMachine shownMachine;
         private int shownVersion;
         private string keyHint;
+        private bool warnedAboutMissingSettings;
 
         public static DebuggerOverlay Instance
         {
@@ -50,12 +52,30 @@ namespace AbstractPixel.GameManagement.Debugging
 
         public bool IsShown { get; private set; }
 
+        /// <summary>False until the first time it is shown.</summary>
+        public bool HasBuiltView
+        {
+            get { return view != null; }
+        }
+
         public void SetShown(bool _shown)
         {
+            if (_shown && !BuildViewOnFirstShow())
+            {
+                return;
+            }
+
             IsShown = _shown;
+            if (view == null)
+            {
+                return;
+            }
+
             view.Root.style.display = _shown ? DisplayStyle.Flex : DisplayStyle.None;
             if (_shown)
             {
+                link.Refresh();
+                WarnOnceAboutMissingSettings();
                 keyHint = KeyHint();
                 Redraw();
             }
@@ -75,23 +95,11 @@ namespace AbstractPixel.GameManagement.Debugging
                 return;
             }
 
-            DebuggerOverlayAssets assets = FindAssets();
-            if (assets == null)
-            {
-                Debug.LogWarning("[Game management] The in-game debugger's UI assets were not found, so it is off. Reimport the Abstract Pixel Library package.");
-                return;
-            }
-
             GameObject host = new GameObject("[Game State Debugger Overlay]");
             host.hideFlags = HideFlags.HideInHierarchy;
             DontDestroyOnLoad(host);
-            host.SetActive(false);
-            UIDocument document = host.AddComponent<UIDocument>();
-            document.panelSettings = assets.Panel;
-            host.SetActive(true);
-
             instance = host.AddComponent<DebuggerOverlay>();
-            instance.Build(document, assets.Style);
+            instance.StartListening();
         }
 
         private static DebuggerOverlayAssets FindAssets()
@@ -104,29 +112,70 @@ namespace AbstractPixel.GameManagement.Debugging
             return loaded.Length == 0 ? null : loaded[0];
         }
 
-        private void Build(UIDocument _document, StyleSheet _style)
+        // Only the key listener exists from the start. The UI document and the view wait for the first show.
+        private void StartListening()
         {
+            link = new DebuggerSettingsLink(GameManagementSettingsSource.Find);
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        // A player may load the settings after this object was made, so look again while there are none.
+        private void OnSceneLoaded(Scene _scene, LoadSceneMode _mode)
+        {
+            if (link != null && link.Settings == null)
+            {
+                link.Refresh();
+            }
+        }
+
+        private bool BuildViewOnFirstShow()
+        {
+            if (view != null)
+            {
+                return true;
+            }
+
+            DebuggerOverlayAssets assets = FindAssets();
+            if (assets == null)
+            {
+                Debug.LogWarning("[Game management] The in-game debugger's UI assets were not found, so it stays closed. In a player build they are included only in a Development build, or in a release build when 'Include debugger in release builds' is on in the game management settings. In the Editor, reimport the Abstract Pixel Library package.");
+                return false;
+            }
+
+            // A UIDocument makes its panel when it is enabled, so it is added with the object switched off and the panel settings set first.
+            gameObject.SetActive(false);
+            UIDocument document = gameObject.AddComponent<UIDocument>();
+            document.panelSettings = assets.Panel;
+            gameObject.SetActive(true);
+
             view = new DebuggerOverlayView();
-            view.Root.styleSheets.Add(_style);
-            _document.rootVisualElement.pickingMode = PickingMode.Ignore;
-            _document.rootVisualElement.Add(view.Root);
-            settings = GameManagementSettingsSource.Find();
-            InputActionReference reference = settings != null ? settings.DebuggerToggleAction : null;
-            toggle = new DebuggerToggleInput(reference != null ? reference.action : null);
-            SetShown(false);
+            view.Root.styleSheets.Add(assets.Style);
+            document.rootVisualElement.pickingMode = PickingMode.Ignore;
+            document.rootVisualElement.Add(view.Root);
+            return true;
+        }
+
+        private void WarnOnceAboutMissingSettings()
+        {
+            if (link.Settings != null || warnedAboutMissingSettings)
+            {
+                return;
+            }
+            warnedAboutMissingSettings = true;
+            Debug.LogWarning("[Game management] The debugger found no game management settings, so it shows no state colors and has no key of its own. If the settings load late, close and open the debugger again once they are there.");
         }
 
         // Update and unscaled input: both keep running at time scale 0.
         private void Update()
         {
-            if (view == null)
+            if (link == null)
             {
                 RebuildAfterScriptReload();
                 return;
             }
 
             bool editorKey = EditorKeyPressed != null && EditorKeyPressed();
-            if (editorKey || (toggle != null && toggle.WasPerformed()))
+            if (editorKey || link.Toggle.WasPerformed())
             {
                 SetShown(!IsShown);
             }
@@ -137,7 +186,7 @@ namespace AbstractPixel.GameManagement.Debugging
         }
 
         // A script recompile during Play empties the statics and the fields Unity does not save, so this object is left
-        // with no view and no toggle. Making a fresh one keeps the overlay alive instead of silently gone.
+        // with no listener and no view. Making a fresh one keeps the overlay alive instead of silently gone.
         private void RebuildAfterScriptReload()
         {
             Destroy(gameObject);
@@ -146,7 +195,8 @@ namespace AbstractPixel.GameManagement.Debugging
 
         private void OnDestroy()
         {
-            toggle?.Dispose();
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            link?.Dispose();
         }
 
         private static GameStateMachine CurrentMachine()
@@ -164,16 +214,16 @@ namespace AbstractPixel.GameManagement.Debugging
         {
             shownMachine = CurrentMachine();
             shownVersion = shownMachine != null ? shownMachine.Journal.Version : 0;
-            GameStateCatalog catalog = settings != null ? settings.Catalog : null;
+            GameStateCatalog catalog = link.Settings != null ? link.Settings.Catalog : null;
             view.Show(DebuggerSnapshot.From(shownMachine, catalog), keyHint);
         }
 
         private string KeyHint()
         {
             string key = EditorKey != null ? EditorKey() : null;
-            if (string.IsNullOrEmpty(key) && toggle != null && toggle.Listening != null)
+            if (string.IsNullOrEmpty(key) && link.Toggle.Listening != null)
             {
-                key = toggle.Listening.GetBindingDisplayString();
+                key = link.Toggle.Listening.GetBindingDisplayString();
             }
             return string.IsNullOrEmpty(key) ? string.Empty : key + " hide";
         }
