@@ -14,21 +14,22 @@ namespace AbstractPixel.EditorModules.Documentation
         public const float MinWidth = 180f;
         public const float MaxWidth = 520f;
         public const float DefaultWidth = 280f;
-        private const string WidthKey = "AbstractPixel.SceneDocs.RailWidth";
 
+        private readonly string widthKey;
         private readonly VisualElement rail;
         private readonly VisualElement handle = new VisualElement();
         private bool isDragging;
         private float dragStartMouseX;
         private float dragStartWidth;
 
-        public DocsRailResizer(VisualElement _rail)
+        public DocsRailResizer(VisualElement _rail, string _widthKey)
         {
             rail = _rail;
+            widthKey = _widthKey;
             handle.AddToClassList("docs-rail-handle");
             handle.tooltip = "Drag to resize";
             rail.Add(handle);
-            ApplyWidth(EditorPrefs.GetFloat(WidthKey, DefaultWidth));
+            ApplyWidth(EditorPrefs.GetFloat(widthKey, DefaultWidth));
 
             handle.RegisterCallback<PointerDownEvent>(OnPointerDown);
             handle.RegisterCallback<PointerMoveEvent>(OnPointerMove);
@@ -68,7 +69,7 @@ namespace AbstractPixel.EditorModules.Documentation
             }
             isDragging = false;
             handle.ReleasePointer(_event.pointerId);
-            EditorPrefs.SetFloat(WidthKey, rail.resolvedStyle.width);
+            EditorPrefs.SetFloat(widthKey, rail.resolvedStyle.width);
         }
 
         private void ApplyWidth(float _width)

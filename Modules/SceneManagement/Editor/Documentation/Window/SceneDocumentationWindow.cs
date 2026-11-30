@@ -216,7 +216,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             VisualElement pageArea = new VisualElement();
             pageArea.AddToClassList("docs-page-area");
             pageArea.Add(pageScroll);
-            rail = new DocsPageRail(pageScroll);
+            rail = new DocsPageRail(pageScroll, SceneDocsModule.Instance.Settings.PrefsKeyPrefix + "RailWidth");
             pageArea.Add(rail.Root);
             split.Add(pageArea);
             return split;

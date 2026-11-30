@@ -60,7 +60,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 {
                     partNumber++;
                     string numbered = _context.SectionCount + "." + partNumber + "  " + partTitle;
-                    Foldout part = DocsSessionFoldout.Create(numbered, _context.Page.Path + "#part");
+                    Foldout part = DocsSessionFoldout.Create(numbered, _context.Page.Path + "#part", _context.Settings.ViewKeyPrefix);
                     part.RemoveFromClassList("docs-fold");
                     part.AddToClassList("docs-part-fold");
                     if (block.Kind == DocsBlockKind.Heading)
@@ -98,7 +98,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 if (lastAction != null && lastAction.parent == target && block.Kind == DocsBlockKind.List && DocsFactRows.Applies(block))
                 {
                     string label = _context.Host.ActionLabel((DocsDirective)lastAction.userData);
-                    Foldout group = DocsSessionFoldout.Create("", _context.Page.Path + "#button-" + label);
+                    Foldout group = DocsSessionFoldout.Create("", _context.Page.Path + "#button-" + label, _context.Settings.ViewKeyPrefix);
                     group.RemoveFromClassList("docs-fold");
                     group.AddToClassList("docs-action-fold");
                     group.AddToClassList("docs-inner-box");

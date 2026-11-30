@@ -38,8 +38,8 @@ namespace AbstractPixel.EditorModules.Documentation
             string assetPath = string.IsNullOrEmpty(source) ? null : _context.Host.ResolveSourcePath(source, _context.Page.Path);
             VisualElement box = new VisualElement();
             box.AddToClassList("docs-code");
-            box.Add(Header(_block, source, assetPath));
-            box.Add(Body(_block.Text));
+            box.Add(Header(_block, source, assetPath, _context.Settings.LogPrefix));
+            box.Add(Body(_block.Text, _context.Host.Module.Types.Colours));
             return box;
         }
 
@@ -59,7 +59,7 @@ namespace AbstractPixel.EditorModules.Documentation
             return _info.Substring(start + "source=".Length).Trim();
         }
 
-        private static VisualElement Header(DocsBlock _block, string _source, string _assetPath)
+        private static VisualElement Header(DocsBlock _block, string _source, string _assetPath, string _logPrefix)
         {
             VisualElement header = new VisualElement();
             header.AddToClassList("docs-code-header");
@@ -81,13 +81,13 @@ namespace AbstractPixel.EditorModules.Documentation
             if (!string.IsNullOrEmpty(_assetPath))
             {
                 int line = FirstLineInFile(_assetPath, code);
-                Button open = DocsCodeIcons.Action(DocsCodeIcons.OpenInIde(), "Open in IDE", "Opens " + title + " at line " + line + " in your code editor", () => OpenAt(_assetPath, line));
+                Button open = DocsCodeIcons.Action(DocsCodeIcons.OpenInIde(), "Open in IDE", "Opens " + title + " at line " + line + " in your code editor", () => OpenAt(_assetPath, line, _logPrefix));
                 header.Add(open);
             }
             return header;
         }
 
-        private static VisualElement Body(string _code)
+        private static VisualElement Body(string _code, DocsTypeColours _colours)
         {
             string[] lines = _code.Split('\n');
             ScrollView scroll = new ScrollView(ScrollViewMode.Horizontal);
@@ -96,7 +96,7 @@ namespace AbstractPixel.EditorModules.Documentation
             row.AddToClassList("docs-code-row");
             Label gutter = new Label(LineNumbers(lines.Length));
             gutter.AddToClassList("docs-code-gutter");
-            Label code = new Label(Highlight(lines));
+            Label code = new Label(Highlight(lines, _colours));
             code.enableRichText = true;
             code.selection.isSelectable = true;
             code.focusable = true;
@@ -120,7 +120,7 @@ namespace AbstractPixel.EditorModules.Documentation
             _element.style.unityFontDefinition = FontDefinition.FromFont(font);
         }
 
-        private static string Highlight(string[] _lines)
+        private static string Highlight(string[] _lines, DocsTypeColours _colours)
         {
             System.Text.StringBuilder result = new System.Text.StringBuilder();
             for (int index = 0; index < _lines.Length; index++)
@@ -129,7 +129,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 {
                     result.Append('\n');
                 }
-                string highlighted = KeepIndent(DocsCodeHighlighter.Highlight(_lines[index]));
+                string highlighted = KeepIndent(DocsCodeHighlighter.Highlight(_lines[index], _colours));
                 bool needsMspace = MonoFont == null;
                 result.Append(needsMspace ? "<mspace=0.6em>" + highlighted + "</mspace>" : highlighted);
             }
@@ -194,12 +194,12 @@ namespace AbstractPixel.EditorModules.Documentation
             return 1;
         }
 
-        private static void OpenAt(string _assetPath, int _line)
+        private static void OpenAt(string _assetPath, int _line, string _logPrefix)
         {
             Object script = AssetDatabase.LoadMainAssetAtPath(_assetPath);
             if (script == null)
             {
-                Debug.LogWarning("[Scene documentation] Cannot open " + _assetPath + ": the file is missing.");
+                Debug.LogWarning(_logPrefix + " Cannot open " + _assetPath + ": the file is missing.");
                 return;
             }
             AssetDatabase.OpenAsset(script, _line);

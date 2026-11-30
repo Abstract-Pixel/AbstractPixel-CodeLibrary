@@ -60,6 +60,42 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
             CollectionAssert.IsEmpty(offenders);
         }
 
+        // The scene module's name must not sit inside a string either (a log line, a prefs key, a tooltip): those reach
+        // the user or the saved settings of another module. Unity's own scene words stay allowed (see below).
+        [Test]
+        public void NoEngineStringNamesTheSceneModule()
+        {
+            List<string> offenders = new List<string>();
+            string root = FileUtil.GetPhysicalPath(DocsEngineFiles.Root.TrimEnd('/'));
+            foreach (string file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
+            {
+                string path = file.Replace('\\', '/');
+                // DocsLocate draws buttons for a Unity scene and its objects, and DocsIcons names Unity icons: Unity's scene words, not the module's.
+                bool isAllowed = path.Contains("/Tests/") || path.EndsWith("/DocsLocate.cs") || path.EndsWith("/DocsIcons.cs");
+                if (isAllowed)
+                {
+                    continue;
+                }
+                foreach (string line in File.ReadAllLines(file))
+                {
+                    if (line.TrimStart().StartsWith("//"))
+                    {
+                        continue;
+                    }
+                    foreach (Match literal in Regex.Matches(line, "\"(?:[^\"\\\\\\r\\n]|\\\\.)*\""))
+                    {
+                        // "UnityEngine.SceneManagement." is Unity's namespace, searched to colour type names.
+                        string text = literal.Value.Replace("UnityEngine.SceneManagement.", "");
+                        if (Regex.IsMatch(text, "scene", RegexOptions.IgnoreCase))
+                        {
+                            offenders.Add(Path.GetFileName(file) + ": " + literal.Value);
+                        }
+                    }
+                }
+            }
+            CollectionAssert.IsEmpty(offenders);
+        }
+
         private static bool IsModuleAssembly(string _name)
         {
             string path = CompilationPipeline.GetAssemblyDefinitionFilePathFromAssemblyName(_name);

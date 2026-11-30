@@ -217,14 +217,6 @@ namespace AbstractPixel.SceneManagement.Documentation
             return SceneDocsTopics.SampleFolder(_number);
         }
 
-        // The engine colours type names; this tells it where the types these pages name live.
-        [UnityEditor.InitializeOnLoadMethod]
-        private static void SearchSceneSystemNamespaces()
-        {
-            DocsTypeColours.SearchNamespaces("AbstractPixel.SceneManagement.", "AbstractPixel.SceneManagement.SceneScreens.",
-                "AbstractPixel.SceneManagement.Editor.", "AbstractPixel.SceneTransitions.");
-        }
-
         public VisualElement RenderDirective(DocsDirective _directive, DocsRenderContext _context)
         {
             switch (_directive.Name)

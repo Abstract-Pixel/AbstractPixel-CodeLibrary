@@ -10,6 +10,7 @@ namespace AbstractPixel.EditorModules.Documentation
     public class DocsStepList
     {
         private const string Tick = "✓";
+        private readonly string reporterName;
         private readonly List<VisualElement> rows = new List<VisualElement>();
         private readonly List<Label> circles = new List<Label>();
         private readonly List<string> doneWhen = new List<string>();
@@ -17,8 +18,9 @@ namespace AbstractPixel.EditorModules.Documentation
 
         public VisualElement Root { get; private set; }
 
-        public DocsStepList()
+        public DocsStepList(string _reporterName = "the module")
         {
+            reporterName = _reporterName;
             Root = new VisualElement();
             Root.AddToClassList("docs-steps");
         }
@@ -40,7 +42,7 @@ namespace AbstractPixel.EditorModules.Documentation
             row.Add(_content);
             if (!string.IsNullOrEmpty(_doneWhen))
             {
-                circle.tooltip = "Ticks when the scene system reports " + _doneWhen + ".";
+                circle.tooltip = "Ticks when " + reporterName + " reports " + _doneWhen + ".";
             }
             Root.Add(row);
             rows.Add(row);

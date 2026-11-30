@@ -23,7 +23,8 @@ namespace AbstractPixel.EditorModules.Documentation
         private const long FlashMilliseconds = 1200;
         private readonly DocsRailResizer resizer;
 
-        public DocsPageRail(ScrollView _pageScroll)
+        /// <param name="_railWidthKey">The EditorPrefs key the dragged width is saved under.</param>
+        public DocsPageRail(ScrollView _pageScroll, string _railWidthKey)
         {
             pageScroll = _pageScroll;
             Root.AddToClassList("docs-rail");
@@ -34,7 +35,7 @@ namespace AbstractPixel.EditorModules.Documentation
             Root.Add(list);
             pageScroll.verticalScroller.valueChanged += _value => MarkCurrent();
             // The left edge drags to resize the rail.
-            resizer = new DocsRailResizer(Root);
+            resizer = new DocsRailResizer(Root, _railWidthKey);
         }
 
         /// <summary>Rebuilds the tree from the drawn page: its section boxes and the part strips inside them.</summary>

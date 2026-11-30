@@ -296,7 +296,7 @@ namespace AbstractPixel.EditorModules.Documentation
                     continue;
                 }
                 // Each type takes its kind's colour (an enum never looks like a class); a documented one is also a link.
-                string kindColour = DocsTypeColours.For(value) ?? DocsTheme.Class;
+                string kindColour = _types.Colours.For(value) ?? DocsTheme.Class;
                 if (_types.TypeNamed(value) != null)
                 {
                     text.Append("<link=\"").Append(DocsTypeIndex.Scheme).Append(value).Append("\"><color=").Append(kindColour).Append(">").Append(value).Append("</color></link>");

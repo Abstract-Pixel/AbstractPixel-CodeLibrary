@@ -24,6 +24,16 @@ namespace AbstractPixel.SceneManagement.Documentation
             settings.GlossaryPath = SceneDocsPaths.Glossary;
             settings.SourceFolders = new[] { SceneDocsPaths.Module, SceneDocsPaths.Library + "Modules/SceneTransitionSystem/" };
             settings.LogPrefix = LogPrefix;
+            settings.Title = "Scene documentation";
+            // The old keys, so a saved rail width, split position and open foldouts survive the move to the shared engine.
+            settings.PrefsKeyPrefix = "AbstractPixel.SceneDocs.";
+            settings.ViewKeyPrefix = "scene-docs";
+            settings.ReporterName = "the scene system";
+            settings.TypeNamespaces = new[]
+            {
+                "AbstractPixel.SceneManagement.", "AbstractPixel.SceneManagement.SceneScreens.",
+                "AbstractPixel.SceneManagement.Editor.", "AbstractPixel.SceneTransitions."
+            };
             settings.KnownDirectives = SceneDocsDirectives.Known;
             settings.ExtraFileFor = SceneDocsTopics.ExtraFileFor;
             settings.ExtraTopicFor = SceneDocsTopics.ExtraTopicFor;

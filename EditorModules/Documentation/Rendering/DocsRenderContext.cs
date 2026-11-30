@@ -8,6 +8,12 @@ namespace AbstractPixel.EditorModules.Documentation
     {
         public DocsPage Page { get; private set; }
         public IDocsHost Host { get; private set; }
+
+        /// <summary>The settings of the module that owns the page (log prefix, key prefixes and so on).</summary>
+        public DocsModuleSettings Settings
+        {
+            get { return Host.Module.Settings; }
+        }
         public List<DocsStepList> StepLists { get; private set; } = new List<DocsStepList>();
         public Dictionary<string, VisualElement> HeadingRows { get; private set; } = new Dictionary<string, VisualElement>();
 

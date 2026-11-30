@@ -21,19 +21,19 @@ namespace AbstractPixel.EditorModules.Documentation
             "catch", "finally", "throw", "get", "set", "is", "as", "typeof", "yield", "event", "delegate", "params"
         };
 
-        public static string Highlight(string _line)
+        public static string Highlight(string _line, DocsTypeColours _colours)
         {
             StringBuilder result = new StringBuilder();
             int index = 0;
             while (index < _line.Length)
             {
-                index = AppendToken(_line, index, result);
+                index = AppendToken(_line, index, result, _colours);
             }
             return result.ToString();
         }
 
         // Appends the token that starts at this index and returns the index after it.
-        private static int AppendToken(string _line, int _index, StringBuilder _result)
+        private static int AppendToken(string _line, int _index, StringBuilder _result, DocsTypeColours _colours)
         {
             char character = _line[_index];
             bool startsComment = character == '/' && _index + 1 < _line.Length && _line[_index + 1] == '/';
@@ -63,7 +63,7 @@ namespace AbstractPixel.EditorModules.Documentation
                     return end;
                 }
                 bool afterDot = _index > 0 && _line[_index - 1] == '.';
-                AppendWord(_result, word, afterDot);
+                AppendWord(_result, word, afterDot, _colours);
                 return end;
             }
             if (char.IsDigit(character))
@@ -82,14 +82,14 @@ namespace AbstractPixel.EditorModules.Documentation
 
         // Keywords, then type names by kind (class, struct, enum, interface), then members after a dot (plain, as an IDE
         // shows properties and fields), then locals and parameters.
-        private static void AppendWord(StringBuilder _result, string _word, bool _afterDot)
+        private static void AppendWord(StringBuilder _result, string _word, bool _afterDot, DocsTypeColours _colours)
         {
             if (Keywords.Contains(_word))
             {
                 AppendColoured(_result, _word, DocsTheme.Keyword);
                 return;
             }
-            string typeColour = char.IsUpper(_word[0]) ? DocsTypeColours.For(_word) : null;
+            string typeColour = char.IsUpper(_word[0]) ? _colours.For(_word) : null;
             if (typeColour != null)
             {
                 AppendColoured(_result, _word, typeColour);

@@ -8,23 +8,19 @@ namespace AbstractPixel.EditorModules.Documentation
     /// - A name is looked up once in Core's namespaces, the ones a module added and Unity's and .NET's, then remembered.
     /// - An unknown name gets the class colour, the most common case.
     /// </remarks>
-    #if UNITY_7000_0_OR_NEWER
-    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
-    #endif
-    public static class DocsTypeColours
+    public class DocsTypeColours
     {
-        private static readonly Dictionary<string, Type> found = new Dictionary<string, Type>();
-        private static readonly List<string> Namespaces = new List<string> { "AbstractPixel.Core.", "AbstractPixel.Core.Editor.", "" };
+        private readonly Dictionary<string, Type> found = new Dictionary<string, Type>();
+        private readonly List<string> namespaces = new List<string> { "AbstractPixel.Core.", "AbstractPixel.Core.Editor.", "" };
 
-        /// <summary>Adds namespaces (each ending in ".") to search first, for the module whose types the pages name.</summary>
-        public static void SearchNamespaces(params string[] _namespaces)
+        /// <param name="_searchFirst">Namespaces (each ending in ".") to search first: the ones the module's pages name types from.</param>
+        public DocsTypeColours(string[] _searchFirst)
         {
-            for (int index = _namespaces.Length - 1; index >= 0; index--)
+            for (int index = _searchFirst.Length - 1; index >= 0; index--)
             {
-                Namespaces.Remove(_namespaces[index]);
-                Namespaces.Insert(0, _namespaces[index]);
+                namespaces.Remove(_searchFirst[index]);
+                namespaces.Insert(0, _searchFirst[index]);
             }
-            found.Clear();
         }
 
         private static readonly Type[] AssemblyAnchors =
@@ -35,7 +31,7 @@ namespace AbstractPixel.EditorModules.Documentation
         private static readonly string[] UnityNamespaces = { "UnityEngine.", "System.", "System.Threading.Tasks.", "UnityEngine.UIElements.", "UnityEngine.Events.", "UnityEngine.Playables.", "UnityEngine.SceneManagement." };
 
         /// <summary>The kind colour for a type named this, or null when no such type is known.</summary>
-        public static string For(string _simpleName)
+        public string For(string _simpleName)
         {
             Type type = Find(_simpleName);
             if (type == null)
@@ -66,7 +62,7 @@ namespace AbstractPixel.EditorModules.Documentation
             return DocsTheme.Class;
         }
 
-        private static Type Find(string _simpleName)
+        private Type Find(string _simpleName)
         {
             if (string.IsNullOrEmpty(_simpleName))
             {
@@ -78,7 +74,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 return cached;
             }
             Type type = null;
-            foreach (string space in Namespaces)
+            foreach (string space in namespaces)
             {
                 type = DocsTypeFinder.FindType(space + _simpleName);
                 if (type != null)

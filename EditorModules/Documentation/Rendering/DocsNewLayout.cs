@@ -110,7 +110,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 }
                 phaseNumber++;
                 string title = DocsInline.ToPlainText(item.Text);
-                Foldout phase = DocsSessionFoldout.Create(phaseNumber + "   " + title, _context.Page.Path + "#phase");
+                Foldout phase = DocsSessionFoldout.Create(phaseNumber + "   " + title, _context.Page.Path + "#phase", _context.Settings.ViewKeyPrefix);
                 phase.RemoveFromClassList("docs-fold");
                 phase.AddToClassList("docs-flow-phase");
                 phase.AddToClassList("docs-inner-box");
@@ -141,9 +141,9 @@ namespace AbstractPixel.EditorModules.Documentation
     /// <summary>A foldout that stays open for the rest of the editor session once opened. (New layout only.)</summary>
     public static class DocsSessionFoldout
     {
-        public static Foldout Create(string _title, string _pagePath)
+        public static Foldout Create(string _title, string _pagePath, string _keyPrefix)
         {
-            string key = "scene-docs-foldout:" + _pagePath + "#" + _title;
+            string key = _keyPrefix + "-foldout:" + _pagePath + "#" + _title;
             Foldout foldout = new Foldout();
             foldout.text = _title;
             foldout.value = SessionState.GetBool(key, false);

@@ -25,7 +25,11 @@ namespace AbstractPixel.EditorModules.Documentation
         {
             topics = _topics;
             settings = _settings;
+            Colours = new DocsTypeColours(_settings.TypeNamespaces);
         }
+
+        /// <summary>The kind colours of type names for this module (its own namespaces are searched first).</summary>
+        public DocsTypeColours Colours { get; private set; }
 
         /// <summary>The documented type with this short name ("Inventory"), or null.</summary>
         public Type TypeNamed(string _shortName)

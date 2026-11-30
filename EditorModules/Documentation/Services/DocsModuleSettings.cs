@@ -28,6 +28,24 @@ namespace AbstractPixel.EditorModules.Documentation
         /// <summary>Starts every warning the engine logs for this module, for example "[Scene documentation]".</summary>
         public string LogPrefix = "[Documentation]";
 
+        /// <summary>The window title and the name its "?" button opens, for example "Scene documentation".</summary>
+        public string Title = "Documentation";
+
+        /// <summary>Starts the EditorPrefs keys the engine saves for this module (the rail width). Keep a module's old prefix so saved values survive.</summary>
+        public string PrefsKeyPrefix = "AbstractPixel.Docs.";
+
+        /// <summary>Starts the view-data and session keys the engine uses (split position, tree state, open foldouts), for example "scene-docs".</summary>
+        public string ViewKeyPrefix = "docs";
+
+        /// <summary>The colour of a thin line under the window's toolbar. Null keeps the engine's neutral look.</summary>
+        public UnityEngine.Color? Accent;
+
+        /// <summary>Who reports the messages a "done-when" step waits for, said in a step's tooltip ("Ticks when the scene system reports ...").</summary>
+        public string ReporterName = "the module";
+
+        /// <summary>Namespaces (each ending in ".") searched first for the types the pages name, so a type name finds its kind colour.</summary>
+        public string[] TypeNamespaces = new string[0];
+
         /// <summary>The directive names the module's pages may use. Any other name is reported where it is written.</summary>
         public HashSet<string> KnownDirectives = new HashSet<string>();
 

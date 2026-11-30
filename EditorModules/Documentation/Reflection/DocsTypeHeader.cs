@@ -21,7 +21,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 return header;
             }
             DocsSource source = _context.Host.Module.Source;
-            Label declaration = new Label(DeclarationRich(DocsDeclarations.TypeDeclaration(type, source), type.Name));
+            Label declaration = new Label(DeclarationRich(DocsDeclarations.TypeDeclaration(type, source), type.Name, _context.Host.Module.Types.Colours));
             declaration.enableRichText = true;
             declaration.selection.isSelectable = true;
             declaration.AddToClassList("docs-type-declaration");
@@ -41,7 +41,7 @@ namespace AbstractPixel.EditorModules.Documentation
         }
 
         // Every word but the name takes the keyword colour.
-        private static string DeclarationRich(string _declaration, string _name)
+        private static string DeclarationRich(string _declaration, string _name, DocsTypeColours _colours)
         {
             StringBuilder text = new StringBuilder();
             foreach (string word in _declaration.Split(' '))
@@ -53,7 +53,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 if (word == _name)
                 {
                     // The declared name takes its kind's colour: light green for an enum, teal for a class, and so on.
-                    string kindColour = DocsTypeColours.For(word) ?? DocsTheme.Class;
+                    string kindColour = _colours.For(word) ?? DocsTheme.Class;
                     text.Append("<color=").Append(kindColour).Append("><b>").Append(word).Append("</b></color>");
                     continue;
                 }

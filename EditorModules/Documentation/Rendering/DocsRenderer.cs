@@ -162,7 +162,7 @@ namespace AbstractPixel.EditorModules.Documentation
 
         private static VisualElement StepList(DocsBlock _block, DocsRenderContext _context)
         {
-            DocsStepList steps = new DocsStepList();
+            DocsStepList steps = new DocsStepList(_context.Settings.ReporterName);
             foreach (DocsListItem item in _block.Items)
             {
                 steps.AddStep(ItemContent(item, _context, 0), item.DoneWhen);
@@ -243,7 +243,7 @@ namespace AbstractPixel.EditorModules.Documentation
         // A closed foldout. "Why it works" gets the callout look; the others ("If it goes wrong") stay plain.
         private static VisualElement Details(DocsBlock _block, DocsRenderContext _context)
         {
-            Foldout fold = DocsSessionFoldout.Create(_block.Title, _context.Page.Path);
+            Foldout fold = DocsSessionFoldout.Create(_block.Title, _context.Page.Path, _context.Settings.ViewKeyPrefix);
                 fold.AddToClassList("docs-inner-box");
                 fold.EnableInClassList("docs-fold-why", _block.Title == "Why it works");
                 fold.EnableInClassList("docs-fold-wrong", _block.Title == "If it goes wrong");
