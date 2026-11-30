@@ -87,3 +87,15 @@
 3. Setup defaults assume the asset has actions named "Pause" and "Back". The Lab's `InputSystem_Actions` has neither (it has UI/Cancel), so Setup in the Lab adds two Skipped notes and no keys. Decide: add Pause/Back actions to the sample input asset, or accept the notes. Stills of Setup pages not taken.
 4. Known gap: the "over each parent" cell shows rule text, never looked at on screen.
 **Method notes:** commit with `/tmp/commit.sh`-style: revert `Samples/01 Minimal Game/States/Pause.asset`, `git add`/`git commit -- <paths>` on main, then `git branch -f game-management-rework main`. Unity only recompiles new test files while the Lab is in front (`wait_compile.sh` reports STALE otherwise): run the focus script and wait. Stills probe `GmStill2.cs` is in the B2d scratchpad only; temp assets are deleted. Editor idle, not in Play.
+
+# Batch B2e progress (fix builder)
+- [x] 1 Setup gap: Back falls back to UI/Cancel; button "Add a Pause action (Esc and gamepad Start) to <asset>" on the Input page and the last page (adds action in map GameManagement with Undo, fills the Pause state's Toggle on the last page); Skipped note one line. Commit c46eb34. ctx ~218k
+- [x] 2 GLOSSARY / NAMING / README / code strings renamed to "Leave State input actions", "Toggle input actions"; README stacked example reads "a Play key while Pause is open does nothing". c46eb34
+- [x] 3 "over each parent" cell looked at (480, 1200): fine
+- [x] 4 Real key check in Play: all 4 PASS (CHECKS B2e-4 to B2e-7)
+- Checks at c46eb34: 535 module EditMode tests pass, lint `--since 31011ad` 0 errors, Lab compile clean.
+
+## Handover (B2e, ctx ~220k)
+- BUILT. Done: everything in the task. Nothing left of the four steps.
+- Not done / for the orchestrator: (1) `git branch -f game-management-rework main` was blocked by the permission classifier, so that branch is NOT moved; run it yourself if wanted. (2) `AgentContext/DECISIONS.md` has my rename of "Leave with" / "Toggle with this action" mixed into your own uncommitted edits, so I did not commit it; commit it with yours. (3) Lab `InputSystem_Actions` still has no Pause action by design; a real Setup run in the Lab shows the button. (4) The Setup Input page only appears when the project has no settings, so in the Lab the button is seen on the last page only through the stills probe.
+- Commit method used: `git add -- <paths>`, `git commit` on library main. Pause.asset was never dirty.

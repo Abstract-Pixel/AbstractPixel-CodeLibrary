@@ -1,0 +1,181 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using AbstractPixel.GameManagement;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+
+public static class KeyCheck
+{
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll")] static extern void keybd_event(byte k, byte s, uint f, UIntPtr e);
+
+    private const string SCENE = "Packages/com.abstractpixel.library/Modules/GameManagement/Samples/01 Minimal Game/Scenes/Minimal Game.unity";
+    private const string FOLDER = "Assets/GmTempKeyCheck";
+    private const string ASSET = FOLDER + "/Keys.inputactions";
+    private static readonly Stack<IEnumerator> running = new Stack<IEnumerator>();
+    private static Gamepad pad;
+
+    public static string Run()
+    {
+        running.Clear();
+        running.Push(Steps());
+        EditorApplication.update -= Step;
+        EditorApplication.update += Step;
+        return "started";
+    }
+
+    private static void Step()
+    {
+        if (running.Count == 0) { EditorApplication.update -= Step; return; }
+        IEnumerator top = running.Peek();
+        bool more;
+        try { more = top.MoveNext(); }
+        catch (Exception e) { Debug.Log("KEYS EXCEPTION " + e); running.Clear(); EditorApplication.update -= Step; return; }
+        if (!more) { running.Pop(); return; }
+        if (top.Current is IEnumerator inner) running.Push(inner);
+    }
+
+    private static IEnumerator Frames(int n) { for (int i = 0; i < n; i++) yield return null; }
+
+    private static string Stack()
+    {
+        if (!GameStates.HasMachine) return "(no machine)";
+        string t = "";
+        foreach (StateSO s in GameStates.Machine.Stack) t += (t.Length == 0 ? "" : ">") + s.name;
+        return t.Length == 0 ? "(empty)" : t;
+    }
+
+    private static IEnumerator Wait()
+    {
+        for (int w = 0; w < 400 && !Application.isFocused; w++)
+        {
+            if (w % 30 == 0)
+            {
+                keybd_event(0x12, 0, 0, UIntPtr.Zero); keybd_event(0x12, 0, 2, UIntPtr.Zero);
+                SetForegroundWindow(System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle);
+                EditorWindow.GetWindow(Type.GetType("UnityEditor.GameView,UnityEditor")).Focus();
+            }
+            yield return null;
+        }
+    }
+
+    private static IEnumerator PressKey(Key key)
+    {
+        yield return Wait();
+        Debug.Log("KEYS press " + key + " appFocused=" + Application.isFocused);
+        InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(key));
+        yield return Frames(45);
+        InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+        yield return Frames(25);
+    }
+
+    private static IEnumerator PressPad(GamepadButton button)
+    {
+        yield return Wait();
+        Debug.Log("KEYS press pad " + button + " appFocused=" + Application.isFocused);
+        InputSystem.QueueStateEvent(pad, new GamepadState(button));
+        yield return Frames(45);
+        InputSystem.QueueStateEvent(pad, new GamepadState());
+        yield return Frames(25);
+    }
+
+    private static InputActionReference RefOf(string path, string map, string action)
+    {
+        foreach (UnityEngine.Object o in AssetDatabase.LoadAllAssetsAtPath(path))
+        {
+            InputActionReference r = o as InputActionReference;
+            if (r != null && r.action != null && r.action.actionMap.name == map && r.action.name == action) return r;
+        }
+        return null;
+    }
+
+    private static IEnumerator Steps()
+    {
+        Debug.Log("KEYS start");
+        EditorSceneManager.OpenScene(SCENE);
+        foreach (InputToggleRequester r in UnityEngine.Object.FindObjectsByType<InputToggleRequester>(FindObjectsInactive.Include))
+        {
+            r.gameObject.SetActive(false);
+        }
+        // A scratch input asset like Unity's default one: Player and UI maps, UI/Cancel, and no Pause or Back.
+        Directory.CreateDirectory(FOLDER);
+        InputActionAsset made = ScriptableObject.CreateInstance<InputActionAsset>();
+        made.AddActionMap("Player").AddAction("Jump");
+        InputActionMap ui = made.AddActionMap("UI");
+        InputAction cancel = ui.AddAction("Cancel");
+        cancel.AddBinding("<Keyboard>/backspace");
+        cancel.AddBinding("<Gamepad>/buttonEast");
+        made.FindActionMap("Player").AddAction("PlayKey").AddBinding("<Keyboard>/p");
+        File.WriteAllText(ASSET, made.ToJson());
+        UnityEngine.Object.DestroyImmediate(made);
+        AssetDatabase.ImportAsset(ASSET, ImportAssetOptions.ForceSynchronousImport);
+        InputActionAsset asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ASSET);
+        // The Setup button's own code adds the Pause action.
+        Type pauseAction = Type.GetType("AbstractPixel.GameManagement.Editor.OnboardingPauseAction, AbstractPixel.GameManagement.Editor");
+        InputActionReference pauseRef = (InputActionReference)pauseAction.GetMethod("AddTo", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { asset });
+        Debug.Log("KEYS pause action added=" + (pauseRef != null) + " map=" + (pauseRef != null ? pauseRef.action.actionMap.name : "-"));
+        InputActionReference cancelRef = RefOf(ASSET, "UI", "Cancel");
+        InputActionReference playKeyRef = RefOf(ASSET, "Player", "PlayKey");
+        Debug.Log("KEYS refs pause=" + (pauseRef != null) + " cancel=" + (cancelRef != null) + " playKey=" + (playKeyRef != null));
+        StateSO pause = null, play = null, settings = null;
+        foreach (StateSO s in GameManagementSettingsSource.Find().Catalog.States)
+        {
+            if (s.name == "Pause") pause = s;
+            if (s.name == "Play") play = s;
+            if (s.name == "Settings") settings = s;
+        }
+        // In memory only, never saved.
+        pause.ToggleActions.Clear(); pause.ToggleActions.Add(pauseRef);
+        pause.LeaveActions.Clear(); pause.LeaveActions.Add(cancelRef);
+        settings.LeaveActions.Clear(); settings.LeaveActions.Add(cancelRef);
+        play.ToggleActions.Clear(); play.ToggleActions.Add(playKeyRef);
+        pad = InputSystem.AddDevice<Gamepad>();
+        EditorApplication.isPlaying = true;
+        while (!EditorApplication.isPlaying) yield return null;
+        yield return Frames(150);
+        EditorWindow.GetWindow(Type.GetType("UnityEditor.GameView,UnityEditor")).Focus();
+        yield return Wait();
+        yield return Frames(30);
+        Debug.Log("KEYS play started appFocused=" + Application.isFocused);
+        if (!Application.isFocused) { Debug.Log("KEYS ABORT not focused"); }
+        else
+        {
+            GameStates.Request(play, "KEYS");
+            yield return Frames(30);
+            Debug.Log("KEYS start stack=" + Stack());
+            yield return PressKey(Key.Escape);
+            Debug.Log("KEYS 1 Esc opens Pause -> " + Stack() + " timeScale " + Time.timeScale);
+            yield return PressKey(Key.Escape);
+            Debug.Log("KEYS 2 Esc closes Pause -> " + Stack() + " timeScale " + Time.timeScale);
+            yield return PressPad(GamepadButton.Start);
+            Debug.Log("KEYS 3 pad Start opens Pause -> " + Stack() + " timeScale " + Time.timeScale);
+            yield return PressPad(GamepadButton.Start);
+            Debug.Log("KEYS 4 pad Start closes Pause -> " + Stack() + " timeScale " + Time.timeScale);
+            yield return PressKey(Key.Escape);
+            Debug.Log("KEYS 5 Pause open again -> " + Stack());
+            yield return PressKey(Key.P);
+            Debug.Log("KEYS 6 Play key while Pause is open (Play must stay) -> " + Stack() + " timeScale " + Time.timeScale);
+            GameStates.Request(settings, "KEYS");
+            yield return Frames(30);
+            Debug.Log("KEYS 7 Settings opened over Pause -> " + Stack());
+            yield return PressKey(Key.Backspace);
+            Debug.Log("KEYS 8 Back leaves Settings only -> " + Stack());
+            yield return PressKey(Key.Backspace);
+            Debug.Log("KEYS 9 Back leaves Pause -> " + Stack());
+        }
+        Debug.Log("KEYS DONE");
+        EditorApplication.isPlaying = false;
+        while (EditorApplication.isPlaying) yield return null;
+        if (pad != null) InputSystem.RemoveDevice(pad);
+        pause.ToggleActions.Clear(); pause.LeaveActions.Clear(); settings.LeaveActions.Clear(); play.ToggleActions.Clear();
+        AssetDatabase.DeleteAsset(FOLDER);
+        Debug.Log("KEYS cleaned");
+    }
+}
