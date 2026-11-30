@@ -6,13 +6,6 @@ using UnityEngine.UIElements;
 
 namespace AbstractPixel.GameManagement.Editor
 {
-    internal enum StateRowKind
-    {
-        Main,
-        Sub,
-        Empty
-    }
-
     /// <summary>One row: reorder handle, rank badge, state field, the hover + of a main state, and its problems below.</summary>
     internal class StateRowView : VisualElement
     {
