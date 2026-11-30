@@ -101,6 +101,31 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
+        public void ALeavePressOnTheSameKeyDoesNotStopTheToggleFromOpeningTheState()
+        {
+            rig.Pause.LeaveActions = new List<InputActionReference> { pauseReference };
+
+            toggleInput.HandleLeavePress(rig.Pause, 1d);
+            toggleInput.HandlePress(rig.Pause, 1d);
+            toggleInput.ResolvePresses();
+
+            Assert.IsTrue(rig.Machine.IsActive(rig.Pause), "Start is both the Toggle key and a Leave key of Pause: with Pause closed the press opens it");
+        }
+
+        [Test]
+        public void ALeavePressAndAToggleOnTheSameKeyCloseTheOpenStateOnce()
+        {
+            rig.Pause.LeaveActions = new List<InputActionReference> { pauseReference };
+            Press(1d);
+
+            toggleInput.HandleLeavePress(rig.Pause, 2d);
+            toggleInput.HandlePress(rig.Pause, 2d);
+            toggleInput.ResolvePresses();
+
+            Assert.IsFalse(rig.Machine.IsActive(rig.Pause), "with Pause open the same press closes it once and does not open it again");
+        }
+
+        [Test]
         public void TheMapOfAToggleActionIsKeptOnInEveryStateThatOwnsInput()
         {
             toggleInput.Start();

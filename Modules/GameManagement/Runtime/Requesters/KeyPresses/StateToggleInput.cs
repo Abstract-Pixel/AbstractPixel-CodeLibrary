@@ -144,6 +144,12 @@ namespace AbstractPixel.GameManagement
             for (int i = 0; i < pending.Count; i++)
             {
                 Press press = pending[i];
+                if (press.Kind == StateRequestKind.Leave && topBefore != press.State)
+                {
+                    // A Leave press that cannot act must not use up the press: the same key can also be this state's Toggle key
+                    // (Start opens Pause and, in the menu, resumes it), and that Toggle has to open the state.
+                    continue;
+                }
                 if (BackPressLedger.WasHandled(press.Time) || !StateTogglePressLedger.TryClaim(press.State, press.Time))
                 {
                     continue;
