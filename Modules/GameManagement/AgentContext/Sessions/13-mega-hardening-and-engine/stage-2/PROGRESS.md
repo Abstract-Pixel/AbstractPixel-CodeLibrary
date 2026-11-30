@@ -20,14 +20,20 @@ Result: recompile 0 errors (recompile_status failed:false, GameManagement.dll fr
 Needs owner decision: the library has no single commit that has stage 1 GM code AND save v1; owner must choose to port Rally to save v2 or keep a v1 branch.
 Unity churn after compile: GameManagment.prefab (new UniqueId + fireOnEverySceneChange field), ProjectRallyShift.slnx. Restore UniqueId at the end.
 
-## Handover (builder 1, stopped at ctx ~170k, clean state)
-Done: step 0 (Rally compiles, 0 errors). F30 edit made in Rally GameManagment.prefab (SceneStartRequester: fireOnEverySceneChange: 1, one line, uncommitted; not yet proven in a player).
-Owner file byte copies: scratchpad owner-backup + Rally Logs/owner-backup-13-2 (hashes.txt). Real save backed up (6 files) in Rally Logs/save-backup-13-2 + hashes (not yet restored; unchanged because no run happened).
-BLOCKED: Steam is running (steam.exe, steamwebhelper.exe). The safety rule needs Steam closed before any Play or player run. I did not close the owner's Steam. No flow, parity or input run was started.
-Next, in order, once Steam is closed (owner or orchestrator decides):
-1. Check `tasklist | grep -i steam` is empty. Rally Editor on library branch rally-save-v1 (6c79128). Recheck recompile 0 errors.
-2. Parity: `bash AgentScripts/Probes/run_scenario.sh parity_<name>` for the 9 names in Rally, compare with Parity/baseline (strip command in Parity/README.md). SetToOne only for 1,2,5.
-3. Dev player (BuildOneLevelPlayer.Run Dev, RALLY-DOGFOOD.md) for P1-P8 + F30 proof; R1-R8 in Editor.
-4. Owner additions 2, 2b, 3 (Pause via state Toggle input actions, no Input Toggle Requester, scratch copy; Esc, queued gamepad Start, Back/O).
-5. At the end: restore GameManagment.prefab UniqueId if Unity rewrote it (keep fireOnEverySceneChange 1 only if the F30 proof passes and the owner keeps it), restore save, ProjectSettings diff empty, lint --since 77a2ae7.
-Uncommitted Rally paths: owner files (4 fonts, catalog, MainMenu.unity churn, pointer), GameManagment.prefab (F30 line), ProjectRallyShift.slnx (Unity churn), AgentScripts/GameManagementRework/BuildOneLevelPlayer.cs (earlier, untracked).
+## Steam guard (owner said: dev builds are safe)
+Class: Rally Assets/[1]Project/ProjectServices/PlatformServices/Steam/SteamWriteGuard.cs. Used by SteamLeaderboardService (upload) and SteamAchievementStore (unlock, stat, store, reset).
+In the Editor and in DEVELOPMENT_BUILD, WritesAllowed is false unless the EditorPrefs toggle RallyShift.SteamWriteGuard.AllowWritesInEditor is on (registry: key absent = off) or -allowSteamWrites is passed. Release builds always allow. git diff on the Steam folder is empty. Covers a Development build and Editor Play. Reads are not guarded.
+
+## Finding (parity_menu, Editor, default mode): FAIL, main menu starts in Play instead of Start
+Run: `bash AgentScripts/Probes/run_scenario.sh parity_menu` -> TIMEOUT at step 4 (nothing selected). Snapshots show activeStates ['Play'], top Play at the main menu; baseline has ['Start']. Same with and without my F30 prefab line (I removed that line again; prefab diff is empty now), and with Editor focused=yes in run 1.
+Suspect: the owner's uncommitted reorder of RallyGameStateCatalog.asset (diff: guid 6b45bffe moved to the front, dceb69f8 moved last). 11f allows replacing it with the committed order after a byte copy (copy exists: Logs/owner-backup-13-2). The auto-mode check refused `git show HEAD:<catalog> > catalog` (overwrite of an owner file). Not worked around. Catalog is unchanged.
+Also possible: stage 1 changes (input maps, Start state's request). Not tested.
+
+## Handover (builder 1, ctx ~195k, clean state)
+Done: step 0 (compile 0 errors, branch rally-save-v1 6c79128 in Rally's library clone); Steam guard read; one parity_menu run (FAIL, above).
+F30 line removed again, so Rally's prefab equals HEAD (Unity may add `fireOnEverySceneChange: 0`; it did earlier).
+Next, in order:
+1. Orchestrator/owner decides: may the committed catalog order replace the uncommitted one (11f says yes, byte copy exists)? Then: `git show HEAD:<catalog> > catalog`, wait for compile, focus Rally Editor, rerun parity_menu. If still Play: it is a real regression, find it (Start/Play request order, stage 1 input rules).
+2. F30 properly: levels 5 to 13 have no SceneStartRequester. Do NOT turn the prefab's fireOnEverySceneChange on globally unless proven (it requests Play on every scene incl. main menu; test it with the catalog fixed first).
+3. Then parity 9 scenarios, dev player P1-P8, R1-R8, owner additions 2, 2b, 3, restore, lint.
+Uncommitted Rally paths: owner files (4 fonts, catalog), MainMenu.unity (Unity mesh churn), ProjectRallyShift.slnx, GameManagment.prefab if Unity rewrote it, untracked BuildOneLevelPlayer.cs.
