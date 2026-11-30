@@ -28,6 +28,14 @@ namespace AbstractPixel.GameManagement.Tests
             _isLocked = CursorModeRule.IsLocked(_mode);
         }
 
+        /// <summary>What the test says is wrong with the map rules, or null when the rules are kept.</summary>
+        public string MapRuleBreaks { get; set; }
+
+        public string DescribeBrokenMapRules(IReadOnlyList<InputActionMap> _on, IReadOnlyList<InputActionMap> _off)
+        {
+            return MapRuleBreaks;
+        }
+
         public bool? AreOnlyTheseMapsEnabled(IReadOnlyList<InputActionMap> _wanted)
         {
             return null;

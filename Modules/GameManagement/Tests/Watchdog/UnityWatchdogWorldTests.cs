@@ -60,6 +60,27 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
+        public void MapRulesAreKeptWhenOnMapsAreOnAndOffMapsAreOffAndAnUnlistedMapIsIgnored()
+        {
+            UnityWatchdogWorld world = WorldWith(null);
+            gameplay.Enable();
+            menu.Disable();
+
+            Assert.IsNull(world.DescribeBrokenMapRules(new[] { gameplay }, new[] { menu }));
+            Assert.IsNull(world.DescribeBrokenMapRules(new[] { gameplay }, new InputActionMap[0]), "menu is not listed, so either value is fine");
+        }
+
+        [Test]
+        public void BrokenMapRulesNameEachMapAndWhatItIsNow()
+        {
+            UnityWatchdogWorld world = WorldWith(null);
+            gameplay.Disable();
+            menu.Enable();
+
+            Assert.AreEqual("Gameplay is off, Menu is on", world.DescribeBrokenMapRules(new[] { gameplay }, new[] { menu }));
+        }
+
+        [Test]
         public void WithNoReadableInputSourceMapsAreNotWatched()
         {
             Assert.IsNull(WorldWith(null).AreOnlyTheseMapsEnabled(new[] { gameplay }));

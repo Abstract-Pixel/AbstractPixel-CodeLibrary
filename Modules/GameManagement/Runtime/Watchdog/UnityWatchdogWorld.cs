@@ -136,6 +136,26 @@ namespace AbstractPixel.GameManagement
             return names.Length == 0 ? "none" : names.ToString();
         }
 
+        public string DescribeBrokenMapRules(IReadOnlyList<InputActionMap> _on, IReadOnlyList<InputActionMap> _off)
+        {
+            List<string> broken = new List<string>();
+            for (int i = 0; i < _on.Count; i++)
+            {
+                if (_on[i] != null && !_on[i].enabled)
+                {
+                    broken.Add(_on[i].name + " is off");
+                }
+            }
+            for (int i = 0; i < _off.Count; i++)
+            {
+                if (_off[i] != null && _off[i].enabled)
+                {
+                    broken.Add(_off[i].name + " is on");
+                }
+            }
+            return broken.Count == 0 ? null : string.Join(", ", broken);
+        }
+
         private void HandleSceneLoaded(Scene _scene, LoadSceneMode _mode)
         {
             NoteSceneEvent();
