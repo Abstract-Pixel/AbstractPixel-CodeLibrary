@@ -21,6 +21,15 @@ namespace AbstractPixel.Core
 
         private const float MINIMUM_COMPOSITE_INPUT_REQUIRED = 0.04f;
 
+        // With domain reload off these statics keep their values into the next Play session. A key-driven session would
+        // then leave the keyboard as the last used device, and the next session would start as if the player still used keys.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        internal static void ResetForNewPlaySession()
+        {
+            LastUsedDevice = null;
+            CurrentDeviceFamily = DeviceFamily.Unknown;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
         {
