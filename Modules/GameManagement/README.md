@@ -9,7 +9,39 @@ Needs the Input System, and the menus need Unity UI and TextMeshPro (see "Packag
 ## Daily use
 
 From code: `GameStates.Request(state)`, `GameStates.Leave(state)`, `GameStates.IsActive(state)`, `GameStates.Top` and
-the `GameStates.Changed` event. From a scene, add components:
+the `GameStates.Changed` event.
+
+All of these are in the namespace `AbstractPixel.GameManagement` (`using AbstractPixel.GameManagement;`). There is no start-up call: the first
+`GameStates` call builds the machine from the project's settings. Smallest flow:
+
+```csharp
+using AbstractPixel.GameManagement;
+using UnityEngine;
+
+public class Flow : MonoBehaviour
+{
+    [SerializeField] private StateSO play;
+    [SerializeField] private StateSO pause;
+
+    private void OnEnable() { GameStates.Changed += OnChanged; }
+    private void OnDisable() { GameStates.Changed -= OnChanged; }
+    private void Start() { GameStates.Request(play); }
+    public void Pause() { GameStates.Request(pause); }   // GameStates.Top is now pause
+    public void Resume() { GameStates.Leave(pause); }
+
+    private void OnChanged(TransitionRecord record)
+    {
+        // record.State is the state; record.Kind is Entered, Applied or Left.
+        Debug.Log(record.State.name + " " + record.Kind);
+    }
+}
+```
+
+`Request` and `Leave` return nothing. A refused request (a higher state is active, or the state is not in the catalog) shows in the debugger journal,
+and in the Console when the cause is a setup mistake. `Changed` fires `Entered` when the state joins the stack and `Applied` once its delay has passed
+and its effects are on. Leaving a state fires `Left` for it, and `Applied` again for the state that is on top afterwards.
+
+From a scene, add components:
 
 | Component | What it is for |
 |---|---|

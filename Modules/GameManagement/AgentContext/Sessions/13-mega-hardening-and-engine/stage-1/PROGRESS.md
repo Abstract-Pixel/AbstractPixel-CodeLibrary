@@ -111,3 +111,10 @@
 - **Done and green:** see the commit line below (tests and lint run before commit). Open findings: none failing.
 - **Uncommitted of mine:** none after the commit. GmBreakTest Editor may still be open (6.7): close it at the end and delete the folder only when the ticket says (11c2: delete at the end; the stranger project stays).
 - **Commit:** 4a88ded (library main). 541 module EditMode tests pass, lint --since f1bc950 0 errors, Lab compile clean. After a new test file, run `unity command script recompile` (the focus trick alone left the test dll stale).
+
+## Handover (batch C2, ctx ~150k)
+- BUILT. Cases 7, 9, 10, 12 done (commit 2c572b9: Problems rows `NoInputAsset` and `TimeStopsForever` in `Editor/Problems/Finders/`, State Menu with no content warns, empty-slot text says a deleted asset looks like this). MESSAGES.md rows finished, tests in `Tests/GmBreakTest/BreakCaseProblemTests.cs`, README line on the Console lines.
+- API check done: `API-CHECK.md`; README now has the namespace, a 20-line flow sample and the Entered/Applied/Left meaning. Big items left for the orchestrator: `Request`/`Leave` return void (no way to see a refusal), no "leave top".
+- Checks: 547 module EditMode tests pass, lint `--since 710f890` 0 errors, Lab compile clean.
+- GmBreakTest left in place (has `Assets/ApiCheck/ApiCheckFlow.cs`, Editor still open, Play stopped). Not deleted.
+- Not done: Problems row for case 9 is a warning only (a menu button can leave the state; the watchdog cannot see intent). Unity asked to reload Minimal Game.unity once after I reverted it; I pressed Enter on that dialog.
