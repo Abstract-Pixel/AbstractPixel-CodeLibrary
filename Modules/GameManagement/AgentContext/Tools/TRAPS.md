@@ -53,6 +53,12 @@ saved under `Sessions/` or `Tools/` may point at a scratchpad path.
 - Rally's Editor rewrites `GameManagment.prefab` on every compile (new serialized fields, a new `UniqueId`). Restore the committed text by editing the lines back, and record the hash before.
 - `git stash push` needs `-u` when the stashed paths include new files, or the following merge of the same files from the branch fails.
 
+- A Play-mode key script must run its waits inside the same step runner: a `yield return` of another `IEnumerator` is skipped by a plain `MoveNext` loop (all waits collapse to one frame and keys never register). `Tools/PlayChecks11bE.cs.txt` has a runner that nests them.
+- Keys reached Unity only when `Application.isFocused` was true. Play opens a floating Game window that takes the keyboard by itself. Do NOT pull the Editor main window forward during the run (a focus loop or `SetForegroundWindow` on the main window, as the old `KeepInFront` did): it made `isFocused` False and the Input System dropped the queued keys. If another program is in front, `Tools/PlayChecks11bE.cs.txt` brings Unity forward only then. Log `Application.isFocused` before trusting a key run; a run with False is not a FAIL.
+- A PlayMode test of scene-change order must delete earlier `GameStateDriver` objects first (`Resources.FindObjectsOfTypeAll`), or an older driver always listens first and hides the race.
+
+- A Play run in a nameless unsaved scene makes the Lab's save system log "save file 'Scene' ... no scene name was given" every frame. It is not a GameManagement error; it fills the console, so read your lines with `console get --tail 2000`.
+
 ## Repo traps
 
 - A module test run can add a dead preload line to the Lab's `ProjectSettings.asset`. Check it after tests.
@@ -69,6 +75,8 @@ saved under `Sessions/` or `Tools/` may point at a scratchpad path.
   and you opened the feature the way a user would.
 - The Lab does not compile on `game-management-rework` (Save System code in the Lab's own tests needs `main`). Keep the library checkout on `main`; commit code on gmr through `git worktree add <scratchpad>/wt game-management-rework`, then `git merge --no-ff` it into `main` (stash any identical uncommitted copy first, drop it after).
 - Switching the library from gmr to `main` is blocked by Unity's untracked `.meta` files for docs that `main` tracks (and by rewritten Rebinding icon `.meta` files). Move the listed metas to the scratchpad, stash the icons, then switch.
+- Rally cannot compile library `main` (its SaveSystem differs). Check Rally's library clone out on the `game-management-rework` tip. Checking out `main` there fails on untracked `.meta` files that `main` tracks: move them aside first.
+- A Rally Editor in the background does not recompile new library code: focus it with `focus_unity_project.ps1`, then run `wait_compile.sh rally`.
 
 ## Shell traps
 

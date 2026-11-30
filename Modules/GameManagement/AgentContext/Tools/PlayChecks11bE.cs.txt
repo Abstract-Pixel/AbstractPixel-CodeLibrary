@@ -1,0 +1,366 @@
+// Play-mode check script of ticket 11b-E batch 3. Run it with (copy to a .cs file first, outside Assets):
+//   unity command --project-path . script run --file <copy>.cs --entry PlayChecks11bE.PlayTwice
+//   unity command --project-path . script run --file <copy>.cs --entry PlayChecks11bE.EscCycles --args '[6]'
+//   unity command --project-path . script run --file <copy>.cs --entry PlayChecks11bE.CopyMenuKeys
+// Each entry returns at once and works on EditorApplication.update. Read the result with `unity command console get`
+// (lines start with "PC11E"). Keep the Lab Editor in front the whole time (focus_unity_project.ps1 in a loop).
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using AbstractPixel.GameManagement;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+
+public static class PlayChecks11bE
+{
+    private const string SCENE = "Packages/com.abstractpixel.library/Modules/GameManagement/Samples/01 Minimal Game/Scenes/Minimal Game.unity";
+
+    public static string PlayTwice()
+    {
+        return Start(PlayTwiceSteps());
+    }
+
+    public static string EscCycles(int cycles)
+    {
+        return Start(EscCycleSteps(cycles));
+    }
+
+    public static string CopyMenuKeys()
+    {
+        return Start(CopyMenuSteps());
+    }
+
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr handle);
+    [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr handle, out uint processId);
+    [DllImport("user32.dll")] private static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
+    private static int frameCounter;
+
+    // Play opens the floating Game window and Windows gives it the keyboard. Only when ANOTHER program is in front
+    // (for example the Claude app) is Unity pulled forward. Never pull the Editor's main window forward while a Unity
+    // window already has the foreground: that took the keyboard away from the Game window (Application.isFocused False),
+    // and the Input System then dropped every queued key. That was the cause of the five unfocused runs of batch 3.
+    private static void KeepInFront()
+    {
+        frameCounter++;
+        if (frameCounter % 20 != 0)
+        {
+            return;
+        }
+        uint foregroundProcess;
+        GetWindowThreadProcessId(GetForegroundWindow(), out foregroundProcess);
+        if (foregroundProcess == (uint)System.Diagnostics.Process.GetCurrentProcess().Id)
+        {
+            return;
+        }
+        keybd_event(0x12, 0, 0, UIntPtr.Zero);
+        keybd_event(0x12, 0, 2, UIntPtr.Zero);
+        SetForegroundWindow(System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle);
+    }
+
+    private static readonly Stack<IEnumerator> running = new Stack<IEnumerator>();
+
+    private static string Start(IEnumerator steps)
+    {
+        running.Clear();
+        running.Push(steps);
+        EditorApplication.update -= Step;
+        EditorApplication.update += Step;
+        return "started";
+    }
+
+    // One frame: runs the innermost step. A step that yields another step (an IEnumerator) runs that one first.
+    private static void Step()
+    {
+        try
+        {
+            KeepInFront();
+            while (running.Count > 0)
+            {
+                IEnumerator top = running.Peek();
+                if (!top.MoveNext())
+                {
+                    running.Pop();
+                    continue;
+                }
+                IEnumerator inner = top.Current as IEnumerator;
+                if (inner != null)
+                {
+                    running.Push(inner);
+                    continue;
+                }
+                return;
+            }
+            EditorApplication.update -= Step;
+        }
+        catch (Exception exception)
+        {
+            Debug.Log("PC11E EXCEPTION " + exception);
+            running.Clear();
+            EditorApplication.update -= Step;
+        }
+    }
+
+    private static IEnumerator Frames(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            yield return null;
+        }
+    }
+
+    private static IEnumerator EnterPlay(bool openSample = true)
+    {
+        // Do not call GameView.Focus() here: with it, Unity reported Application.isFocused False in Play (the Inspector kept
+        // focus) and the Input System dropped the keys. Without it a bare Play start reported True.
+        if (openSample && EditorSceneManager.GetActiveScene().path != SCENE)
+        {
+            EditorSceneManager.OpenScene(SCENE);
+        }
+        EditorApplication.isPlaying = true;
+        while (!EditorApplication.isPlaying || !EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            yield return null;
+        }
+        yield return Frames(150);
+        Debug.Log("PC11E play started: appFocused=" + Application.isFocused + " focusedWindow=" + (EditorWindow.focusedWindow == null ? "none" : EditorWindow.focusedWindow.GetType().Name));
+    }
+
+    private static IEnumerator ExitPlay()
+    {
+        EditorApplication.isPlaying = false;
+        while (EditorApplication.isPlaying)
+        {
+            yield return null;
+        }
+        yield return Frames(60);
+    }
+
+    private static bool HookSet(string field)
+    {
+        Type overlay = Type.GetType("AbstractPixel.GameManagement.Debugging.DebuggerOverlay, AbstractPixel.GameManagement.Debugger");
+        FieldInfo info = overlay == null ? null : overlay.GetField(field, BindingFlags.Public | BindingFlags.Static);
+        return info != null && info.GetValue(null) != null;
+    }
+
+    private static string StackText()
+    {
+        if (!GameStates.HasMachine)
+        {
+            return "(no machine)";
+        }
+        string text = "";
+        foreach (StateSO state in GameStates.Machine.Stack)
+        {
+            text += (text.Length == 0 ? "" : ">") + state.name;
+        }
+        return text.Length == 0 ? "(empty)" : text;
+    }
+
+    private static void LogSession(string label)
+    {
+        Debug.Log("PC11E " + label + " stack=" + StackText()
+            + " cursorLock=" + Cursor.lockState + " cursorVisible=" + Cursor.visible
+            + " machineCursor=" + (GameCursorController.MachineCursor.HasValue ? GameCursorController.MachineCursor.Value.ToString() : "null")
+            + " timeScale=" + Time.timeScale
+            + " overlayAssetsHook=" + HookSet("EditorAssets")
+            + " overlayKeyHook=" + HookSet("EditorKey")
+            + " settingsLookupHook=" + (GameManagementSettingsSource.EditorLookup != null));
+    }
+
+    private static IEnumerator PlayTwiceSteps()
+    {
+        for (int session = 1; session <= 2; session++)
+        {
+            Debug.Log("PC11E session " + session + " entering Play");
+            yield return EnterPlay();
+            LogSession("session" + session + "-start");
+            StateSO play = FindState("Play");
+            if (play != null)
+            {
+                GameStates.Request(play, "PC11E");
+            }
+            yield return Frames(60);
+            LogSession("session" + session + "-after-Play-request");
+            yield return ExitPlay();
+            Debug.Log("PC11E session " + session + " stopped; hooks after stop: assets=" + HookSet("EditorAssets")
+                + " lookup=" + (GameManagementSettingsSource.EditorLookup != null));
+        }
+        Debug.Log("PC11E PlayTwice DONE");
+    }
+
+    private static StateSO FindState(string name)
+    {
+        GameManagementSettings settings = GameManagementSettingsSource.Find();
+        if (settings == null || settings.Catalog == null)
+        {
+            return null;
+        }
+        foreach (StateSO state in settings.Catalog.States)
+        {
+            if (state != null && state.name == name)
+            {
+                return state;
+            }
+        }
+        return null;
+    }
+
+    private static bool inputChanged;
+    private static InputSettings.BackgroundBehavior savedBackground;
+    private static InputSettings.EditorInputBehaviorInPlayMode savedEditorBehavior;
+
+    // Windows gave Unity the foreground, but Unity still reported Application.isFocused False once Play started (the
+    // Inspector kept focus). The Input System then drops queued keys. These two settings make it accept them anyway.
+    // The keys still go through the real path (device state, input action, state machine). Restored in RestoreInput.
+    private static void AllowUnfocusedKeys()
+    {
+        inputChanged = true;
+        savedBackground = InputSystem.settings.backgroundBehavior;
+        savedEditorBehavior = InputSystem.settings.editorInputBehaviorInPlayMode;
+        InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        Debug.Log("PC11E input settings set to IgnoreFocus + AllDeviceInputAlwaysGoesToGameView (appFocused=" + Application.isFocused + ")");
+    }
+
+    private static void RestoreInput()
+    {
+        if (!inputChanged)
+        {
+            return;
+        }
+        inputChanged = false;
+        InputSystem.settings.backgroundBehavior = savedBackground;
+        InputSystem.settings.editorInputBehaviorInPlayMode = savedEditorBehavior;
+    }
+
+    private static IEnumerator PressKey(Key key, int heldFrames)
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            keyboard = InputSystem.AddDevice<Keyboard>();
+        }
+        InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+        yield return Frames(heldFrames / 2);
+        EditorWindow focused = EditorWindow.focusedWindow;
+        Debug.Log("PC11E   held " + key + ": pressed=" + keyboard[key].IsActuated() + " appFocused=" + Application.isFocused
+            + " focusedWindow=" + (focused == null ? "none" : focused.GetType().Name) + " enabled=" + keyboard.enabled);
+        yield return Frames(heldFrames - heldFrames / 2);
+        InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+        yield return Frames(25);
+    }
+
+    private static IEnumerator EscCycleSteps(int cycles)
+    {
+        yield return EnterPlay();
+        if (!Application.isFocused)
+        {
+            AllowUnfocusedKeys();
+        }
+        StateSO play = FindState("Play");
+        if (play != null)
+        {
+            GameStates.Request(play, "PC11E");
+        }
+        yield return Frames(60);
+        LogSession("esc-start");
+        int failures = 0;
+        for (int cycle = 1; cycle <= cycles; cycle++)
+        {
+            yield return PressKey(Key.Escape, 45);
+            string open = StackText();
+            float openTime = Time.timeScale;
+            yield return PressKey(Key.Escape, 45);
+            string closed = StackText();
+            bool ok = open.EndsWith("Pause") && closed == "Play";
+            failures += ok ? 0 : 1;
+            Debug.Log("PC11E esc cycle " + cycle + ": press1 -> " + open + " (timeScale " + openTime + "), press2 -> " + closed + " (timeScale " + Time.timeScale + ") " + (ok ? "OK" : "FAIL"));
+        }
+        Debug.Log("PC11E EscCycles DONE failures=" + failures + " of " + cycles);
+        RestoreInput();
+        yield return ExitPlay();
+    }
+
+    private const string START_MENU = "Packages/com.abstractpixel.library/Modules/GameManagement/Runtime/MenuPrefabs/StartMenu.prefab";
+
+    private static readonly BindingFlags AnyMember = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+
+    // Builds the menu the way the onboarding window does (OnboardingMenuPrefab.Wire on a copy of StartMenu.prefab) in a
+    // temporary unsaved scene, so it needs no change to any asset. Wire and its wiring class are internal, so reflection.
+    private static void BuildCopiedMenuScene(StateSO mainMenu, StateSO play)
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        GameObject eventSystem = new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
+        GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(START_MENU));
+        PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+        Assembly editorAssembly = Type.GetType("AbstractPixel.GameManagement.Editor.OnboardingMenuPrefab, AbstractPixel.GameManagement.Editor").Assembly;
+        Type wiringType = editorAssembly.GetType("AbstractPixel.GameManagement.Editor.OnboardingMenuWiring");
+        Type kindType = editorAssembly.GetType("AbstractPixel.GameManagement.Editor.OnboardingMenuKind");
+        object wiring = Activator.CreateInstance(wiringType, true);
+        wiringType.GetField("Kind").SetValue(wiring, Enum.Parse(kindType, "MainMenu"));
+        wiringType.GetField("State").SetValue(wiring, mainMenu);
+        wiringType.GetField("Play").SetValue(wiring, play);
+        wiringType.GetField("HasSettingsButton").SetValue(wiring, false);
+        editorAssembly.GetType("AbstractPixel.GameManagement.Editor.OnboardingMenuPrefab").GetMethod("Wire", AnyMember).Invoke(null, new object[] { instance, wiring });
+        Debug.Log("PC11E copied menu built: " + string.Join(", ", instance.GetComponentsInChildren<UnityEngine.UI.Button>(true).Select(b => b.name)));
+    }
+
+    private static string SelectedName()
+    {
+        UnityEngine.EventSystems.EventSystem eventSystem = UnityEngine.EventSystems.EventSystem.current;
+        return eventSystem != null && eventSystem.currentSelectedGameObject != null ? eventSystem.currentSelectedGameObject.name : "(none)";
+    }
+
+    private static IEnumerator CopyMenuSteps()
+    {
+        StateSO mainMenu = FindState("Main Menu");
+        StateSO play = FindState("Play");
+        if (mainMenu == null || play == null)
+        {
+            Debug.Log("PC11E CopyMenuKeys ABORT: catalog has no Main Menu or Play state");
+            yield break;
+        }
+        if (EditorSceneManager.GetActiveScene().isDirty)
+        {
+            Debug.Log("PC11E CopyMenuKeys ABORT: the open scene has unsaved changes (the temporary scene would discard them)");
+            yield break;
+        }
+        BuildCopiedMenuScene(mainMenu, play);
+        yield return EnterPlay(false);
+        LogSession("menu-start");
+        if (!GameStates.HasMachine || GameStates.Machine.Stack.All(state => state != mainMenu))
+        {
+            GameStates.Request(mainMenu, "PC11E");
+        }
+        yield return Frames(60);
+        LogSession("menu-after-request");
+        Debug.Log("PC11E menu start selected=" + SelectedName() + " appFocused=" + Application.isFocused);
+        // Nothing is selected yet, so the first Down press and release must select Start Game Button (the first one), the next Quit Game, then Up goes back.
+        (Key key, string expected)[] steps =
+        {
+            (Key.DownArrow, "Start Game Button"),
+            (Key.DownArrow, "Quit Game"),
+            (Key.UpArrow, "Start Game Button"),
+            (Key.DownArrow, "Quit Game"),
+        };
+        int failures = 0;
+        foreach ((Key key, string expected) step in steps)
+        {
+            yield return PressKey(step.key, 45);
+            string selected = SelectedName();
+            bool ok = selected == step.expected;
+            failures += ok ? 0 : 1;
+            Debug.Log("PC11E menu key " + step.key + " -> selected " + selected + " (expected " + step.expected + ") " + (ok ? "OK" : "FAIL"));
+        }
+        Debug.Log("PC11E CopyMenuKeys DONE failures=" + failures + " of " + steps.Length);
+        yield return ExitPlay();
+        EditorSceneManager.OpenScene(SCENE);
+    }
+}
