@@ -4,7 +4,7 @@ Controls which named situation the game is in (main menu, play, pause, game over
 time, cursor, HUD and input maps. Words: [GLOSSARY.md](GLOSSARY.md). Design and decisions:
 [AgentContext/README.md](AgentContext/README.md). A working example: `Samples/01 Minimal Game/`.
 
-Needs the Input System, and the menus need Unity UI and TextMeshPro (see "Packages your project needs" in the library's `README.md`; import the TMP Essential Resources once, or menu text does not show). `GameStateAudioTrigger` also needs the BroAudio package; without it the rest of the module works (see Troubleshooting).
+Needs the Input System, and the menus need Unity UI and TextMeshPro (see "Packages your project needs" in the library's `README.md`; import the TMP Essential Resources once, or menu text does not show). `GameStateAudioTrigger` also needs the BroAudio package; without it the rest of the module works (see Troubleshooting). Play logs one `[BroAudio] Initialize failed` line when BroAudio is installed but unused: that line comes from the BroAudio package, so remove the package if you do not use it.
 
 ## Daily use
 
@@ -25,7 +25,8 @@ the `GameStates.Changed` event. From a scene, add components:
   source. The Editor keeps it in Preloaded Assets.
 - One `StateSO` asset per state: delay, leave on scene change, parents (a state with parents is a sub-state) and
   effects (time with ease, cursor, HUD, input maps). Each effect can follow the parent.
-- The catalog's order is the rank: a state higher in the list outranks a lower one.
+- The catalog's order is the rank: a state higher in the list outranks a lower one, and a request for a lower state is refused while a higher one is active. The Setup window makes the order Game Win, Game Over, Settings, Pause, Play, Main Menu, so an end screen cannot be covered by Pause or Play.
+- A state's **Input actions** list only chooses which action maps are on while that state is active. It does not open or close the state. To open a state with a key, use an Input Toggle Requester (see "The pause key"), and list its action in the other states too, because a key works only while its map is on.
 
 `GameCursorController` is the only writer of the cursor. It hides it while a gamepad is in use.
 
@@ -51,7 +52,8 @@ The Setup window cannot add this for you. In your scene:
 1. In the Project window, open your Input Actions asset (**Window > Input System > Input Actions** edits it). Make an action named Pause bound to Escape and press **Save Asset**. An asset that was written by hand and never saved in that editor has no actions to drag.
 2. Select the asset in the Project window and open its arrow: each action shows as a small asset under it (Pause).
 3. Make an empty object in your scene, add **Input Toggle Requester**, and drag Pause into its **Action** field. Leave the kind on Toggle and drag your Pause state into the state field.
-4. If the Action is empty, the Console says `'<name>' has no input action` when the scene starts: that is this step missing.
+4. Pressing the key does nothing if its action map is off in the current state. Put the Pause action in the **Input actions** of Play and of Pause (a state turns every map that is not listed off).
+5. If the Action is empty, the Console says `'<name>' has no input action` when the scene starts: that is this step missing.
 
 ## In-game debugger
 
