@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -62,7 +63,7 @@ namespace AbstractPixel.GameManagement.Tests
             StateSO stranger = rig.MakeState("Stranger", 1f);
             rig.Pause.Parents.Add(stranger);
 
-            var missing = rig.Catalog.FindParentsMissingFromCatalog();
+            List<(StateSO subState, StateSO parent)> missing = rig.Catalog.FindParentsMissingFromCatalog();
 
             Assert.AreEqual(1, missing.Count);
             Assert.AreEqual(rig.Pause, missing[0].subState);
