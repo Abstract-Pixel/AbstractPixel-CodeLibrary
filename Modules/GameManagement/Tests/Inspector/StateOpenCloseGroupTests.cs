@@ -1,6 +1,7 @@
 using AbstractPixel.GameManagement.Editor;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -59,19 +60,20 @@ namespace AbstractPixel.GameManagement.Tests
         public void AnEmptyListSaysSoAndNamesTheFixAndAddingARowShowsARowThatSaysItIsEmpty()
         {
             SerializedObject data = new SerializedObject(state);
-            StateActionRowsList list = new StateActionRowsList(data, nameof(StateSO.LeaveActions), "Leave with", "No leave action. Click Add action to start.", () => { });
+            StateActionRowsList list = new StateActionRowsList(data, nameof(StateSO.LeaveActions), "Leave with", "No leave action. Click + to start.", () => { });
 
-            Label note = list.Q<Label>(className: "si-inherited");
+            Label note = list.Q<Label>(className: "si-list-empty");
             Assert.AreEqual(DisplayStyle.Flex, note.style.display.value);
-            StringAssert.Contains("Add action", note.text);
+            StringAssert.Contains("+", note.text);
 
             list.AddRow();
 
-            Assert.AreEqual(1, state.LeaveActions.Count, "the Add action button adds one empty row");
+            Assert.AreEqual(1, state.LeaveActions.Count, "the + button adds one empty row");
             Assert.AreEqual(1, list.Query(className: "si-action-row").ToList().Count);
-            Label rowNote = list.Q<Label>(className: "si-action-row-empty");
+            HelpBox rowNote = list.Q<HelpBox>(className: "si-action-row-warning");
             Assert.AreEqual(DisplayStyle.Flex, rowNote.style.display.value);
             StringAssert.Contains("no action", rowNote.text);
+            Assert.IsTrue(list.Q<ObjectField>().ClassListContains("si-action-row-missing"), "the empty field gets the amber outline");
         }
 
         [Test]

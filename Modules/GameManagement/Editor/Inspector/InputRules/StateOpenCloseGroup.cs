@@ -43,9 +43,9 @@ namespace AbstractPixel.GameManagement.Editor
             MoveOldAction((StateSO)_data.targetObject);
             _data.Update();
             toggles = new StateActionRowsList(_data, nameof(StateSO.ToggleActions), "Toggle with these actions",
-                "No toggle action, so no key opens this state. Click Add action and pick an input action, for example Pause.", _changed);
+                "No toggle action, so no key opens this state. Click + and pick an input action, for example Pause.", _changed);
             leaves = new StateActionRowsList(_data, nameof(StateSO.LeaveActions), "Leave with",
-                "No leave action. Click Add action to close this state with a button that never opens it, for example Back.", _changed);
+                "No leave action. Click + to close this state with a button that never opens it, for example Back.", _changed);
             Add(toggles);
             Add(leaves);
             Add(hints);

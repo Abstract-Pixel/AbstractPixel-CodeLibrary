@@ -8,9 +8,9 @@ using UnityEngine.UIElements;
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>
-    /// A foldout panel of input actions (the same panel as Parents): the list name and a count in the header, then an Add action
-    /// button and one numbered row per action with its own Remove button. An empty list says so and names the fix. Used twice in the
-    /// "Open and close" group, and each panel opens and closes on its own.
+    /// A foldout panel of input actions (the same panel as Parents): the list name and a count in the header, a footer with + and −
+    /// (like Parents), then one numbered row per action with its own Remove button. An empty list says so and names the fix, and
+    /// empty rows share one warning line. Used twice in the "Open and close" group; each panel opens and closes on its own.
     /// </summary>
     internal class StateActionRowsList : StateListPanel
     {
@@ -29,16 +29,17 @@ namespace AbstractPixel.GameManagement.Editor
             changed = _changed;
             AddToClassList("si-action-rows");
 
-            VisualElement header = new VisualElement();
-            header.AddToClassList("si-action-rows-header");
-            Button add = new Button(AddRow) { text = "Add action", tooltip = "Adds an empty row. Drag an input action into it." };
-            add.AddToClassList("si-action-rows-add");
-            header.Add(add);
-            Body.Add(header);
-
+            // Same footer as the Parents list: the note on the left, + and − on the right. It sits above the rows so the buttons never move.
+            VisualElement footer = new VisualElement();
+            footer.AddToClassList("si-list-footer");
+            footer.AddToClassList("si-action-rows-footer");
             emptyNote = new Label(_emptyText);
-            emptyNote.AddToClassList("si-inherited");
-            Body.Add(emptyNote);
+            emptyNote.AddToClassList("si-list-empty");
+            footer.Add(emptyNote);
+            footer.Add(new Button(AddRow) { text = "+", tooltip = "Add an action row. Drag an input action into it." });
+            footer.Add(new Button(RemoveLastRow) { text = "−", tooltip = "Remove the last row" });
+            Body.Add(footer);
+
             Body.Add(rows);
             Refresh();
         }
@@ -62,9 +63,22 @@ namespace AbstractPixel.GameManagement.Editor
             }
         }
 
+        private void RemoveLastRow()
+        {
+            data.Update();
+            int count = data.FindProperty(path).arraySize;
+            if (count > 0)
+            {
+                RemoveRow(count - 1);
+            }
+        }
+
+        // One row: the number, then two captioned lines (the action, and the map it belongs to), then Remove.
         private VisualElement MakeRow(int _index)
         {
             SerializedProperty element = data.FindProperty(path).GetArrayElementAtIndex(_index);
+            VisualElement item = new VisualElement();
+            item.AddToClassList("si-action-item");
             VisualElement row = new VisualElement();
             row.AddToClassList("si-action-row");
 
@@ -72,33 +86,58 @@ namespace AbstractPixel.GameManagement.Editor
             index.AddToClassList("si-rank");
             row.Add(index);
 
+            VisualElement body = new VisualElement();
+            body.AddToClassList("si-action-row-body");
             ObjectField field = new ObjectField { objectType = typeof(InputActionReference), allowSceneObjects = false };
             field.AddToClassList("si-action-row-field");
             field.BindProperty(element);
             Label shownText = field.Q<Label>(className: "unity-object-field-display__label");
             shownText?.RegisterValueChangedCallback(_change => ShowName(field, field.value));
-            row.Add(field);
+            VisualElement actionLine = Line("Action");
+            actionLine.Add(field);
+            body.Add(actionLine);
+            VisualElement mapLine = Line("Map");
+            mapLine.AddToClassList("si-map-line");
+            Label map = new Label { enableRichText = false };
+            map.AddToClassList("si-map-name");
+            mapLine.Add(map);
+            body.Add(mapLine);
+            row.Add(body);
 
             Button remove = new Button(() => RemoveRow(_index)) { text = "Remove", tooltip = "Removes this row from the list" };
             remove.AddToClassList("si-action-row-remove");
             row.Add(remove);
-
-            Label empty = new Label("This row has no action, so it does nothing. Drag an input action into it, or remove the row.");
-            empty.AddToClassList("si-action-row-empty");
-            row.Add(empty);
-            field.RegisterValueChangedCallback(_change => Show(row, field, _change.newValue));
-            Show(row, field, element.objectReferenceValue);
-            return row;
+            item.Add(row);
+            HelpBox warning = new HelpBox("This row has no action, so it does nothing. Drag an input action into it, or remove the row.", HelpBoxMessageType.Warning);
+            warning.AddToClassList("si-action-row-warning");
+            item.Add(warning);
+            field.RegisterValueChangedCallback(_change => Show(field, map, warning, _change.newValue));
+            Show(field, map, warning, element.objectReferenceValue);
+            return item;
         }
 
-        private static void Show(VisualElement _row, ObjectField _field, UnityEngine.Object _value)
+        private static VisualElement Line(string _caption)
         {
-            _row.Q<Label>(className: "si-action-row-empty").style.display = _value == null ? DisplayStyle.Flex : DisplayStyle.None;
+            VisualElement line = new VisualElement();
+            line.AddToClassList("si-name-line");
+            Label caption = new Label(_caption);
+            caption.AddToClassList("si-name-caption");
+            line.Add(caption);
+            return line;
+        }
+
+        private static void Show(ObjectField _field, Label _map, VisualElement _warning, UnityEngine.Object _value)
+        {
+            _field.EnableInClassList("si-action-row-missing", _value == null);
+            _warning.style.display = _value == null ? DisplayStyle.Flex : DisplayStyle.None;
             InputActionReference reference = _value as InputActionReference;
             InputAction action = reference != null ? reference.action : null;
-            _field.tooltip = action != null && action.actionMap != null ? "Action: " + action.name + "\nMap: " + action.actionMap.name : "Pick an input action.";
+            InputActionMap actionMap = action != null ? action.actionMap : null;
+            _map.text = actionMap != null ? actionMap.name : "none: pick an action first";
+            _field.tooltip = actionMap != null ? "Action: " + action.name + "\nMap: " + actionMap.name : "Pick an input action.";
             ShowName(_field, _value);
         }
+
 
         // Unity writes "Map/Action (Input Action Reference)" in the field, which is too long to read. Show the action's name.
         private static void ShowName(ObjectField _field, UnityEngine.Object _value)
