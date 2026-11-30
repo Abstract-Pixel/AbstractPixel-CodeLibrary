@@ -1,0 +1,346 @@
+{
+ "name": "own_toggle_13",
+ "start": "mainMenu",
+ "timeoutSeconds": 300,
+ "useThrowawaySave": true,
+ "notProven": "audio output, how it looks, physical hardware, Steam",
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 8,
+   "note": "main menu entrance"
+  },
+  {
+   "do": "parityStart"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp",
+   "note": "the gamepad takes control"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "main menu to level select"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "menu",
+    "equals": "level select"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 3,
+   "note": "tablet entrance"
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "start the level"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 45,
+   "note": "the bomb runs"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "TransitionActions",
+    "member": "ScreenState",
+    "equals": "Visible"
+   },
+   "timeout": 30,
+   "note": "the screen is visible again"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "SceneActions",
+    "member": "IsLoadingSceneGroup",
+    "equals": false
+   },
+   "timeout": 40,
+   "note": "the scene change ended"
+  },
+  {
+   "do": "wait",
+   "seconds": 2,
+   "note": "driving state settled"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "press",
+   "button": "Start",
+   "note": "own toggle: open pause"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Pause"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "Start",
+   "note": "own toggle: close pause"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "key",
+   "key": "Escape",
+   "note": "Esc opens"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Pause"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "key",
+   "key": "Escape",
+   "note": "Esc closes"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "East",
+   "note": "East in Play: nothing"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   },
+   "timeout": 2
+  },
+  {
+   "do": "press",
+   "button": "Start",
+   "note": "open"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown",
+   "note": ""
+  },
+  {
+   "do": "press",
+   "button": "DpadDown",
+   "note": ""
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "open settings"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Settings"
+   },
+   "timeout": 10
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "press",
+   "button": "East",
+   "note": "East closes settings only"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Pause"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "East",
+   "note": "East closes pause"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "East",
+   "note": "East in Play again: nothing"
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   },
+   "timeout": 2
+  },
+  {
+   "do": "press",
+   "button": "Start",
+   "note": "open"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "key",
+   "key": "Escape",
+   "note": "Esc closes pause opened by Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "topState",
+    "equals": "Play"
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "playMode",
+    "equals": "playing"
+   }
+  }
+ ]
+}

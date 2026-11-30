@@ -1,0 +1,88 @@
+PASS parity_loading_pause_spam 65/65 steps 33.9s asserts=1
+state: playing scenes=ManagerBootScene,GameBootScene,level 3* selected=none menu=not in main menu scene timeScale=1
+input: last device=ProbeGamepad editor focused=no
+console since start: 0 errors, 39 warnings
+  warn x24 BoxCollider does not support negative scale or size.
+  warn x7 TerrainCollider: MeshCollider is not supported on terrain at the moment.
+  warn x2 <b><color=#F3E9D7>[BroAudio] </color></b>One of the plays of Audio:<color=#FFFFFF><b>Thunder</b></color> was rejected by the [Comb Filtering Time] rule.
+  warn x1 DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+  warn x1 ServiceLocator: Attempted to unregister MainMenuTag, but it was not found.
+  +4 more kinds in details file
+not proven: audio output, how it looks, physical hardware, Steam | details: Temp/ProbeRuns/parity_loading_pause_spam.txt
+--- all console groups
+24x error=False BoxCollider does not support negative scale or size.
+7x error=False TerrainCollider: MeshCollider is not supported on terrain at the moment.
+2x error=False <b><color=#F3E9D7>[BroAudio] </color></b>One of the plays of Audio:<color=#FFFFFF><b>Thunder</b></color> was rejected by the [Comb Filtering Time] rule.
+1x error=False DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+1x error=False ServiceLocator: Attempted to unregister MainMenuTag, but it was not found.
+1x error=False Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Source mesh name: carCollider
+1x error=False Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Source mesh name: RockLargeJP-A_LOD0
+1x error=False Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Source mesh name: RocksTTFEL_B
+1x error=False [Game management] The HUD Toggle on 'Container' uses its own object as the HUD, so hiding the HUD would switch the toggle itself off for good. Put the HUD on a child object and assign that child. The HUD toggle does nothing until you do.
+--- run details
+1 main menu entrance 8.01s ok=True
+2 parityStart 0.02s ok=True
+3 the gamepad takes control 0.07s ok=True
+4 waitUntil selected 0.01s ok=True
+5 main menu to level select 0.07s ok=True
+6 waitUntil menu 2.44s ok=True
+7 waitUntil selectedAny 0.01s ok=True
+8 tablet entrance 3.01s ok=True
+9 start the level 0.07s ok=True
+10 the new car is held 3.91s ok=True
+11 repeat 1/25: pause spam during loading 0.55s ok=True
+12 repeat 1/25: wait 0.15s 0.16s ok=True
+13 repeat 2/25: pause spam during loading 0.07s ok=True
+14 repeat 2/25: wait 0.15s 0.15s ok=True
+15 repeat 3/25: pause spam during loading 0.07s ok=True
+16 repeat 3/25: wait 0.15s 0.17s ok=True
+17 repeat 4/25: pause spam during loading 0.07s ok=True
+18 repeat 4/25: wait 0.15s 0.15s ok=True
+19 repeat 5/25: pause spam during loading 0.07s ok=True
+20 repeat 5/25: wait 0.15s 0.16s ok=True
+21 repeat 6/25: pause spam during loading 0.07s ok=True
+22 repeat 6/25: wait 0.15s 0.15s ok=True
+23 repeat 7/25: pause spam during loading 0.07s ok=True
+24 repeat 7/25: wait 0.15s 0.16s ok=True
+25 repeat 8/25: pause spam during loading 0.07s ok=True
+26 repeat 8/25: wait 0.15s 0.16s ok=True
+27 repeat 9/25: pause spam during loading 0.07s ok=True
+28 repeat 9/25: wait 0.15s 0.16s ok=True
+29 repeat 10/25: pause spam during loading 0.07s ok=True
+30 repeat 10/25: wait 0.15s 0.16s ok=True
+31 repeat 11/25: pause spam during loading 0.06s ok=True
+32 repeat 11/25: wait 0.15s 0.16s ok=True
+33 repeat 12/25: pause spam during loading 0.07s ok=True
+34 repeat 12/25: wait 0.15s 0.16s ok=True
+35 repeat 13/25: pause spam during loading 0.07s ok=True
+36 repeat 13/25: wait 0.15s 0.16s ok=True
+37 repeat 14/25: pause spam during loading 0.07s ok=True
+38 repeat 14/25: wait 0.15s 0.16s ok=True
+39 repeat 15/25: pause spam during loading 0.07s ok=True
+40 repeat 15/25: wait 0.15s 0.16s ok=True
+41 repeat 16/25: pause spam during loading 0.08s ok=True
+42 repeat 16/25: wait 0.15s 0.19s ok=True
+43 repeat 17/25: pause spam during loading 0.07s ok=True
+44 repeat 17/25: wait 0.15s 0.17s ok=True
+45 repeat 18/25: pause spam during loading 0.07s ok=True
+46 repeat 18/25: wait 0.15s 0.16s ok=True
+47 repeat 19/25: pause spam during loading 0.07s ok=True
+48 repeat 19/25: wait 0.15s 0.16s ok=True
+49 repeat 20/25: pause spam during loading 0.07s ok=True
+50 repeat 20/25: wait 0.15s 0.17s ok=True
+51 repeat 21/25: pause spam during loading 0.07s ok=True
+52 repeat 21/25: wait 0.15s 0.16s ok=True
+53 repeat 22/25: pause spam during loading 0.07s ok=True
+54 repeat 22/25: wait 0.15s 0.17s ok=True
+55 repeat 23/25: pause spam during loading 0.07s ok=True
+56 repeat 23/25: wait 0.15s 0.17s ok=True
+57 repeat 24/25: pause spam during loading 0.07s ok=True
+58 repeat 24/25: wait 0.15s 0.16s ok=True
+59 repeat 25/25: pause spam during loading 0.07s ok=True
+60 repeat 25/25: wait 0.15s 0.16s ok=True
+61 let the level appear 6.01s ok=True
+62 the screen is visible again 0.03s ok=True
+63 the scene change ended 0.03s ok=True
+64 wait 3s 3.01s ok=True
+65 assert playMode 0.01s ok=True
+

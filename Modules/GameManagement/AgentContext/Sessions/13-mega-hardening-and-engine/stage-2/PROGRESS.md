@@ -1,3 +1,5 @@
+START-READ (builder 3): about 35000 tokens (context at start, before reading notes)
+
 START-READ (builder 2): 86628 tokens (context at start, before reading notes)
 START-READ: 146k (includes the ticket, stage-1 hand-off, 11f/11g must-haves, PIPELINE parts; reading 3 big console dumps cost ~30k)
 
@@ -87,3 +89,27 @@ Left, in this order:
 4. P8 (repeat with overlay hidden) and R1 to R8 in the Editor; mark rows.
 5. F30 for levels 5 to 13 in a dev player needs a wider player build (only Level3 is built). Widen or leave Editor-only.
 6. If the dev player is rebuilt: put the pipeline config back and delete it after; restore the owner files again at the end (catalog, fonts, save).
+
+## Builder 3 report (context about 215k at hand-over)
+START-READ (builder 3): about 35k.
+
+Library commit 8573468 (Lab library repo, main, not pushed): "13-2: a Leave press that cannot act no longer uses up the press". 550 module tests passed, 0 failed (Lab, Unity 7). Lint --since 77a2ae7: 2 files, 0 errors, 0 warnings.
+
+1. Owner additions 2 and 2b (Pause by the state's OWN Toggle input actions, no requester): PROVED in the Editor (not a dev player: no budget to rebuild).
+   Setup (scratch, reverted by git checkout, scratch scripts deleted, copy in b3-evidence): Rally's Pause key is NOT a library Input Toggle Requester but Rally's own `RallyPauseRequest` (it also waits for the screen to be visible and no scene change). A scratch script moved it into PauseStateSO "Toggle input actions" (Player/Pause), moved the three BackRequesters into "Leave State input actions" (Pause: BackButton and Resume, Settings: BackButton) and removed the four components from the prefab.
+   FIRST RUN FAILED (b3-evidence/own_toggle_13_FAIL_before_fix.txt): gamepad Start did not open Pause. Cause (debug log, then removed): one Start press reaches Pause twice, as a Leave press (UI/Resume is also Start) and as a Toggle press. The Leave press came first, could not act (Pause was closed) but still claimed the press in `StateTogglePressLedger`, so the Toggle press was dropped. Fix: a Leave press that cannot act (state not on top) is skipped before it claims (StateToggleInput.ResolvePresses). Two new tests in StateToggleInputTests (open when Leave and Toggle share a key; close once when open). I did not re-run them against the old code; the failed Rally run is the "fails before" proof.
+   After the fix `own_toggle_13` PASS 56/56 (b3-evidence): Start opens and closes Pause; Esc (keyboard) opens and closes Pause; Esc closes a Pause opened by Start; East in Play does nothing (twice); East closes Settings only, then a second East closes Pause; East never opens Pause. `parity_loading_pause_spam` also PASS 65/65 with this setup (the loading-scene pause that Rally's request guards against is not broken by the state's own key).
+   Stacked case (Play key while Pause is open leaves Play alone): Rally has no Play key, so no real key to press. Covered by the library rule `JudgeToggle` (Covered outcome) and its tests (StackedToggleKeyTests); not run in Rally.
+   NOTE: Rally's committed setup uses `RallyPauseRequest`, not an Input Toggle Requester. To use the state's own Toggle, Rally must remove that request (and the three BackRequesters if wanted). The state's own key has no "screen visible" gate; the loading spam scenario still passed.
+   The Rally library clone (rally-save-v1, 6c79128) does NOT contain the fix: the Rally proof ran with the same 6 lines applied by hand, then reverted. Rally gets the fix when its clone moves to a commit with 8573468.
+2. Findings from the dev player log:
+   (a) Watchdog at the main menu: OLD behaviour, not a stage 1 regression. Evidence: builder 1's comparison shows the OLD system (1741864) also had maps UI+Player at the main menu, while the new Editor run has UI only. The Start state wants only UI. Likely cause: Rally's `RallyPauseRequest.OnEnable` calls `action.action.Enable()`, which makes the Player map count as enabled (a map is enabled when one action is) after the Start state turned it off; in the player the order differs from the Editor (Editor main menu: Player/Pause not enabled, checked with InputSystem.ListEnabledActions). NOT proven in a player. Fix is Rally data: use the state's own Toggle (item 1), which keeps the toggle's map on by rule. Not changed (Rally data change, owner decision). The library is right to warn.
+   (b) "PlayState asked for PlayStateSO, not in the state catalog": Level 3 is an Addressables scene (AddressableAssetsData, Default Local Group) and PlayStateSO is not Addressable, so the level bundle very likely carries its own copy of PlayStateSO (a different object from the catalog's; `Catalog.Contains` compares objects). Evidence is the config; the bundle was not opened. Fix is Rally data: make the state assets and the catalog Addressable in one shared group (or run Addressables Analyze, "Check Duplicate Bundle Dependencies"). Not changed. Risk: every state request made by a requester inside an Addressables level scene is refused in the player; level 3 still reached Play through the boot prefab requester.
+3. P8 and R1 to R8: NOT done (no budget). Go to OWNER-WALK: P8 needs a dev player rebuild (see Builder 2 build notes); R1 to R8 are the Editor window walk in RALLY-DOGFOOD.md.
+
+Restore (this session): owner RallyGameStateCatalog.asset back, sha256 starts 89e0195e6071 (it was swapped to the committed order for the Editor runs, copy in Logs/b3/backup). The four TMP font assets were rewritten by Play runs: restored byte for byte from Logs/owner-backup-13-2. MainMenu.unity equals the backup. Real save: 6 of 6 hashes equal Logs/save-backup-13-2. ProjectSettings diff empty, Steam folder diff empty. No player running. Rally compile: failed false.
+Rally git status, who owns what: BEFORE stage 2 (owner's): MainMenu.unity, TWOFOLD font, catalog, 3 Exo fonts, library pointer, untracked BuildOneLevelPlayer.cs. CAUSED by runs and reverted: MainMenuSkyboxMat.mat, level3SkyBox.mat, ProjectRallyShift.slnx, SaveSystemConfigurationSO.asset, Assets/DebugSaveFiles (throwaway saves; deleted, Unity recreates the folder on Play), and in the library clone SaveSystemConfigSO.asset and DebugDataBase.asset. Left (stage 2 work, untracked): f30_level_replay.json (builder 2); BuildOneLevelPlayer.cs carries builder 2's 3 edits on top of the owner's file.
+Scratch deleted: ScratchOwnToggle13.cs, ScratchInspect13.cs, the own_toggle scenarios (copy kept in b3-evidence).
+
+## Handover (builder 3)
+Left: P8 (dev player rebuild), R1 to R8 (Editor window walk), dev-player proof of owner additions 2 and 2b with no requester, Rally data changes for 2a and 2b (owner decision), bring Rally's clone to a commit with 8573468.

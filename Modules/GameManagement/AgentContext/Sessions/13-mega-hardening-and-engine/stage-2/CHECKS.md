@@ -20,3 +20,11 @@
 | S2-16 | Watchdog silent in normal flows, dev player | FAIL | lib 6c79128 | dev player | n/a | GameManagement/Runtime/Watchdog | warns at the main menu: input maps UI+Player, state wants UI; Editor runs silent |
 | S2-17 | Player log clean | FAIL | lib 6c79128 | dev player | n/a | n/a | PlayState not in the catalog (once); HUD Toggle warning; BroAudio exceptions |
 | S2-18 | Final restore: owner catalog hash, fonts, save, ProjectSettings, Steam guard, no player, compile 0 errors | PASS | n/a | git, sha256 | n/a | n/a | PROGRESS.md Builder 2 report |
+| S2-19 | Owner additions 2 and 2b: Pause opens and closes by the state's own Toggle (Esc, gamepad Start), East closes Settings and Pause only, never opens, no requester in the scene | PASS (Editor, not dev player) | lib 8573468 fix applied by hand in Rally clone | Rally Editor | probe gamepad, simulated keyboard | GameManagement/Runtime/Requesters/KeyPresses | own_toggle_13 56/56; b3-evidence; first run FAIL before the fix |
+| S2-20 | Loading-scene pause spam with the state's own Toggle | PASS (Editor) | same | Rally Editor | probe gamepad | GameManagement/Runtime/Requesters/KeyPresses | parity_loading_pause_spam 65/65 |
+| S2-21 | Stacked case: Play key with Pause open leaves Play alone | UNVERIFIED in Rally (no Play key); library tests only | lib 8573468 | Lab EditMode | n/a | Requesters/Shared/StateRequestRules.cs | StackedToggleKeyTests |
+| S2-22 | Leave and Toggle on the same key (Start): open when closed, close once when open | PASS (module tests) | lib 8573468 | Lab EditMode | n/a | Requesters/KeyPresses/StateToggleInput.cs | 550 passed, 0 failed |
+| S2-23 | Watchdog warning at main menu in the dev player: cause | FOUND, not proven in a player; old behaviour; Rally data | lib 6c79128 vs 1741864 | dev player log, Editor | n/a | Rally RallyPauseRequest | PROGRESS builder 3 |
+| S2-24 | PlayState not in catalog in the dev player: cause | FOUND by config (Addressables scene, state not Addressable), bundle not opened; Rally data | lib 6c79128 | dev player log | n/a | Rally Addressables groups | PROGRESS builder 3 |
+| S2-25 | P8 and R1 to R8 | UNVERIFIED, goes to OWNER-WALK | n/a | n/a | n/a | n/a | not run |
+| S2-26 | Final restore builder 3: catalog hash, fonts, save, ProjectSettings, Steam guard, no player, compile | PASS | n/a | sha256, git | n/a | n/a | PROGRESS builder 3 |

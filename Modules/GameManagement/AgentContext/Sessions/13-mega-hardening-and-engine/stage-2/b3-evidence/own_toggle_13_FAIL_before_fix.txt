@@ -1,0 +1,16 @@
+TIMEOUT own_toggle_13 15/57 steps 33.4s asserts=0
+step 16: waitUntil selected (waited 6.1s)
+expected: selected = ResumeButton
+actual: selected = none
+state: playing scenes=ManagerBootScene,GameBootScene,level 3* selected=none menu=not in main menu scene timeScale=1
+input: last device=ProbeGamepad editor focused=no
+console since start: 0 errors, 38 warnings
+  warn x24 BoxCollider does not support negative scale or size.
+  warn x7 TerrainCollider: MeshCollider is not supported on terrain at the moment.
+  warn x1 DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+  warn x1 <b><color=#F3E9D7>[BroAudio] </color></b>One of the plays of Audio:<color=#FFFFFF><b>Thunder</b></color> was rejected by the [Comb Filtering Time] rule.
+  warn x1 ServiceLocator: Attempted to unregister MainMenuTag, but it was not found.
+  +4 more kinds in details file
+not proven: audio output, how it looks, physical hardware, Steam | details: Temp/ProbeRuns/own_toggle_13.txt
+save: throwaway
+exit 3

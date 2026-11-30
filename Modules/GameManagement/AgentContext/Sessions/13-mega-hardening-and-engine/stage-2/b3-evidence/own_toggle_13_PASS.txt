@@ -1,0 +1,79 @@
+PASS own_toggle_13 56/56 steps 40.3s asserts=2
+state: playing scenes=ManagerBootScene,GameBootScene,level 3* selected=none menu=not in main menu scene timeScale=1
+input: last device=ProbeKeyboard editor focused=no
+console since start: 0 errors, 38 warnings
+  warn x24 BoxCollider does not support negative scale or size.
+  warn x7 TerrainCollider: MeshCollider is not supported on terrain at the moment.
+  warn x1 DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+  warn x1 ServiceLocator: Attempted to unregister MainMenuTag, but it was not found.
+  warn x1 Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Sourc...
+  +4 more kinds in details file
+not proven: audio output, how it looks, physical hardware, Steam | details: Temp/ProbeRuns/own_toggle_13.txt
+--- all console groups
+24x error=False BoxCollider does not support negative scale or size.
+7x error=False TerrainCollider: MeshCollider is not supported on terrain at the moment.
+1x error=False DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+1x error=False ServiceLocator: Attempted to unregister MainMenuTag, but it was not found.
+1x error=False Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Source mesh name: carCollider
+1x error=False Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Source mesh name: RockLargeJP-A_LOD0
+1x error=False Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Source mesh name: RocksTTFEL_B
+1x error=False [Game management] The HUD Toggle on 'Container' uses its own object as the HUD, so hiding the HUD would switch the toggle itself off for good. Put the HUD on a child object and assign that child. The HUD toggle does nothing until you do.
+1x error=False <b><color=#F3E9D7>[BroAudio] </color></b>One of the plays of Audio:<color=#FFFFFF><b>Thunder</b></color> was rejected by the [Comb Filtering Time] rule.
+--- run details
+1 main menu entrance 8.01s ok=True
+2 parityStart 0.02s ok=True
+3 the gamepad takes control 0.07s ok=True
+4 waitUntil selected 0.01s ok=True
+5 main menu to level select 0.06s ok=True
+6 waitUntil menu 2.45s ok=True
+7 waitUntil selectedAny 0.01s ok=True
+8 tablet entrance 3.01s ok=True
+9 start the level 0.07s ok=True
+10 the bomb runs 7.43s ok=True
+11 the screen is visible again 0.43s ok=True
+12 the scene change ended 0.07s ok=True
+13 driving state settled 2.02s ok=True
+14 waitUntil topState 0.05s ok=True
+15 own toggle: open pause 0.09s ok=True
+16 waitUntil selected 0.28s ok=True
+17 waitUntil topState 0.01s ok=True
+18 wait 1s 1.01s ok=True
+19 own toggle: close pause 0.07s ok=True
+20 waitUntil topState 0.01s ok=True
+21 wait 1s 1.01s ok=True
+22 Esc opens 0.07s ok=True
+23 waitUntil topState 0.01s ok=True
+24 wait 1s 1.01s ok=True
+25 Esc closes 0.07s ok=True
+26 waitUntil topState 0.01s ok=True
+27 wait 1s 1.01s ok=True
+28 East in Play: nothing 0.07s ok=True
+29 wait 1.5s 1.51s ok=True
+30 waitUntil topState 0.01s ok=True
+31 open 0.07s ok=True
+32 waitUntil selected 0.33s ok=True
+33 wait 1s 1.01s ok=True
+34 press DpadDown 0.07s ok=True
+35 press DpadDown 0.07s ok=True
+36 wait 0.5s 0.51s ok=True
+37 open settings 0.11s ok=True
+38 waitUntil topState 0.01s ok=True
+39 wait 1.5s 1.51s ok=True
+40 East closes settings only 0.07s ok=True
+41 waitUntil topState 0.01s ok=True
+42 wait 1s 1.01s ok=True
+43 East closes pause 0.07s ok=True
+44 waitUntil topState 0.01s ok=True
+45 wait 1s 1.01s ok=True
+46 East in Play again: nothing 0.07s ok=True
+47 wait 1s 1.01s ok=True
+48 waitUntil topState 0.01s ok=True
+49 open 0.07s ok=True
+50 waitUntil selected 0.29s ok=True
+51 wait 1s 1.01s ok=True
+52 Esc closes pause opened by Start 0.07s ok=True
+53 waitUntil topState 0.01s ok=True
+54 wait 1s 1.01s ok=True
+55 assert topState 0.01s ok=True
+56 assert playMode 0.01s ok=True
+
