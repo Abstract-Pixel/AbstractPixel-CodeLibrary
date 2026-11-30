@@ -41,6 +41,7 @@ namespace AbstractPixel.GameManagement.Editor
 
         private JournalOutcomes shown;
         private bool newestFirst;
+        private bool isNarrow;
         private TransitionRecord selected;
         private GameStateMachine shownMachine;
         private int shownVersion = -1;
@@ -78,7 +79,17 @@ namespace AbstractPixel.GameManagement.Editor
         /// <summary>Picks the layout for the window width: all columns on one line, or the narrow layout with the Reason below.</summary>
         public void ApplyWidth(float _width)
         {
-            debuggerRoot.EnableInClassList(NarrowClass, _width < NarrowBelowWidth);
+            bool narrow = _width < NarrowBelowWidth;
+            if (narrow == isNarrow)
+            {
+                return;
+            }
+
+            isNarrow = narrow;
+            debuggerRoot.EnableInClassList(NarrowClass, narrow);
+            // Wrapped rows are taller, so the list measures them again. The narrow rows fit, so there is no sideways scroll.
+            list.horizontalScrollingEnabled = !narrow;
+            list.Rebuild();
         }
 
         /// <summary>Redraws only when a Play session started or ended, or the journal got a new record.</summary>
