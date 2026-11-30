@@ -3,6 +3,7 @@
     "rootNamespace": "AbstractPixel.GameManagement.PlayModeTests",
     "references": [
         "AbstractPixel.GameManagement",
+        "AbstractPixel.GameManagement.Debugger",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

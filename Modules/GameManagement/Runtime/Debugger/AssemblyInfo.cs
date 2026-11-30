@@ -5,3 +5,4 @@ using UnityEngine.Scripting;
 [assembly: AlwaysLinkAssembly]
 [assembly: InternalsVisibleTo("AbstractPixel.GameManagement.Editor")]
 [assembly: InternalsVisibleTo("AbstractPixel.GameManagement.Tests")]
+[assembly: InternalsVisibleTo("AbstractPixel.GameManagement.PlayModeTests")]
