@@ -93,6 +93,7 @@ namespace AbstractPixel.GameManagement
             machine = _machine;
             sink = _sink;
             hasDriven = true;
+            StartStateToggleKeys(_settings);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             StopWatchdog();
             if (_settings != null)
@@ -102,6 +103,32 @@ namespace AbstractPixel.GameManagement
                 StartWatchdog();
             }
 #endif
+        }
+
+        // The "Toggle with this action" key of each state in the catalog. Plain field: lost on a script reload, like the machine.
+        private StateToggleInput toggleKeys;
+
+        private void StartStateToggleKeys(GameManagementSettings _settings)
+        {
+            if (toggleKeys != null)
+            {
+                toggleKeys.Stop();
+                toggleKeys = null;
+            }
+            if (_settings == null || _settings.Catalog == null)
+            {
+                return;
+            }
+            toggleKeys = new StateToggleInput(_settings.Catalog.States);
+            toggleKeys.Start();
+        }
+
+        private void OnDestroy()
+        {
+            if (toggleKeys != null)
+            {
+                toggleKeys.Stop();
+            }
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD

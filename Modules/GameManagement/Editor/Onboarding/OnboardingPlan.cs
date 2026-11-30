@@ -83,7 +83,7 @@ namespace AbstractPixel.GameManagement.Editor
         public static List<string> StillYoursLines()
         {
             List<string> lines = new List<string>();
-            lines.Add("A key to open Pause: add an Input Toggle Requester to an object in your scene and set its Action field (README, \"The pause key\"). Its action must also be listed in the Input actions of the states where the key should work.");
+            lines.Add("A key to open Pause: open your Pause state and put your Pause action in Toggle with this action (README, \"The pause key\").");
             lines.Add("Put each menu prefab in your scene (or in the scene that loads first).");
             lines.Add("Start the game in a state: add a Scene Start Requester to the scene and pick Play.");
             return lines;

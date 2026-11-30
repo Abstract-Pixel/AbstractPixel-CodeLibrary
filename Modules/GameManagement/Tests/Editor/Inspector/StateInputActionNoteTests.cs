@@ -12,15 +12,9 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void TheNoteNamesTheRequesterThatDoesOpenAState()
+        public void TheNoteNamesTheSettingThatDoesOpenAState()
         {
-            StringAssert.Contains("Input Toggle Requester", StateInputActionList.Note);
-        }
-
-        [Test]
-        public void TheNoteWarnsThatAKeyOnlyWorksWhileItsMapIsOn()
-        {
-            StringAssert.Contains("map is on", StateInputActionList.Note);
+            StringAssert.Contains("Toggle with this action", StateInputActionList.Note);
         }
     }
 }
