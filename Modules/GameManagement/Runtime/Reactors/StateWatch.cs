@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace AbstractPixel.GameManagement
 {
@@ -25,12 +26,23 @@ namespace AbstractPixel.GameManagement
         public event Action Uncovered;
 
         private bool isCovered;
+        // Bind runs inside OnEnable, where a throwing handler would stop the whole component from enabling.
+        // Later events come through the machine, which already guards its handlers.
+        private bool isBinding;
 
         public void Bind()
         {
             Unbind();
             GameStates.Changed += HandleChanged;
-            Sync();
+            isBinding = true;
+            try
+            {
+                Sync();
+            }
+            finally
+            {
+                isBinding = false;
+            }
         }
 
         public void Unbind()
@@ -45,11 +57,11 @@ namespace AbstractPixel.GameManagement
             {
                 return;
             }
-            Entered?.Invoke();
+            Raise(Entered, "Entered");
             bool isApplied = GameStates.Top != state || !GameStates.Machine.IsInDelay;
             if (isApplied)
             {
-                Applied?.Invoke();
+                Raise(Applied, "Applied");
             }
             UpdateCovered();
         }
@@ -64,11 +76,36 @@ namespace AbstractPixel.GameManagement
             isCovered = isNowCovered;
             if (isCovered)
             {
-                Covered?.Invoke();
+                Raise(Covered, "Covered");
             }
             else if (GameStates.IsActive(state))
             {
-                Uncovered?.Invoke();
+                Raise(Uncovered, "Uncovered");
+            }
+        }
+
+        private void Raise(Action _handlers, string _eventName)
+        {
+            if (_handlers == null)
+            {
+                return;
+            }
+            if (!isBinding)
+            {
+                _handlers();
+                return;
+            }
+            foreach (Delegate handler in _handlers.GetInvocationList())
+            {
+                try
+                {
+                    ((Action)handler)();
+                }
+                catch (Exception exception)
+                {
+                    string owner = handler.Method.DeclaringType == null ? "unknown" : handler.Method.DeclaringType.Name;
+                    Debug.LogError($"[Game management] A {_eventName} handler ({owner}.{handler.Method.Name}) threw an exception while its component was enabling. The component still enabled and the other handlers ran. Fix that handler. {exception}");
+                }
             }
         }
 

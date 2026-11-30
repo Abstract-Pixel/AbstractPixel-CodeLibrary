@@ -44,15 +44,22 @@ namespace AbstractPixel.GameManagement
             machineCursor = null;
         }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void Initialize()
+        // With domain reload off the statics keep the last Play session's values, so they are cleared first, like the machine's.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
         {
             InputDeviceTracker.OnDeviceFamilyChanged -= HandleDeviceFamilyChanged;
             InputDeviceTracker.OnDeviceFamilyChanged += HandleDeviceFamilyChanged;
+            SetMouseWatchActive(false);
 
             hasMouseBeenPickedUp = false;
             machineCursor = null;
+        }
 
+        // The input system and the device tracker are ready only now, so the first cursor is applied here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void ApplyAtStart()
+        {
             Refresh();
         }
 

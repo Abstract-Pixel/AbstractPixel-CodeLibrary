@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace AbstractPixel.GameManagement.Tests
 {
@@ -106,6 +109,21 @@ namespace AbstractPixel.GameManagement.Tests
             watch.Bind();
             watch.Unbind();
             CollectionAssert.AreEqual(new[] { "Entered" }, heard);
+        }
+
+        [Test]
+        public void F23_BindWithAThrowingHandlerDoesNotThrowAndOthersStillRun()
+        {
+            rig.Machine.Request(rig.Play);
+            StateWatch watch = Watch(rig.Play);
+            watch.Entered += () => throw new System.InvalidOperationException("boom from an Entered handler");
+            watch.Entered += () => heard.Add("Entered after the throw");
+
+            LogAssert.Expect(LogType.Error, new Regex("boom from an Entered handler"));
+            Assert.DoesNotThrow(() => watch.Bind(), "OnEnable calls Bind, so a throw here would stop the component from enabling.");
+            watch.Unbind();
+
+            CollectionAssert.AreEqual(new[] { "Entered", "Entered after the throw", "Applied" }, heard);
         }
 
         [Test]
