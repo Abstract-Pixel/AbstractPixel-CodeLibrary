@@ -25,6 +25,9 @@ namespace AbstractPixel.GameManagement
         [SerializeField] private List<StateAudioEntry> stateAudio = new List<StateAudioEntry>();
         private readonly StateLoopBook loops = new StateLoopBook();
 
+        // Tests only: stands in for BroAudio, so a loop can be checked in a project that has no BroAudio sound.
+        internal Func<StateSO, IEnumerable<ILoopHandle>> ActivationSoundsForTest;
+
         private void OnEnable()
         {
             GameStates.Changed += HandleGameStatesChanged;
@@ -66,6 +69,10 @@ namespace AbstractPixel.GameManagement
 
         private IEnumerable<ILoopHandle> PlayActivationSounds(StateSO _state)
         {
+            if (ActivationSoundsForTest != null)
+            {
+                return ActivationSoundsForTest(_state);
+            }
             StateAudioEntry entry = FindEntry(_state);
             return entry == null ? new List<ILoopHandle>() : PlaySounds(entry.ActivationSounds);
         }
