@@ -1,3 +1,4 @@
+START-READ: 94515 (batch B2a builder)
 START-READ: 114905
 # Stage 1b batch A build notes (rows 1 to 5)
 
@@ -65,3 +66,31 @@ Setup last page looked at by eye (setup-last-page.png in this folder): all cards
 ## Traps found
 - `git checkout` of a scene file that the Lab has open raises a "modified externally" dialog that blocks `unity command`; dismiss it before running tests.
 - Counting "Failed  " in test output also matches test names ending in "Failed".
+
+---
+# Batch B2a (Esc proof, Setup list, row 14 step a)
+START-READ: 94515
+
+## Built
+- Row 1: REAL Esc in Play proven (CHECKS B2a-1, B2a-2): state setting only, and with the PauseKey object on, one press = one toggle. Needs a refocus before each press (TRAPS entry, `Tools/EscProof.cs.txt`).
+- Row 2: Setup last page: numbered steps (`OnboardingStep`), 10 px between boxes, yellow circle "!" icon on every warning (`OnboardingWarningRow`, also the Ready page), TMP card as two numbered steps. Stills `setup-b2a-700.png`, `setup-b2a-400.png`.
+- Row 14 step (a): `InputMapRule/InputMapSwitch/InputAssetChoice/InputMapRuleResolver` in `Runtime/Machine/InputRules/`; `StateEffectSettings` got `UseInputMapRules`, `InputAssetChoice`, `OwnInputAsset`, `InputMapRules`; `GameEffects` got `MapsOn`, `MapsOff`, `InputRuleText`; the sink enables/disables the maps itself (no `IInputSource` change, custom sources compile as before); `InputSourceFactory.ProjectAssetOf`. 10 new tests, 468/468 pass. GLOSSARY and NAMING written first.
+
+## Commits (library, not pushed)
+b89490b + d8ba259 (row 2), 49c6478 (docs), f114d20 + 238c2ef (row 14 a) on main.
+
+## Known gaps
+- Row 14 step (b) NOT DONE (watchdog check and text, debugger overlay/window/journal text). Next builder, see PROGRESS.md Handover.
+- Not looked at: nothing visible changed in step (a). Rally state copy test not run (B2b step d).
+
+## Decisions made without you
+- A state uses the new rules only when `UseInputMapRules` is on (or it already has rules). Everything else, including "Own with an empty legacy list" (all maps off), keeps the old behaviour so Rally's assets read the same. The inspector (B2b) sets the switch when the developer uses the new group.
+- The sink needs no input source for rules: it acts on the maps directly. The project-wide source stays only for the legacy list.
+- Toggle-key maps (`StateToggleInput.AlwaysOnMaps`) are added to MapsOn and removed from MapsOff.
+- Row 2: reused the Ready page warning style by making one shared `OnboardingWarningRow`.
+
+## Repo and editor state
+Library main 238c2ef + docs commit pending below; uncommitted: ORCH-STATE.md, DECISIONS.md, ticket 13 file (others', not mine), untracked Unity `.meta`. Editor idle, not in Play. Lab files untouched.
+
+## Traps found
+- Esc proof needs a refocus loop (TRAPS). A Play test that sets a state field in memory can leak onto the asset on disk (`Pause.asset`): I reverted it with git checkout.
