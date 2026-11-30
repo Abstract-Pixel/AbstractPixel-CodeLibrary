@@ -126,6 +126,34 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
+        public void AToggleBeforeALeaveOnTheSameKeyStillClosesTheOpenStateOnce()
+        {
+            rig.Pause.LeaveActions = new List<InputActionReference> { pauseReference };
+            Press(1d);
+
+            toggleInput.HandlePress(rig.Pause, 2d);
+            toggleInput.HandleLeavePress(rig.Pause, 2d);
+            toggleInput.ResolvePresses();
+
+            Assert.IsFalse(rig.Machine.IsActive(rig.Pause), "the order of the two presses does not matter: the open state closes once");
+        }
+
+        [Test]
+        public void ALeaveAndAToggleOnTheSameKeyLeaveAStateThatIsCoveredAlone()
+        {
+            rig.Pause.LeaveActions = new List<InputActionReference> { pauseReference };
+            Press(1d);
+            StateRequestRules.Perform(rig.Settings_, StateRequestKind.Enter, "test");
+
+            toggleInput.HandleLeavePress(rig.Pause, 3d);
+            toggleInput.HandlePress(rig.Pause, 3d);
+            toggleInput.ResolvePresses();
+
+            Assert.IsTrue(rig.Machine.IsActive(rig.Pause), "Settings covers Pause, so a press meant for Pause does nothing to it");
+            Assert.IsTrue(rig.Machine.IsActive(rig.Settings_), "and it does not close Settings either");
+        }
+
+        [Test]
         public void TheMapOfAToggleActionIsKeptOnInEveryStateThatOwnsInput()
         {
             toggleInput.Start();
