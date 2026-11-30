@@ -4,7 +4,7 @@ Controls which named situation the game is in (main menu, play, pause, game over
 time, cursor, HUD and input maps. Words: [GLOSSARY.md](GLOSSARY.md). Design and decisions:
 [AgentContext/README.md](AgentContext/README.md). A working example: `Samples/01 Minimal Game/`.
 
-Needs the Input System. `GameStateAudioTrigger` also needs the BroAudio package; without it the rest of the module works (see Troubleshooting).
+Needs the Input System, and the menus need Unity UI and TextMeshPro (see "Packages your project needs" in the library's `README.md`; import the TMP Essential Resources once, or menu text does not show). `GameStateAudioTrigger` also needs the BroAudio package; without it the rest of the module works (see Troubleshooting). Play logs one `[BroAudio] Initialize failed` line when BroAudio is installed but unused: that line comes from the BroAudio package, so remove the package if you do not use it.
 
 ## Daily use
 
@@ -25,7 +25,8 @@ the `GameStates.Changed` event. From a scene, add components:
   source. The Editor keeps it in Preloaded Assets.
 - One `StateSO` asset per state: delay, leave on scene change, parents (a state with parents is a sub-state) and
   effects (time with ease, cursor, HUD, input maps). Each effect can follow the parent.
-- The catalog's order is the rank: a state higher in the list outranks a lower one.
+- The catalog's order is the rank: a state higher in the list outranks a lower one, and a request for a lower state is refused while a higher one is active. The Setup window makes the order Game Win, Game Over, Settings, Pause, Play, Main Menu, so an end screen cannot be covered by Pause or Play.
+- A state's **Input maps** group chooses which input maps are On, Off or left alone while that state is active (Game Management never changes a map the state did not list). It does not open the state: the **Open and close** group on the same state does that (see "The pause key").
 
 `GameCursorController` is the only writer of the cursor. It hides it while a gamepad is in use.
 
@@ -43,6 +44,16 @@ the project has no settings of its own (never in batch mode, Play mode or tests;
 - Copied menus: Restart and Main Menu leave the end state first (Game Over and Game Win outrank Play and Main Menu).
   Buttons that need your scenes (Restart from Pause, Next Scene) are removed. A key to open Pause (Input Toggle Requester)
   and a Back key (Back Requester) are yours to add.
+
+### The pause key
+
+The Setup window cannot choose your key. Do this once, with no object in your scene:
+
+1. In the Project window, open your Input Actions asset (**Window > Input System > Input Actions** edits it). Make an action named Pause bound to Escape and press **Save Asset**. An asset that was written by hand and never saved in that editor has no actions to drag.
+2. Select the asset in the Project window and open its arrow: each action shows as a small asset under it (Pause).
+3. Select your Pause state, open the **Open and close** group, and add Pause to **Toggle with these actions**.
+
+Pressing the key opens Pause from Play, and pressing it again leaves Pause. The same rank rules apply as for any request, so Pause is refused over Game Over. The key works in every state, even a state that turns other action maps off. Without the setting, you can still add an **Input Toggle Requester** to a scene object (its Action field and a state): if both use the same key, one press sends one request.
 
 ## In-game debugger
 

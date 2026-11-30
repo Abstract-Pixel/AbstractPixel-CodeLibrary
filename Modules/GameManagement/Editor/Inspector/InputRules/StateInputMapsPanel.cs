@@ -9,18 +9,19 @@ using UnityEngine.UIElements;
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>
-    /// The group "Input maps while this state is active": which input asset the state works on (Project default or Own),
+    /// The group "Input maps": which input asset the state works on (Project default or Own),
     /// then each map of that asset as Leave / On / Off. It only decides which maps are switched; it never opens or closes the state.
     /// </summary>
     internal class StateInputMapsPanel : VisualElement
     {
+        internal const string GroupTitle = "Input maps";
         internal const string Explanation = "Choose what this state does to each input map while it is on top. "
             + "Leave keeps the map as it is. The game never changes a map you do not turn On or Off here.";
 
         private readonly SerializedObject data;
         private readonly StateSO state;
         private readonly Action changed;
-        private readonly StateListPanel panel = new StateListPanel("Input maps while this state is active",
+        private readonly StateListPanel panel = new StateListPanel(GroupTitle,
             Explanation, "gm-state-input-maps");
         private readonly RadioButtonGroup assetChoice = new RadioButtonGroup("Input asset");
         private readonly Label assetLine = new Label();
