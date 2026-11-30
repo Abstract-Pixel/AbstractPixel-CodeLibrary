@@ -8,6 +8,7 @@ namespace AbstractPixel.GameManagement
     /// </summary>
     /// <remarks>
     /// - One request is kept per requester: a newer refused request from the same requester replaces the older one.
+    /// - A request with no name and no object cannot be told apart from others, so it is kept once per state.
     /// - This is how a level's Play request survives the Start state that is still up while the scene loads.
     /// </remarks>
     internal class PendingRequests
@@ -61,6 +62,11 @@ namespace AbstractPixel.GameManagement
             if (hasFirstObject || hasSecondObject)
             {
                 return ReferenceEquals(_first.RequesterObject, _second.RequesterObject);
+            }
+            if (string.IsNullOrEmpty(_first.Requester) || string.IsNullOrEmpty(_second.Requester))
+            {
+                // No name to tell requesters apart, so only a request for the same state replaces the older one.
+                return string.IsNullOrEmpty(_first.Requester) && string.IsNullOrEmpty(_second.Requester) && _first.State == _second.State;
             }
             return _first.Requester == _second.Requester;
         }
