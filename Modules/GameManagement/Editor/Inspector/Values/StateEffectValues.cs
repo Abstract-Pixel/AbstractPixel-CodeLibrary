@@ -22,7 +22,8 @@ namespace AbstractPixel.GameManagement.Editor
                 case StateEffectKind.Hud:
                     return _first.HudVisible == _second.HudVisible;
                 default:
-                    return SameMapSet(_first.InputMaps, _second.InputMaps);
+                    return SameMapSet(_first.InputMaps, _second.InputMaps)
+                        && SameMapSet(_first.MapsOn, _second.MapsOn) && SameMapSet(_first.MapsOff, _second.MapsOff);
             }
         }
 
@@ -38,7 +39,7 @@ namespace AbstractPixel.GameManagement.Editor
                 case StateEffectKind.Hud:
                     return _effects.HudVisible.HasValue;
                 default:
-                    return _effects.InputMaps != null;
+                    return _effects.InputMaps != null || _effects.MapsOn != null || _effects.MapsOff != null;
             }
         }
 
@@ -57,6 +58,10 @@ namespace AbstractPixel.GameManagement.Editor
                     }
                     return _effects.HudVisible.Value ? "Shown" : "Hidden";
                 default:
+                    if (_effects.MapsOn != null || _effects.MapsOff != null)
+                    {
+                        return RuleText(_effects, ", ");
+                    }
                     if (_effects.InputMaps == null)
                     {
                         return KeepsLast;
@@ -68,11 +73,30 @@ namespace AbstractPixel.GameManagement.Editor
         /// <summary>The value in full, for tooltips: input maps go one per line.</summary>
         public static string FullText(StateEffectKind _kind, GameEffects _effects)
         {
+            if (_kind == StateEffectKind.Input && (_effects.MapsOn != null || _effects.MapsOff != null))
+            {
+                return RuleText(_effects, "\n");
+            }
             if (_kind == StateEffectKind.Input && _effects.InputMaps != null && _effects.InputMaps.Count > 0)
             {
                 return string.Join("\n", MapNames(_effects.InputMaps));
             }
             return Text(_kind, _effects);
+        }
+
+        // "UI on, Player off". Maps the state does not list are never changed, so they are not named.
+        private static string RuleText(GameEffects _effects, string _separator)
+        {
+            List<string> parts = new List<string>();
+            if (_effects.MapsOn != null)
+            {
+                parts.AddRange(MapNames(_effects.MapsOn).Select(_name => _name + " on"));
+            }
+            if (_effects.MapsOff != null)
+            {
+                parts.AddRange(MapNames(_effects.MapsOff).Select(_name => _name + " off"));
+            }
+            return parts.Count == 0 ? "No map changed" : string.Join(_separator, parts);
         }
 
         // Which maps are on is all that counts, so order and repeats make no difference.

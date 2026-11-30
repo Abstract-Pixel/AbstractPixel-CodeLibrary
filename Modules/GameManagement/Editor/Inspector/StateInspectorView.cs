@@ -20,6 +20,7 @@ namespace AbstractPixel.GameManagement.Editor
         private readonly StateProblemsSection problems;
         private readonly List<StateEffectRow> effects = new List<StateEffectRow>();
         private readonly StateInputActionList inputActions;
+        private readonly StateInputMapsPanel inputMaps;
         private readonly StateAssetWatcher watcher;
         private bool refreshQueued;
 
@@ -53,12 +54,17 @@ namespace AbstractPixel.GameManagement.Editor
             problems = new StateProblemsSection(state, QueueRefresh);
             Add(problems);
 
+            Add(new StateOpenCloseGroup(_data));
             Foldout software = Section("Software Effects", "effects", "What the game does while this state is on top.");
             inputActions = new StateInputActionList(_data);
+            inputMaps = new StateInputMapsPanel(_data, QueueRefresh);
+            VisualElement inputOwn = new VisualElement();
+            inputOwn.Add(inputMaps);
+            inputOwn.Add(inputActions);
             AddEffect(software, StateEffectKind.TimeScale, "Time Scale", StateEffectFields.TimeScale(_data));
             AddEffect(software, StateEffectKind.Cursor, "Cursor", StateEffectFields.Cursor(_data));
             AddEffect(software, StateEffectKind.Hud, "HUD", StateEffectFields.Hud(_data));
-            AddEffect(software, StateEffectKind.Input, "Input", inputActions);
+            AddEffect(software, StateEffectKind.Input, "Input", inputOwn);
 
             Foldout advanced = Section("Advanced", "advanced", "When the state applies and when it leaves.");
             advanced.Add(StateEffectFields.Property(_data, nameof(StateSO.StateExecutionDelay), "Execution delay"));
@@ -147,7 +153,11 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 row.Refresh(showsSubState);
             }
+            bool isLegacy = StateInputMapRuleEditing.IsLegacy(state.Effects);
+            inputActions.style.display = isLegacy ? DisplayStyle.Flex : DisplayStyle.None;
+            inputMaps.style.display = isLegacy ? DisplayStyle.None : DisplayStyle.Flex;
             inputActions.Refresh();
+            inputMaps.Refresh(settings);
             watcher.Watch(AssetsShown(settings, catalog));
         }
 

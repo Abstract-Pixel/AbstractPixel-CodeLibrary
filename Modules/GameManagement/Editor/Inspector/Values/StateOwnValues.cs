@@ -50,6 +50,11 @@ namespace AbstractPixel.GameManagement.Editor
             }
 
             SetSourceField(effects, _kind, _source);
+            // A new Own input with no old list uses map rules, so it changes no map until the developer says so.
+            if (_kind == StateEffectKind.Input && _source == StateEffectSource.Own && effects.InputMaps.Count == 0)
+            {
+                effects.UseInputMapRules = true;
+            }
             EditorUtility.SetDirty(_state);
         }
 
@@ -89,6 +94,10 @@ namespace AbstractPixel.GameManagement.Editor
                     break;
                 default:
                     _to.InputMaps = new List<InputActionReference>(_from.InputMaps);
+                    _to.UseInputMapRules = _from.UseInputMapRules;
+                    _to.InputAssetChoice = _from.InputAssetChoice;
+                    _to.OwnInputAsset = _from.OwnInputAsset;
+                    _to.InputMapRules = _from.InputMapRules.Select(_rule => new InputMapRule(_rule.MapId, _rule.MapName, _rule.Switch)).ToList();
                     break;
             }
         }
@@ -110,7 +119,11 @@ namespace AbstractPixel.GameManagement.Editor
                 case StateEffectKind.Hud:
                     return _first.HudVisible == _second.HudVisible;
                 default:
-                    return _first.InputMaps.SequenceEqual(_second.InputMaps);
+                    return _first.InputMaps.SequenceEqual(_second.InputMaps)
+                        && _first.UseInputMapRules == _second.UseInputMapRules
+                        && _first.InputAssetChoice == _second.InputAssetChoice
+                        && _first.OwnInputAsset == _second.OwnInputAsset
+                        && _first.InputMapRules.Select(_rule => (_rule.MapId, _rule.Switch)).SequenceEqual(_second.InputMapRules.Select(_rule => (_rule.MapId, _rule.Switch)));
             }
         }
     }

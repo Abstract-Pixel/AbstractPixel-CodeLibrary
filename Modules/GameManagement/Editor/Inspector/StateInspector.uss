@@ -170,3 +170,12 @@
 .si-wrap-toggle { flex-direction: row; align-items: flex-start; margin: 2px 0 0 0; }
 .si-wrap-toggle-label { flex-grow: 1; flex-shrink: 1; flex-basis: 0; white-space: normal; padding: 2px 8px 2px 3px; }
 .si-wrap-toggle > .si-property { flex-shrink: 0; margin: 0; }
+
+/* input maps group: one row per map, its name (cut with "...") and its Leave / On / Off choice; wraps when the Inspector is narrow */
+.si-map-rule { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 4px; min-height: 20px; }
+.si-map-rule-name { flex-grow: 1; flex-shrink: 1; flex-basis: 120px; min-width: 60px; margin: 0 8px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.si-map-rule-missing { color: var(--gm-muted); }
+.si-map-rule-choice { flex-grow: 0; flex-shrink: 0; width: 150px; margin: 0; }
+.si-map-rule-choice > .unity-base-field__input { flex-grow: 1; }
+.si-map-rule-remove { flex-shrink: 0; height: 18px; margin: 0; padding: 0 6px; }
+.si-map-rules { margin-top: 6px; }
