@@ -19,7 +19,7 @@ namespace AbstractPixel.GameManagement
         {
             if (_state == null)
             {
-                UnityEngine.Debug.LogWarning($"[Game management] '{_requester}' has no state assigned, so its request was ignored. Assign a state in its inspector.");
+                UnityEngine.Debug.LogWarning(RefusalText.RequesterHasNoState(_requester));
                 return;
             }
             if (_kind == StateRequestKind.Toggle)

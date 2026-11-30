@@ -13,6 +13,24 @@ namespace AbstractPixel.GameManagement
             return "no state was given. Pass a state to Request, or assign one in the requester's Inspector.";
         }
 
+        /// <summary>Logged when no settings asset can be found. In a build the usual cause is an asset that is not in Preloaded Assets.</summary>
+        public static string NoSettings()
+        {
+            return $"[Game management] No Game Management settings were found, so every state request is ignored. In a build this usually means the settings asset is not in Player Settings > Preloaded Assets: open {SettingsPlace} and press Fix now, or press Create settings if the project has none.";
+        }
+
+        /// <summary>Logged when a requester sends a request but no state is set on it.</summary>
+        public static string RequesterHasNoState(string _requester)
+        {
+            return $"[Game management] '{_requester}' has no state assigned, so its request was ignored. Assign a state in its State field. For a State Button Requester, the state is the argument of the On Click event that calls it.";
+        }
+
+        /// <summary>Logged when a reactor (State Menu, State Audio) starts with no state set: it would never react.</summary>
+        public static string ReactorHasNoState(string _name, string _componentType)
+        {
+            return $"[Game management] '{_name}' ({_componentType}) has no state assigned, so it never reacts. Assign a state in its State field.";
+        }
+
         public static string NoCatalog()
         {
             return $"the Game Management settings have no state list. Assign a state catalog in {SettingsPlace}.";

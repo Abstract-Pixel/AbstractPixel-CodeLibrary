@@ -45,7 +45,7 @@ namespace AbstractPixel.GameManagement
 
         private void CreateWatch()
         {
-            watch = new StateWatch(state);
+            watch = new StateWatch(state, this);
             watch.Entered += HandleEntered;
             watch.Applied += HandleApplied;
             watch.Left += Hide;

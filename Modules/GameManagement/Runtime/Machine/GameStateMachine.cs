@@ -226,7 +226,7 @@ namespace AbstractPixel.GameManagement
             string requester = _step.Requester;
             if (state == null)
             {
-                Refuse(null, requester, RefusalText.NoState());
+                RefuseSetupMistake(null, requester, RefusalText.NoState());
                 return;
             }
             if (IsActive(state))
@@ -235,12 +235,12 @@ namespace AbstractPixel.GameManagement
             }
             if (settings.Catalog == null)
             {
-                Refuse(state, requester, RefusalText.NoCatalog());
+                RefuseSetupMistake(state, requester, RefusalText.NoCatalog());
                 return;
             }
             if (!settings.Catalog.Contains(state))
             {
-                Refuse(state, requester, RefusalText.NotInCatalog(state));
+                RefuseSetupMistake(state, requester, RefusalText.NotInCatalog(state));
                 return;
             }
             if (IsInDelay)
@@ -344,7 +344,7 @@ namespace AbstractPixel.GameManagement
             }
 
             GameEffects before = lastApplied;
-            lastApplied = SendToSink(wanted) ? result : default(GameEffects);
+            lastApplied = EffectSinkCall.TryApply(sink, wanted, Top) ? result : default(GameEffects);
             Record(TransitionKind.Applied, Top, _requester, string.Empty, stack.ToArray(), before, result);
             if (Top != null)
             {
@@ -352,19 +352,12 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-        /// <summary>Returns false when a step threw. Then nothing is remembered as applied, so the next request sends every effect again.</summary>
-        private bool SendToSink(GameEffects _wanted)
+        private readonly SetupMistakeWarnings setupMistakes = new SetupMistakeWarnings();
+
+        private void RefuseSetupMistake(StateSO _state, string _requester, string _reason)
         {
-            try
-            {
-                sink.Apply(_wanted);
-                return true;
-            }
-            catch (Exception exception)
-            {
-                UnityEngine.Debug.LogError($"[Game management] An effect step threw while applying the effects of {(Top == null ? "no state" : Top.name)}. The other steps ran, and the effects are sent again on the next request. Fix the code that threw, for example a HUD or input callback. {exception}");
-                return false;
-            }
+            Refuse(_state, _requester, _reason);
+            setupMistakes.Warn(_state, _requester, _reason);
         }
 
         private void Refuse(StateSO _state, string _requester, string _reason)

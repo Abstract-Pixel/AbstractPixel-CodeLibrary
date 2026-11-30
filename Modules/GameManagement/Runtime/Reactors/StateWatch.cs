@@ -12,9 +12,13 @@ namespace AbstractPixel.GameManagement
     {
         private readonly StateSO state;
 
-        public StateWatch(StateSO _state)
+        private readonly Component owner;
+
+        /// <param name="_owner">The component that reacts. With no state it is named in a Console warning, since it would otherwise do nothing in silence.</param>
+        public StateWatch(StateSO _state, Component _owner = null)
         {
             state = _state;
+            owner = _owner;
         }
 
         public event Action Entered;
@@ -33,6 +37,10 @@ namespace AbstractPixel.GameManagement
         public void Bind()
         {
             Unbind();
+            if (state == null && owner != null)
+            {
+                Debug.LogWarning(RefusalText.ReactorHasNoState(owner.name, owner.GetType().Name), owner);
+            }
             GameStates.Changed += HandleChanged;
             isBinding = true;
             try

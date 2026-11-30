@@ -31,7 +31,7 @@ namespace AbstractPixel.GameManagement
                     GameManagementSettings settings = GameManagementSettingsSource.Find();
                     if (settings == null)
                     {
-                        Debug.LogWarning("[Game management] No GameManagementSettings asset found; state requests are ignored.");
+                        Debug.LogWarning(RefusalText.NoSettings());
                         return null;
                     }
                     Use(GameStateDriver.CreateMachine(settings));
