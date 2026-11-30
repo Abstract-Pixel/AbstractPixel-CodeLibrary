@@ -228,3 +228,11 @@ makes a roll-a-ball game (collect 8 coins) in a new project that has the library
 Pause, Settings (a sub-state of Main Menu and Pause, not functional), Game Over and Game Win. It may read only the README and the
 public API scripts, plus the Editor's own tools. Its report of what was hard is the bug list. A new session fixes it, and a second
 stranger repeats the test (ticket 11c). Break-on-purpose, the API check and the carried editor walks stay as ticket 11c2.
+
+## 2026-11-30: input belongs on the state (owner, during mega ticket 13)
+
+**Why (so future agents do not undo it).** A developer should not need one extra component per input. Rally Shift needs Pause to open and close with Esc (keyboard), the small gamepad Start (oval) button and, to leave Pause, the gamepad O (East, "back") button. Doing that with Input Toggle Requesters means three components that do the same job. So the state itself says which input does what:
+- **Open or toggle the state:** the state's own "Toggle input actions" (stage 1 of ticket 13). One action may carry several bindings (Esc, Start). The **Input Toggle Requester** stays only as a helper for special cases; it is not the main way.
+- **Close only (back):** a "Leave State input actions" list on the state (ticket 13, row 15), for buttons such as Back or O that must close Pause or Settings but never open them.
+- **Which input maps are on, off or left alone while the state is active:** per-map Leave / On / Off on an input asset choice "Project default / Own" (row 14). Game Management **never changes an input map a state did not list.** The old action list (every listed action stood for its whole map, every other map was switched off) stays for old assets and is converted by a Problems fix.
+- **Dogfooding.** The Rally dev player and the parity scenarios check that the new, simpler setup behaves like the shipped Rally Shift: Esc, gamepad Start and gamepad O all work, with the Pause state alone and no Input Toggle Requester. Rally's committed scenes are not edited for this; a scratch copy proves it.
