@@ -14,10 +14,9 @@ namespace AbstractPixel.GameManagement.Editor
         // The text Unity writes inside an object field.
         private const string FieldTextClass = "unity-object-field-display__label";
 
-        /// <summary>Said in the panel and its tooltip. Developers expect this list to open the state, so it says plainly that it does not.</summary>
-        internal const string Note = "This list only chooses which action maps are on while this state is active. It does not open or close the state. "
-            + "To open this state with a key, add an Input Toggle Requester to a scene object, put the action in its Action field and pick this state. "
-            + "That key only works while its map is on in the current state, so list its action in the other states too.";
+        /// <summary>Said in the panel and its tooltip. Developers expect this list to open the state, so it says what does.</summary>
+        internal const string Note = "This list chooses which action maps are on while this state is active. It does not open or close the state by itself. "
+            + "To open this state with a key and leave it with the same key, set Toggle with this action below.";
 
         private readonly StateSO state;
         private readonly StateListPanel listPanel = new StateListPanel("Input actions",
@@ -31,6 +30,9 @@ namespace AbstractPixel.GameManagement.Editor
                 "No actions listed, so every action map is turned off.", ShowAction, BuildEntry);
             list.AddToClassList("si-action-list");
             listPanel.Body.Add(new HelpBox(Note, HelpBoxMessageType.Info));
+            PropertyField toggleAction = new PropertyField(_data.FindProperty(nameof(StateSO.ToggleAction)), "Toggle with this action");
+            toggleAction.Bind(_data);
+            listPanel.Body.Add(toggleAction);
             listPanel.Body.Add(list);
             Add(listPanel);
         }

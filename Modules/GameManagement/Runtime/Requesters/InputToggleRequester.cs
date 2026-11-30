@@ -69,7 +69,7 @@ namespace AbstractPixel.GameManagement
                 return;
             }
             hasPendingPress = false;
-            if (!BackPressLedger.WasHandled(pendingPressTime))
+            if (!BackPressLedger.WasHandled(pendingPressTime) && StateTogglePressLedger.TryClaim(state, pendingPressTime))
             {
                 Fire();
             }

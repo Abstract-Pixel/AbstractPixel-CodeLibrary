@@ -82,6 +82,13 @@ namespace AbstractPixel.GameManagement
                 InputReferenceCheck.WarnOnce(_owner);
                 return null;
             }
+            foreach (InputActionMap toggleMap in StateToggleInput.AlwaysOnMaps)
+            {
+                if (!maps.Contains(toggleMap))
+                {
+                    maps.Add(toggleMap);
+                }
+            }
             return maps.ToArray();
         }
 

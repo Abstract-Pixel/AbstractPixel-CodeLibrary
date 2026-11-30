@@ -169,8 +169,8 @@ namespace AbstractPixel.GameManagement.Tests
         {
             List<string> lines = OnboardingPlan.StillYoursLines();
             Assert.AreEqual(3, lines.Count);
-            StringAssert.Contains("Input Toggle Requester", lines[0]);
-            StringAssert.Contains("Action", lines[0]);
+            StringAssert.Contains("Toggle with this action", lines[0]);
+            StringAssert.Contains("Pause", lines[0]);
             StringAssert.Contains("scene", lines[1]);
             StringAssert.Contains("Scene Start Requester", lines[2]);
         }
