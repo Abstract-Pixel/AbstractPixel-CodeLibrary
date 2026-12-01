@@ -2,7 +2,11 @@
 
 <!-- layout new -->
 
-First setup: the words of Game Management, in plain language. The [glossary](../reference/glossary.md) has the short version of each. To open a state when the player wins or loses, see [Trigger a state from your game rules](requesters.md#trigger-a-state-from-your-game-rules-win-lose-bonus).
+Words: the words of Game Management, in plain language. The [glossary](../reference/glossary.md) has the short version of each. "Active" means in the state stack (the list of open states). "Top" means the one state in control. The list of states is the state list for people and the state catalog in the Console. "Effects" are the four things a state controls.
+
+## Who decides what
+
+Your game decides when: health is zero, so ask for Game Over. The system decides if it is allowed (rank and parents). You ask with one call. To open a state when the player wins or loses, see [Trigger a state from your game rules](requesters.md#trigger-a-state-from-your-game-rules-win-lose-bonus).
 
 ## State <!-- level 0 -->
 
@@ -18,7 +22,7 @@ A request for a state that is not in the list is refused. The setup window fills
 
 ## Rank <!-- level 0 -->
 
-Rank is a main state's place in the state catalog. The rule is simple: higher in the list wins.
+Rank is a main state's place in the state catalog (a main state has no parents: see Sub-states below). The rule is simple: higher in the list wins.
 
 ```text
 Game Win    <- highest rank
@@ -30,7 +34,7 @@ Main Menu   <- lowest rank
 
 Settings is not in the list because it is a sub-state, and a sub-state has no rank (see below).
 
-With Game Over active, a request for Play is refused, because Game Over ranks higher. Such a request is pending: it waits and runs again when Game Over leaves. Every other refusal is dropped and changes nothing.
+With Game Over active, a request for Play is turned down for now, because Game Over ranks higher. It is kept as a pending request: it waits and runs when Game Over leaves. Every other refusal is dropped and changes nothing.
 
 > [!NOTE]
 > Rank is why an end screen can never be covered by Pause or Play.
@@ -59,7 +63,7 @@ A state asked to open is also called "opened", and closing it is "leaving" it. O
 
 ## Effects
 
-The top state's effects are the ones in force. Time can slow down or stop smoothly. The cursor can show or hide. The HUD can show or hide. Input maps can be turned On or Off. A map a state does not list is left as it was.
+The top state's effects are the ones in force. Time can slow down or stop smoothly. The cursor can show or hide. The HUD can show or hide. Input maps can be turned On or Off. A map a state does not list is left as it was. Pause, Game Over and Game Win set time to 0 by default, so pause stops time with no code.
 
 ## Requesters and reactors
 

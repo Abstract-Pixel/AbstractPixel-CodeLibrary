@@ -2,11 +2,17 @@
 
 <!-- layout new -->
 
-Something broke: find the symptom, read the Console line, apply the fix. Each Console line below starts with `[Game management]`. In the lines, NAME stands for a name from your project: an object, a state, an asset or a settings location. The text after each line says which.
-
-Use this page when something breaks in the Console or in Play mode. Setup mistakes shown in the state list or the state inspector are on [Find a problem](../reference/find-a-problem.md).
+Use this page when something breaks in the Console or in Play mode: find the symptom, read the Console line, apply the fix. Each Console line below starts with `[Game management]`. In the lines, NAME stands for a name from your project: an object, a state, an asset or a settings location. The text after each line says which. Setup mistakes shown in the state list or the state inspector are on [Find a problem](../reference/find-a-problem.md).
 
 ## Nothing happens
+
+### Nothing happens and the Console is quiet
+
+A request that works is silent. A refusal shows only in the journal, and a request your code never sent leaves no row. This covers "Pause key does nothing", "Game Over screen does not appear" and "Menu stays after I leave the state".
+
+1. Open the Game State Debugger (Tools > External Project Tools > Game Management > Game State Debugger).
+2. A row says Refused: go to [Find a problem](../reference/find-a-problem.md) and read the reason.
+3. No row: nothing asked. Check that your check runs, the state is filled in, and the component is enabled. For a key, see [which one for a key](requesters.md#which-one-for-a-key).
 
 ### A state request is ignored
 
@@ -31,11 +37,15 @@ In order, the NAMEs are: the object that asked, the state it asked for, the stat
 
 **The message.** `[Game management] 'NAME' has no input action, so it never sends a request. Assign one in its Action field: drag an action (for example Pause) from your Input Actions asset in the Project window. See the README, NAME.`
 
-NAME is the section The pause key in the module README.
+NAME is the section The pause key in the module README, which is not in this documentation. **Cause:** the requester has no action. **Fix:** drag an action in, or use the state's Open and close group: [which one for a key](requesters.md#which-one-for-a-key).
 
 **The message.** `[Game management] 'NAME' has no input action: its Back Action points at an action that was deleted. Assign an action in its Back Action field.`
 
+**Cause:** the action was deleted from the Input Actions asset. **Fix:** pick an action again.
+
 **The message.** `[Game management] 'NAME' did nothing: NAME is active, but NAME is on top of it. Close NAME first, then this key works on NAME.`
+
+**Cause:** the state is active but covered by a sub-state. **Fix:** close the sub-state first.
 
 
 ### A menu or HUD does not show
@@ -70,6 +80,8 @@ NAME at the end is Project Settings > Abstract Pixel > Game Management.
 - **The top state is in its execution delay:** a state waits a few seconds, for example for a fade, before its effects apply. Wait for it, or lower the delay on the state asset.
 
 **The message.** `NAME is in its execution delay. Wait for it to end, call SkipDelay, or lower its Execution Delay on the state asset.`
+
+`SkipDelay` is a method of the [state machine](../api/GameStateMachine.md): it ends the wait at once.
 
 - **No state list in the settings:** the settings asset has no state list yet. Fix: assign one.
 

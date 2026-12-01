@@ -4,6 +4,13 @@
 
 First setup: you need a Unity project and the Input System package. You do not need a settings asset or a state, the setup window makes them.
 
+## Menu paths
+
+- **Set up:** Tools > External Project Tools > Game Management > Set Up Game Management.
+- **Game State Debugger:** Tools > External Project Tools > Game Management > Game State Debugger.
+- **Documentation:** Tools > External Project Tools > Game Management > Open Game Management Documentation.
+- **Settings:** Project Settings > Abstract Pixel > Game Management. Preferences has its own page of the same name.
+
 ## The setup window
 
 It opens by itself once per Editor session while the project has no settings of its own. 
@@ -13,7 +20,7 @@ It opens by itself once per Editor session while the project has no settings of 
 
 - **Pages:** Welcome, Settings folder, Which menus, Input, Setup paths, Ready, All set. **Back** and **Next** move between them.
   - **Settings folder:** keep the suggested folder inside Assets.
-  - **Which menus:** tick the menus your game has. Main Menu, Pause and Game Over are the usual three.
+  - **Which menus:** tick the menus your game has. Main Menu, Pause and Game Over are the usual three. The window also offers Game Win, unticked at first: tick it for a win screen.
   - **Input:** keep Project-wide actions unless your code uses a generated input class.
   - **Setup paths:** see the next section.
   - **Ready:** press **Set up**. All set shows what was made.
@@ -22,27 +29,28 @@ It opens by itself once per Editor session while the project has no settings of 
 
 ## Setup paths
 
-This page of the window chooses copy or own for each menu.
+Menus: copy the library's or use my own. This page of the window chooses copy or own for each menu.
 
-Each menu you tick has two paths. **Copy the library's menu** copies a ready menu with a State Menu, wired buttons and gamepad selection. **Use my own** puts a State Menu on your own prefab.
+Each menu you tick has two paths. **Copy the library's menu** copies a ready menu prefab with a State Menu, wired buttons and gamepad selection. Its Start, Restart and Main Menu buttons already ask for your states. Drag each copy into your scene. **Use my own** puts a State Menu on your own prefab.
 
-- **Copied menus:** Restart and Main Menu leave the end state first. Buttons that need your scenes are removed.
-- **Your key:** the window cannot choose your pause key. Add it in the Pause state under Open and close (the key actions of the state), or use an [Input Toggle Requester](requesters.md#which-one-for-a-key).
+- **Copied menus:** Restart and Main Menu leave the end state first. Buttons that need your own scenes are removed. Wire those by hand with a State Button Requester or your own On Click.
+- **Your key:** the window cannot choose your pause key. See step 3 below.
 
 ## What to do after the setup
 
 1. Add a Scene Start Requester to an object in your first scene and pick your first state.
 2. Check that each menu has a State Menu reactor with its state.
-3. Press Play and open the Game State Debugger to see the rows.
+3. Add your pause key: open the Pause state, find Open and close, and add your action. Without it the pause key does nothing and the Console stays quiet. [Other ways](requesters.md#which-one-for-a-key).
+4. Press Play and open the Game State Debugger to see the rows.
+
+### Add a state the window did not offer (for example Win)
+
+1. In Project Settings > Abstract Pixel > Game Management, open the States card and press **New state...**. Name the asset (for example Game Win). It is made in the States folder next to your settings and added to the state list.
+2. Drag it in the list. Put a win state above Game Over, so nothing can cover the win screen.
+3. Give it a menu: add a State Menu to a menu object and pick the state.
+4. Open it from your game rules: see [Trigger a state](requesters.md#trigger-a-state-from-your-game-rules-win-lose-bonus).
 
 The sections below are reference: look up a card or a field when you need it.
-
-## Menu paths
-
-- **Set up:** Tools > External Project Tools > Game Management > Set Up Game Management.
-- **Game State Debugger:** Tools > External Project Tools > Game Management > Game State Debugger.
-- **Documentation:** Tools > External Project Tools > Game Management > Open Game Management Documentation.
-- **Settings:** Project Settings > Abstract Pixel > Game Management. Preferences has its own page of the same name.
 
 ## The Project Settings page
 
@@ -77,7 +85,7 @@ Select a state asset to edit it. A help row at the top opens this section.
 - **Is sub-state:** tick it, then add at least one parent. The state then opens over its parents. Left unticked, it is a main state.
 - **Execution delay:** seconds the state waits (for example for a fade) before its effects apply.
 - **Leave on scene change:** the state leaves when a scene changes.
-- **Open and close:** the key actions: the ones that toggle the state and the ones that only close it.
+- **Open and close:** the key presses: the ones that toggle the state and the ones that only close it.
 - **Input maps:** which Input Actions asset the state uses. Each of its maps is Leave (do not touch it), On or Off while the state is on top. Here Leave means leave the map as it is. It does not close the state.
 - **Software Effects:** the effects of the state: Time Scale, Cursor, HUD and Input. Each is Own, or Same as parent.
 

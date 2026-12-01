@@ -13,14 +13,43 @@ Every component below is in Add Component > Abstract Pixel > Game Management.
 | Input Toggle Requester | A key should open and close a state | Its state, when the action is pressed. Pause opens on the key and closes on the next press. |
 | Back Requester | A Back key should close a state | To leave its state, only while it is on top. Settings closes back to Pause. |
 | Event Requester | An event or animation should ask | Its state, when a UnityEvent or an animation event calls Raise. The player sees whatever the state does. |
-| Poll Requester | Your own check should ask | Its state, each time your check becomes true. Game Over when health is zero, for example. |
-| Next State Requester | One state should follow another | Choose the state to watch and the state to open when it closes. Main Menu after Game Over closes. |
+| Poll Requester (needs a small script) | Your own check should ask | Its state, each time your check becomes true. Game Over when health is zero, for example. |
+| Next State Requester | One state should follow another | The state it opens when the state it watches closes. Main Menu after Game Over closes. |
 
 ## Trigger a state from your game rules (win, lose, bonus) <!-- level 1 -->
 
-The machine never decides when the player wins or loses. Your game decides that, in its own code, a Poll Requester, an Event Requester or a UnityEvent. Then it asks with `GameStates.Request(state, requester)`. The machine only decides whether the ask is allowed (rank rules and parents) and runs the effects.
+Your game decides when the player wins or loses, for example when health is zero. The state machine decides if the ask is allowed (rank rules and parents) and runs the effects. The machine never decides when. The rule itself (health, score, timer) stays in your game. It is never in the library.
 
-The simplest way: derive from `StateRequesterBase`, hook your own game event to its `Fire()` call, and pick the state in the inspector (for example Game Over). `Fire()` is the call to hook your events to. This sample script asks when the health reaches zero.
+```text
+(1) your game event
+      |
+(2) Fire()
+      |
+(3) rules check
+      |-- ok --> (4a) the state opens
+      '-- no --> (4b) Refused + reason
+```
+
+1. **Your game event:** health reaches zero, a timer ends, the last enemy dies.
+2. **Fire():** the call your script makes to send the request. It is the same as `GameStates.Request`, with the state picked in the inspector.
+3. **Rules check:** the machine checks rank and parents.
+4. **Result:** the state opens, or the ask is turned down and the journal row says Refused and why. 
+
+## Which way do I ask?
+
+The default: when you have code, derive from `StateRequesterBase`, hook your own game event to `Fire()`, and pick the state in the inspector (for example Game Over). When you only have a check, use a Poll Requester. The [get started](get-started.md) page uses the same default.
+
+| Your game moment is... | Use |
+|---|---|
+| a script of mine knows it (health is zero, timer ended) | Derive from `StateRequesterBase` and call `Fire()` (default). |
+| a script of mine, and the state is not picked in the inspector | `GameStates.Request(state, askerName)` from your code. |
+| a check that becomes true | Derive from Poll Requester and write `IsMet`. |
+| a UnityEvent or an animation | Event Requester, its `Raise`. |
+| a button | State Button Requester. |
+| a key | The state's Open and close group, or an Input Toggle Requester (see below). |
+| one state should follow another | Next State Requester. |
+
+This sample script asks when the health reaches zero.
 
 ```cs source=lib:Modules/GameManagement/Samples/01 Minimal Game/Scripts/MinimalGameDeathRequester.cs
 private void OnEnable()
@@ -30,19 +59,9 @@ private void OnEnable()
 // ...
 ```
 
-For a check that you would rather poll each frame, derive from Poll Requester and write `IsMet`.
+If a higher state is active, the ask is turned down for now and kept (a pending request). It runs when the higher state leaves. For example, Game Over is active and something asks for Play: Play waits until Game Over closes. The journal row gives the reason. A refusal for any other reason is dropped.
 
-Pick the way that fits your game:
-
-- **Derive from StateRequesterBase:** your game event calls `Fire()`. This is the simplest way for win and lose.
-- **Poll Requester:** a check that becomes true, such as health at zero. The only code is `IsMet`.
-- **Event Requester:** an event or animation calls its `Raise`, for example the last enemy dies.
-- **GameStates.Request in your code:** your code knows the moment, for example a timer ends.
-- **State Button Requester:** a button asks, for example Quit.
-
-If a higher state is active, such as Game Over while you ask for a bonus, the ask is refused. It waits only when a higher state is the reason, and runs when that state leaves. The journal row gives the reason.
-
-The rule itself (health, score, timer) stays in your game. It is never in the library.
+In this guide, "requester" always means the component. The text you pass with a request is the asker name.
 
 ## Which one for a key?
 
@@ -65,6 +84,12 @@ Both need an input action in their Action field. Drag an action, for example Pau
 - **Toggle:** a press opens the state when it is not active. It leaves it only while it is on top.
 - **Back:** a press closes the state only while it is on top, and never opens it.
 - **One press, one step:** if Pause and Settings both list Back, one press closes Settings only.
+
+## Event Requester, Back Requester and Next State Requester
+
+- **Event Requester:** fill in its State, then drag it into a UnityEvent or an animation event and pick Raise.
+- **Back Requester:** fill in its State and its Back Action (see above).
+- **Next State Requester:** fill in the state to watch and the state to open. For Main Menu after Game Over: watch Game Over, open Main Menu.
 
 ## Poll Requester
 
