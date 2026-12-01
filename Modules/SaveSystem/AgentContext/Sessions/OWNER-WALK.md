@@ -18,4 +18,4 @@ real Windows mouse clicks reached them. Sample 01 was played twice by calling it
 ## A3 (API cleanup)
 1. PLAY: in sample 02 "Buttons With No Code", press Save All with the mouse in Play mode, then stop and replay; the crate, lamp and coin keep their state.
 2. DONE (owner, 2026-12-01: "profile" over "slot"): the novice-read renames (SaveFiles.GameProfile -> GameProfileData, slot -> game profile) and the Auto Set Up default for new configs.
-3. FOLLOW-UP: about 12 Unity 7 warnings on statics (need [NoAutoStaticsCleanup] behind a 6.7 guard, 8 files) and on JSON data classes (fix could change saved data). Left on purpose; a small ticket later.
+3. DONE: the Unity 7 statics warnings were fixed in the A4 fix round (61 to 0). Left on purpose: warnings on JSON save data classes (a fix could change saved data) and one obsolete Unity interface in SavableBridgeSceneBuildGuard.cs.

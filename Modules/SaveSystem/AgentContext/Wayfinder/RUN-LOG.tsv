@@ -44,3 +44,14 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01T14:21Z	A3	checker-re	sonnet-5.5 medium	child_start			54		reused local_a79fe818 (cleared, effort medium), sent PROMPT-rechecker.md
 2026-12-01T14:33Z	A3	checker-re	sonnet-5.5 medium	child_end			54		outcome=PASS rows 4, 8; BUG-1..4 CLOSED; leftover slot words in 1 tooltip + 4 comments fixed by orchestrator
 2026-12-01T14:35Z	A3	orchestrator		ticket_close					A3 closed; rows 1-6, 8 PASS, 4 PASS, 7 OWNER; BUG-5 follow-up; pushed main
+2026-12-01T14:38Z	A4	orchestrator		ticket_open			57		A4 opened (5-hour 57, weekly 24)
+2026-12-01T14:38Z	A4	builder	sonnet-5.5 medium	child_start			57		reused local_0f29c643 (cleared, effort medium), sent Sessions/A4/PROMPT-builder.md
+2026-12-01T14:45Z	A	orchestrator		owner_decision					owner: mega A only, no wait at 5-hour 70; run to the limit to finish mega A
+2026-12-01T15:10Z	A4	builder	sonnet-5.5 medium	child_end	100	236	57	67	outcome=BUILT rows 1-3 TEST, 4 partly (PlayMode 34/34), 5 LOOK prefs only; 46bfc478, e3b6ee7a, Lab 62fc92a; removed Create Config menu (novice regression -> checker restores); weekly 24->25
+2026-12-01T15:20Z	A4	orchestrator		gate_pass			67		lint 0 (257); EditMode 469/469; PlayMode+samples 47/47
+2026-12-01T15:21Z	A4	checker	sonnet-5.5 high	child_start			67		reused local_a79fe818 (cleared, effort high), sent PROMPT-checker.md; restores Create Config menu
+2026-12-01T15:40Z	A4	checker	sonnet-5.5 high	child_end			67	76	outcome=rows 1-5 PASS (4 by code), A4-N1 bare names open; restored Create Config menu; 45e3eda1..40f9dba3; weekly 25->27
+2026-12-01T15:41Z	A4	builder-fix	sonnet-5.5 medium	child_start			76		reused local_0f29c643 (cleared, effort medium), sent PROMPT-fix-builder.md: A4-N1 renames + BUG-5 UAL statics (for AX6)
+2026-12-01T15:45Z	A	orchestrator		owner_decision			76		owner: finish current fix round, then wait for 5-hour reset before the exit checker if it will not fit
+2026-12-01T16:00Z	A4	builder-fix	sonnet-5.5 medium	child_end			76		outcome=FIXED A4-N1 renames, UAL 61->0 (597051e8); EditMode 469, PlayMode 47, samples 13
+2026-12-01T16:01Z	A4	orchestrator		ticket_close					A4 closed; rows 1-5 PASS, row 6 BUILD -> exit checker AX4; pushed main
