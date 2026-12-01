@@ -16,3 +16,6 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01	A2	orchestrator	opus-5.5	waited			79		5h at 79% >= 70; wait for reset 11:40 UTC (~67 min)
 2026-12-01T10:44Z	A3	orchestrator		owner_decision					owner: make the API extremely easy, novice can understand and use it; A3 got the novice rule and row 8; batch 1 moved to Opus medium
 2026-12-01T10:48Z	A3	orchestrator		owner_decision					owner: A3 builder batch 1 on Opus low with a tightly scoped prompt; checker unchanged (Sonnet high)
+2026-12-01T11:40Z	A2	orchestrator		waited			83		5h at 79-83%, waited for reset 10:33-11:40 UTC
+2026-12-01T11:40Z	A2	builder	sonnet-5.5 high	child_start					reused idle session: cleared local_a79fe818 and sent PROMPT-builder-2.md
+2026-12-01T12:18Z	A2	builder	sonnet-5.5 high	child_end	101	173	0	6	outcome=BUILT; rows 5-6 TEST pass, row 7 PLAY by code (not real input)
