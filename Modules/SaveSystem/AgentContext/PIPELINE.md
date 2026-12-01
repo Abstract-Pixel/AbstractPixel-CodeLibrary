@@ -59,8 +59,15 @@ choice goes to "Decisions made without you" in its notes, following DECISIONS.md
 5. **Error pattern.** Every save warning or error says what went wrong, which object or file, how to fix it, and gives
    a click that selects the object or opens the settings page (an object context or the settings path). A message that
    breaks this is a bug.
-6. **Warnings.** Fix every compiler or Console warning in files the stage touched. When the stage has room left, also
-   fix save-module warnings in other files. Record before and after counts in the notes.
+6. **Warnings, fixed as you go** (owner, 2026-12-01). Fix compiler and Console warnings in the scripts you are
+   already working in, then and there: it is cheap now and keeps the noise down for the owner and later agents.
+   - Builders: the files you write or edit. Checkers: the files you review (within `SMALL_BUG`); list any you could
+     not fix, with the reason.
+   - Do not open other files or start a refactor just to fix a warning.
+   - Leave a warning, and list it in your notes with the reason, when it comes from a third-party package or when fixing
+     it would change saved data or the public API. Never weaken or delete a test to clear one.
+   - Fixes go in your task's own commit, staged by path, keep the version guards, and still compile on 6.3 and 6.7.
+   Record before and after counts in the notes.
 7. **Saved data is sacred.** Never delete or overwrite a player save file without a backup first. Tests use the memory
    storage or a temp folder, never `persistentDataPath` of the Lab or Rally. Renames keep GUIDs and serialized names.
 8. **Unity 6.3 must compile** (Rally), as must 6.7 and 7 (Lab). Newer APIs go behind the version guards in CLAUDE.md.

@@ -43,4 +43,8 @@ Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 me
 - A1 CLOSED. Real cost 4 weekly points (7->11) against estimate 4.
 
 ## NEXT-PROMPT
+
+Standing notes for every new builder, fix builder, checker and re-checker prompt (add as lines, after the Numbers line):
+- Unity pop-ups: follow PIPELINE.md "Unity pop-ups"; revert sample scene churn after test or Play runs.
+- Warnings (owner, 2026-12-01): follow PIPELINE.md Save rule 6, "Warnings, fixed as you go": fix warnings in the scripts you write, edit or review, then and there; no extra files; list any you leave, with the reason.
 After A2 closes, the A3 builder batch 1 prompt (Opus low) is ready: `Sessions/A3/PROMPT-builder-1.md`. Send: "Read <that path> and follow it." to a cleared idle session set to opus-5.5 low.
