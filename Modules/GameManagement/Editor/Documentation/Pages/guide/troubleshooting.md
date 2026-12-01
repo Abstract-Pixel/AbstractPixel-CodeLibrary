@@ -50,6 +50,34 @@ NAME is the section The pause key in the module README.
 
 </details>
 
+## A request is refused
+
+<details><summary>The journal says Refused</summary>
+
+A refused request changes nothing. The row in the [debugger](debugger.md) journal says Refused and gives one of these reasons. Each one names the fix.
+
+- **A higher state is active:** the rank rule. The state higher in the state list wins.
+
+**The message.** `NAME is higher. Leave NAME first, or move NAME above it in the state list in NAME.`
+
+NAME at the end is Project Settings > Abstract Pixel > Game Management.
+
+- **A sub-state needs its parent on top:** a sub-state opens only over one of its parents.
+
+**The message.** `NAME needs NAME on top. Enter NAME first, or change the Parents list on the NAME asset.`
+
+**The message.** `NAME is a sub-state, but its Parents list has no state assigned. Open the NAME asset and assign its parent under Parents.`
+
+- **The top state is in its execution delay:**
+
+**The message.** `NAME is in its execution delay. Wait for it to end, call SkipDelay, or lower its Execution Delay on the state asset.`
+
+- **No state list in the settings:**
+
+**The message.** `the Game Management settings have no state list. Assign a state catalog in NAME.`
+
+</details>
+
 ## Input
 
 <details><summary>States leave input alone</summary>
