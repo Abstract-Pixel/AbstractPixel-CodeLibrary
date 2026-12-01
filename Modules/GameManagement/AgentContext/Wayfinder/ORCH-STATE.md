@@ -14,9 +14,9 @@ Resume: `/feature-run resume C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abst
 |---|---|
 | 1 wiring | BUILT db7e281 (gm14-b1, ctx 228k, lint 0, 567 tests, Scene docs 31). UNVERIFIED rows 9-11 go to the stage 3 checker |
 | 2 guide pages | BUILT da0cac4 (gm14-b2, ctx 225k, 15 docs tests; only set-up-a-game seen in the window by the builder) |
-| 3 API section + checker | CHECKER gm14-c1 TESTED (ctx 250k, 5 fixes 14-3c b949e31..d7fefdd, lint 0). Open: B1 toolbar overlap 760 px (shared engine, owner), B2 existing Unity 7 static warnings (stage 5 writes the count), B3 full test rerun not done (Lab dialog "Scene(s) Have Been Modified" Minimal Game: choose Don't Save, it is Unity churn). Haiku hand-off subagent running; then commit + push main |
-| 4 cold read, DOCS-REVIEW | pending (cut first if budget is short) |
-| 5 versions, code review, final hand-off, RETRO | pending |
+| 3 API section + checker | CLOSED: hand-off stage-3-check/HANDOFF.md, pushed main 07b7d15. Open B1 (owner), B2, B3 go to stage 5 |
+| 4 cold read, DOCS-REVIEW | COLD-READ.md done (40 items). Fix builder = cleared gm14-b2 local_01912277, prompt file stage-4/PROMPT-FIX.md (includes the owner extra request: a "Trigger a state from your game rules (win, lose, bonus)" section). 5b review DONE e2c692d (1 fixed, 3 open: lint on shared engine Rendering folder, stale CLAUDE.md guard text NoAutoStaticsCleanup now UNITY_6000_7_OR_NEWER, older code not reviewed). Weekly 94% |
+| 5 versions, code review, final hand-off, RETRO | DONE: 5a e662730, 5b e2c692d (narrowed review), 4 fixes 59b149f d18929b, HANDOFF.md + DOCS-REVIEW.md + RETRO.md written (Haiku and Sonnet subagents). Weekly 95%. Owner extra (real message): up to 99% weekly; second cold read of rewritten pages, then a small picture of game-decides-when flow and 480/1200 px stills |
 
 ## Decisions (no owner)
 - Ticket header has no model line: builders Sonnet medium, checker Sonnet high (stage 3 and 5 per ticket text), hand-off Haiku subagent. Builder prompts carry the role file path to Read (the Skill tool refuses `feature-run build` inside sessions).
@@ -28,4 +28,4 @@ Resume: `/feature-run resume C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abst
 |---|---|---|---|---|---|
 
 ## NEXT-PROMPT
-After hand-off: gate (file exists, <=60 lines), commit docs by path, push main, then stage 5 builder (clear gm14-b1 or start_session): Lab full tests, Rally 6.3 compile+tests, 6.7 compile, warnings, housekeeping, FINAL HANDOFF.md. Then code review with leftover budget, RETRO.md. Stage 4 only if budget remains.
+After the final commit and push: second cold read (Sonnet subagent, fresh) of get-started, set-up-a-game, requesters, troubleshooting; fix builder on cleared gm14-b2 with prompt file; stills 480/1200; stop at weekly 99%. Then final report.
