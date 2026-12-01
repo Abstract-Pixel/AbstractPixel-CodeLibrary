@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using static AbstractPixel.SaveSystem.Tests.SaveSystemTestKit;
@@ -43,6 +44,27 @@ namespace AbstractPixel.SaveSystem.Tests
 
             Assert.AreEqual(1, sameFolder.GameProfiles.All.Count);
             Assert.AreEqual(created.DisplayName, sameFolder.GameProfiles.All[0].DisplayName);
+        }
+
+        [Test]
+        public void FromConfig_WithCompactFileFormat_WritesCompactFiles()
+        {
+            SaveSystemConfigSO config = CreateConfig();
+            typeof(SaveSystemConfigSO)
+                .GetField("<FileFormat>k__BackingField", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .SetValue(config, SaveFileFormat.AlwaysCompact);
+            MemoryStorageService memoryStorage = new MemoryStorageService();
+            SaveFileAccess compactFiles = SaveFileAccess.FromConfig(config, memoryStorage);
+
+            compactFiles.GameProfiles.CreateNew();
+
+            IReadOnlyList<string> keys = memoryStorage.ListKeys(string.Empty);
+            Assert.That(keys.Count, Is.GreaterThan(0));
+            foreach (string key in keys)
+            {
+                memoryStorage.TryRead(key, out string text);
+                Assert.That(text, Does.Not.Contain("\n"), $"'{key}' should be one compact line.");
+            }
         }
     }
 }

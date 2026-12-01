@@ -35,7 +35,7 @@ namespace AbstractPixel.SaveSystem
         /// <summary>Builds every part from the config alone, for use when no save system is running.</summary>
         public static SaveFileAccess FromConfig(SaveSystemConfigSO config, IDataStorageService storage)
         {
-            SaveFileStore store = new SaveFileStore(storage, new SaveJson());
+            SaveFileStore store = new SaveFileStore(storage, new SaveJson(config.FileFormat, Debug.isDebugBuild));
             SaveProfileManager profileManager = new SaveProfileManager(store, storage, config.GameProfileGuidLength, config.DefaultGameProfileName);
             SaveFileLookup saveFiles = new SaveFileLookup(config);
             SaveFileAddresses addresses = new SaveFileAddresses(saveFiles, profileManager);
