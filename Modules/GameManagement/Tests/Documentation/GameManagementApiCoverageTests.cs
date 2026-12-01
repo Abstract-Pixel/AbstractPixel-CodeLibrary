@@ -104,9 +104,15 @@ namespace AbstractPixel.GameManagement.Tests
             List<string> texts = new List<string>();
             foreach (string topic in GameManagementDocsPages.AllTopics())
             {
-                if (topic.StartsWith("api/"))
+                if (!topic.StartsWith("api/"))
                 {
-                    texts.Add(GameManagementDocsPages.TextOf(topic));
+                    continue;
+                }
+                // A page deleted a moment ago can still be in the topic index. It has no text, so it counts as missing.
+                string text = GameManagementDocsPages.TextOf(topic);
+                if (text != null)
+                {
+                    texts.Add(text);
                 }
             }
             return texts;
