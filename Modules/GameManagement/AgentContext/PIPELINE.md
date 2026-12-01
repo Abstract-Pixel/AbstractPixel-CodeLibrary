@@ -2,7 +2,7 @@
 
 Rules version: 3 (2026-11-30: two-tier reading, see "Rules every role follows"). Version 2 (2026-11-29, from the ticket 10 retro: lint script, known-failures check, orchestrator commits the
 hand-off). Rules change only at a ticket close, and each change raises this number. Numbers (token caps, models, usage
-limits) live in `~/.claude/skills/feature-run/LIMITS.md` and are never copied here.
+limits) live in `~/.claude/skills/feature-run/SKILL.md` ("Numbers") and are never copied here.
 
 This file covers tickets 10 and later on the game management map. Earlier tickets ran under the mega run and
 PLAN-OVERVIEW; their files stay as history. Where an older file in this folder disagrees with this one, this one wins.
@@ -90,7 +90,7 @@ the checker runs it again, and both write the result in `CHECKS.md` (a finding i
 | No folder with more than 8 scripts | ERROR |
 | One type per file, plus at most one small type that belongs to it | ERROR for 3 or more, WARN for 2 (the checker judges "small") |
 | No code crammed on one line (`if`, `else`, `for`, `foreach`, `while` and their body, or two statements) | ERROR |
-| A mutable static has a SubsystemRegistration reset, or `[NoAutoStaticsCleanup]` behind `#if UNITY_7000_0_OR_NEWER` if it only holds names | WARN |
+| A mutable static has a SubsystemRegistration reset, or `[NoAutoStaticsCleanup]` behind `#if UNITY_6000_7_OR_NEWER` if it only holds names | WARN |
 
 Not scripted, so the checker reads them: no string that configures anything, and Unity 7 only APIs behind
 `#if UNITY_7000_0_OR_NEWER`. Old findings in files a ticket did not touch stay out of the ticket (use `--since`);
@@ -160,4 +160,4 @@ layout changed by hand. These go to ticket 11h, the owner's walk, where they mus
 
 ## Budgets
 
-The token caps in LIMITS.md replace the old `plan: gm-finish, step N` lines. Nobody calls `budget start` inside a run.
+The numbers in `feature-run/SKILL.md` replace the old `plan: gm-finish, step N` lines. Nobody calls `budget start` inside a run.

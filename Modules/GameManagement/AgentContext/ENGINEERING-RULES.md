@@ -30,19 +30,9 @@ Read [Tools/TRAPS.md](Tools/TRAPS.md) with it.
 
 ## Context limit
 
-Long sessions were the largest token cost: most cache reads came from calls above 200k context.
-
-- After each ticked step, read your context size: `get_usage` (`mcp__ccd_session_mgmt__get_usage`, `session_id`
-  `self`; load it with ToolSearch if needed), field `context.tokensUsed`.
-- **At `HANDOVER_TOKENS` or more** (275,000 in LIMITS.md; owner, 2026-11-28): finish the item in your hands. Do not
-  start another. If only the final commit and report
-  are left, finish them.
-- Then hand over. Update your progress file with a `## Handover` section: done, next item, open findings with how to
-  reproduce them, uncommitted paths and why, and Editor and temporary-setting state. Commit finished work. Never
-  leave a half-made edit.
-- A mega run session reports `STATUS: CONTINUE`. Any other session tells the owner to start a fresh one.
-- The fresh session reads its brief, the spec, the progress file and `CHECKS.md`. It does not redo ticked items.
-- If you cannot read your context size, say so in your report, and hand over after finishing a major step.
+Long sessions were the largest token cost. The rule lives in your role file (`BUILDER.md` or `CHECKER.md` in
+`~/.claude/skills/feature-run/`) and the numbers are in your prompt: measure after every row, wrap up at the first number,
+stop at once at the second. Do not keep a second copy of the rule here.
 
 ## Check record: `<session folder>/CHECKS.md`
 

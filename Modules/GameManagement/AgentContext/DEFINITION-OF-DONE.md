@@ -16,7 +16,7 @@ ones `UNVERIFIED`. The finished mega run's role briefs (`Wayfinder/mega-07-09/`)
 
 1. **Its must-have line is met in full.** Nice-to-haves are optional. A must-have cut for budget makes the task
    *not finished*: say so in the handoff's "Not done" table, with the reason.
-2. **Tests first, and they pass.** Every rule the task adds has an EditMode test in `Tests/`, and the module's whole
+2. **Tests first for logic, and they pass.** Every logic rule the task adds has an EditMode test in `Tests/` (samples, looks and window layouts get none), and the module's whole
    test assembly passes (`unity command test run --mode editor --filter AbstractPixel.GameManagement.Tests --filter-type Assembly`;
    PIPELINE.md has the other commands).
 3. **It compiles clean** by the compile command in PIPELINE.md, and the console shows no new errors or C# warnings.
@@ -29,7 +29,7 @@ ones `UNVERIFIED`. The finished mega run's role briefs (`Wayfinder/mega-07-09/`)
      the keys and gamepad buttons a player presses (`InputSystem.QueueStateEvent` on a test device in PlayMode tests),
      and the Inspector fields, menus and preferences a developer sets.
    - Check what the player sees after every step (menus shown, time scale, cursor), not only the machine's state.
-   - A sample's flow test drives each feature through every input it offers (key, gamepad button, UI button).
+   - A sample has no test: play it with every input it offers (key, gamepad button, UI button).
    - The handoff says which checks used real input and which did not.
 6. **Nothing of the owner's was disturbed.** `git status` and the hashes of their uncommitted files match before and after.
 7. **One type per script.** New or changed code keeps each class, struct, enum or interface in its own file, in
@@ -57,7 +57,7 @@ Checked by running the commands, not by reading the code. "Should work" is not f
    Anything new goes in as a ticket or as fog. No prompts for other sessions: the map's tickets are the prompts.
    Anything a later ticket needs is added to that ticket's file under `## From ticket NN` (PLAN-OVERVIEW, "Carry forward").
 5. **The tokens are reported:** the handoff says what the ticket header allotted and what each role used. (The old
-   `budget end` call is retired; the token caps in LIMITS.md apply.)
+   `budget end` call is retired; the numbers in `feature-run/SKILL.md` apply.)
 6. **Committed.** Work is committed per task; the handoff lists the commits. Pushing follows ticket 04's decision.
 
 A session that ran out of budget is finished only once points 3 to 5 are done. Save budget for them: they are the

@@ -42,7 +42,7 @@ for a single-ticket session the owner starts by hand. The mega run (`Wayfinder/m
   read [Tools/TRAPS.md](Tools/TRAPS.md).
 - **The owner's request wins.** If the owner asks for a different ticket than the map's next one, do what they asked
   and update the map. Never switch to another ticket because a handoff or this file suggests it.
-- **Budget.** The token caps in `~/.claude/skills/feature-run/LIMITS.md` apply (the old `gm-finish` budget plan is
+- **Budget.** The numbers in `~/.claude/skills/feature-run/SKILL.md` apply (the old `gm-finish` budget plan is
   retired). Do the must-haves first; list skipped nice-to-haves in the handoff. Never leave Rally broken.
 - **Looks first.** A UI piece is built only after the owner called its look final from stills the agent captured and
   read at three widths. "Compiles, 0 errors" is never evidence of a good look.

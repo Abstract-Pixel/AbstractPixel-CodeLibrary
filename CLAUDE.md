@@ -43,8 +43,8 @@ simplicity > maintainability. Minimum verification is a clean compile plus exerc
 as a developer/player would (no probe-script stand-ins) — hardening is a separate later task. No code
 crammed onto one line, including `if`. Full detail: `CODING_STANDARDS.md`.
 
-- **Tests first.** Write an EditMode test, see it fail, write the code, see it pass. Never weaken or delete a test to make it pass.
-- **Test as the developer and the player would.** A feature is not done until it was used in Play mode through real input (keys, gamepad, UI) with the project's real settings and preferences, and what the player sees was checked. Tests that only call methods or invoke buttons missed real bugs (Esc never paused Sample 01).
+- **Tests first, for logic.** For rules, algorithms, data in and out and save formats: write an EditMode test, see it fail, write the code, see it pass. No tests for samples, for how something looks, or for the layout of an editor window: check those by looking at a still or by playing. Never weaken or delete a test to make it pass. Pick each check by kind (TEST, LOOK, PLAY, BUILD, OWNER): `~/.claude/skills/feature-run/VERIFY.md`.
+- **Test as the developer and the player would.** A feature is not done until it was used in Play mode through real input (keys, gamepad, UI) with the project's real settings and preferences, and what the player sees was checked. Tests that only call methods or invoke buttons missed real bugs (Esc never paused Sample 01). Something only a build shows (resolution, display modes, platform settings) is marked `NEEDS BUILD` with steps, never `PASS` from the Editor.
 - **Plain English.**
   - No `var`, full words from the module's glossary, one idea per line.
   - Comments say why, not what.
@@ -52,7 +52,7 @@ crammed onto one line, including `if`. Full detail: `CODING_STANDARDS.md`.
 - **One type per file.** Each class, struct, enum or interface gets its own script, in a folder named for its part of the module (for example `Machine/Effects/`, `Machine/Clock/`). At most one extra small type may share a file, and only when it belongs to the main type (a tiny enum or record used only there). Never dump several classes, interfaces or data types into one script: the old `Machine/Effects.cs` (enums, settings, struct, two interfaces, a clock and a resolver in one file) is the example to avoid.
 - **Small files.** Keep files to about 400 lines and split them by responsibility. Never merge files into a longer one. Delete dead code; don't comment it out.
 - **Small daily API.** The 90% use case needs only a few public calls, and advanced features are reachable from them. Use `internal` for anything game code doesn't need. Make the wrong way impossible, or report it with the right way named.
-- **Version guards.** Wrap Unity 7-only APIs in `#if UNITY_7000_0_OR_NEWER` so 6.3 and 6.7 still compile. Don't use `GetInstanceID`.
+- **Version guards.** Wrap an API newer than Unity 6.3 in the guard of the version that added it, so 6.3 and 6.7 still compile: `#if UNITY_6000_7_OR_NEWER` for 6.7 APIs (for example `[NoAutoStaticsCleanup]`), `#if UNITY_7000_0_OR_NEWER` for Unity 7-only APIs. Don't use `GetInstanceID`.
 - **Domain reload off.** Reset statics with `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]`.
 - **Optional packages** (Addressables, BroAudio, Steam) go behind asmdef `versionDefines`. Without the package, the module still compiles and gives one clear error that names the package.
 - **Saved data survives.**

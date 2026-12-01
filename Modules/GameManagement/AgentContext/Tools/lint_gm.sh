@@ -91,7 +91,7 @@ for file in $FILES; do
   if ! grep -q "RuntimeInitializeOnLoadMethod\|NoAutoStaticsCleanup" "$file"; then
     first="$(tr -d '\r' < "$file" | grep -nE '^[[:space:]]*(public|internal|private|protected)?[[:space:]]*static[[:space:]]+[A-Za-z_<>,\[\]\. ?]+[[:space:]]+[A-Za-z_]+[[:space:]]*(=.*)?;[[:space:]]*$' \
               | grep -vE 'static[[:space:]]+(readonly|extern)|[[:space:]]const[[:space:]]|\(' | head -1 | cut -d: -f1)"
-    [ -n "$first" ] && report WARN "$file" "$first" "mutable static with no reset: add a SubsystemRegistration reset, or [NoAutoStaticsCleanup] behind #if UNITY_7000_0_OR_NEWER if it only holds names"
+    [ -n "$first" ] && report WARN "$file" "$first" "mutable static with no reset: add a SubsystemRegistration reset, or [NoAutoStaticsCleanup] behind #if UNITY_6000_7_OR_NEWER if it only holds names"
   fi
 done
 
