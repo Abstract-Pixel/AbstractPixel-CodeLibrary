@@ -24,3 +24,8 @@ Context reached WRAP_AT (248k) right as row 4 finished, so this batch stops here
 **Open findings:** none known. Lint's "Runtime/Core 18 scripts" is the old A3 finding.
 
 **Uncommitted:** `Samples/01 Save A Field/Save A Field.unity` (Unity rewrote it during the test runs, or before; not mine to commit or revert blind). Run-state files in `AgentContext/Wayfinder` belong to the orchestrator.
+
+## Batch 2 (rows 5-7)
+- [x] 5 Newer file: format newer blocks saves (error), other files save; newer data version keeps that object's entry (ctx ~190k)
+- [x] 6 Manifest and meta data go through the chain (tests only, code already did)
+- [x] 7 Play mode: scratch Health [DataVersion(2)] + step upgraded a v1 file; scratch reverted
