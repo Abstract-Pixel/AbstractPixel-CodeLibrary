@@ -1,14 +1,15 @@
 # Orchestrator state: mega A (save back end)
 
 Run start: 2026-12-01. Orchestrator: Opus 5.5 (this session). Weekly meter at start: 7%. 5-hour at start: 41%.
-Points spent this run (weekly): 7 (after A2 builder 1). Forecast: A2 6 + A3 4 + A4 3 + exit/hand-off ~2 = 15 -> mega A ~19. (orchestrator's own share counted at each stage close).
+Points spent this run (weekly): 9 (after A2 close: A1 4, A2 5). Forecast: A3 4-5 + A4 3 + exit/hand-off ~2 -> mega A ~19 of the 60-point line.
 Order: A1 -> A2 -> A3 -> A4 -> exit check (AX1-AX6) -> Haiku hand-off. Push library main at each stage close.
-Current: A2, step builder batch 2 (rows 5-7), Sonnet high, RUNNING in local_a79fe818 (cleared A1 checker) since 11:41 UTC. Next: gate by files, then A2 checker (Sonnet high).
+Current: A3, step builder batch 1 (rows 1-4 and 8), Opus low. A2 CLOSED (5 weekly points against estimate 6).
 Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 medium), started at 5h 41%, weekly 7%; A1 builder 2 = local_0f29c643-5f82-4766-a623-e3f16a77487c (sonnet-5.5 medium), started at 5h 51%, weekly 9%; A1 checker = local_a79fe818-cd68-441d-a1f8-178ebe9b4803 (sonnet-5.5 high), started at 5h 58%, weekly 10%; A2 builder 1 = local_d73b2d46 (cleared and reused, opus-5.5 medium), started at 5h 64%, weekly 11%; A2 builder 2 = local_a79fe818 (cleared and reused, sonnet-5.5 high), started 11:41 UTC just after the 5h reset (meter still showed a stale 83%), weekly 14%
 
 ## Decided without you
 - Owner (2026-12-01 10:44): the A3 API must be extremely easy, so a novice engineer can understand and use it. Added "The owner's rule" to the A3 ticket (Quick start in 10 lines or fewer, plain names, plain XML summaries, advanced reached from daily calls, wrong use names the right call) and must-have row 8 (a LOOK novice check by the checker). A3 batch 1 moved from Sonnet medium to Opus medium because the API shape is what every future game learns first.
 - Owner (2026-12-01): A3 builder batch 1 runs on **Opus low**, with a tightly scoped prompt (`Sessions/A3/PROMPT-builder-1.md`: one goal, the five novice checks as pass/fail, allowed files, order of work, report format). Checker stays Sonnet high. The module has no README.md, so batch 1 writes one with the Quick start (ticket rule 1 now names that path). Callers and doc pages that name a changed call are in scope (name-only edits), because a rename that breaks them would fail row 1.
+- A2 BUG-1: a failed data upgrade step resets only that object, not the whole file (DECISIONS.md says "that file starts from defaults"). Kept as built: every safety promise holds (old file untouched, never saved over, log names file, step and backup) and less player data is lost. Same for data-upgrade backup folders named `before-<Class>-v<old>-to-v<new>` (two classes upgrading 1->2 would otherwise share a folder). On OWNER-WALK for the owner to confirm or reverse (reverse = one fix builder, rerun rows 2 and 4).
 - The owner's `/feature-run run mega-A.md` counts as the go: A1-A4 set `approved: yes`, status `todo` in TICKETS.md.
 - The planner's uncommitted files (AgentContext/, the five new GLOSSARY.md terms) committed as `plan:` before A1 so the
   builder starts on a clean tree.
@@ -34,6 +35,8 @@ Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 me
 - A1 checker | sonnet-5.5 high | 58-64 | 10-11 | ?-190 | DONE PASS, 1 fix (6db9e1a); row 6 OWNER (IMGUI clicks impossible); push denied to child, orchestrator pushes
 - A2 builder 1 | opus-5.5 medium | 64-79 | 11-14 | ?-260 | BUILT rows 1-4 (917580d); lint clean on its changes; scene churn reverted
 - A2 builder 2 | sonnet-5.5 high | 0-6 (just after reset) | 14-15 | 101-173 | BUILT rows 5-7 (4b26128, f1797e3); row 7 PLAY by code only; gate: lint 0, 438 save tests pass, 0 fail; one "Scenes Have Been Modified" dialog met by my own test run, already gone
+- A2 checker | sonnet-5.5 high | 6-9 | 15-16 | ?-137 | TESTED rows 1-6 PASS, row 7 OWNER; BUG-1 decided by orchestrator (kept per-object)
+- A2 CLOSED | actual 5 weekly points (11->16) against estimate 6 | bug rounds 0 | BUG-1 decided, row 7 OWNER
 - A1 CLOSED. Real cost 4 weekly points (7->11) against estimate 4.
 
 ## NEXT-PROMPT

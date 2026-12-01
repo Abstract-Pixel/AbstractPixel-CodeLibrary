@@ -11,3 +11,9 @@ YOU NEED TO: Nothing.
 - IT ALSO: a newer-format file still loads, with a warning, but saving it is refused for the whole session. It pressed "Don't Save" on the "Scene(s) Have Been Modified" dialog twice.
 - NOT SURE ABOUT: row 7 was driven by code, not by pressed buttons. The row 5 test was not seen failing on the old code first.
 - YOU NEED TO: optionally press the sample's buttons once (Save A Field: Take 10 damage, Save, Reload scene).
+
+## Checker (rows 1-7), Sonnet high
+- WHAT YOU CAN DO NOW: put `[DataVersion(n)]` on a saved class and add one `UpgradeStep` per change; old files upgrade on load with a backup made first; newer files are never overwritten. Rows 1-6 PASS; the tests really test the code.
+- IT ALSO: a newer-build file loads but cannot be saved this session; a failed format upgrade blocks saving that file this session; data-upgrade backups are named per class.
+- NOT SURE ABOUT: BUG-1, a failed data step resets one object, not the whole file as DECISIONS.md said (orchestrator kept it, owner to confirm). Row 7 is OWNER: proven by script, not pressed buttons.
+- YOU NEED TO: confirm or reverse BUG-1; optionally walk row 7.

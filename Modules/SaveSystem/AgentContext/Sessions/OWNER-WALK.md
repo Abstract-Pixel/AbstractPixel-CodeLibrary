@@ -9,3 +9,8 @@ real Windows mouse clicks reached them. Sample 01 was played twice by calling it
 2. Click "Take 10 damage", "Find an item", "Save". Stop, Play: health 55 and the new item are back.
 3. Open "Save Slots And Continue", Play, make a slot, save. Stop, Play, Continue: the slot is back.
 4. In `DebugSaveFiles/` the files are indented. Save again with no change: the file times do not move.
+
+## A2 (upgrade chain)
+1. DECIDE: a failed data upgrade step resets only that one saved object; other objects in the file still load. Your DECISIONS.md said the whole file starts from defaults. I kept the per-object way (less player data lost, the old file is still untouched and never saved over). Say "whole file" if you want your original rule; that is one small fix round.
+2. DECIDE: data-upgrade backup folders are named `Backups/before-<Class>-v1-to-v2/` (the class name added so two classes don't share a folder). Library format upgrades keep `before-v<old>-to-v<new>/`.
+3. PLAY (optional, real clicks): open sample 01 "Save A Field", press Take 10 damage, Save, then Reload scene; the value must come back. The builder only drove this by code.

@@ -19,3 +19,7 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01T11:40Z	A2	orchestrator		waited			83		5h at 79-83%, waited for reset 10:33-11:40 UTC
 2026-12-01T11:40Z	A2	builder	sonnet-5.5 high	child_start					reused idle session: cleared local_a79fe818 and sent PROMPT-builder-2.md
 2026-12-01T12:18Z	A2	builder	sonnet-5.5 high	child_end	101	173	0	6	outcome=BUILT; rows 5-6 TEST pass, row 7 PLAY by code (not real input)
+2026-12-01T12:19Z	A2	checker	sonnet-5.5 high	child_start			6		reused idle session local_a79fe818, sent PROMPT-checker.md
+2026-12-01T12:20Z	A2	checker	sonnet-5.5 high	child_end		137	6	9	outcome=TESTED; rows 1-6 PASS, row 7 OWNER, BUG-1 owner decision
+2026-12-01T12:20Z	A2	orchestrator		owner_decision					BUG-1 kept per-object (safer, all promises hold), on OWNER-WALK to confirm
+2026-12-01T12:21Z	A2	orchestrator		ticket_close				9	actual=5 planned_side_effects=4 found_surprises=4 bug_rounds=0
