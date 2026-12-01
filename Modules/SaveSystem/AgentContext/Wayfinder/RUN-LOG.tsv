@@ -14,3 +14,5 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01	A2	orchestrator	opus-5.5	start_refused			64		reused a1-builder-1 (opus medium) via clear_session + send_message
 2026-12-01	A2	builder	opus-5.5-medium	child_end		260	64	79	outcome=BUILT
 2026-12-01	A2	orchestrator	opus-5.5	waited			79		5h at 79% >= 70; wait for reset 11:40 UTC (~67 min)
+2026-12-01T10:44Z	A3	orchestrator		owner_decision					owner: make the API extremely easy, novice can understand and use it; A3 got the novice rule and row 8; batch 1 moved to Opus medium
+2026-12-01T10:48Z	A3	orchestrator		owner_decision					owner: A3 builder batch 1 on Opus low with a tightly scoped prompt; checker unchanged (Sonnet high)

@@ -7,6 +7,8 @@ Current: A2, step builder batch 2 (rows 5-7), Sonnet high. WAITING for the 5-hou
 Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 medium), started at 5h 41%, weekly 7%; A1 builder 2 = local_0f29c643-5f82-4766-a623-e3f16a77487c (sonnet-5.5 medium), started at 5h 51%, weekly 9%; A1 checker = local_a79fe818-cd68-441d-a1f8-178ebe9b4803 (sonnet-5.5 high), started at 5h 58%, weekly 10%; A2 builder 1 = local_d73b2d46 (cleared and reused, opus-5.5 medium), started at 5h 64%, weekly 11%
 
 ## Decided without you
+- Owner (2026-12-01 10:44): the A3 API must be extremely easy, so a novice engineer can understand and use it. Added "The owner's rule" to the A3 ticket (Quick start in 10 lines or fewer, plain names, plain XML summaries, advanced reached from daily calls, wrong use names the right call) and must-have row 8 (a LOOK novice check by the checker). A3 batch 1 moved from Sonnet medium to Opus medium because the API shape is what every future game learns first.
+- Owner (2026-12-01): A3 builder batch 1 runs on **Opus low**, with a tightly scoped prompt (`Sessions/A3/PROMPT-builder-1.md`: one goal, the five novice checks as pass/fail, allowed files, order of work, report format). Checker stays Sonnet high. The module has no README.md, so batch 1 writes one with the Quick start (ticket rule 1 now names that path). Callers and doc pages that name a changed call are in scope (name-only edits), because a rename that breaks them would fail row 1.
 - The owner's `/feature-run run mega-A.md` counts as the go: A1-A4 set `approved: yes`, status `todo` in TICKETS.md.
 - The planner's uncommitted files (AgentContext/, the five new GLOSSARY.md terms) committed as `plan:` before A1 so the
   builder starts on a clean tree.
@@ -34,4 +36,4 @@ Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 me
 - A1 CLOSED. Real cost 4 weekly points (7->11) against estimate 4.
 
 ## NEXT-PROMPT
-(see A1 builder batch 1 in the run log)
+After A2 closes, the A3 builder batch 1 prompt (Opus low) is ready: `Sessions/A3/PROMPT-builder-1.md`. Send: "Read <that path> and follow it." to a cleared idle session set to opus-5.5 low.

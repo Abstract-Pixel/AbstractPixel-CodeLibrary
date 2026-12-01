@@ -1,6 +1,17 @@
 # Ticket A3: smaller daily API, cut list, error pattern, old lint findings
 
-Tier: big. Models: builder Sonnet medium; checker Sonnet high. Batches: rows 1-4 (API and cuts), then rows 5-7 (messages and lint).
+Tier: big. Models (orchestrator judgement, 2026-12-01, after the owner's novice rule below): builder batch 1 (rows 1-4 and 8, the API shape) Opus low (owner, 2026-12-01), with the tightly scoped prompt in `Sessions/A3/PROMPT-builder-1.md` so low effort is enough; batch 2 (rows 5-7) Sonnet medium; checker Sonnet high. Batches: rows 1-4 and 8 (API, cuts, novice check), then rows 5-7 (messages and lint).
+
+## The owner's rule for this ticket (2026-12-01)
+"Make the API extremely easy to use, to the point a novice engineer can understand and use it." So, for every public
+type and member that stays:
+- A novice can save and load a field after reading only the README "Quick start" (`Modules/SaveSystem/README.md`; the module has no README yet, so batch 1 writes it): at most 10 lines of game code, using
+  only the daily calls, no knowledge of game profiles, migration or file names needed.
+- Names say what they do in plain words (`Save`, `Load`, `Delete`, `HasSave`), no abbreviations, no two calls that do
+  almost the same thing.
+- Every public member has a one or two line XML summary in plain words, with a tiny example on the daily calls.
+- Advanced features are reached from the daily calls (an optional argument or one clearly named type), never required.
+- Wrong use is impossible where the compiler can stop it; otherwise it logs one error that names the right call.
 Estimate: 4 weekly points.
 
 ## Why
@@ -45,6 +56,7 @@ the settings page. The save module passes the lint with no old findings.
 | 5 | Every message in `MESSAGES.md` follows the error pattern; a test checks the four parts for the messages built by `SaveLog` | TEST | MESSAGES.md, test name |
 | 6 | `lint_gm.sh --module SaveSystem --all` returns 0 (the 442 and 417 line files split, 7 folders split, 18 `var` gone) | TEST | lint output |
 | 7 | The "Buttons With No Code" sample Save All button still works | PLAY | still, log line |
+| 8 | Novice check: the README "Quick start" saves and loads a field in at most 10 lines using only daily calls; every public member has a plain XML summary; the checker, reading only the README and the public API as a novice would, lists every confusing name or overlap and finds none left | LOOK | Quick start text, public member list with summaries, the checker's novice notes |
 
 ## Stale if
 `Modules/SaveSystem/Runtime/PublicAPI/**`, `Modules/Settings/Editor/**`, any moved folder
