@@ -1,0 +1,10 @@
+grep SaveDataOf|SaveManager|Savable\(|SaveCategory|SavePathGenerator|SaveScope|FileDataStorage|OnLoadScope|OnLoadCategory in Assets/[1]Project, AgentScripts (*.cs):
+Assets/[1]Project/GameplaySystems/CompetitionSystem/Achievements/RallyProgress.cs:123:        return RallyLevelActions.GetLevelSaveDataOf(_levelScene);
+Assets/[1]Project/ProjectServices/LevelManager/LevelManagerScripts/UI/RallylevelUIManager.cs:43:        => () => PushDataToLevelDetailsPanel(definition, RallyLevelActions.GetLevelSaveDataOf(definition.SceneAsset));
+Assets/[1]Project/ProjectServices/LevelManager/LevelManagerScripts/UI/RallylevelUIManager.cs:114:        PushDataToLevelDetailsPanel(definition, RallyLevelActions.GetLevelSaveDataOf(definition.SceneAsset));
+Assets/[1]Project/ProjectServices/LevelManager/LevelManagerScripts/UI/RallylevelUIManager.cs:157:            var latest = RallyLevelActions.GetLevelSaveDataOf(definition.SceneAsset);
+Assets/[1]Project/ProjectServices/LevelManager/LevelManagerScripts/UI/RallyStageUiController.cs:186:        RallyLevelData levelSaveData = RallyLevelActions.GetLevelSaveDataOf(lastLevelDefinitionInStage.SceneAsset);
+AgentScripts/Ghosts/ProbeGhostSaves.cs:15:///   SaveTimings   - real SaveDataOf cost of the Game and Ghosts categories with the real data.
+AgentScripts/Splash/SplashSingletonSurvey.cs:11:    private static readonly string[] serviceTypeNames = { "SettingsManager", "SceneCoordinator", "SaveManager", "SteamManager", "StateAudioVolumeController", "GameStateRegistry", "SoundManager" };
+AgentScripts/Splash/SplashStartupSurvey.cs:18:        "PlayableDirector", "SaveManager", "SteamManager"
+exit=0  (1 = nothing found)

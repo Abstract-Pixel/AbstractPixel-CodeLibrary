@@ -1,0 +1,26 @@
+ M Assets/[1]Project/GameplaySystems/GameCore/MainMennu/MainMenu.unity
+ M "Assets/[1]Project/GameplaySystems/GameCore/MainMennu/MainMenuAssets/TWOFOLD uncomplete DeSigN SDF.asset"
+ M Assets/[1]Project/GameplaySystems/GameCore/MainMennu/MainMenuSkyboxMat.mat
+ M "Assets/[1]Project/GameplaySystems/GameCore/Stages/Stage1/Levels/Level 3/level 3 ArtAssets/DaySkyHDRI014B_8K/level3SkyBox.mat"
+ M Assets/[1]Project/ProjectServices/GameManagment/RallyGameStateCatalog.asset
+ M "Assets/[1]Project/ProjectServices/LevelManager/LevelSelectionAssets/LevelSelectionUiAssets/levelSelectionFonts/Exo2-Black SDF.asset"
+ M "Assets/[1]Project/ProjectServices/LevelManager/LevelSelectionAssets/LevelSelectionUiAssets/levelSelectionFonts/Exo2-Bold SDF.asset"
+ M "Assets/[1]Project/ProjectServices/LevelManager/LevelSelectionAssets/LevelSelectionUiAssets/levelSelectionFonts/Exo2-Regular SDF.asset"
+ M LocalPackages/AbstractPixelLibrary
+ M ProjectRallyShift.slnx
+?? AgentScripts/GameManagementRework/BuildOneLevelPlayer.cs
+?? AgentScripts/Probes/Scenarios/f30_level_replay.json
+
+6f01e530e1ddc3b9f73eba53300786180e0d8bb1e3dba5968102d6dc6784cfeb *Assets/[1]Project/GameplaySystems/GameCore/MainMennu/MainMenu.unity
+42bbd91daae4a829873316be95fb110d266a2a8b54d734a0a8e286ce9d6fd862 *Assets/[1]Project/GameplaySystems/GameCore/MainMennu/MainMenuAssets/TWOFOLD uncomplete DeSigN SDF.asset
+ebb2fd6fb4bbe5ea9b6902539427e00bb2c71322f666b26445713f6f2c60e1d6 *Assets/[1]Project/GameplaySystems/GameCore/MainMennu/MainMenuSkyboxMat.mat
+9b6dc95a1e1b530585006ef9159dd3f96375ac0f4f0a2fd992011728d4dcae1a *Assets/[1]Project/GameplaySystems/GameCore/Stages/Stage1/Levels/Level 3/level 3 ArtAssets/DaySkyHDRI014B_8K/level3SkyBox.mat
+89e0195e607100d3c191829c23336ed06bb4c38d5afa26d274e47585a77c2122 *Assets/[1]Project/ProjectServices/GameManagment/RallyGameStateCatalog.asset
+911275bd9c4f36b69fba44031d337b9d220306224e6d6b2e53de971a5374f10c *Assets/[1]Project/ProjectServices/LevelManager/LevelSelectionAssets/LevelSelectionUiAssets/levelSelectionFonts/Exo2-Black SDF.asset
+0ca24a0fa833c7fb295124d145480c31960c5a4c67ba7bbfa66a5fb4931fccfe *Assets/[1]Project/ProjectServices/LevelManager/LevelSelectionAssets/LevelSelectionUiAssets/levelSelectionFonts/Exo2-Bold SDF.asset
+3023789866decb0e8c53470a124ff9dd08aa2b923907b45e0875cb2295a6ffda *Assets/[1]Project/ProjectServices/LevelManager/LevelSelectionAssets/LevelSelectionUiAssets/levelSelectionFonts/Exo2-Regular SDF.asset
+535e5dfba140451533827f5318277ecd231d8915aabb2521a74f2d5aae484fd9 *ProjectRallyShift.slnx
+56a365ae668bc8e895239f8653ada83567c31d5be958fe36308a6094a569ca02 *AgentScripts/GameManagementRework/BuildOneLevelPlayer.cs
+fc962c4e21763fbbf0c05a7e737cee008ef3ae037f90cb9330b05dd040788924 *AgentScripts/Probes/Scenarios/f30_level_replay.json
+14b803abe0f3a1a6137c390364b4d2d18f9e24da8904c56a873083e8dfe24718 *Assets/[1]Project/ProjectServices/PlatformServices/Steam/SteamWriteGuard.cs
+sha256sum: 'Assets/[1]Project/ProjectServices/PlatformServices/Steam/SteamWriteGuardMenu.cs': No such file or directory

@@ -1,0 +1,12 @@
+ M Assets/[1]Project/GameplaySystems/GameCore/MainMennu/MainMenu.unity
+ M "Assets/[1]Project/GameplaySystems/GameCore/MainMennu/MainMenuAssets/TWOFOLD uncomplete DeSigN SDF.asset"
+ M Assets/[1]Project/GameplaySystems/GameCore/MainMennu/MainMenuSkyboxMat.mat
+ M "Assets/[1]Project/GameplaySystems/GameCore/Stages/Stage1/Levels/Level 3/level 3 ArtAssets/DaySkyHDRI014B_8K/level3SkyBox.mat"
+ M Assets/[1]Project/ProjectServices/GameManagment/RallyGameStateCatalog.asset
+ M "Assets/[1]Project/ProjectServices/LevelManager/LevelSelectionAssets/LevelSelectionUiAssets/levelSelectionFonts/Exo2-Black SDF.asset"
+ M "Assets/[1]Project/ProjectServices/LevelManager/LevelSelectionAssets/LevelSelectionUiAssets/levelSelectionFonts/Exo2-Bold SDF.asset"
+ M "Assets/[1]Project/ProjectServices/LevelManager/LevelSelectionAssets/LevelSelectionUiAssets/levelSelectionFonts/Exo2-Regular SDF.asset"
+ M LocalPackages/AbstractPixelLibrary
+ M ProjectRallyShift.slnx
+?? AgentScripts/GameManagementRework/BuildOneLevelPlayer.cs
+?? AgentScripts/Probes/Scenarios/f30_level_replay.json

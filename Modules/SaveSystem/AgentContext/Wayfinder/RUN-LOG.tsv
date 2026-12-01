@@ -61,3 +61,24 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01T17:45Z	A	orchestrator		gate_pass					BUG-1 fixed by orchestrator (3 lines, SMALL_BUG); Lab rebuild 0 err, file 0 warn; save EditMode 469/469; AX6 PASS
 2026-12-01T17:55Z	A	handoff	haiku	child_end					A-exit/HANDOFF.md written
 2026-12-01T17:56Z	A	orchestrator		ticket_close					mega A closed; AX1-AX6 PASS; pushed main
+2026-12-01T18:20Z	B	orchestrator		owner_decision			16	16	owner: go on mega B; B1-B4 approved yes, status todo
+2026-12-01T18:30Z	B1	builder	sonnet-5.5 medium	ticket_open			16		estimate=4
+2026-12-01T18:30Z	B1	builder	sonnet-5.5 medium	child_start			16		local_13a7af09 rows 1-3
+2026-12-01T18:40Z	B	orchestrator		owner_decision					Steam may stay open; only SteamWriteGuard must be untouched; Steam restarted
+2026-12-01T18:50Z	B1	builder	sonnet-5.5 medium	blocked					Rally Editor must close before clone move; close denied by permission check; owner must close it
+2026-12-01T18:55Z	B1	orchestrator		owner_decision					keep Rally Editor open; move clone with it open
+2026-12-01T19:05Z	B1	orchestrator		owner_decision					B1 checker on Opus low; effort dynamic after that; effort change allowed
+2026-12-01T19:30Z	B1	builder	sonnet-5.5 medium	child_end					outcome=BUILT rows 1-3 ab51ec2d3; gate pass
+2026-12-01T23:20Z	B1	builder	sonnet-5.5 medium	blocked					Rally Editor not answering CLI after unfiltered 2400-test run; orchestrator polling up to 90 min, then resume
+2026-12-02T00:30Z	B1	builder	sonnet-5.5 medium	child_end					outcome=BUILT rows 5-6, row 4 UNVERIFIED (menu never shows); 788824fb4
+2026-12-02T01:10Z	B1	checker	opus-5.5 low	child_end					outcome=TESTED rows 1-3,5,6 PASS; row 4 OWNER (owner catalog order)
+2026-12-02T01:15Z	B	orchestrator		owner_decision					decided: clean Rally worktree ProjectRallyShift-megaB for Play and builds
+2026-12-02T01:40Z	B1	orchestrator		owner_decision					catalog change was a mistake: restore to HEAD after row 4 builder
+2026-12-02T02:40Z	B1	builder	sonnet-5.5 medium	child_end					outcome=row 4 PASS in owner checkout (weaker angles)
+2026-12-02T02:45Z	B1	orchestrator		ticket_close					actual= planned_side_effects=4 found_surprises=8 bug_rounds=0; UI-click angles carried to B3 BX2/BX3; worktree deleted
+2026-12-02T02:50Z	B2	builder	opus-5.5 medium	ticket_open			8		estimate=4
+2026-12-02T02:50Z	B2	builder	opus-5.5 medium	child_start			8		local_a90220bf cleared, effort low->medium
+2026-12-02T03:40Z	B2	builder	opus-5.5 medium	child_end					outcome=CONTINUE (hook + converter written, untested, uncommitted)
+2026-12-02T04:10Z	B2	builder	opus-5.5 medium	child_end					outcome=BUILT rows 1-6; lib 880cadce, Rally f69e8140d; gate pass
+2026-12-02T04:50Z	B2	checker	opus-5.5 medium	child_end					outcome=TESTED rows 1-6 PASS; fix Rally 1daf52f1b
+2026-12-02T04:55Z	B2	orchestrator		ticket_close					bug_rounds=0 (checker fixed 2 small bugs); B3 NOT started (owner)

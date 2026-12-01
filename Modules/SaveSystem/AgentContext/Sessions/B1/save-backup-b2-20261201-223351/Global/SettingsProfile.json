@@ -1,0 +1,48 @@
+{
+  "Version": "0.1.0",
+  "Timestamp": "2026-11-25T22:20:34.1163703Z",
+  "DataMap": {
+    "Settings GameObject #[aee16383-482f-4983-8209-9a666d43d4e1]": {
+      "SettingsManager Component #27e1748e-7bd3-4c64-93ea-06cbd81c71e6": {
+        "IntegerSettings": {
+          "GraphicsPresetSetting": 2,
+          "LightingQualitySetting": 2,
+          "ShadowQualitySetting": 2,
+          "TextureQualitySetting": 0,
+          "HardwareAntiAliasingSetting": 2,
+          "SoftwareAntiAliasingSetting": 0,
+          "TerrainQualitySetting": 2,
+          "ResolutionSetting": 0,
+          "ScreenModeSetting": 0,
+          "DisplayOutputSetting": 0,
+          "FrameRateLimitSetting": 4,
+          "VSyncSetting": 0
+        },
+        "FloatSettings": {
+          "RenderScaleSetting": 1.1,
+          "MotionBlurSetting": 0.0,
+          "FOVSetting": 70.0,
+          "BrightnessSetting": 0.0,
+          "MasterVolumeSetting": 1.0,
+          "AmbienceVolumeSetting": 1.0,
+          "MusicVolumeSetting": 1.0,
+          "SFXVolumeSetting": 1.0,
+          "CarVolumeSetting": 1.0,
+          "UIVolumeSetting": 1.0,
+          "MouseXSensitivitySetting": 1.0,
+          "MouseYSensitivitySetting": 1.0,
+          "GamepadXSensitivitySetting": 1.25,
+          "GamepadYSensitivitySetting": 1.25,
+          "ControllerVibrationSetting": 1.0
+        },
+        "StringSettings": {},
+        "BooleanSettings": {
+          "HorizontalCameraInversionSetting": false,
+          "VerticalCameraInversionSetting": false,
+          "RunTimerSetting": true,
+          "AdaptiveTriggersSetting": true
+        }
+      }
+    }
+  }
+}

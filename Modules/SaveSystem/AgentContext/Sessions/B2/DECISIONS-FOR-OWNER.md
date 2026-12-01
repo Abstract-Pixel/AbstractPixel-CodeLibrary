@@ -1,0 +1,14 @@
+# B2 decisions for the owner (one line each: choice / alternative / why)
+- Library hook is one event, SaveEventBus.OnSaveSystemStarted / a reflection scan or a config field naming an importer / least code, any game can use it, easy to remove.
+- Did not reuse the A2 upgrade chain for the layout change / a library format step "v1 to v2" / the chain is internal, has no format steps, and v1 files live at other paths (GameSaves/..., SettingsProfile.json), so a format step would only reach 2 of the 6 files.
+- v1 data goes into a new game profile, opened at once / reuse the v1 profile ID af2f83 / the library makes and numbers profiles itself; writing its manifest by hand duplicates library code.
+- Only the v1 profile named in v1 SystemMetaData converts; others stay in the backup / convert every v1 profile / Rally only ever had one (AutoSetUp, no profile screen).
+- Marker file v1-converted.txt in the save root / also skip when v2 game profiles exist / ticket row 2 names a marker only; smallest change.
+- Unreadable-file error has no click target / pass the save config as context / it is a player file, not a Unity object; the message names file, reason, backup copy, next step.
+- Input fixture written by hand from the v2 InputSettingsSaveData shape / leave Input untested / owner's real save has no Input.json.
+- Row-4 test compares full paths (Path.GetFullPath) / change the converter to build every path with Path.Combine parts / one line, same check; the paths are valid either way.
+- Lab "Scene Backup Detected" pop-up: Keep Backups / Delete / keeps the files, deletes nothing.
+- Checker on the cleared Opus medium session (local_a90220bf) / a new Sonnet high session as the ticket says / the app refused to start a new session (Remote Control); a cleared session has no memory of building B2, and Opus medium is stronger than Sonnet high; no effort change needed.
+- (checker) Rerun guard: skip when any game profile already has its GameProfile file / guard on LastSaved, or marker only / LastSaved stays empty when Rally quits without changes (tried, failed in Play); a half-written conversion (GameProfile file not written) still retries.
+- (checker) Play-mode churn on the 3 Exo2 fonts and MainMenuSkyboxMat _Tint left as is / revert / owner files, already modified the same way before the run.
+- (checker) Did not push library or Rally / push at ticket close / the prompt says "not pushed"; the Mega B run pushes at the stage close.

@@ -64,3 +64,32 @@ Standing notes for every new builder, fix builder, checker and re-checker prompt
 - Names (owner, 2026-12-01): every new or renamed name is as specific as possible (`ProfileNumber`, never a bare `Number`); checkers list bare names as findings.
 - Never end your turn to wait for tests: wait in a background Bash loop that polls `unity command test status` until done, then carry on.
 After A2 closes, the A3 builder batch 1 prompt (Opus low) is ready: `Sessions/A3/PROMPT-builder-1.md`. Send: "Read <that path> and follow it." to a cleared idle session set to opus-5.5 low.
+
+# Mega B (started 2026-12-01 18:20Z, owner go; 5h 16%, weekly 31%)
+Rules: wait at 5h 70% (no exception). B4 only if every B3 exit row PASS.
+## Decided without you (mega B)
+- Steam was running at start; closed it with steam.exe -shutdown (run rule: Steam stays closed).
+- Mega A children (local_0f29c643, local_a79fe818, local_d73b2d46) were started by the old orchestrator, so clear_session refuses them. Started new fixed children once each: builder Sonnet medium = local_13a7af09-d808-418c-a1f9-c0a7d4905852 (b-builder-sonnet-med). Checker Sonnet high and Opus medium to start once when first needed.
+## Ledger (mega B)
+- B1 builder 1 | sonnet-5.5 medium | 5h 16- | weekly 31- | rows 1-3 | running
+## NEXT
+After B1 builder 1: gate (files, Rally compile, grep), then builder batch 2 rows 4-6 via clear+send to local_13a7af09.
+- Owner (2026-12-01 ~18:40): Steam may stay OPEN (closing it can close Rally). Rule is only: never change or bypass SteamWriteGuard (files byte for byte unchanged, no -allowSteamWrites). Dev builds are fine; still never a release build. Restarted Steam (-silent).
+- Owner (2026-12-01 ~18:50): NEVER low effort for any child. Builders minimum Sonnet medium; Sonnet high if a mistake is risky; Opus medium (or higher) if Sonnet high would still fail.
+- BLOCKED 18:50: B1 builder needs the Rally Editor (pid 67488) closed before the clone moves; the auto-mode check denied closing it for both builder and orchestrator. Waiting on the owner to close Rally's Editor, then send local_13a7af09 "Rally Editor is closed. Retry from the clone move."
+- Owner (2026-12-01 ~18:55): keep Rally Editor OPEN. Clone moves with the Editor open; the builder lets Unity reimport and recompile afterwards (focus Rally, wait_compile). Ticket precondition overridden by owner.
+- Owner (2026-12-01 ~19:00): away ~10h. NO questions; answer children myself by best judgement. Sonnet low only where truly no risk; the Rally v2 migration is the real test of save v2, so give it quality (medium minimum, high/Opus where risky).
+- Owner (2026-12-01 ~19:05, last message before ~10h away): the NEXT checker (B1 checker) runs on Opus low. After that, pick model and effort per task by judgement, dynamically (raise or lower as the task needs). Owner set the app to not ask about effort changes, so set_session_effort/model is now allowed; the mega A "never change child effort" ban is lifted. Owner agrees with the whole feature plan. No questions.
+- B1 batch 2: builder ran unfiltered Rally tests (2400+), Editor busy. Orchestrator polls editor_status (bg, 90 min); on ALIVE send builder "Editor answers; resume from Next in BUILD-NOTES". Never kill the Editor. Inbox: always filter Rally tests by Rally assembly.
+- Owner (2026-12-02): a stuck Editor (no CLI answer) -> I/children close the project and reopen it via the unity CLI; never rely on the owner. Add to every child prompt.
+- B1 checker (Opus low, local_a90220bf): rows 1,2,3,5,6 PASS (5: 10 KNOWN balancing fails), row 4 OWNER: the owner's uncommitted RallyGameStateCatalog.asset puts Play above Start, so the main menu never shows. Not touching it (owner file).
+- Decided: Play rows and dev builds for mega B run in a CLEAN Rally worktree `ActiveProjects/ProjectRallyShift-megaB` (detached at 788824fb4, catalog as committed, owner files untouched in the main checkout). Library cache copied from Rally to skip reimport. Same product name -> same real save folder: backup rules still apply. Commits from the worktree go to game-management-rework via the main checkout (worktree is detached; cherry-pick by path). Delete the worktree at B4.
+- Next: when Library copy done, open the worktree in Unity 6.3 (unity open), send builder local_13a7af09 "do row 4 in the worktree".
+- Owner (2026-12-02): the RallyGameStateCatalog.asset change in the owner checkout was a MISTAKE. After the row 4 builder finishes: back up that file (hash), then git checkout it to HEAD in ProjectRallyShift, and make sure every fix from the megaB worktree is also in the owner checkout. Then Play/builds may run in the owner checkout again.
+- Owner (2026-12-02): after row 4 + catalog restore + fixes synced, DELETE the megaB worktree: quit its Unity Editor via a unity command, `git worktree remove --force` it (and the copied 44 GB Library), `git worktree prune`. Later Play/builds use the owner checkout.
+- 2026-12-02 ~01:50: owner said switch now. Catalog reset to HEAD in owner checkout (backup Sessions/B1/owner-catalog-backup-20261202, hash 89e0195e...). Builder told (queued) to do row 4 in owner checkout. After its turn: close + delete megaB worktree.
+- B1 CLOSED 02:45. Row 4 PASS with weaker angles (eval not UI; gamepad only); the UI and keyboard angles and progress read-back go to B3 (BX2/BX3). megaB worktree deleted (Editor closed via eval Exit by --pid). No library change, nothing to push. Owner catalog restored to HEAD (backup kept).
+- Children for B2: builder = local_a90220bf raised to Opus medium (ticket names Opus medium; owner allowed effort changes). Checker = local_13a7af09 raised to Sonnet high.
+- Owner (2026-12-02 ~03:00, going to sleep): raising local_a90220bf effort showed the owner a prompt; never call set_session_effort/model again; start a new session for a new level. Scope now: finish B2 ONLY, do NOT start B3. No questions. Ambiguity: safest, smallest, reversible option, logged in Sessions/B2/DECISIONS-FOR-OWNER.md (choice, alternative, why). Real save: move aside, restore, hash match. Final report for owner: Sessions/B2/OWNER-REPORT.md with sections: done / verified how / not verified or weaker / decisions / needs owner input.
+- B2 checker: start a NEW Sonnet high session (do not raise local_13a7af09).
+- B2 checker: start_session refused (Remote Control). Reused local_a90220bf (Opus medium) cleared as checker. Logged in DECISIONS-FOR-OWNER.md.

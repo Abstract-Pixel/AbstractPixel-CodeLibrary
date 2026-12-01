@@ -1,0 +1,8 @@
+{ "name": "b2_converted_boards", "start": "current", "timeoutSeconds": 60, "afterRun": "keep",
+  "notProven": "driving a level",
+  "steps": [
+ { "do": "press", "button": "North" },
+ { "do": "wait", "seconds": 4, "note": "let the leaderboard open" },
+ { "do": "screenshot", "name": "b2_boards" },
+ { "do": "assert", "condition": { "type": "noNewErrors" } }
+]}

@@ -1,0 +1,273 @@
+{
+  "Version": "0.1.0",
+  "Timestamp": "2026-11-21T23:19:47.1428729Z",
+  "ProfileID": "af2f83",
+  "DataMap": {
+    "RallyLevelManager GameObject #[8dab901d-56cc-46a6-ad01-e731f8142c63]": {
+      "RallyLevelManager Component #1ac22438-2c70-45c6-adbb-67c1a838cb61": [
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "level 3",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": true,
+            "LevelStatus": 1
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "level 6",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": false,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "level 2",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": false,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "level 4",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": false,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "Level 5",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": false,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "Level 8",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": false,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "Level 13",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": false,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "Level 7",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 35.1987076,
+            "BestFinishedTime": 35.1987076,
+            "HighestAchievedRank": 4,
+            "IsUnlocked": true,
+            "LevelStatus": 2
+          },
+          "IsLastPlayed": true
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "level 10",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": true,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "level 9",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": false,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "level 11",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": false,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        },
+        {
+          "SceneGroupData": {
+            "ManagerialBootScenesList": [
+              "ManagerBootScene"
+            ],
+            "ContextualBootScenesList": [
+              "GameBootScene"
+            ],
+            "MainScene": "level 12",
+            "ForceReloadContextualScenes": true
+          },
+          "RallyLevelData": {
+            "LastFinishedTime": 0.0,
+            "BestFinishedTime": 0.0,
+            "HighestAchievedRank": 0,
+            "IsUnlocked": false,
+            "LevelStatus": 0
+          },
+          "IsLastPlayed": false
+        }
+      ]
+    },
+    "AchievementManager GameObject #[d25e50d5-ad41-4119-8607-bb98572168bc]": {
+      "RunLeaderboardManager Component #4c00b10a-5ea1-45dd-a377-3b895fcca2f3": {
+        "levels": [
+          {
+            "levelKey": "Level 7",
+            "attemptCount": 1,
+            "runs": [
+              {
+                "attemptNumber": 1,
+                "steamPlayerName": "abstractpixelstudios",
+                "rank": 4,
+                "timeRemaining": 54.8012924,
+                "totalDuration": 90.0,
+                "timestamp": "2026-11-21T23:19:47.1081418Z",
+                "uploadedToSteam": false,
+                "ElapsedTime": 35.1987076
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

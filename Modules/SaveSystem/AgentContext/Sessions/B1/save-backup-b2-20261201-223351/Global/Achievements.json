@@ -1,0 +1,30 @@
+{
+  "Version": "0.1.0",
+  "Timestamp": "2026-11-23T14:52:20.8638102Z",
+  "DataMap": {
+    "AchievementManager GameObject #[d25e50d5-ad41-4119-8607-bb98572168bc]": {
+      "AchievementSaveOrchestrator Component #e5b9d9b0-db2c-4476-94b4-3201a8391797": {
+        "UnlockedAchievements": [
+          "CRASH_50",
+          "DIED_TO_BOMB",
+          "FINISHED_A_LEVEL",
+          "FINISHED_LAST_LEVEL",
+          "FIRST_REVERSE",
+          "F_RANK",
+          "NO_BRAKE_FINISH",
+          "NO_DAMAGE_FINISH",
+          "STAGE_1_CLEARED",
+          "STAGE_2_CLEARED",
+          "STAGE_3_CLEARED",
+          "TOP_SPEED"
+        ],
+        "Stats": {
+          "crash_count": 50,
+          "damage_taken": 775,
+          "death_count": 5,
+          "recover_count": 18
+        }
+      }
+    }
+  }
+}

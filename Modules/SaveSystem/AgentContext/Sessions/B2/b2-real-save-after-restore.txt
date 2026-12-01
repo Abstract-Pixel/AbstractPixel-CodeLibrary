@@ -1,0 +1,12 @@
+./GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json
+./GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json
+./GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json
+./Global/Achievements.json
+./Global/SettingsProfile.json
+./Global/SystemMetaData.json
+./GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json: OK
+./GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json: OK
+./GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json: OK
+./Global/Achievements.json: OK
+./Global/SettingsProfile.json: OK
+./Global/SystemMetaData.json: OK

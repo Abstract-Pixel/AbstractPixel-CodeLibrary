@@ -1,0 +1,12 @@
+{ "name": "b2_converted_menu", "start": "current", "timeoutSeconds": 90, "afterRun": "keep",
+  "notProven": "driving a level; settings values (checked in the save file instead)",
+  "steps": [
+ { "do": "press", "button": "DpadUp" },
+ { "do": "waitUntil", "condition": { "type": "selected", "equals": "Button_PLAY" }, "timeout": 5 },
+ { "do": "press", "button": "South" },
+ { "do": "waitUntil", "condition": { "type": "menu", "equals": "level select" }, "timeout": 8 },
+ { "do": "waitUntil", "condition": { "type": "selectedAny" }, "timeout": 8 },
+ { "do": "wait", "seconds": 5, "note": "let the tablet entrance finish" },
+ { "do": "screenshot", "name": "b2_level_select" },
+ { "do": "assert", "condition": { "type": "noNewErrors" } }
+]}
