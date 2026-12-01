@@ -1,0 +1,11 @@
+# Workflow inbox (append only)
+
+Any role adds one line when something cost time or went wrong: what happened, what it cost, the change you suggest, the
+file it affects. Rules never change mid-ticket. At a mega ticket close the retro lists each line as promote to a rule,
+turn into a script, or drop, and the owner approves the list once. Lessons for every project go to
+`~/.claude/skills/feature-run/IMPROVEMENTS.md`.
+
+| Date | Line |
+|---|---|
+| 2026-12-01 | Planner: estimates are in **weekly points**, sized from the Game Management mega tickets 13 and 14 (a builder session about 1 to 2 points, a checker about 1). After stage A1 closes, compare the real points with the header and re-size the rest. Affects every ticket header. |
+| 2026-12-01 | Planner: the owner says effort is not capped across models (a Sonnet high checker under an Opus medium orchestrator). The feature-run SKILL.md says it is (observed once, not tested for Opus). The orchestrator records the effort each child actually ran at in RUN-LOG.tsv; the retro settles it. Affects `~/.claude/skills/feature-run/SKILL.md` "Models". |

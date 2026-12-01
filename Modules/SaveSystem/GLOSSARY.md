@@ -171,3 +171,25 @@ _Avoid_: auto-persist, background save
 | Spawned copy's save ID | `SetSaveId` |
 | Ready-made saver | `SaveTransform`, `SaveActiveState`, `SaveDestroyed` |
 | Buttons and events with no code | `MonoSaveActions` |
+
+## Keeping old saves working
+
+**Format version**:
+The version of the library's own file layout, written in every save file. The library upgrades older layouts by itself; a game never writes steps for it.
+_Avoid_: save version, schema version
+
+**Data version**:
+The version of one saved data class in a game, set by the game on that class (1 when not set). When a game changes the shape of the class, it raises the number and adds one upgrade step.
+_Avoid_: class version, model version
+
+**Upgrade step**:
+A small class that turns the text of a save file from one version to the next (text in, text out). Steps run in order, oldest first, before the text becomes typed data.
+_Avoid_: migrator, converter (except for a whole old save layout, such as Rally's v1 converter)
+
+**Before-upgrade backup**:
+The copy of a save file taken just before an upgrade, kept in `Backups/before-v<old>-to-v<new>/`. The library never deletes it.
+_Avoid_: migration backup
+
+**Save file format**:
+The setting that writes save files readable (indented) or compact. Auto means readable in the Editor and development builds, compact in release builds.
+_Avoid_: pretty print, JSON formatting

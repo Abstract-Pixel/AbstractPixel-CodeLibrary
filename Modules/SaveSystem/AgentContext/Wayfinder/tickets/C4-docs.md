@@ -1,0 +1,51 @@
+# Ticket C4: save docs in the in-Editor docs engine
+
+Tier: big. Models: builder Sonnet medium, with a Haiku helper for converting page text; checker Sonnet high. Batches: engine items and wiring (rows 1-3), then pages (rows 4-6).
+Estimate: 6 weekly points.
+
+## Why
+The save docs are static HTML opened in a web browser through a local server and PowerShell scripts that write to the
+registry. Every other module uses the in-Editor docs window. Moving them deletes that machinery and gives one docs home.
+
+## What you will see
+Help buttons and the Save System menu open the save docs inside the Editor's docs window, with the save accent colour and
+floppy disk icon. Pages are the old HTML content rewritten for v2 (setup with Preloaded Assets, migration with a worked
+upgrade step, save file format, platforms), laid out like the Game Management and Scenes docs. Every script or type name
+links to its type page. Code samples have a copy button. On a narrow window the docs toolbar collapses to icons.
+
+## Defaults and side effects
+- Deleted: `Documentation/` (38 html, 3 ps1), `Editor/Core/DocsPageOpener.cs`, `SaveSystemDocsWriter.cs`, `SaveSystemScenePingServer.cs`, their tests. confirmed by owner
+- Engine changes for every module: (a) toolbar collapses to icons on narrow windows, (b) per-module accent colour and icon, (e) copy button on code samples. confirmed by owner
+- Every type name in any module's docs becomes a link when the engine can resolve it (the engine does this, not each page). assumed
+- The planner's docs ideas 1, 3, 4, 5, 6 (BRIEF.md "Docs ideas") are part of this ticket. confirmed by owner
+- No separate "Common problems" page: the Problems page covers every message in A3's `MESSAGES.md` (message, cause, fix). confirmed by owner
+
+## Preconditions
+- None beyond mega B closed; this stage runs while C1 waits for the owner.
+
+## Reuse
+- `EditorModules/Documentation` (DocsModule, contents, glossary, search, topics, reflection for API pages), `GameManagement/Editor/Documentation/GameManagementDocsModule.cs` as the shape to copy.
+- The HTML pages' text as the starting content (owner: reuse it, do not redesign the content from scratch).
+- `SaveSystemHelpAttribute` (point its targets at engine pages).
+
+## Read first
+- `EditorModules/Documentation/EDITOR-DOCS-UI-GUIDE.md`, `GameManagement/AgentContext/DOCS-QUALITY-BAR.md`.
+
+## Rules that bite
+- PIPELINE.md "Save rules" 1, 2. Docs follow DOCS-QUALITY-BAR.md and the glossary words.
+- Scenes and Game Management docs must look the same apart from (a), (b), (e): paired stills.
+- Docs tests for the engine logic (link resolution, toolbar collapse rule); pages are LOOK.
+
+## Must-have rows
+| Id | Row | Verify by | Evidence expected |
+|---|---|---|---|
+| 1 | Engine (a), (b), (e): toolbar at 480 px readable with icons; accent and icon per module; copy button copies the sample | LOOK | stills at 480 and 1200 px |
+| 2 | Type-name links resolve to type pages; an unresolvable name stays plain text with no error | TEST | test names |
+| 3 | Scenes and Game Management docs paired stills unchanged apart from (a), (b), (e) | LOOK | paired stills |
+| 4 | Save docs pages exist for every old HTML page topic plus migration, Preloaded setup, file format, platforms; each read in the window | LOOK | one still per page at 760 px |
+| 5 | Help buttons and menu open the right engine page | PLAY | stills |
+| 7 | Docs ideas 1, 3, 4, 5, 6 done; the Problems page lists every MESSAGES.md message with cause and fix | LOOK | one still each at 760 px |
+| 6 | The deleted files are gone and nothing references them; no registry or socket code left (grep `HttpListener`, `.ps1`) | TEST | grep, `git diff --stat` |
+
+## Stale if
+`EditorModules/Documentation/**`, `Modules/SaveSystem/Editor/Documentation/**`
