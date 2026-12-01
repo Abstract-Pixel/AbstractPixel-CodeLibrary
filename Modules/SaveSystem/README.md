@@ -5,7 +5,9 @@ Saves your game's data to disk and gives it back the next time the game runs. Yo
 
 ## Quick start
 
-**Once per project:** in Unity, pick **Tools > External Project Tools > Save System > Create Config**. The new
+**Once per project:** in Unity, call `SaveSystemConfigCreator.CreateConfig()` (or press **Create Config** on a save file field). It makes
+`Assets/Settings/SaveSystem/SaveSystemConfig.asset` and keeps it in Player Settings > Preloaded Assets. An old config
+in a `Resources` folder moves with `SaveSystemConfigAssets.MoveOutOfResources()`. The new
 config asset starts with **Startup Policy** on **Auto Set Up**, so the game is ready to save from the first scene.
 
 **In your script:** put `[Save]` on each field to keep, and call `SaveActions.SaveAll()` to save.

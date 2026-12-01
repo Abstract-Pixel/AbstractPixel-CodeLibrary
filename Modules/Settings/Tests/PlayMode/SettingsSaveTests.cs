@@ -40,7 +40,7 @@ namespace AbstractPixel.Settings.PlayModeTests
             }
             createdObjects.Clear();
             // Put back the save system the game itself started, for the tests that run after these.
-            SaveStartup.StartFromResources();
+            SaveStartup.StartFromConfig();
         }
 
         [UnityTest]

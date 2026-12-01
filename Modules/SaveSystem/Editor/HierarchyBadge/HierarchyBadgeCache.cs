@@ -27,14 +27,15 @@ namespace AbstractPixel.SaveSystem.Editor
 
         public static HierarchyBadgeInfo Get(GameObject gameObject)
         {
-            if (badges.TryGetValue(gameObject, out HierarchyBadgeInfo cached))
+            if (!badges.TryGetValue(gameObject, out HierarchyBadgeInfo worked))
             {
-                return cached;
+                worked = Compute(gameObject);
+                badges[gameObject] = worked;
             }
 
-            HierarchyBadgeInfo worked = Compute(gameObject);
-            badges[gameObject] = worked;
-            return worked;
+            // The switches are applied here, not cached, so a change shows on the next redraw without working every badge out again.
+            bool isShown = HierarchyLabelPreferences.IsShown(worked.Kind, HierarchyLabelPreferences.ShowLabels, HierarchyLabelPreferences.OnlyShowProblems);
+            return isShown ? worked : new HierarchyBadgeInfo(HierarchyBadgeKind.None, string.Empty);
         }
 
         /// <summary>Clears every cached badge, and the shared disk-scan objects edit mode built for this generation.</summary>

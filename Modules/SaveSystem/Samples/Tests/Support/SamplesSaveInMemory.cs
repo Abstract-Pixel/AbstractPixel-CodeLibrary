@@ -16,13 +16,13 @@ namespace AbstractPixel.SaveSystem.Samples.Tests
 
         public void BeforeTest(ITest test)
         {
-            SaveSystemConfigSO config = Resources.Load<SaveSystemConfigSO>(SaveSystemConfigName.ResourceName);
+            SaveSystemConfigSO config = SaveSystemConfigSource.Find();
             SaveStartup.Start(config, new MemoryStorageService(), new UnitySceneInfo(), () => Time.realtimeSinceStartupAsDouble);
         }
 
         public void AfterTest(ITest test)
         {
-            SaveStartup.StartFromResources();
+            SaveStartup.StartFromConfig();
         }
     }
 }

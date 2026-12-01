@@ -33,7 +33,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
                 Object.Destroy(createdObject);
             }
             createdObjects.Clear();
-            SaveStartup.StartFromResources();
+            SaveStartup.StartFromConfig();
         }
 
         void ChooseFile<TFile>() where TFile : ISaveFile

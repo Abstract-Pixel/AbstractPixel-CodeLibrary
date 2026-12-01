@@ -10,8 +10,6 @@ namespace AbstractPixel.SaveSystem
     /// </summary>
     internal static class SaveStartup
     {
-        const string ConfigResourceName = SaveSystemConfigName.ResourceName;
-
         static bool saveOnQuit;
         static bool saveOnFocusLoss;
         static AutosaveTicker autosaveTicker;
@@ -28,13 +26,13 @@ namespace AbstractPixel.SaveSystem
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void StartBeforeTheFirstScene()
         {
-            StartFromResources();
+            StartFromConfig();
         }
 
-        /// <summary>Starts the save system with the config in Resources and real save files on disk.</summary>
-        internal static void StartFromResources()
+        /// <summary>Starts the save system with the project's config and real save files on disk.</summary>
+        internal static void StartFromConfig()
         {
-            SaveSystemConfigSO config = Resources.Load<SaveSystemConfigSO>(ConfigResourceName);
+            SaveSystemConfigSO config = SaveSystemConfigSource.Find();
             IDataStorageService storage = config == null ? null : new DiskStorageService(config);
             Start(config, storage, new UnitySceneInfo(), () => Time.realtimeSinceStartupAsDouble);
         }
@@ -46,7 +44,7 @@ namespace AbstractPixel.SaveSystem
             if (config == null)
             {
                 // Only information: a game that does not use saving has no config. A save call without one still logs its own error.
-                SaveLog.Info($"[SaveSystem] No save system config named '{ConfigResourceName}' was found in a Resources folder, so saving is off and every save system call does nothing. If your game saves, create one with {SaveSystemConfigName.CreateConfigMenuPath}.");
+                SaveLog.Info(SaveSystemConfigMessages.NoConfigFound);
                 return false;
             }
 

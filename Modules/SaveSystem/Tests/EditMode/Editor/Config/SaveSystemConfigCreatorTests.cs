@@ -4,7 +4,7 @@ using UnityEditor;
 
 namespace AbstractPixel.SaveSystem.Tests
 {
-    // B8: Tools > External Project Tools > Save System > Create Config makes the config for you.
+    // SaveSystemConfigCreator makes the config for you.
     public class SaveSystemConfigCreatorTests
     {
         const string TestFolder = "Assets/SaveSystemCreateConfigTest";

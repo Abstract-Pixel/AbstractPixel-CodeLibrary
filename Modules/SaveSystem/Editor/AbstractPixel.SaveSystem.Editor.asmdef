@@ -3,6 +3,7 @@
     "rootNamespace": "AbstractPixel.Modules.SaveSystem.Editor",
     "references": [
         "AbstractPixel.Core",
+        "AbstractPixel.Core.Editor",
         "AbstractPixel.SaveSystem"
     ],
     "includePlatforms": [

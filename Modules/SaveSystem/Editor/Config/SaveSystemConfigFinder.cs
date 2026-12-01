@@ -1,32 +1,42 @@
+using System;
+using System.Collections.Generic;
 using UnityEditor;
-using UnityEngine;
 
 namespace AbstractPixel.SaveSystem.Editor
 {
     /// <summary>Finds the project's save system config for editor tools, the same one the game loads at startup.</summary>
     public static class SaveSystemConfigFinder
     {
-        /// <summary>The path Create Config uses, and the one the game loads from Resources.</summary>
-        public const string ConfigAssetPath = "Assets/Resources/" + SaveSystemConfigName.ResourceName + ".asset";
+        /// <summary>The folder a new config goes in, and the one MoveOutOfResources moves an old config to.</summary>
+        public const string DefaultFolder = "Assets/Settings/SaveSystem";
+
+        /// <summary>The path CreateConfig uses.</summary>
+        public const string DefaultAssetPath = DefaultFolder + "/SaveSystemConfig.asset";
 
         /// <summary>The config the game will load, or null when the project has none yet.</summary>
+        /// <remarks>The one in Preloaded Assets wins. Otherwise the first config under Assets by path, so two configs never swap places between runs.</remarks>
         public static SaveSystemConfigSO FindInProject()
         {
-            SaveSystemConfigSO config = AssetDatabase.LoadAssetAtPath<SaveSystemConfigSO>(ConfigAssetPath);
-            if (config != null)
+            foreach (UnityEngine.Object item in PlayerSettings.GetPreloadedAssets())
             {
-                return config;
+                if (item is SaveSystemConfigSO preloaded)
+                {
+                    return preloaded;
+                }
             }
 
-            // A config somewhere else still counts for the editor tools; the game only finds one in Resources.
-            string[] guids = AssetDatabase.FindAssets("t:" + nameof(SaveSystemConfigSO));
-            foreach (string guid in guids)
+            List<string> paths = new List<string>();
+            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(SaveSystemConfigSO), new[] { "Assets" }))
             {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
-                bool isInsideAssets = path.StartsWith("Assets/");
-                if (isInsideAssets)
+                paths.Add(AssetDatabase.GUIDToAssetPath(guid));
+            }
+            paths.Sort(StringComparer.Ordinal);
+            foreach (string path in paths)
+            {
+                SaveSystemConfigSO config = AssetDatabase.LoadAssetAtPath<SaveSystemConfigSO>(path);
+                if (config != null)
                 {
-                    return AssetDatabase.LoadAssetAtPath<SaveSystemConfigSO>(path);
+                    return config;
                 }
             }
             return null;

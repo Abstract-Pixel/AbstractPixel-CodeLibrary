@@ -119,28 +119,7 @@ namespace AbstractPixel.SceneManagement.Editor
         /// <summary>The preloaded list without empty entries and without other scene system settings, with these settings once.</summary>
         public static UnityEngine.Object[] WithOnlyTheseSettingsPreloaded(UnityEngine.Object[] _preloaded, SceneSystemSettings _settings)
         {
-            List<UnityEngine.Object> kept = new List<UnityEngine.Object>();
-            if (_preloaded != null)
-            {
-                foreach (UnityEngine.Object item in _preloaded)
-                {
-                    if (item == null)
-                    {
-                        continue;
-                    }
-                    bool otherSettings = item is SceneSystemSettings && item != _settings;
-                    if (otherSettings)
-                    {
-                        continue;
-                    }
-                    kept.Add(item);
-                }
-            }
-            if (_settings != null && !kept.Contains(_settings))
-            {
-                kept.Add(_settings);
-            }
-            return kept.ToArray();
+            return PreloadedAssetsList.WithOnly(_preloaded, _settings);
         }
 
         /// <summary>

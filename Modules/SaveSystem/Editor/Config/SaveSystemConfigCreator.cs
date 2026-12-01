@@ -3,20 +3,21 @@ using UnityEngine;
 
 namespace AbstractPixel.SaveSystem.Editor
 {
-    /// <summary>Creates the save system config where the game loads it from, so nobody has to remember the name or folder.</summary>
+    /// <summary>Creates the save system config in its default folder and puts it into Preloaded Assets, so nobody has to remember the name or folder.</summary>
     public static class SaveSystemConfigCreator
     {
-        [MenuItem("Tools/External Project Tools/Save System/Create Config")]
-        public static void CreateConfigFromMenu()
+        /// <summary>Creates the config in Assets/Settings/SaveSystem and selects it, unless the project already has one.</summary>
+        public static void CreateConfig()
         {
             SaveSystemConfigSO config = SaveSystemConfigFinder.FindInProject();
             if (config == null)
             {
-                config = CreateOrFind(SaveSystemConfigFinder.ConfigAssetPath);
+                config = CreateOrFind(SaveSystemConfigFinder.DefaultAssetPath);
+                SaveSystemConfigAssets.EnsurePreloaded(config);
             }
-            else if (AssetDatabase.GetAssetPath(config) != SaveSystemConfigFinder.ConfigAssetPath)
+            else
             {
-                SaveLog.Warning($"[SaveSystem] A save system config already exists at '{AssetDatabase.GetAssetPath(config)}', so none was created. The game only loads it from '{SaveSystemConfigFinder.ConfigAssetPath}'; move it there.");
+                SaveLog.Warning($"[SaveSystem] A save system config already exists at '{AssetDatabase.GetAssetPath(config)}', so none was created. A project has one config. Use that one, or delete it first to make a new one.");
             }
             Selection.activeObject = config;
             EditorGUIUtility.PingObject(config);
@@ -34,28 +35,13 @@ namespace AbstractPixel.SaveSystem.Editor
                 return existing;
             }
 
-            CreateFoldersFor(assetPath);
+            SaveSystemConfigAssets.CreateFolders(System.IO.Path.GetDirectoryName(assetPath).Replace('\\', '/'));
             SaveSystemConfigSO config = ScriptableObject.CreateInstance<SaveSystemConfigSO>();
             SaveFileListSync.AddMissingRows(config.EditableSaveFileList, SaveFileListSync.FindModuleSaveFileClasses());
             AssetDatabase.CreateAsset(config, assetPath);
             AssetDatabase.SaveAssets();
             SaveLog.Info($"[SaveSystem] Created the save system config at '{assetPath}'.");
             return config;
-        }
-
-        static void CreateFoldersFor(string assetPath)
-        {
-            string[] folderNames = System.IO.Path.GetDirectoryName(assetPath).Replace('\\', '/').Split('/');
-            string parentFolder = folderNames[0];
-            for (int i = 1; i < folderNames.Length; i++)
-            {
-                string folder = parentFolder + "/" + folderNames[i];
-                if (!AssetDatabase.IsValidFolder(folder))
-                {
-                    AssetDatabase.CreateFolder(parentFolder, folderNames[i]);
-                }
-                parentFolder = folder;
-            }
         }
     }
 }

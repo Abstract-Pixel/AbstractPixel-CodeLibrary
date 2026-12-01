@@ -46,7 +46,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
                 UnityEngine.Object.Destroy(createdObject);
             }
             createdObjects.Clear();
-            SaveStartup.StartFromResources();
+            SaveStartup.StartFromConfig();
         }
 
         [UnityTest]

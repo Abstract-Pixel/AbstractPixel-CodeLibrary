@@ -31,7 +31,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
                 Object.Destroy(createdObject);
             }
             createdObjects.Clear();
-            SaveStartup.StartFromResources();
+            SaveStartup.StartFromConfig();
         }
 
         void Relaunch()

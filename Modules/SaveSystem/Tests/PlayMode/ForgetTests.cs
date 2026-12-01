@@ -31,7 +31,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
                 Object.Destroy(createdObject);
             }
             createdObjects.Clear();
-            SaveStartup.StartFromResources();
+            SaveStartup.StartFromConfig();
         }
 
         // A new play session over the same save files. AutoSetUp opens the last game profile again.

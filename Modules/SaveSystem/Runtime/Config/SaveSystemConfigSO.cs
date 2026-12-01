@@ -5,9 +5,9 @@ using UnityEngine.Serialization;
 namespace AbstractPixel.SaveSystem
 {
     /// <summary>
-    /// The save system config: the one settings asset for the save system, at Assets/Resources/SaveSystemConfig.asset.
+    /// The save system config: the one settings asset for the save system. It can be in any folder under Assets; the library keeps it in Player Settings > Preloaded Assets.
     /// It is the source of truth for folders, file type, the save file list and game profile names.
-    /// Tools > External Project Tools > Save System > Create Config makes it.
+    /// SaveSystemConfigCreator.CreateConfig() makes it, in Assets/Settings/SaveSystem.
     /// </summary>
     [SaveSystemHelp("api/SaveSystemConfigSO.html")]
     public class SaveSystemConfigSO : ScriptableObject

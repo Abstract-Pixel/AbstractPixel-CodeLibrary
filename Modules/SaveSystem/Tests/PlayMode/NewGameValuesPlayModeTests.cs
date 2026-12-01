@@ -24,7 +24,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
         public void TearDown()
         {
             Object.Destroy(manager);
-            SaveStartup.StartFromResources();
+            SaveStartup.StartFromConfig();
         }
 
         [UnityTest]

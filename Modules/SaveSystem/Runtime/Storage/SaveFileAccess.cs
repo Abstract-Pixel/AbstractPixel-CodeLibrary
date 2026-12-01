@@ -42,7 +42,7 @@ namespace AbstractPixel.SaveSystem
             return new SaveFileAccess(saveFiles, addresses, storage, store, new GameProfileList(profileManager));
         }
 
-        /// <summary>The running save system's access, or one built from the config in Resources. Null, with one error, when there is no config.</summary>
+        /// <summary>The running save system's access, or one built from the project's config. Null, with one error, when there is no config.</summary>
         public static SaveFileAccess Find()
         {
             SaveSession session = SaveActions.Session;
@@ -51,10 +51,10 @@ namespace AbstractPixel.SaveSystem
                 return session.FileAccess;
             }
 
-            SaveSystemConfigSO config = Resources.Load<SaveSystemConfigSO>(SaveSystemConfigName.ResourceName);
+            SaveSystemConfigSO config = SaveSystemConfigSource.Find();
             if (config == null)
             {
-                SaveLog.Error($"[SaveSystem] SaveStorage found no save system config, so it did nothing. Create one with {SaveSystemConfigName.CreateConfigMenuPath}.");
+                SaveLog.Error($"[SaveSystem] SaveStorage found no save system config, so it did nothing. Create or move one: {SaveSystemConfigMessages.HowToGetOne}");
                 return null;
             }
             return FromConfig(config, new DiskStorageService(config));

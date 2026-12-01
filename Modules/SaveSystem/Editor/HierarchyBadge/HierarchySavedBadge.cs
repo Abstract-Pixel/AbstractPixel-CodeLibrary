@@ -44,6 +44,7 @@ namespace AbstractPixel.SaveSystem.Editor
             ObjectChangeEvents.changesPublished += OnObjectChanged;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
             SaveActivity.Changed += Forget;
+            HierarchyLabelPreferences.Changed += Redraw;
         }
 
         static void OnHierarchyChanged()
@@ -59,6 +60,15 @@ namespace AbstractPixel.SaveSystem.Editor
         static void OnPlayModeStateChanged(PlayModeStateChange change)
         {
             Forget();
+        }
+
+        // A label switch changed: the cache stays, only the rows on screen redraw.
+        static void Redraw()
+        {
+#if UNITY_6000_7_OR_NEWER
+            HierarchyBadgeRows.RefreshAll();
+#endif
+            EditorApplication.RepaintHierarchyWindow();
         }
 
         /// <summary>Clears every cached badge, so the next repaint works each one out again.</summary>
