@@ -11,7 +11,7 @@ namespace AbstractPixel.EditorModules.Documentation
     /// Values). Each row shows the type on the left, then the modifiers, name and parameters, the one-line summary
     /// under them, and the remarks in a "More" foldout. Rows are colour-coded by kind and every documented type links.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class DocsMemberTables

@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace AbstractPixel.GameManagement.Editor
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>
     /// Opens the setup window by itself, once per Editor session, while the project has no settings of its own (a sample's inside a
     /// package does not count). Never in batch mode, in Play mode or while tests run. "Don't show again" is per project.

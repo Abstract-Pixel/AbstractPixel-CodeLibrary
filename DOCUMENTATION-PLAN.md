@@ -209,3 +209,10 @@ When all pages are done: remove `IsNewLayout` checks and the old render paths (`
   check `git status` there first, and never discard local changes in it.
 - **Not yet run**: `SceneDocsMemberReaderTests`, `SceneDocsNewLayoutTests` (written, never run) and the existing docs
   tests after the contents tree became nested and the old member and ADR views were bypassed.
+
+## 8. Game Management docs (ticket 14, 2026-12-01)
+
+The second module on the shared engine (`EditorModules/Documentation`). Pages are in `Modules/GameManagement/Editor/Documentation/Pages/`:
+`guide/` (seven pages), `api/` (one stub page per public type, written by **Write Missing API Pages**, plus `daily-api`), `reference/`, `Home.md`
+and `Contents.md`. Rules: `Modules/GameManagement/AgentContext/DOCS-QUALITY-BAR.md`. A test fails when a public type has no API page, and tests
+check links, anchors and wording. Not built: extra samples with tick-along pages, decision pages, side-by-side effect compare.

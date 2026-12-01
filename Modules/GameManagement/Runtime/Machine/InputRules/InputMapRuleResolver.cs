@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 namespace AbstractPixel.GameManagement
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>
     /// Turns a state's input map rules into the maps to switch on and off.
     /// IRON RULE: Game Management never changes an input map the state did not list. There is no hidden "turn everything else off":

@@ -21,7 +21,7 @@ namespace AbstractPixel.GameManagement.Editor
         private readonly SerializedObject data;
         private readonly StateSO state;
         private readonly Action changed;
-        private readonly StateListPanel panel = new StateListPanel(GroupTitle,
+        private readonly StateListPanel listPanel = new StateListPanel(GroupTitle,
             Explanation, "gm-state-input-maps");
         private readonly RadioButtonGroup assetChoice = new RadioButtonGroup("Input asset");
         private readonly Label assetLine = new Label();
@@ -35,7 +35,7 @@ namespace AbstractPixel.GameManagement.Editor
             state = (StateSO)_data.targetObject;
             changed = _changed;
 
-            panel.Body.Add(new ClosableHelpBox("gm-help-input-maps", Explanation));
+            listPanel.Body.Add(new ClosableHelpBox("gm-help-input-maps", Explanation));
 
             assetChoice.choices = new List<string> { "Project default", "Own" };
             assetChoice.AddToClassList("si-switch");
@@ -52,22 +52,22 @@ namespace AbstractPixel.GameManagement.Editor
                 data.ApplyModifiedProperties();
                 changed();
             });
-            panel.Body.Add(assetChoice);
+            listPanel.Body.Add(assetChoice);
 
             assetLine.AddToClassList("si-inherited");
-            panel.Body.Add(assetLine);
+            listPanel.Body.Add(assetLine);
 
             PropertyField ownAsset = new PropertyField(data.FindProperty(OwnAssetPath), "Own input asset");
             ownAsset.AddToClassList("si-property");
             ownAsset.BindProperty(data);
             ownAsset.RegisterCallback<SerializedPropertyChangeEvent>(_event => changed());
             ownAssetHolder.Add(ownAsset);
-            panel.Body.Add(ownAssetHolder);
+            listPanel.Body.Add(ownAssetHolder);
 
-            panel.Body.Add(notice);
+            listPanel.Body.Add(notice);
             mapRows.AddToClassList("si-map-rules");
-            panel.Body.Add(mapRows);
-            Add(panel);
+            listPanel.Body.Add(mapRows);
+            Add(listPanel);
         }
 
         private static string ChoicePath
@@ -95,7 +95,7 @@ namespace AbstractPixel.GameManagement.Editor
 
             notice.Clear();
             mapRows.Clear();
-            panel.ShowCount(effects.InputMapRules.Count);
+            listPanel.ShowCount(effects.InputMapRules.Count);
             if (asset == null)
             {
                 notice.Add(NoAssetNotice(isOwn));

@@ -10,6 +10,9 @@ using UnityEngine.UIElements;
 
 namespace AbstractPixel.GameManagement.Editor
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>The Project Settings &gt; Abstract Pixel &gt; Game Management page: five numbered cards.
     /// It rebuilds after every change, Undo and project change.</summary>
     internal static class GameManagementSettingsProvider

@@ -118,6 +118,21 @@ the running game's journal live (empty outside Play: "No transitions yet.").
   (`GameStates.Request(state, name, this)`; the requester components do). A requester that is destroyed, not an object, or in an
   unloaded scene is greyed, and its tooltip says why. The journal holds the object weakly and only in the Editor.
 
+## Documentation
+
+In the Editor: **Tools > External Project Tools > Game Management > Open Game Management Documentation**. Every "?" and "Learn more" button
+opens the matching page. The window has seven guide pages (get started, concepts, set up a game, requesters, reactors, debugger,
+troubleshooting), a page for each public type under API, and **Write Missing API Pages** (same menu) writes a page for a new type.
+A test fails when a public type has no page.
+
+## Known limits of the daily API
+
+- `GameStates.Request` and `GameStates.Leave` return `void`. Game code cannot see in code that a request was refused: a refusal raises no
+  `Changed` event. Read the Console line that starts with `[Game management]` or the Game State Debugger journal instead.
+- `Leave` needs the state. There is no call that leaves whatever is on top. A Back key reads `GameStates.Top` first.
+- On Unity 7 the Play-mode watchdog and the debugger checks in `GameStateDriver` are compiled only in the Editor, because Unity 7 no longer
+  defines `DEVELOPMENT_BUILD` (UAC0009). Development player builds on Unity 6.x keep them.
+
 ## How Rally Shift uses it
 
 State assets are in `Assets/[1]Project/ProjectServices/GameManagment/States/`, with a persistent setup in

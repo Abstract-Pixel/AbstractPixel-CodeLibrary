@@ -71,3 +71,12 @@ The recorded list of transitions that the debugger reads.
 
 **Problem**:
 A setup mistake the validator found, together with its fixes.
+
+**Watchdog**:
+The Play-mode check that warns when a state and the game disagree (time stuck at zero, cursor, HUD or input maps not matching the top state). It waits a 3 second grace period and warns once per episode.
+
+**Debugger overlay**:
+The small on-screen panel that shows the top state and the last transitions while the game runs. It never takes input.
+
+**Learn more**:
+The help link that opens the matching page of the Game Management documentation window.

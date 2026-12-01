@@ -4,7 +4,7 @@ using NUnit.Framework;
 namespace AbstractPixel.EditorModules.Documentation.Tests
 {
     /// <summary>The Markdown parser: every element and directive the scene documentation uses.</summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public class MarkdownParserTests

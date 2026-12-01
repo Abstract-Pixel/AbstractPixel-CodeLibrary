@@ -3,6 +3,9 @@ using UnityEngine.SceneManagement;
 
 namespace AbstractPixel.GameManagement
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>The one MonoBehaviour that runs the machine: Tick each frame, LeaveOnSceneChange on scene changes, and the time ease.</summary>
     /// <remarks>
     /// - Made on its own (hidden, kept across scenes) the first time <see cref="GameStates"/> builds or is given a machine.

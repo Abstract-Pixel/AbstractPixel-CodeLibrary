@@ -8,7 +8,7 @@ namespace AbstractPixel.GameManagement.Tests
     /// every Play session unless they are marked as surviving, and Play would then lose the Editor's settings and debugger assets.</summary>
     public class EditorHookStaticsTests
     {
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
         [TestCase(typeof(DebuggerOverlay), "EditorAssets")]
         [TestCase(typeof(DebuggerOverlay), "EditorKey")]
         [TestCase(typeof(DebuggerOverlay), "EditorKeyPressed")]
@@ -19,7 +19,7 @@ namespace AbstractPixel.GameManagement.Tests
 
             Assert.IsNotNull(field, _fieldName + " is gone: update this test with the new name of the hook.");
             Assert.IsTrue(field.IsDefined(typeof(Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanupAttribute), false),
-                _owner.Name + "." + _fieldName + " needs [NoAutoStaticsCleanup] behind #if UNITY_7000_0_OR_NEWER, or Play with domain reload off loses the Editor's hook.");
+                _owner.Name + "." + _fieldName + " needs [NoAutoStaticsCleanup] behind #if UNITY_6000_7_OR_NEWER, or Play with domain reload off loses the Editor's hook.");
         }
 #endif
     }

@@ -12,7 +12,7 @@ namespace AbstractPixel.EditorModules.Documentation
     /// strip. A button with fact rows under it becomes a foldout too: the button on its strip, the rows inside.
     /// Boxes have no inner padding: tables and rows meet the box's edges, text keeps its own margin. (New layout only.)
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class DocsSections

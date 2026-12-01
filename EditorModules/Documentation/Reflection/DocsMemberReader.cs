@@ -11,7 +11,7 @@ namespace AbstractPixel.EditorModules.Documentation
     /// Reads a type's public and protected members for its member tables: one row per overload, with modifiers taken
     /// from the source line when it can be found (so they read exactly as written) and from reflection otherwise.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class DocsMemberReader

@@ -6,6 +6,9 @@ using UnityEngine.UIElements;
 
 namespace AbstractPixel.GameManagement.Debugging
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>The in-game debugger: one hidden object, kept across scenes, that starts closed.</summary>
     /// <remarks>
     /// - Shown and hidden by the settings' show or hide action, and in the Editor by a shortcut (F8).
@@ -16,21 +19,21 @@ namespace AbstractPixel.GameManagement.Debugging
     internal class DebuggerOverlay : MonoBehaviour
     {
         /// <summary>Set by the editor code, which loads the assets by path. A player finds the preloaded ones.</summary>
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
         // The Editor sets this once when it loads. A statics cleanup at the start of Play would empty it for good.
         [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 #endif
         public static Func<DebuggerOverlayAssets> EditorAssets;
 
         /// <summary>The Editor shortcut's current key, set by the editor code.</summary>
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
         // The Editor sets this once when it loads. A statics cleanup at the start of Play would empty it for good.
         [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 #endif
         public static Func<string> EditorKey;
 
         /// <summary>True in the frame the shortcut's key goes down in the Game view, where Unity runs no shortcut during Play.</summary>
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
         // The Editor sets this once when it loads. A statics cleanup at the start of Play would empty it for good.
         [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 #endif

@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>Ladder pills ("Basic Code") and kind badges ("component"), with text so colour is never alone.</summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class DocsPill

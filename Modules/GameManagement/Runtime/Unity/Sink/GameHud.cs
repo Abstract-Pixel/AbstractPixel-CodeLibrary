@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace AbstractPixel.GameManagement
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>Whether the game's HUD should show. The sink sets it; HUD toggles listen to <see cref="VisibilityChanged"/>.</summary>
     public static class GameHud
     {

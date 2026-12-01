@@ -4,7 +4,7 @@ namespace AbstractPixel.EditorModules.Documentation
     /// The directive names the engine itself draws, so every module's pages may use them. A module adds its own names
     /// beside these in <see cref="DocsModuleSettings.KnownDirectives"/>.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class DocsCoreDirectives

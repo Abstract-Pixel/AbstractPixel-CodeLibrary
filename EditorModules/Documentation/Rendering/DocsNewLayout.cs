@@ -8,7 +8,7 @@ namespace AbstractPixel.EditorModules.Documentation
     /// Fact rows: a bullet list whose every item starts with "**Label:**" becomes label and value columns, one row
     /// each, with a divider between rows. (New layout only.)
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class DocsFactRows

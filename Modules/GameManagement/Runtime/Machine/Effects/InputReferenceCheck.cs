@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 namespace AbstractPixel.GameManagement
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>Tells which input action references in a state can be used, and warns once per state when none can.</summary>
     internal static class InputReferenceCheck
     {

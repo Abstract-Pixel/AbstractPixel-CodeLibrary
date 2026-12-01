@@ -6,7 +6,7 @@ namespace AbstractPixel.EditorModules.Documentation
     /// Counts the times a Markdown page is added, changed, moved or deleted. Caches that depend on the pages
     /// compare the number they saw last, so a changed page shows up without a domain reload.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public class DocsAssetWatcher : AssetPostprocessor

@@ -168,7 +168,12 @@ namespace AbstractPixel.GameManagement.Samples.Tests
 
         private static Button FindShownButton(string _menuName, string _buttonName)
         {
-            foreach (Button button in Object.FindObjectsByType<Button>(FindObjectsSortMode.None))
+#if UNITY_6000_7_OR_NEWER
+            Button[] buttons = Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude);
+#else
+            Button[] buttons = Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+#endif
+            foreach (Button button in buttons)
             {
                 Transform parent = button.transform.parent;
                 bool isInMenu = parent != null && parent.name == _menuName;

@@ -8,7 +8,7 @@ namespace AbstractPixel.EditorModules.Documentation
     /// becomes a &lt;link&gt; tag whose id is the target, so <see cref="DocsLinkEvents"/> can route the click. A term
     /// link is written [scene group](term:scene-group).
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class DocsInline

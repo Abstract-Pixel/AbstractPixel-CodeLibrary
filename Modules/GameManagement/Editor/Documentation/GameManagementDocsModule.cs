@@ -6,7 +6,7 @@ namespace AbstractPixel.GameManagement.Documentation
     /// The Game Management documentation's settings for the shared docs engine, and the one set of engine services
     /// built from them. The other classes here are thin: they pass these values to the engine.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class GameManagementDocsModule

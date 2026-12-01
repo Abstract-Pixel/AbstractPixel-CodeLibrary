@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 namespace AbstractPixel.GameManagement
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>
     /// Listens to the "Toggle input actions" and "Leave State input actions" lists of every state in the catalog, so a key opens a state and a
     /// second press leaves it with no requester in the scene. A toggle sends the same request an Input Toggle Requester sends, so the

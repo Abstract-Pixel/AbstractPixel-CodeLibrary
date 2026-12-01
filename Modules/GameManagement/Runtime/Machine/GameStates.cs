@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace AbstractPixel.GameManagement
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>The game's state machine, reachable from anywhere. Daily calls: Request, Leave, IsActive, Top, Changed.</summary>
     /// <remarks>
     /// - Builds its machine from the project's settings on first use, or uses the one given to <see cref="Use"/>.

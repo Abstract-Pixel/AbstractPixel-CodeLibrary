@@ -3,6 +3,9 @@ using UnityEditor;
 
 namespace AbstractPixel.GameManagement.Editor
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>
     /// What the developer chose about help boxes, kept per user in EditorPrefs: one switch "Show help" (on by default) and the
     /// list of boxes the developer closed. Turning the switch on again shows every box, closed ones too.

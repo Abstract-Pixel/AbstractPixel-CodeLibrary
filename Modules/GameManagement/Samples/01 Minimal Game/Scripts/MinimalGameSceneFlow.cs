@@ -4,6 +4,9 @@ using UnityEngine.SceneManagement;
 
 namespace AbstractPixel.GameManagement.Samples
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>
     /// Sample 01: starts the state machine with the sample's own settings, and reloads the scene for Retry and Quit.
     /// The scene change makes the machine leave every state marked to leave; the scene's SceneStartRequester then

@@ -7,7 +7,7 @@ namespace AbstractPixel.EditorModules.Documentation
     /// DocsDark.uss and DocsLight.uss. Picked by EditorGUIUtility.isProSkin; contrast is at least 4.5:1 on the
     /// code and window backgrounds of each skin.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class DocsTheme

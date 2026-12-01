@@ -2,6 +2,9 @@ using UnityEngine;
 
 namespace AbstractPixel.GameManagement
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>
     /// Remembers which key press a Back requester already used, so one press goes back one step only. Without it,
     /// Settings closing would hand the same press to Pause's own Back or to a Pause toggle on the same key.

@@ -5,6 +5,9 @@ using UnityEngine.InputSystem.LowLevel;
 
 namespace AbstractPixel.GameManagement
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>
     /// The one place that writes Cursor.visible and Cursor.lockState.
     /// The cursor follows the cursor effect of the top game state,

@@ -128,6 +128,8 @@ section saying what to do next; it follows this map's order and never changes it
 - Weekly budget left is about 47%. Plan: mega A about 21%, mega B about 15%, stage E about 4% (estimates, rough).
 - Owner gates 11h and 12g no longer stop the run. They are files the owner reads and answers later: `OWNER-WALK.md` (ticket 13) and `DOCS-REVIEW.md` (ticket 14).
 
+- Ticket 14 stage 5 part 1 (2026-12-01): warnings cleaned on Unity 7 and 6.7 (statics attributes, CS0108, CS0618 in the sample test), docs files updated; row 14 stays `open` until the code review (stage 5 item 2) and the final hand-off are done. Unity 7 no longer defines `DEVELOPMENT_BUILD`: the watchdog guard needs a follow-up.
+
 ## Not yet specified
 
 - Whether Rally's own folder `Assets/[1]Project/ProjectServices/GameManagment` is renamed (owner decides).

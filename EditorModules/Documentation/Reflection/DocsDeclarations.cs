@@ -9,7 +9,7 @@ namespace AbstractPixel.EditorModules.Documentation
     /// Reads declarations from the library's source files: the line that declares a type or a member, the modifiers
     /// written on it ("public static", "partial"), and the /// comment above it as a summary and a list of remarks.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class DocsDeclarations

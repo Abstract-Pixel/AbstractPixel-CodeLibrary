@@ -5,6 +5,9 @@ using UnityEngine.InputSystem;
 
 namespace AbstractPixel.GameManagement.Editor
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     /// <summary>
     /// Adds a Pause action (Esc and gamepad Start) to the project's input asset, only when the developer clicks the button.
     /// The action goes into the map "GameManagement" (made when it is missing). Nothing else in the asset is changed.
