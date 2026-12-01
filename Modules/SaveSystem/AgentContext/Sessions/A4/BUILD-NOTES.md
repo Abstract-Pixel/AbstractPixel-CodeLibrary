@@ -12,7 +12,7 @@ START-READ: 100k (above START_MAX 80k: big reads were the ticket's source files 
 - New asmdef references (Save rule 4): SaveSystem.Editor and SaveSystem.Tests now reference AbstractPixel.Core.Editor, for the shared preload helper.
 
 ## Commits
-Library main: see git log, message starts "A4:".
+Library main 46bfc478.
 
 ## Checked
 - Row 1 TEST PASS: SaveSystemConfigSourceTests; grep: no Resources.Load in SaveSystem.
@@ -43,4 +43,4 @@ Library main: see git log, message starts "A4:".
 Before/after in my files: 2 UAL0010/0013 static-event warnings in HierarchyLabelPreferences fixed with NoAutoStaticsCleanup (6.7 guard). Left: UAL warnings in 8 older test scripts (not my files). Lint finding left: SceneManagement/Editor/Settings has 20 scripts (old).
 
 ## Repo state
-Library main: A4 commit on top of 147353a5 (not pushed: stage close pushes). Lab: config move uncommitted-or-committed see below; ProjectSettings and other files belong to other sessions.
+Library main 46bfc478 (not pushed; stage close pushes). Lab commit 62fc92a: only the config move (ProjectSettings.asset preload entry left uncommitted, mixed with other sessions edits; the Editor re-adds it on load).
