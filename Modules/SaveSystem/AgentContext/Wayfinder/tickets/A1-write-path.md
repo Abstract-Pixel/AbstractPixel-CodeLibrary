@@ -1,6 +1,6 @@
 # Ticket A1: write each changed file once, one address module, readable files setting
 
-Tier: big. Models: builder Opus medium; checker Sonnet high. Batches: rows 1-4, then rows 5-7.
+Tier: big. Models: builder batch 1 Opus medium (already running), batch 2 Sonnet medium (owner, 2026-12-01: Opus only when really needed); checker Sonnet high. Batches: rows 1-4, then rows 5-7.
 Estimate: 4 weekly points. Why not the default models: the write path guards every player's saved data (feature-run "Models": saved data).
 
 ## Why

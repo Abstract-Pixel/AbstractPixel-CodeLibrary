@@ -1,2 +1,7 @@
 when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01	plan	planner	opus-high	plan_done					tickets=17 needs_yes_questions=23 assumed_questions=4
+2026-12-01	A1	orchestrator	opus-5.5	ticket_open			41		estimate=4
+2026-12-01	A1	orchestrator	opus-5.5	owner_decision			49		Opus only when really needed; A1 batch 2 and A2 builder on Sonnet medium
+2026-12-01	A1	orchestrator	opus-5.5	owner_decision					Sonnet high before Opus, above all for checking; A2 builder Sonnet high
+2026-12-01	A1	builder	opus-5.5-medium	child_end	100	260	41	51	outcome=CONTINUE
+2026-12-01	A1	orchestrator	opus-5.5	gate_fail					GlossaryData_MatchesGlossaryMd NEW: plan commit left glossary-data.js stale; orchestrator regenerated it

@@ -1,6 +1,6 @@
 # Ticket A2: migration chain, format and data versions
 
-Tier: big. Models: builder Opus medium; checker Sonnet high. Batches: rows 1-4, then rows 5-7.
+Tier: big. Models: builder Sonnet high (owner, 2026-12-01: Sonnet high before Opus; Opus medium only for a fix round Sonnet high fails); checker Sonnet high. Batches: rows 1-4, then rows 5-7.
 Estimate: 6 weekly points. Why not the default models: rules many games depend on and player data that must never be lost.
 
 ## Why

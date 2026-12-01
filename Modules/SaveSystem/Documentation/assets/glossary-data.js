@@ -35,5 +35,10 @@ window.DOCS_GLOSSARY = {
   "typed-load-listener": { term: "Typed load listener", definition: "A load event handler for one save file class, added with `SaveEventBus.AddLoadListener<TFile>`. It is sticky like every load event." },
   "restored-notice": { term: "Restored notice", definition: "The call a saved object gets through `IOnRestored.OnRestored()` after each restore, including a restore of new-game values." },
   "save-failed": { term: "Save failed", definition: "A save file that could not be written, reported with the reason through `SaveEventBus.OnSaveFailed`. The previous good file stays on disk." },
-  "autosave": { term: "Autosave", definition: "Saving every save file without the game asking: on quit, on focus loss, when a scene unloads, or every few minutes, as the config's checkboxes choose." }
+  "autosave": { term: "Autosave", definition: "Saving every save file without the game asking: on quit, on focus loss, when a scene unloads, or every few minutes, as the config's checkboxes choose." },
+  "format-version": { term: "Format version", definition: "The version of the library's own file layout, written in every save file. The library upgrades older layouts by itself; a game never writes steps for it." },
+  "data-version": { term: "Data version", definition: "The version of one saved data class in a game, set by the game on that class (1 when not set). When a game changes the shape of the class, it raises the number and adds one upgrade step." },
+  "upgrade-step": { term: "Upgrade step", definition: "A small class that turns the text of a save file from one version to the next (text in, text out). Steps run in order, oldest first, before the text becomes typed data." },
+  "before-upgrade-backup": { term: "Before-upgrade backup", definition: "The copy of a save file taken just before an upgrade, kept in `Backups/before-v<old>-to-v<new>/`. The library never deletes it." },
+  "save-file-format": { term: "Save file format", definition: "The setting that writes save files readable (indented) or compact. Auto means readable in the Editor and development builds, compact in release builds." }
 };

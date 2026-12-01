@@ -10,8 +10,8 @@ Estimate: 17 weekly points (stages 4 + 6 + 4 + 3). Run rules: [BRIEF.md](BRIEF.m
 
 | Stage | Ticket | Builder | Checker | Estimate |
 |---|---|---|---|---|
-| A1 | [Write once, one address module, readable files setting](tickets/A1-write-path.md) | Opus medium | Sonnet high, 1 session | 4 |
-| A2 | [Migration chain: format and data versions](tickets/A2-migration-chain.md) | Opus medium | Sonnet high, 1 session | 6 |
+| A1 | [Write once, one address module, readable files setting](tickets/A1-write-path.md) | Opus medium (batch 1), Sonnet medium (batch 2) | Sonnet high, 1 session | 4 |
+| A2 | [Migration chain: format and data versions](tickets/A2-migration-chain.md) | Sonnet high (Opus medium only for a fix round Sonnet high fails) | Sonnet high, 1 session | 6 |
 | A3 | [Smaller daily API, cut list, error pattern, old lint](tickets/A3-api-trim.md) | Sonnet medium, 2 batches | Sonnet high, 1 session | 4 |
 | A4 | [Config through Preloaded Assets, label switches](tickets/A4-preloaded-and-labels.md) | Sonnet medium | Sonnet high, 1 session | 3 |
 
