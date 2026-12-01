@@ -87,7 +87,13 @@ namespace AbstractPixel.GameManagement.Tests
             List<string> broken = new List<string>();
             foreach (string topic in GameManagementDocsPages.AllTopics())
             {
-                string text = Regex.Replace(GameManagementDocsPages.TextOf(topic), @"```[\s\S]*?```|`[^`\n]*`", "");
+                string pageText = GameManagementDocsPages.TextOf(topic);
+                if (pageText == null)
+                {
+                    broken.Add(topic + ": page has no text (deleted a moment ago?)");
+                    continue;
+                }
+                string text = Regex.Replace(pageText, @"```[\s\S]*?```|`[^`\n]*`", "");
                 foreach (Match link in LinkPattern.Matches(text))
                 {
                     string target = link.Groups[1].Value;
