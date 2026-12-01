@@ -6,13 +6,13 @@ namespace AbstractPixel.GameManagement
     [AddComponentMenu("Abstract Pixel/Game Management/State Button Requester")]
     public class StateButtonRequester : MonoBehaviour
     {
-        /// <summary>Opens the state. Hook it to a Button click.</summary>
+        /// <summary>Asks to open the state. The rules can refuse it. Hook it to a Button click.</summary>
         public void Enter(StateSO _state)
         {
             StateRequestRules.Perform(_state, StateRequestKind.Enter, this);
         }
 
-        /// <summary>Closes the state. Hook it to a Button click.</summary>
+        /// <summary>Asks to close the state. The rules can refuse it. Hook it to a Button click.</summary>
         public void Leave(StateSO _state)
         {
             StateRequestRules.Perform(_state, StateRequestKind.Leave, this);

@@ -14,7 +14,7 @@ namespace AbstractPixel.GameManagement
         public string Requester;
         /// <summary>Why a step was refused. Empty when it was accepted.</summary>
         public string Reason;
-        /// <summary>Real time of the step in seconds.</summary>
+        /// <summary>When the step happened, in seconds since the game started. The time scale does not change it.</summary>
         public double Time;
         /// <summary>The stack before the step, bottom first.</summary>
         public StateSO[] StackBefore = new StateSO[0];

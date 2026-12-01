@@ -31,7 +31,7 @@ namespace AbstractPixel.GameManagement
             get { return ease.IsRunning; }
         }
 
-        /// <summary>Sets the time scale, cursor, HUD and input maps to these effects.</summary>
+        /// <summary>Applies the effects that have a value to the time scale, cursor, HUD and input maps. Null fields stay as they are. If a step throws, the other steps still run and the errors come back together in one AggregateException.</summary>
         public void Apply(GameEffects _effects)
         {
             List<Exception> failures = new List<Exception>();
