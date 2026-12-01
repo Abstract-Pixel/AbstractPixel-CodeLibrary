@@ -46,7 +46,7 @@ namespace AbstractPixel.SaveSystem
             isBeingTurnedBackOn = false;
         }
 
-        public void OnRestored()
+        void IOnRestored.OnRestored()
         {
             if (isBeingTurnedBackOn)
             {

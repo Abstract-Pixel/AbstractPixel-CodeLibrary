@@ -48,30 +48,27 @@ SaveStorage.WriteText&lt;SaveFiles.Settings&gt;(json);</code></pre>
 
 <section id="members">
 <h2>Members<a class="anchor" href="#members">#</a></h2>
-<h3>Properties</h3>
-<div class="members">
-<details>
-<summary><code class="cs">public static IReadOnlyList&lt;GameProfile&gt; GameProfiles</code><span class="desc"><span class="kind k-prop">property</span> Every game profile, sorted by slot number.</span></summary>
-<div class="body">In edit mode they're read from disk.</div>
-</details>
-</div>
 <h3>Methods</h3>
 <div class="members">
 <details>
-<summary><code class="cs">public static bool ReadText&lt;TFile&gt;(out string json)</code><span class="desc"><span class="kind k-method">method</span> Reads a Global file, or the open game profile's GameProfile file.</span></summary>
-<div class="body">Overloads take a <code><a class="term" href="../api/GameProfile.html#game-profile">GameProfile</a></code>, a <code>SceneField</code>, or both, for a file that isn't the open profile's.</div>
+<summary><code class="cs">public static bool ReadText&lt;TFile&gt;(out string json, SceneField scene = null, GameProfile profile = null)</code><span class="desc"><span class="kind k-method">method</span> Reads a Global file, or the open game profile's GameProfile file.</span></summary>
+<div class="body">Optional arguments take a <code>SceneField</code> (Scene files only) and a <code><a class="term" href="../api/GameProfile.html#game-profile">GameProfile</a></code>, for a file that isn't the open profile's.</div>
 </details>
 <details>
-<summary><code class="cs">public static bool WriteText&lt;TFile&gt;(string json)</code><span class="desc"><span class="kind k-method">method</span> Writes a Global file, or the open game profile's GameProfile file. Atomic.</span></summary>
-<div class="body">Same overloads as <code>ReadText</code>.</div>
+<summary><code class="cs">public static bool WriteText&lt;TFile&gt;(string json, SceneField scene = null, GameProfile profile = null)</code><span class="desc"><span class="kind k-method">method</span> Writes a Global file, or the open game profile's GameProfile file. Atomic.</span></summary>
+<div class="body">Same optional arguments as <code>ReadText</code>.</div>
 </details>
 <details>
-<summary><code class="cs">public static bool Delete&lt;TFile&gt;()</code><span class="desc"><span class="kind k-method">method</span> Deletes a save file and its backup.</span></summary>
-<div class="body">Same overloads as <code>ReadText</code>.</div>
+<summary><code class="cs">public static bool EditSavedObject&lt;TFile, TData&gt;(Func&lt;TData, bool&gt; edit, SceneField scene = null, GameProfile profile = null)</code><span class="desc"><span class="kind k-method">method</span> Finds one saved object in a save file, lets you change it, and writes the file back.</span></summary>
+<div class="body">Your edit returns true for the object it changed, or false to skip one that only looks like <code>TData</code>. Same optional arguments as <code>ReadText</code>.</div>
 </details>
 <details>
-<summary><code class="cs">public static string GetFilePath&lt;TFile&gt;()</code><span class="desc"><span class="kind k-method">method</span> The full path of a save file, for "Show in Explorer".</span></summary>
-<div class="body">Same overloads as <code>ReadText</code>.</div>
+<summary><code class="cs">public static bool Delete&lt;TFile&gt;(SceneField scene = null, GameProfile profile = null)</code><span class="desc"><span class="kind k-method">method</span> Deletes a save file and its backup.</span></summary>
+<div class="body">Same optional arguments as <code>ReadText</code>.</div>
+</details>
+<details>
+<summary><code class="cs">public static string GetFilePath&lt;TFile&gt;(SceneField scene = null, GameProfile profile = null)</code><span class="desc"><span class="kind k-method">method</span> The full path of a save file, for "Show in Explorer".</span></summary>
+<div class="body">Same optional arguments as <code>ReadText</code>.</div>
 </details>
 </div>
 </section>

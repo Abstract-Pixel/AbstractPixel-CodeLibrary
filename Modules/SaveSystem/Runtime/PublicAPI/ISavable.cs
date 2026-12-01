@@ -6,7 +6,10 @@ namespace AbstractPixel.SaveSystem
     /// </summary>
     public interface ISavable<TData>
     {
+        /// <summary>Hands the save system this object's data to save.</summary>
         public TData CaptureData();
+
+        /// <summary>Takes saved data back after a load.</summary>
         public void RestoreData(TData _loadedData);
     }
 

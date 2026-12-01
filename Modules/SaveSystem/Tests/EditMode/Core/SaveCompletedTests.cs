@@ -12,7 +12,6 @@ namespace AbstractPixel.SaveSystem.Tests
         FakeSceneInfo scene;
         readonly List<Type> savedFiles = new List<Type>();
         readonly List<Type> failedFiles = new List<Type>();
-        int saveAllCount;
 
         [SetUp]
         public void SetUp()
@@ -20,12 +19,10 @@ namespace AbstractPixel.SaveSystem.Tests
             storage = new FailingWritesStorage();
             savedFiles.Clear();
             failedFiles.Clear();
-            saveAllCount = 0;
             scene = new FakeSceneInfo();
             SaveStartup.Start(CreateConfig(), storage, scene, () => 0d);
             SaveActions.GameProfiles.CreateNew().Open();
             SaveEventBus.OnSaveCompleted += RecordSave;
-            SaveEventBus.OnSaveAllCompleted += RecordSaveAll;
             SaveEventBus.OnSaveFailed += RecordFailure;
         }
 
@@ -33,7 +30,6 @@ namespace AbstractPixel.SaveSystem.Tests
         public void TearDown()
         {
             SaveEventBus.OnSaveCompleted -= RecordSave;
-            SaveEventBus.OnSaveAllCompleted -= RecordSaveAll;
             SaveEventBus.OnSaveFailed -= RecordFailure;
             SaveStartup.Stop();
         }
@@ -41,11 +37,6 @@ namespace AbstractPixel.SaveSystem.Tests
         void RecordSave(Type saveFileClass)
         {
             savedFiles.Add(saveFileClass);
-        }
-
-        void RecordSaveAll()
-        {
-            saveAllCount++;
         }
 
         void RecordFailure(Type saveFileClass, string reason)
@@ -66,7 +57,7 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
-        public void SaveAll_WithOneFailedWrite_RaisesSaveCompletedOnlyForTheWrittenFile_AndSaveAllOnce()
+        public void SaveAll_WithOneFailedWrite_RaisesSaveCompletedOnlyForTheWrittenFile()
         {
             SaveActions.Register(new PlayerHealth { Current = 40 });
             SaveActions.Register(new VolumeSetting { Volume = 7 });
@@ -75,7 +66,21 @@ namespace AbstractPixel.SaveSystem.Tests
             SaveActions.SaveAll();
 
             CollectionAssert.AreEqual(new[] { typeof(SaveFiles.Settings) }, savedFiles);
-            Assert.AreEqual(1, saveAllCount, "SaveAll still says it finished, so a game waiting for it isn't stuck.");
+        }
+
+        // A3 row 2: SaveAll raises OnSaveCompleted only for files it really wrote this time.
+        [Test]
+        public void SaveAll_FileWithNothingNewToWrite_RaisesNoSaveCompleted()
+        {
+            VolumeSetting volume = new VolumeSetting { Volume = 7 };
+            SaveActions.Register(volume);
+            SaveActions.SaveAll();
+            savedFiles.Clear();
+
+            SaveActions.Register(new PlayerHealth { Current = 40 });
+            SaveActions.SaveAll();
+
+            CollectionAssert.AreEqual(new[] { typeof(TestGameFile) }, savedFiles, "The Settings file had nothing new, so it was not written.");
         }
 
         [Test]

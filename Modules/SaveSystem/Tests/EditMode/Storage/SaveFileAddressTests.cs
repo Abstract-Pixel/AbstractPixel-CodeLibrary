@@ -67,7 +67,7 @@ namespace AbstractPixel.SaveSystem.Tests
             StringAssert.Contains("leave the scene out", problem);
             ExpectSaveStorageError("SaveStorage.ReadText<Settings>", problem);
 
-            Assert.IsFalse(SaveStorage.ReadText<SaveFiles.Settings>(forest, out string _));
+            Assert.IsFalse(SaveStorage.ReadText<SaveFiles.Settings>(out string _, forest));
         }
 
         [Test]
@@ -78,7 +78,7 @@ namespace AbstractPixel.SaveSystem.Tests
             StringAssert.Contains("leave the game profile out", problem);
             ExpectSaveStorageError("SaveStorage.ReadText<Settings>", problem);
 
-            Assert.IsFalse(SaveStorage.ReadText<SaveFiles.Settings>(profile, out string _));
+            Assert.IsFalse(SaveStorage.ReadText<SaveFiles.Settings>(out string _, profile: profile));
         }
 
         [Test]
@@ -100,7 +100,7 @@ namespace AbstractPixel.SaveSystem.Tests
             Assert.AreEqual(nullSceneProblem, emptySceneProblem);
             ExpectSaveStorageError("SaveStorage.ReadText<TestChestsFile>", nullSceneProblem);
 
-            Assert.IsFalse(SaveStorage.ReadText<TestChestsFile>((SceneField)null, out string _));
+            Assert.IsFalse(SaveStorage.ReadText<TestChestsFile>(out string _, new SceneField("")));
         }
 
         [Test]

@@ -3,6 +3,7 @@
     "rootNamespace": "AbstractPixel.SaveSystem.Samples",
     "references": [
         "AbstractPixel.SaveSystem",
+        "AbstractPixel.Core",
         "Unity.InputSystem"
     ],
     "includePlatforms": [],

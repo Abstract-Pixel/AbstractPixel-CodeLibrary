@@ -6,6 +6,7 @@ namespace AbstractPixel.SaveSystem
     /// </summary>
     public interface IOnRestored
     {
+        /// <summary>Runs right after this object got its saved data back.</summary>
         void OnRestored();
     }
 }

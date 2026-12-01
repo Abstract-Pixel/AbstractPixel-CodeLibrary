@@ -288,11 +288,10 @@ slot.Delete();
 SaveSystem.GameProfileOpened
 <span class="c">// No load events.</span></code></pre></div>
       <div class="pane now"><div class="pane-label">v2 now</div>
-<pre><code>SaveEventBus.OnLoadCompleted
+<pre><code>SaveEventBus.AddLoadListener&lt;TFile&gt;
 SaveEventBus.OnLoadAllCompleted
 SaveEventBus.OnGameProfileOpened
-SaveEventBus.OnSaveCompleted
-SaveEventBus.OnSaveAllCompleted</code></pre></div>
+SaveEventBus.OnSaveCompleted</code></pre></div>
     </div>
     <p class="why">Load events are sticky now. A late subscriber still gets called.</p>
   </section>
@@ -419,9 +418,9 @@ SaveActions.Save&lt;GameSaveFiles.Ghosts&gt;();</code></pre></div>
 <span class="c">// in play mode was lost on the next save.</span></code></pre></div>
       <div class="pane now"><div class="pane-label">Now</div>
 <pre><code>SaveStorage.ReadText&lt;SaveFiles.Scene&gt;(
-    forestScene, out string json);
+    out string json, forestScene);
 SaveStorage.WriteText&lt;SaveFiles.Settings&gt;(json);
-SaveStorage.Delete&lt;SaveFiles.GameProfile&gt;(slot);</code></pre></div>
+SaveStorage.Delete&lt;SaveFiles.GameProfile&gt;(profile: slot);</code></pre></div>
     </div>
 
     <h3>A new game starts fresh (R5)</h3>

@@ -56,20 +56,12 @@ void ShowGhosts()
 <h3>Events</h3>
 <div class="members">
 <details>
-<summary><code class="cs">public static event Action&lt;Type&gt; OnLoadCompleted</code><span class="desc"><span class="kind k-event">event</span> One save file was read and every registered object in it restored. Sticky.</span></summary>
-<div class="body">Gives the save file class. A Scene save file raises it once per scene.</div>
-</details>
-<details>
 <summary><code class="cs">public static event Action OnLoadAllCompleted</code><span class="desc"><span class="kind k-event">event</span> Global data and the open game profile are restored. Sticky.</span></summary>
 <div class="body">Raised each time a <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> opens.</div>
 </details>
 <details>
 <summary><code class="cs">public static event Action&lt;GameProfile&gt; OnGameProfileOpened</code><span class="desc"><span class="kind k-event">event</span> A game profile opened. Sticky.</span></summary>
 <div class="body">Subscribing while one is already open calls the handler right away.</div>
-</details>
-<details>
-<summary><code class="cs">public static event Action OnSaveAllCompleted</code><span class="desc"><span class="kind k-event">event</span> SaveAll finished writing every changed save file.</span></summary>
-<div class="body"></div>
 </details>
 <details>
 <summary><code class="cs">public static event Action&lt;Type&gt; OnSaveCompleted</code><span class="desc"><span class="kind k-event">event</span> One save file was written.</span></summary>

@@ -1,157 +1,132 @@
+using System;
 using System.Collections.Generic;
 using AbstractPixel.Core;
 
 namespace AbstractPixel.SaveSystem
 {
     /// <summary>
-    /// Reads and writes whole save files as JSON text, for editor tools and debug buttons. The save system config
-    /// says where each file lives and whether it keeps a backup. Works in play mode and in edit mode.
+    /// Reads and writes whole save files as JSON text, for editor tools and debug buttons. Everyday saving uses
+    /// <see cref="SaveActions"/> instead. Works in play mode and in edit mode.
     /// <code>
-    /// SaveStorage.ReadText&lt;SaveFiles.Settings&gt;(out string json);                       // Global file
-    /// SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(out string json);                    // open game profile
-    /// SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(otherProfile, out string json);
-    /// SaveStorage.ReadText&lt;SaveFiles.Scene&gt;(forestScene, out string json);             // open game profile
-    /// SaveStorage.ReadText&lt;SaveFiles.Scene&gt;(forestScene, otherProfile, out string json);
+    /// SaveStorage.ReadText&lt;SaveFiles.Settings&gt;(out string json);                        // a Global file
+    /// SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(out string json);                     // the open game profile
+    /// SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(out string json, profile: otherProfile);
+    /// SaveStorage.ReadText&lt;SaveFiles.Scene&gt;(out string json, forestScene);              // one scene's file
     /// </code>
-    /// A Scene save file always needs its scene, as a <see cref="SceneField"/>. In play mode, WriteText and Delete
-    /// also update the running save system: the registered objects in that file are restored from the new text,
-    /// and the next save can't write the old copy back.
+    /// Leave out the scene and the game profile unless you need them: no game profile means the open one, and only a
+    /// Scene save file takes a scene. In play mode, WriteText, EditSavedObject and Delete also update the running
+    /// save system, so the next save can't write the old copy back.
     /// </summary>
     public static class SaveStorage
     {
-        /// <summary>Reads a Global save file, or a GameProfile save file of the open game profile.</summary>
-        public static bool ReadText<TFile>(out string json) where TFile : ISaveFile
-        {
-            return Read<TFile>(SaveFileTarget.OpenGameProfile, out json);
-        }
-
-        /// <summary>Reads a GameProfile save file of any game profile, open or not.</summary>
-        public static bool ReadText<TFile>(GameProfile profile, out string json) where TFile : ISaveFile
-        {
-            return Read<TFile>(SaveFileTarget.Of(profile), out json);
-        }
-
-        /// <summary>Reads a Scene save file for one scene of the open game profile.</summary>
-        public static bool ReadText<TFile>(SceneField scene, out string json) where TFile : ISaveFile
-        {
-            return Read<TFile>(SaveFileTarget.In(scene), out json);
-        }
-
-        /// <summary>Reads a Scene save file for one scene of any game profile, open or not.</summary>
-        public static bool ReadText<TFile>(SceneField scene, GameProfile profile, out string json) where TFile : ISaveFile
-        {
-            return Read<TFile>(SaveFileTarget.In(scene, profile), out json);
-        }
-
-        /// <summary>Writes a Global save file, or a GameProfile save file of the open game profile. The write is atomic.</summary>
-        public static bool WriteText<TFile>(string json) where TFile : ISaveFile
-        {
-            return Write<TFile>(SaveFileTarget.OpenGameProfile, json);
-        }
-
-        /// <summary>Writes a GameProfile save file of any game profile.</summary>
-        public static bool WriteText<TFile>(GameProfile profile, string json) where TFile : ISaveFile
-        {
-            return Write<TFile>(SaveFileTarget.Of(profile), json);
-        }
-
-        /// <summary>Writes a Scene save file for one scene of the open game profile.</summary>
-        public static bool WriteText<TFile>(SceneField scene, string json) where TFile : ISaveFile
-        {
-            return Write<TFile>(SaveFileTarget.In(scene), json);
-        }
-
-        /// <summary>Writes a Scene save file for one scene of any game profile.</summary>
-        public static bool WriteText<TFile>(SceneField scene, GameProfile profile, string json) where TFile : ISaveFile
-        {
-            return Write<TFile>(SaveFileTarget.In(scene, profile), json);
-        }
-
-        /// <summary>Deletes a Global save file, or a GameProfile save file of the open game profile, with its backup.</summary>
-        public static bool Delete<TFile>() where TFile : ISaveFile
-        {
-            return DeleteFile<TFile>(SaveFileTarget.OpenGameProfile);
-        }
-
-        /// <summary>Deletes a GameProfile save file of any game profile, with its backup.</summary>
-        public static bool Delete<TFile>(GameProfile profile) where TFile : ISaveFile
-        {
-            return DeleteFile<TFile>(SaveFileTarget.Of(profile));
-        }
-
-        /// <summary>Deletes a Scene save file for one scene of the open game profile, with its backup.</summary>
-        public static bool Delete<TFile>(SceneField scene) where TFile : ISaveFile
-        {
-            return DeleteFile<TFile>(SaveFileTarget.In(scene));
-        }
-
-        /// <summary>Deletes a Scene save file for one scene of any game profile, with its backup.</summary>
-        public static bool Delete<TFile>(SceneField scene, GameProfile profile) where TFile : ISaveFile
-        {
-            return DeleteFile<TFile>(SaveFileTarget.In(scene, profile));
-        }
-
-        /// <summary>The full path of a Global save file, or of the open game profile's file, for "Show in Explorer".</summary>
-        public static string GetFilePath<TFile>() where TFile : ISaveFile
-        {
-            return FilePath<TFile>(SaveFileTarget.OpenGameProfile);
-        }
-
-        /// <summary>The full path of a GameProfile save file of any game profile.</summary>
-        public static string GetFilePath<TFile>(GameProfile profile) where TFile : ISaveFile
-        {
-            return FilePath<TFile>(SaveFileTarget.Of(profile));
-        }
-
-        /// <summary>The full path of a Scene save file for one scene of the open game profile.</summary>
-        public static string GetFilePath<TFile>(SceneField scene) where TFile : ISaveFile
-        {
-            return FilePath<TFile>(SaveFileTarget.In(scene));
-        }
-
-        /// <summary>The full path of a Scene save file for one scene of any game profile.</summary>
-        public static string GetFilePath<TFile>(SceneField scene, GameProfile profile) where TFile : ISaveFile
-        {
-            return FilePath<TFile>(SaveFileTarget.In(scene, profile));
-        }
-
-        /// <summary>Every game profile, sorted by slot number. In edit mode they are read from disk.</summary>
-        public static IReadOnlyList<GameProfile> GameProfiles
-        {
-            get
-            {
-                SaveFileAccess files = SaveFileAccess.Find();
-                if (files == null)
-                {
-                    return new List<GameProfile>();
-                }
-                return files.GameProfiles.All;
-            }
-        }
-
-        static bool Read<TFile>(SaveFileTarget target, out string json) where TFile : ISaveFile
+        /// <summary>
+        /// Reads one save file as JSON text. Returns false when the file doesn't exist yet.
+        /// <example><c>if (SaveStorage.ReadText&lt;SaveFiles.Settings&gt;(out string json)) Debug.Log(json);</c></example>
+        /// </summary>
+        /// <param name="scene">Only for a Scene save file: which scene's file.</param>
+        /// <param name="profile">Which game profile's file. Leave it out for the open game profile.</param>
+        public static bool ReadText<TFile>(out string json, SceneField scene = null, GameProfile profile = null) where TFile : ISaveFile
         {
             json = null;
             SaveFileAccess files = SaveFileAccess.Find();
-            return files != null && files.ReadText(typeof(TFile), target, out json);
+            return files != null && files.ReadText(typeof(TFile), TargetFor(scene, profile), out json);
         }
 
-        static bool Write<TFile>(SaveFileTarget target, string json) where TFile : ISaveFile
+        /// <summary>
+        /// Replaces one save file with this JSON text, keeping a backup if the save file list says so.
+        /// <example><c>SaveStorage.WriteText&lt;SaveFiles.Settings&gt;(json);</c></example>
+        /// </summary>
+        /// <param name="scene">Only for a Scene save file: which scene's file.</param>
+        /// <param name="profile">Which game profile's file. Leave it out for the open game profile.</param>
+        public static bool WriteText<TFile>(string json, SceneField scene = null, GameProfile profile = null) where TFile : ISaveFile
         {
             SaveFileAccess files = SaveFileAccess.Find();
-            return files != null && files.WriteText(typeof(TFile), target, json);
+            return files != null && files.WriteText(typeof(TFile), TargetFor(scene, profile), json);
         }
 
-        static bool DeleteFile<TFile>(SaveFileTarget target) where TFile : ISaveFile
+        /// <summary>
+        /// Finds a saved object of type <typeparamref name="TData"/> in one save file, lets you change it, and writes
+        /// the file back. Your edit returns true for the object it changed, or false to skip one that only looks like
+        /// <typeparamref name="TData"/>. Returns false when no object matched.
+        /// <example><c>SaveStorage.EditSavedObject&lt;SaveFiles.Settings, AudioData&gt;(audio => { audio.Volume = 5; return true; });</c></example>
+        /// </summary>
+        /// <param name="scene">Only for a Scene save file: which scene's file.</param>
+        /// <param name="profile">Which game profile's file. Leave it out for the open game profile.</param>
+        public static bool EditSavedObject<TFile, TData>(Func<TData, bool> edit, SceneField scene = null, GameProfile profile = null)
+            where TFile : ISaveFile
+            where TData : class
         {
-            SaveFileAccess files = SaveFileAccess.Find();
-            return files != null && files.Delete(typeof(TFile), target);
+            if (!ReadText<TFile>(out string json, scene, profile))
+            {
+                return false;
+            }
+            SaveJson serializer = new SaveJson();
+            if (!serializer.TryDeserialize(json, out SaveFileData saveFile))
+            {
+                return false;
+            }
+            foreach (KeyValuePair<string, SaveFileEntry> savedEntry in saveFile.Entries)
+            {
+                TData data = ReadAs<TData>(serializer, savedEntry.Value);
+                if (data == null || !edit(data))
+                {
+                    continue;
+                }
+                savedEntry.Value.Data = serializer.ToToken(data);
+                return serializer.TrySerialize(saveFile, out string editedJson) && WriteText<TFile>(editedJson, scene, profile);
+            }
+            return false;
         }
 
-        static string FilePath<TFile>(SaveFileTarget target) where TFile : ISaveFile
+        /// <summary>
+        /// Deletes one save file and its backup.
+        /// <example><c>SaveStorage.Delete&lt;SaveFiles.Settings&gt;();</c></example>
+        /// </summary>
+        /// <param name="scene">Only for a Scene save file: which scene's file.</param>
+        /// <param name="profile">Which game profile's file. Leave it out for the open game profile.</param>
+        public static bool Delete<TFile>(SceneField scene = null, GameProfile profile = null) where TFile : ISaveFile
         {
             SaveFileAccess files = SaveFileAccess.Find();
-            return files?.GetFilePath(typeof(TFile), target, nameof(GetFilePath));
+            return files != null && files.Delete(typeof(TFile), TargetFor(scene, profile));
+        }
+
+        /// <summary>
+        /// The full path of one save file on disk, for a "Show in Explorer" button.
+        /// <example><c>string path = SaveStorage.GetFilePath&lt;SaveFiles.Settings&gt;();</c></example>
+        /// </summary>
+        /// <param name="scene">Only for a Scene save file: which scene's file.</param>
+        /// <param name="profile">Which game profile's file. Leave it out for the open game profile.</param>
+        public static string GetFilePath<TFile>(SceneField scene = null, GameProfile profile = null) where TFile : ISaveFile
+        {
+            SaveFileAccess files = SaveFileAccess.Find();
+            return files?.GetFilePath(typeof(TFile), TargetFor(scene, profile), nameof(GetFilePath));
+        }
+
+        // No scene means a Global or GameProfile file; the address check then logs one error if the file needs a scene.
+        static SaveFileTarget TargetFor(SceneField scene, GameProfile profile)
+        {
+            if (scene == null)
+            {
+                return SaveFileTarget.Of(profile);
+            }
+            return SaveFileTarget.In(scene, profile);
+        }
+
+        // Another saved object can share the file, so one that doesn't read as TData is skipped, not an error.
+        static TData ReadAs<TData>(SaveJson serializer, SaveFileEntry savedEntry) where TData : class
+        {
+            if (savedEntry == null || savedEntry.Data == null)
+            {
+                return null;
+            }
+            try
+            {
+                return serializer.FromToken(savedEntry.Data, typeof(TData)) as TData;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
     }
 }

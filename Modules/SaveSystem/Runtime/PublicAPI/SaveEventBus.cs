@@ -7,9 +7,7 @@ namespace AbstractPixel.SaveSystem
     /// <summary>
     /// Load and save events. Load events and OnGameProfileOpened are sticky: a script that subscribes after the event
     /// already happened is called right away, so it never matters whether it subscribed early or late.
-    /// <code>
-    /// SaveEventBus.OnLoadCompleted += file => { if (file == typeof(GameSaveFiles.Ghosts)) ShowGhosts(); };
-    /// </code>
+    /// <example><c>SaveEventBus.AddLoadListener&lt;SaveFiles.Settings&gt;(ApplySettings);</c></example>
     /// </summary>
     public static class SaveEventBus
     {
@@ -22,11 +20,8 @@ namespace AbstractPixel.SaveSystem
         // more than one save file.
         static readonly Dictionary<(Delegate Handler, Type FileType), Action<Type>> typedLoadListeners = new Dictionary<(Delegate, Type), Action<Type>>();
 
-        /// <summary>
-        /// One save file was read and every registered object in it restored. Gives the save file class.
-        /// A Scene save file raises it once per scene. Sticky.
-        /// </summary>
-        public static event Action<Type> OnLoadCompleted
+        // One save file was read and every registered object in it restored. Game code uses AddLoadListener<TFile>.
+        internal static event Action<Type> OnLoadCompleted
         {
             add
             {
@@ -36,7 +31,7 @@ namespace AbstractPixel.SaveSystem
             remove => loadCompleted -= value;
         }
 
-        /// <summary>Global data and the open game profile are restored. Raised each time a game profile opens. Sticky.</summary>
+        /// <summary>Everything is loaded: shared data and the open game profile. Fires again each time a game profile opens. Sticky.</summary>
         public static event Action OnLoadAllCompleted
         {
             add
@@ -100,11 +95,11 @@ namespace AbstractPixel.SaveSystem
             }
         }
 
-        /// <summary>One save file was written. Save&lt;TFile&gt;() raises it for that file; SaveAll raises it for each file it wrote.</summary>
+        /// <summary>
+        /// One save file was written to disk. Gives the save file class. Save&lt;TFile&gt;() always fires it for that
+        /// file; SaveAll fires it only for the files that had something new to write.
+        /// </summary>
         public static event Action<Type> OnSaveCompleted;
-
-        /// <summary>SaveAll finished writing every changed save file.</summary>
-        public static event Action OnSaveAllCompleted;
 
         /// <summary>
         /// A save file could not be written. Gives the save file class and a reason to show the player, such as
@@ -144,11 +139,6 @@ namespace AbstractPixel.SaveSystem
             }
         }
 
-        internal static void RaiseSaveAllCompleted()
-        {
-            InvokeEach(OnSaveAllCompleted, nameof(OnSaveAllCompleted));
-        }
-
         // Called when play mode starts and stops, so no subscriber from an old session lingers.
         internal static void Clear()
         {
@@ -156,7 +146,6 @@ namespace AbstractPixel.SaveSystem
             loadAllCompleted = null;
             gameProfileOpened = null;
             OnSaveCompleted = null;
-            OnSaveAllCompleted = null;
             OnSaveFailed = null;
             typedLoadListeners.Clear();
         }

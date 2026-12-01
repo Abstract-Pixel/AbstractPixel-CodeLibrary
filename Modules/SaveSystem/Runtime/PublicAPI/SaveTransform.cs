@@ -21,7 +21,7 @@ namespace AbstractPixel.SaveSystem
             CopyFromTransform();
         }
 
-        public void OnRestored()
+        void IOnRestored.OnRestored()
         {
             transform.position = position;
             transform.rotation = rotation;

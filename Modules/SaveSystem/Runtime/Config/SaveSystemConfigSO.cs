@@ -9,7 +9,6 @@ namespace AbstractPixel.SaveSystem
     /// It is the source of truth for folders, file type, the save file list and game profile names.
     /// Tools > External Project Tools > Save System > Create Config makes it.
     /// </summary>
-    [CreateAssetMenu(fileName = "SaveSystemConfig", menuName = "Utility/SaveSystemConfigSO")]
     [SaveSystemHelp("api/SaveSystemConfigSO.html")]
     public class SaveSystemConfigSO : ScriptableObject
     {

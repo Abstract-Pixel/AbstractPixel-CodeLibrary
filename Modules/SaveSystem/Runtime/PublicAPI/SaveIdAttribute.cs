@@ -14,6 +14,7 @@ namespace AbstractPixel.SaveSystem
         /// <summary>The save ID to use instead of the class name.</summary>
         public string Id { get; }
 
+        /// <summary>Uses this save ID instead of the class name.</summary>
         public SaveIdAttribute(string id)
         {
             Id = id;

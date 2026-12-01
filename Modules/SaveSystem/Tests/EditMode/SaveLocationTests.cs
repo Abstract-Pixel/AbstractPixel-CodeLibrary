@@ -1,4 +1,3 @@
-using System.IO;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine.Serialization;
@@ -7,8 +6,6 @@ namespace AbstractPixel.SaveSystem.Tests
 {
     public class SaveLocationTests
     {
-        const string DefaultConfigAssetPath = "Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/SaveSystemConfigSO.asset";
-
         [Test]
         public void SaveLocation_KeepsTheV1NumbersAndAddsScene()
         {
@@ -33,16 +30,6 @@ namespace AbstractPixel.SaveSystem.Tests
         public void SaveFileDefinition_HasNoSceneSpecificFlag()
         {
             Assert.IsNull(typeof(SaveFileDefinition).GetField("IsSceneSpecific"), "Scene is now a save location, not a flag.");
-        }
-
-        [Test]
-        public void DefaultConfigAsset_UsesLocationInsteadOfTheOldFields()
-        {
-            string assetText = File.ReadAllText(Path.GetFullPath(DefaultConfigAssetPath));
-
-            StringAssert.Contains("Location:", assetText);
-            StringAssert.DoesNotContain("DirectoryScope", assetText);
-            StringAssert.DoesNotContain("IsSceneSpecific", assetText);
         }
     }
 }

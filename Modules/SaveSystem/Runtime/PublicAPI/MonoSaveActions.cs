@@ -23,7 +23,7 @@ namespace AbstractPixel.SaveSystem
         /// <summary>The chosen save file loaded, or was reloaded. Sticky: fires right away if it already loaded.</summary>
         public UnityEvent OnLoaded => onLoaded;
 
-        /// <summary>The chosen save file was written successfully.</summary>
+        /// <summary>The chosen save file was written to disk.</summary>
         public UnityEvent OnSaved => onSaved;
 
         /// <summary>The chosen save file could not be written. Gives a reason to show the player.</summary>
@@ -48,6 +48,7 @@ namespace AbstractPixel.SaveSystem
             SaveEventBus.OnGameProfileOpened -= HandleGameProfileOpened;
         }
 
+        /// <summary>Saves everything, like <see cref="SaveActions.SaveAll"/>. Wire it to a Save button.</summary>
         public void SaveAll() => SaveActions.SaveAll();
 
         /// <summary>Saves the save file picked in the inspector. A UnityEvent can call this, because it takes no arguments.</summary>
@@ -69,9 +70,6 @@ namespace AbstractPixel.SaveSystem
             }
             SaveActions.Reload(chosenSaveFile);
         }
-
-        /// <summary>Saves one save file. In code, pass <c>SaveFileReference.To&lt;GameSaveFiles.Ghosts&gt;()</c>.</summary>
-        public void Save(SaveFileReference saveFile) => SaveActions.Save(saveFile);
 
         /// <summary>Opens the game profile in this slot. Does nothing, and logs a warning, if the slot is empty.</summary>
         public void OpenSlot(int slotNumber)

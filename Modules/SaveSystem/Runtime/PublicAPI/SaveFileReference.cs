@@ -12,15 +12,19 @@ namespace AbstractPixel.SaveSystem
     {
         [SerializeField] string classFullName;
 
+        /// <summary>The picked save file class's full name, such as "GameSaveFiles+Ghosts".</summary>
         public string ClassFullName => classFullName;
 
+        /// <summary>True when a save file is picked.</summary>
         public bool IsSet => !string.IsNullOrEmpty(classFullName);
 
+        /// <summary>Points at a save file by its class's full name. In code, <see cref="To{TFile}"/> is safer.</summary>
         public SaveFileReference(string saveFileClassFullName)
         {
             classFullName = saveFileClassFullName;
         }
 
+        /// <summary>Points at a save file class. <example><c>SaveFileReference.To&lt;SaveFiles.Settings&gt;()</c></example></summary>
         public static SaveFileReference To<TFile>() where TFile : ISaveFile
         {
             return new SaveFileReference(typeof(TFile).FullName);

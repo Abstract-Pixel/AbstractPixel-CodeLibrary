@@ -235,26 +235,23 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
-        public void SaveEvents_TellWhichFilesWereWritten_ThenThatSaveAllFinished()
+        public void SaveEvents_TellWhichFilesWereWritten()
         {
             StartSaveSystem();
             SaveActions.GameProfiles.CreateNew().Open();
             SaveActions.Register(new VolumeSetting(), "volume");
             List<Type> savedFiles = new List<Type>();
-            int saveAllCount = 0;
             SaveEventBus.OnSaveCompleted += saveFileClass => savedFiles.Add(saveFileClass);
-            SaveEventBus.OnSaveAllCompleted += () => saveAllCount++;
 
             SaveActions.SaveAll();
             SaveActions.Save<TestGameFile>();
 
             CollectionAssert.AreEqual(new[] { typeof(SaveFiles.Settings), typeof(TestGameFile) }, savedFiles);
-            Assert.AreEqual(1, saveAllCount, "Saving one file doesn't count as Save All.");
         }
 
-        // A Save button must always answer, even when nothing changed since the last save.
+        // A3 row 2: OnSaveCompleted means "written in this save", so SaveAll leaves out a file with nothing new.
         [Test]
-        public void SaveAll_TellsAnOpenFileItIsSaved_EvenWithNothingNewToWrite()
+        public void SaveAll_DoesNotTellAFileWithNothingNewToWrite()
         {
             StartSaveSystem();
             SaveActions.GameProfiles.CreateNew().Open();
@@ -265,7 +262,7 @@ namespace AbstractPixel.SaveSystem.Tests
 
             SaveActions.SaveAll();
 
-            CollectionAssert.Contains(savedFiles, typeof(TestGameFile));
+            CollectionAssert.DoesNotContain(savedFiles, typeof(TestGameFile));
         }
 
         [Test]

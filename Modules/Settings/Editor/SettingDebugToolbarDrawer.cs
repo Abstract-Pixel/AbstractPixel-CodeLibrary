@@ -2,7 +2,6 @@ using UnityEditor;
 using UnityEngine;
 using System;
 using AbstractPixel.SaveSystem;
-using System.Collections.Generic;
 
 namespace AbstractPixel.Settings.Editor
 {
@@ -144,27 +143,24 @@ namespace AbstractPixel.Settings.Editor
         // and writes the same Settings file the game does.
         private static bool ReadAndWriteFileWithUpdatedSettings(Action<ISettingBackend, SettingsDTO> actionToExecute, ISettingBackend setting)
         {
-            if (SaveStorage.ReadText<SaveFiles.Settings>(out string settingsJson) == false)
+            if (SaveStorage.ReadText<SaveFiles.Settings>(out string _) == false)
             {
                 Debug.LogWarning("[Settings System] The toolbar could not read the saved Settings file. If no error above says why, run the game and save once to create it.");
                 return false;
             }
 
-            SaveJson serializer = new SaveJson();
-            serializer.TryDeserialize(settingsJson, out SaveFileData settingsFile);
-
-            foreach (KeyValuePair<string, SaveFileEntry> savedEntry in settingsFile.Entries)
+            bool edited = SaveStorage.EditSavedObject<SaveFiles.Settings, SettingsDTO>(settingsData =>
             {
-                bool isSettingsData = TryReadSettingsData(serializer, savedEntry.Value, out SettingsDTO settingsData);
-                if (isSettingsData == false)
+                if (IsSettingsData(settingsData) == false)
                 {
-                    continue;
+                    return false;
                 }
-
                 actionToExecute.Invoke(setting, settingsData);
-                savedEntry.Value.Data = serializer.ToToken(settingsData);
-                serializer.TrySerialize(settingsFile, out string updatedSettingsJson);
-                return SaveStorage.WriteText<SaveFiles.Settings>(updatedSettingsJson);
+                return true;
+            });
+            if (edited)
+            {
+                return true;
             }
 
             Debug.LogWarning($"[Settings System] The Settings file at '{SaveStorage.GetFilePath<SaveFiles.Settings>()}' holds no settings data yet. Run the game and save once to create it.");
@@ -172,25 +168,9 @@ namespace AbstractPixel.Settings.Editor
         }
 
         // Another saved object could share the Settings file, so an entry that isn't settings data is skipped, not an error.
-        private static bool TryReadSettingsData(SaveJson serializer, SaveFileEntry savedEntry, out SettingsDTO settingsData)
+        private static bool IsSettingsData(SettingsDTO settingsData)
         {
-            settingsData = null;
-            if (savedEntry == null || savedEntry.Data == null)
-            {
-                return false;
-            }
-
-            try
-            {
-                settingsData = serializer.FromToken(savedEntry.Data, typeof(SettingsDTO)) as SettingsDTO;
-            }
-            catch (Exception)
-            {
-                return false;
-            }
-
-            bool hasSettingsDictionaries = settingsData != null && settingsData.FloatSettings != null && settingsData.IntegerSettings != null;
-            return hasSettingsDictionaries;
+            return settingsData.FloatSettings != null && settingsData.IntegerSettings != null;
         }
     }
 }

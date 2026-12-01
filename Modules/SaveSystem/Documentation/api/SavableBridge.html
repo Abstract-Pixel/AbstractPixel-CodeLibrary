@@ -78,7 +78,7 @@ goblin.GetComponent&lt;SavableBridge&gt;().SetSaveId($"goblin-{spawnPoint.name}"
 <h3>Methods</h3>
 <div class="members">
 <details>
-<summary><code class="cs">public void SetSaveId(string saveId)</code><span class="desc"><span class="kind k-method">method</span> Gives a spawned copy its own save ID.</span></summary>
+<summary><code class="cs">public static void SetSaveId(this MonoBehaviour savedScript, string saveId)</code><span class="desc"><span class="kind k-method">method</span> Gives a spawned copy its own save ID.</span></summary>
 <div class="body">Call it right after <code>Instantiate</code>, before the copy's <code>Start</code>. The bridge waits for it instead of registering with the prefab's shared ID.</div>
 </details>
 </div>

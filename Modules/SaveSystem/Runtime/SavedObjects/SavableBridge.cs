@@ -195,7 +195,7 @@ namespace AbstractPixel.SaveSystem
         /// Gives a spawned copy its own save ID, so it doesn't share its prefab's. Call it right after Instantiate,
         /// before the copy's Start; the bridge waits for it instead of registering with the prefab's shared ID.
         /// </summary>
-        public void SetSaveId(string saveId)
+        internal void SetSaveId(string saveId)
         {
             if (string.IsNullOrEmpty(saveId))
             {

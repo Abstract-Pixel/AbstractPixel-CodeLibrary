@@ -98,7 +98,6 @@ namespace AbstractPixel.SaveSystem.Editor
                 row.FindPropertyRelative(nameof(SaveFileDefinition.ClassAssemblyName)).stringValue = string.Empty;
                 row.FindPropertyRelative(nameof(SaveFileDefinition.BuiltIn)).intValue = (int)BuiltInSaveFile.None;
                 row.FindPropertyRelative(nameof(SaveFileDefinition.AddedBy)).stringValue = string.Empty;
-                row.FindPropertyRelative(nameof(SaveFileDefinition.EncryptFile)).boolValue = false;
             }
             serializedObject.ApplyModifiedProperties();
         }

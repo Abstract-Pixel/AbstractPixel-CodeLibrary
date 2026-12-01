@@ -315,7 +315,10 @@ namespace AbstractPixel.SaveSystem.Tests
             UnityEngine.GameObject buttonObject = new UnityEngine.GameObject("Save Button");
             MonoSaveActions saveActions = buttonObject.AddComponent<MonoSaveActions>();
 
-            saveActions.Save(SaveFileReference.To<SaveFiles.Settings>());
+            typeof(MonoSaveActions).GetField("chosenSaveFile", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .SetValue(saveActions, SaveFileReference.To<SaveFiles.Settings>());
+
+            saveActions.SaveChosenFile();
 
             Assert.IsTrue(storage.Exists("Global/Settings"));
             Assert.IsFalse(storage.Exists(GameKey(gameProfileId)));
@@ -371,18 +374,14 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
-        public void Events_GameProfileOpenedAndSaved_AreRaised()
+        public void Events_GameProfileOpened_IsRaised()
         {
             string openedId = null;
-            int savedCount = 0;
             SaveEventBus.OnGameProfileOpened += profile => openedId = profile.Id;
-            SaveEventBus.OnSaveAllCompleted += () => savedCount++;
 
             string gameProfileId = CreateAndOpenGameProfile();
-            SaveActions.SaveAll();
 
             Assert.AreEqual(gameProfileId, openedId);
-            Assert.AreEqual(1, savedCount);
         }
 
         [Test]

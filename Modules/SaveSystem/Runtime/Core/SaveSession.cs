@@ -191,24 +191,20 @@ namespace AbstractPixel.SaveSystem
         public void SaveAll()
         {
             SavedObjects.CaptureAll();
+            List<string> writtenFileNames = new List<string>();
             List<string> failedFileNames = new List<string>();
             List<string> writtenKeys = new List<string>();
-            loadedData.WriteChanged(null, null, failedFileNames, writtenKeys);
+            loadedData.WriteChanged(null, writtenFileNames, failedFileNames, writtenKeys);
             FinishSave(writtenKeys);
-            // Like Save(definition): a file with nothing new to write counts as saved, so a Save button always
-            // answers. Only a failed write is left out.
-            foreach (string fileName in loadedData.FileNamesWithSavedData)
+            // Only files really written in this save are told, so OnSaveCompleted means "on disk now".
+            foreach (string fileName in writtenFileNames)
             {
-                if (!failedFileNames.Contains(fileName))
-                {
-                    events.RaiseSaveCompleted(fileName);
-                }
+                events.RaiseSaveCompleted(fileName);
             }
             foreach (string fileName in failedFileNames)
             {
                 events.RaiseSaveFailed(fileName, SaveFailedReason);
             }
-            SaveEventBus.RaiseSaveAllCompleted();
         }
 
         /// <summary>Like SaveAll, for one save file only.</summary>

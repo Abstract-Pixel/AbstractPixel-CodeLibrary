@@ -45,11 +45,10 @@ SaveEventBus.RemoveLoadListener&lt;GameSaveFiles.Ghosts&gt;(ShowGhosts);</code><
 <h2>Hear everything load<a class="anchor" href="#all">#</a></h2>
 <figure class="code">
 <figcaption>Every file, and the whole game profile</figcaption>
-<pre><code class="cs">SaveEventBus.OnLoadCompleted += file =&gt; { };
-SaveEventBus.OnLoadAllCompleted += Refresh;
+<pre><code class="cs">SaveEventBus.OnLoadAllCompleted += Refresh;
 SaveEventBus.OnGameProfileOpened += profile =&gt; { };</code></pre>
 </figure>
-<p><code>OnLoadCompleted</code> gives the save file's class for code that wants every file, typed or not. <code>OnLoadAllCompleted</code> runs each time a <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> opens, once global data and that game profile are fully restored.</p>
+<p><code>OnLoadAllCompleted</code> runs each time a <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> opens, once global data and that game profile are fully restored.</p>
 </section>
 
 <section id="save">
@@ -57,10 +56,9 @@ SaveEventBus.OnGameProfileOpened += profile =&gt; { };</code></pre>
 <figure class="code">
 <figcaption>SaveEventBus: the save side</figcaption>
 <pre><code class="cs">SaveEventBus.OnSaveCompleted += file =&gt; { };
-SaveEventBus.OnSaveAllCompleted += ShowSavedIcon;
 SaveEventBus.OnSaveFailed += (file, reason) =&gt; ShowError(reason);</code></pre>
 </figure>
-<p><code>OnSaveCompleted</code> means the file is on disk. A write that fails raises <code>OnSaveFailed</code> with a reason instead, so a "Saved" message never shows for a lost save. <code>OnSaveAllCompleted</code> always fires once, at the end of <code>SaveAll</code>.</p>
+<p><code>OnSaveCompleted</code> means the file is on disk. A write that fails raises <code>OnSaveFailed</code> with a reason instead, so a "Saved" message never shows for a lost save. <code>SaveAll</code> fires <code>OnSaveCompleted</code> only for the files it really wrote.</p>
 <div class="note warn"><strong>If one handler throws, the others still run.</strong> The save system catches the exception, logs which handler and event, and keeps calling the rest.</div>
 </section>
 

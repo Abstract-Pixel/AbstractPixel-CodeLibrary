@@ -118,9 +118,9 @@ namespace AbstractPixel.SaveSystem.Tests
             GameProfile second = SaveActions.GameProfiles.CreateNew();
             second.Open();
 
-            SaveStorage.WriteText<TestGameFile>(first, SaveFileText(GameFile, 11));
+            SaveStorage.WriteText<TestGameFile>(SaveFileText(GameFile, 11), profile: first);
 
-            Assert.IsTrue(SaveStorage.ReadText<TestGameFile>(first, out string json));
+            Assert.IsTrue(SaveStorage.ReadText<TestGameFile>(out string json, profile: first));
             Assert.AreEqual(11, VolumeIn(json));
             Assert.IsTrue(second.IsOpen, "Reading another game profile's file must not open it.");
         }
@@ -130,12 +130,12 @@ namespace AbstractPixel.SaveSystem.Tests
         {
             GameProfile profile = SaveActions.GameProfiles.CreateNew();
 
-            SaveStorage.WriteText<TestChestsFile>(forest, profile, SaveFileText(ChestsFile, 4));
+            SaveStorage.WriteText<TestChestsFile>(SaveFileText(ChestsFile, 4), forest, profile);
 
             Assert.IsTrue(storage.Exists($"GameProfiles/{profile.Id}/Scenes/Forest/Chests"));
-            Assert.IsTrue(SaveStorage.ReadText<TestChestsFile>(forest, profile, out string json));
+            Assert.IsTrue(SaveStorage.ReadText<TestChestsFile>(out string json, forest, profile));
             Assert.AreEqual(4, VolumeIn(json));
-            Assert.IsFalse(SaveStorage.ReadText<TestChestsFile>(lake, profile, out string _));
+            Assert.IsFalse(SaveStorage.ReadText<TestChestsFile>(out string _, lake, profile));
         }
 
         [Test]
@@ -144,10 +144,10 @@ namespace AbstractPixel.SaveSystem.Tests
             GameProfile profile = SaveActions.GameProfiles.CreateNew();
             profile.Open();
 
-            Assert.IsTrue(SaveStorage.WriteText<TestChestsFile>(forest, SaveFileText(ChestsFile, 6)));
+            Assert.IsTrue(SaveStorage.WriteText<TestChestsFile>(SaveFileText(ChestsFile, 6), forest));
 
             Assert.IsTrue(storage.Exists($"GameProfiles/{profile.Id}/Scenes/Forest/Chests"));
-            Assert.IsTrue(SaveStorage.ReadText<TestChestsFile>(forest, out string json));
+            Assert.IsTrue(SaveStorage.ReadText<TestChestsFile>(out string json, forest));
             Assert.AreEqual(6, VolumeIn(json));
         }
 
@@ -156,7 +156,7 @@ namespace AbstractPixel.SaveSystem.Tests
         {
             SaveLogAssert.Expect(LogType.Error, new Regex("SaveStorage.WriteText<Settings>.*not a Scene save file.*leave the scene out"));
 
-            Assert.IsFalse(SaveStorage.WriteText<SaveFiles.Settings>(forest, SaveFileText(SettingsFile, 1)));
+            Assert.IsFalse(SaveStorage.WriteText<SaveFiles.Settings>(SaveFileText(SettingsFile, 1), forest));
 
             Assert.IsFalse(storage.Exists("Global/Settings"));
         }
@@ -167,7 +167,7 @@ namespace AbstractPixel.SaveSystem.Tests
             GameProfile profile = SaveActions.GameProfiles.CreateNew();
             SaveLogAssert.Expect(LogType.Error, new Regex("SaveStorage.WriteText<Settings>.*Global.*every game profile shares it.*leave the game profile out"));
 
-            Assert.IsFalse(SaveStorage.WriteText<SaveFiles.Settings>(profile, SaveFileText(SettingsFile, 1)));
+            Assert.IsFalse(SaveStorage.WriteText<SaveFiles.Settings>(SaveFileText(SettingsFile, 1), profile: profile));
 
             Assert.IsFalse(storage.Exists("Global/Settings"));
         }
@@ -183,23 +183,13 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
-        public void NullSceneField_LogsOneError_AndDoesNothing()
-        {
-            GameProfile profile = SaveActions.GameProfiles.CreateNew();
-            profile.Open();
-            SaveLogAssert.Expect(LogType.Error, new Regex("SaveStorage.ReadText.*TestChestsFile.*kept per scene.*no scene was given"));
-
-            Assert.IsFalse(SaveStorage.ReadText<TestChestsFile>((SceneField)null, out string _));
-        }
-
-        [Test]
         public void SceneFieldWithNoSceneName_LogsOneError_AndDoesNothing()
         {
             GameProfile profile = SaveActions.GameProfiles.CreateNew();
             profile.Open();
             SaveLogAssert.Expect(LogType.Error, new Regex("SaveStorage.ReadText.*TestChestsFile.*kept per scene.*the scene has no name"));
 
-            Assert.IsFalse(SaveStorage.ReadText<TestChestsFile>(new SceneField(string.Empty), out string _));
+            Assert.IsFalse(SaveStorage.ReadText<TestChestsFile>(out string _, new SceneField(string.Empty)));
         }
 
         [Test]
@@ -247,15 +237,44 @@ namespace AbstractPixel.SaveSystem.Tests
             Assert.IsTrue(saveFile.Entries.ContainsKey("volume"));
         }
 
+        // A3 row 3: one saved object in a file can be read and changed without the save system's internals.
         [Test]
-        public void GameProfiles_ListsEveryGameProfile()
+        public void EditSavedObject_ChangesTheMatchingObject_AndWritesTheFile()
         {
-            SaveActions.GameProfiles.CreateNew();
-            SaveActions.GameProfiles.CreateNew();
+            SaveFileData saveFile = new SaveFileData(SettingsFile);
+            saveFile.Entries["other"] = new SaveFileEntry { Name = "other", Data = serializer.ToToken(5) };
+            saveFile.Entries["sound"] = new SaveFileEntry { Name = "sound", Data = serializer.ToToken(new SoundData { Volume = 7 }) };
+            Assert.IsTrue(serializer.TrySerialize(saveFile, out string text));
+            SaveStorage.WriteText<SaveFiles.Settings>(text);
 
-            IReadOnlyList<GameProfile> gameProfiles = SaveStorage.GameProfiles;
+            bool edited = SaveStorage.EditSavedObject<SaveFiles.Settings, SoundData>(sound =>
+            {
+                sound.Volume = 9;
+                return true;
+            });
 
-            Assert.AreEqual(2, gameProfiles.Count);
+            Assert.IsTrue(edited);
+            Assert.IsTrue(SaveStorage.ReadText<SaveFiles.Settings>(out string json));
+            Assert.IsTrue(serializer.TryDeserialize(json, out SaveFileData written));
+            Assert.AreEqual(9, written.Entries["sound"].Data["Volume"].ToObject<int>());
+            Assert.AreEqual(5, written.Entries["other"].Data.ToObject<int>(), "Other objects in the file are kept.");
+        }
+
+        [Test]
+        public void EditSavedObject_NoObjectMatches_ReturnsFalse_AndWritesNothing()
+        {
+            SaveStorage.WriteText<SaveFiles.Settings>(SaveFileText(SettingsFile, 7));
+
+            bool edited = SaveStorage.EditSavedObject<SaveFiles.Settings, SoundData>(sound => false);
+
+            Assert.IsFalse(edited);
+            Assert.IsTrue(SaveStorage.ReadText<SaveFiles.Settings>(out string json));
+            Assert.AreEqual(7, VolumeIn(json));
+        }
+
+        sealed class SoundData
+        {
+            public int Volume;
         }
 
         [Test]

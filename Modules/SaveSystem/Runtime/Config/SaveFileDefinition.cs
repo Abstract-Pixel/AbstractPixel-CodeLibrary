@@ -37,9 +37,6 @@ namespace AbstractPixel.SaveSystem
         // Set on rows a library module added, such as "Added by the Settings module". Empty on rows the developer added.
         [HideInInspector] public string AddedBy;
 
-        [HideInInspector, Tooltip("Not built yet: encryption is still being decided.")]
-        public bool EncryptFile;
-
         /// <summary>The full name of a class the editor writes into GameSaveFiles.cs. GameSaveFiles is a top-level class, so nested ones use '+'.</summary>
         internal const string GeneratedClassPrefix = "GameSaveFiles+";
 
