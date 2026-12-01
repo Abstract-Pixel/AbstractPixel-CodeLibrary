@@ -77,9 +77,14 @@ Written during the /feature-plan grilling for the save system hardening run. One
 ## Round 2 (2026-12-01)
 
 - Migration safety: before an upgrade the original is copied to `Backups/before-v<old>-to-v<new>/` and never deleted
-  automatically; a failed step leaves the old file untouched, that file starts from defaults and the log names the file,
-  the step and the backup; a file newer than the game understands is never overwritten and saving it is blocked with a
+  automatically; a failed data upgrade step leaves the old file untouched, only that one saved object starts from defaults
+  (the other objects in the file still load; owner, 2026-12-01: the most stable choice) and the log names the object, the
+  file, the step and the backup; library format upgrades keep their backups in `Backups/before-v<old>-to-v<new>/` and data
+  upgrades in `Backups/before-<Class>-v<old>-to-v<new>/`; a file newer than the game understands is never overwritten and saving it is blocked with a
   clear error.
+- Public names say "game profile", never "slot" (owner, 2026-12-01); the save file class is `SaveFiles.GameProfileData`,
+  the handle you hold is `GameProfile`, its number `GameProfile.ProfileNumber`. Names are as specific as possible: say what
+  the thing is, never a bare `Number` or `Id`.
 - Two versions: the library's **format version** (library upgrades it) and a game's **data version** per saved data
   class (the game adds one small upgrade step per change).
 - Rally converter: runs once on the first start of the v2 build, copies the old `GameSaves/...` folders whole to

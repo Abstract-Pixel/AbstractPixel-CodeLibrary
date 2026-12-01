@@ -11,6 +11,11 @@ real Windows mouse clicks reached them. Sample 01 was played twice by calling it
 4. In `DebugSaveFiles/` the files are indented. Save again with no change: the file times do not move.
 
 ## A2 (upgrade chain)
-1. DECIDE: a failed data upgrade step resets only that one saved object; other objects in the file still load. Your DECISIONS.md said the whole file starts from defaults. I kept the per-object way (less player data lost, the old file is still untouched and never saved over). Say "whole file" if you want your original rule; that is one small fix round.
-2. DECIDE: data-upgrade backup folders are named `Backups/before-<Class>-v1-to-v2/` (the class name added so two classes don't share a folder). Library format upgrades keep `before-v<old>-to-v<new>/`.
+1. DONE (owner, 2026-12-01: most stable and easy): a failed data upgrade step resets only that one saved object; the rest of the file loads.
+2. DONE (decided with item 1): data-upgrade backups go in `Backups/before-<Class>-v1-to-v2/`; library format upgrades keep `before-v<old>-to-v<new>/`.
 3. PLAY (optional, real clicks): open sample 01 "Save A Field", press Take 10 damage, Save, then Reload scene; the value must come back. The builder only drove this by code.
+
+## A3 (API cleanup)
+1. PLAY: in sample 02 "Buttons With No Code", press Save All with the mouse in Play mode, then stop and replay; the crate, lamp and coin keep their state.
+2. DONE (owner, 2026-12-01: "profile" over "slot"): the novice-read renames (SaveFiles.GameProfile -> GameProfileData, slot -> game profile) and the Auto Set Up default for new configs.
+3. FOLLOW-UP: about 12 Unity 7 warnings on statics (need [NoAutoStaticsCleanup] behind a 6.7 guard, 8 files) and on JSON data classes (fix could change saved data). Left on purpose; a small ticket later.

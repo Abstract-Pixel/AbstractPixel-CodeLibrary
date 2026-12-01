@@ -1,5 +1,5 @@
 # A2 bug list
-## BUG-1 (DECIDED by orchestrator 2026-12-01, kept per-object; owner may reverse, then rerun rows 2 and 4): a failed data upgrade step resets one object, not the whole file
+## BUG-1 (CLOSED: owner confirmed per-object 2026-12-01, "whichever is more stable and easy to use"): a failed data upgrade step resets one object, not the whole file
 - What: DECISIONS.md round 2 and the ticket say a failed step means "that file starts from defaults". The build resets only the one saved object whose step failed. Other objects in the same file load. The old file stays untouched and that object is never saved over (this part matches).
 - Where: Runtime/Upgrades/DataUpgrades.cs TryUpgrade, Runtime/Core/LoadedSaveData.cs.
 - Steps: save file with `torch` (data version 1, TorchData step 1 to 2 throws) and `potion` (current). Load both.

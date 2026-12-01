@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|
 | A1 | Write each changed file once, one address module, save file format setting | big | done | yes | A | TEST 6, PLAY 1 | 4 |
 | A2 | Migration chain: format and data versions | big | done | yes | A | TEST 6, PLAY 1 | 6 |
-| A3 | Smaller daily API, cut list, error pattern, old lint | big | todo | yes | A | TEST 5, PLAY 2 | 4 |
+| A3 | Smaller daily API, cut list, error pattern, old lint | big | done | yes | A | TEST 5, PLAY 2 | 4 |
 | A4 | Config through Preloaded Assets, label switches | medium | todo | yes | A | TEST 3, PLAY 1, LOOK 1, BUILD 1 | 3 |
 | B1 | Rally's code on the v2 calls | big | open | no | B | TEST 5, PLAY 1 | 4 |
 | B2 | Rally's v1 to v2 converter | big | open | no | B | TEST 5, PLAY 1 | 4 |

@@ -41,8 +41,8 @@ namespace AbstractPixel.SaveSystem
         }
 
         /// <summary>
-        /// Creates a game profile in the lowest free slot and writes its manifest. It doesn't open it.
-        /// With no name it is called "&lt;default game profile name&gt; &lt;slot number&gt;". Returns the new ID, or null on failure.
+        /// Creates a game profile with the lowest free game profile number and writes its manifest. It doesn't open it.
+        /// With no name it is called "&lt;default game profile name&gt; &lt;game profile number&gt;". Returns the new ID, or null on failure.
         /// </summary>
         public string CreateNew(string displayName = null)
         {
@@ -103,7 +103,7 @@ namespace AbstractPixel.SaveSystem
         }
 
         /// <summary>
-        /// Every game profile's manifest, sorted by slot number. A manifest from before slot numbers existed gets
+        /// Every game profile's manifest, sorted by game profile number. A manifest from before game profile numbers existed gets
         /// the lowest free number here, oldest first, and keeps it from then on.
         /// </summary>
         public IReadOnlyList<GameProfileManifest> GetAll()

@@ -29,3 +29,18 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01T12:40Z	A3	orchestrator		gate_fail					3 NEW failing HierarchyBadgeRowsTests (passed at 03c7cda); builder near WRAP_AT, so handed to batch 2 as its first item
 2026-12-01T12:41Z	A3	builder	sonnet-5.5 medium	child_start			20		reused local_0f29c643 (cleared), sent PROMPT-builder-2.md
 2026-12-01T12:43Z	C5	orchestrator		owner_decision					owner: stranger must set up data versions unaided, no untested steps; decide auto Project Settings version after C5
+2026-12-01T13:20Z	A3	builder	sonnet-5.5 medium	child_end			20	34	outcome=BUILT batch 2 (0b50a5c); gate fixed (Hierarchy window empty, not code); rows 5,6 TEST; row 7 by code, press OWNER; weekly 17->20
+2026-12-01T13:20Z	A3	orchestrator		gate_pass			34		lint --all 0/0 (246 files); EditMode save assembly 444/444
+2026-12-01T13:21Z	A3	checker	sonnet-5.5 high	child_start			34		reused local_a79fe818 (cleared, effort high), sent PROMPT-checker.md
+2026-12-01T13:30Z	A3	checker	sonnet-5.5 high	child_end		197	34	39	outcome=FAIL row 8 (BUG-1..3 public names/default); rows 1-6 PASS, 7 OWNER; doc fixes e84ee32d
+2026-12-01T13:31Z	A3	orchestrator		owner_decision					decided without owner: fix BUG-1..4 per novice rule (rename SaveFiles.GameProfile->GameProfileData, slot->game profile, string ctor internal, AutoSetUp default for new configs + error); BUG-5 follow-up
+2026-12-01T13:31Z	A3	builder-fix	sonnet-5.5 high	child_start			39		reused local_0f29c643 (cleared, effort high), sent PROMPT-fix-builder.md
+2026-12-01T13:50Z	A2	orchestrator		owner_decision					owner: per-object upgrade failure confirmed (most stable); DECISIONS.md updated, backup naming recorded
+2026-12-01T13:50Z	A3	orchestrator		owner_decision					owner: "profile" over "slot"; novice-read renames confirmed
+2026-12-01T14:00Z	A3	orchestrator		owner_decision					owner: GameProfile.Number -> ProfileNumber; names as specific as possible; queued to fix builder
+2026-12-01T14:05Z	A3	builder-fix	sonnet-5.5 high	child_end	109	308	39	54	outcome=FIXED BUG-1..4 (3d902993); EditMode 452/452; lint 0; ran past STOP_AT (308k) after the owner rename message; weekly 21->23
+2026-12-01T14:10Z	A3	orchestrator		waited			54		Scene(s) Have Been Modified dialog blocked sample tests; rerun
+2026-12-01T14:20Z	A3	orchestrator		gate_pass			54		fix round: lint 0 (249); EditMode 452/452; PlayMode+samples 47/47
+2026-12-01T14:21Z	A3	checker-re	sonnet-5.5 medium	child_start			54		reused local_a79fe818 (cleared, effort medium), sent PROMPT-rechecker.md
+2026-12-01T14:33Z	A3	checker-re	sonnet-5.5 medium	child_end			54		outcome=PASS rows 4, 8; BUG-1..4 CLOSED; leftover slot words in 1 tooltip + 4 comments fixed by orchestrator
+2026-12-01T14:35Z	A3	orchestrator		ticket_close					A3 closed; rows 1-6, 8 PASS, 4 PASS, 7 OWNER; BUG-5 follow-up; pushed main
