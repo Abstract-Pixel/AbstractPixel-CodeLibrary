@@ -2,9 +2,10 @@
 # Lint for the mechanical rules in PIPELINE.md ("Lint"). Prints one line per finding and exits 1 on any ERROR.
 # Judgement rules (strings that configure, Unity 7 only APIs behind a guard) stay with the checker.
 #
-# usage: lint_gm.sh [--all | --since <commit>] [path ...]
+# usage: lint_gm.sh [--all | --since <commit>] [--module <Name>] [path ...]
 #   --since <commit>  only files changed since that commit (committed, uncommitted, new). Default: since HEAD.
 #   --all             every script under the paths (shows old findings too)
+#   --module <Name>   lint Modules/<Name> instead of GameManagement (its Runtime, Editor, Tests and Samples)
 #   path              folders under the library root. Default: the module's Runtime, Editor, Tests and Samples.
 #                     A ticket that changes another module adds its folders, for example Modules/SceneManagement/Editor/Settings
 #
@@ -13,17 +14,19 @@
 LIB="$(cd "$(dirname "$0")/../../../.." && pwd)"
 MODE="since"
 BASE="HEAD"
+MODULE="GameManagement"
 PATHS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --all) MODE="all" ;;
     --since) MODE="since"; BASE="$2"; shift ;;
+    --module) MODULE="$2"; shift ;;
     *) PATHS+=("$1") ;;
   esac
   shift
 done
 # AgentContext holds throwaway session tools, so it is not linted.
-[ ${#PATHS[@]} -eq 0 ] && PATHS=("Modules/GameManagement/Runtime" "Modules/GameManagement/Editor" "Modules/GameManagement/Tests" "Modules/GameManagement/Samples")
+[ ${#PATHS[@]} -eq 0 ] && PATHS=("Modules/$MODULE/Runtime" "Modules/$MODULE/Editor" "Modules/$MODULE/Tests" "Modules/$MODULE/Samples")
 
 cd "$LIB" || exit 2
 if [ "$MODE" = "all" ]; then
