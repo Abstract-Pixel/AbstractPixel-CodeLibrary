@@ -1,3 +1,103 @@
 # Troubleshooting <!-- level 0 -->
 
-From what you see to the fix. It is written in the next docs stage.
+<!-- layout new -->
+
+Something broke: find the symptom, read the Console line, apply the fix. Each Console line below starts with `[Game management]`. In the lines, NAME stands for a name from your project.
+
+Setup mistakes shown in the state list or the state inspector are on [Find a problem](../reference/find-a-problem.md).
+
+## Nothing happens
+
+<details><summary>A state request is ignored</summary>
+
+- **Settings missing:** the settings asset is not in Preloaded Assets, or the project has none.
+
+**The message.** `[Game management] No Game Management settings were found, so every state request is ignored. In a build this usually means the settings asset is not in Player Settings > Preloaded Assets: open NAME and press Fix now, or press Create settings if the project has none.`
+
+NAME is Project Settings > Abstract Pixel > Game Management.
+
+- **State not in the list:** the request names a state that is not in the state catalog.
+
+**The message.** `[Game management] 'NAME' asked for NAME, but NAME is not in the state catalog. Add it to the state list in NAME.`
+
+- **No state on the requester:**
+
+**The message.** `[Game management] 'NAME' has no state assigned, so its request was ignored. Assign a state in its State field. For a State Button Requester, the state is the argument of the On Click event that calls it.`
+
+</details>
+
+<details><summary>A key does nothing</summary>
+
+**The message.** `[Game management] 'NAME' has no input action, so it never sends a request. Assign one in its Action field: drag an action (for example Pause) from your Input Actions asset in the Project window. See the README, NAME.`
+
+NAME is the section The pause key in the module README.
+
+**The message.** `[Game management] 'NAME' has no input action: its Back Action points at an action that was deleted. Assign an action in its Back Action field.`
+
+**The message.** `[Game management] 'NAME' did nothing: NAME is active, but NAME is on top of it. Close NAME first, then this key works on NAME.`
+
+</details>
+
+<details><summary>A menu or HUD does not show</summary>
+
+**The message.** `[Game management] The State Menu on 'NAME' has no content assigned, so it can never show a menu. Drag the menu's object (a child of this one) into its Content field.`
+
+**The message.** `[Game management] 'NAME' (NAME) has no state assigned, so it never reacts. Assign a state in its State field.`
+
+**The message.** `[Game management] The State Menu on 'NAME' uses its own object as the content, so hiding it would switch the menu itself off for good. Put the menu content on a child object and assign that child as the content. The menu stays as it is.`
+
+**The message.** `[Game management] The HUD Toggle on 'NAME' uses its own object as the HUD, so hiding the HUD would switch the toggle itself off for good. Put the HUD on a child object and assign that child. The HUD toggle does nothing until you do.`
+
+</details>
+
+## Input
+
+<details><summary>States leave input alone</summary>
+
+**The message.** `[Game management] The input source is 'Project Wide Actions', but none are set. Assign them in Project Settings > Input System Package, or pick another input source.`
+
+**The message.** `[Game management] 'NAME' uses a chosen input asset, but none is assigned. Assign one in its Input Actions field, or set the input source to None.`
+
+</details>
+
+## Time stays at zero
+
+<details><summary>The game is frozen</summary>
+
+Pause, Game Over and Game Win set time to 0 on purpose. If time stays at 0 for more than 3 seconds, the [watchdog](debugger.md#the-watchdog) warns. Find the script that sets `Time.timeScale` and make it restore time, or leave the state with a key.
+
+</details>
+
+## The machine stopped
+
+<details><summary>Errors inside the machine</summary>
+
+**The message.** `[Game management] Stopped after NAME steps in one call (step limit). The last step was 'NAME'. A Changed handler or a Next State rule keeps asking again, for example by answering a refusal with another Request. Fix that handler. The NAME waiting steps were dropped.`
+
+**The message.** `[Game management] A NAME handler (NAME.NAME) threw an exception. The machine and the other handlers carried on. Fix that handler.`
+
+The line ends with the exception text.
+
+**The message.** `[Game management] The step 'NAME' threw an exception inside the machine. The machine carried on with the next step. Please report it.`
+
+**The message.** `[Game management] The hidden '[Game State Driver]' object is missing and could not be made again, so delays, scene-change leaves and time easing do not run. Do not destroy that object. To restore it, leave Play mode and start again.`
+
+**The message.** `[Game management] A script reload during Play happened, so the state stack was lost and no state is active. The cursor, HUD and input maps are set to what 'no state' wants. NAME Request a state again to continue, for example by restarting the scene or pressing the key that starts play.`
+
+</details>
+
+## The debugger
+
+<details><summary>The overlay stays closed</summary>
+
+**The message.** `[Game management] The in-game debugger's UI assets were not found, so it stays closed. In a player build they are included only in a Development build, or in a release build when 'Include debugger in release builds' is on in the game management settings. In the Editor, reimport the Abstract Pixel Library package.`
+
+</details>
+
+## BroAudio
+
+<details><summary>Missing Script where a Game State Audio Trigger was</summary>
+
+The BroAudio package is not installed. Only Game State Audio Trigger needs it. Install BroAudio and the component comes back. The Editor logs one warning that names the package when such a scene opens.
+
+</details>
