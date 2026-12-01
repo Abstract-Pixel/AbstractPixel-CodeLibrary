@@ -12,12 +12,18 @@ namespace AbstractPixel.SaveSystem
         // The same settings as a Newtonsoft serializer, for converting to and from JToken.
         JsonSerializer tokenSerializer;
 
-        public SaveJson()
+        /// <summary>Readable text. Editor tools that only read saves use this one.</summary>
+        public SaveJson() : this(SaveFileFormat.AlwaysReadable, true)
         {
+        }
+
+        public SaveJson(SaveFileFormat format, bool isDevelopmentBuild)
+        {
+            bool isReadable = format == SaveFileFormat.AlwaysReadable || (format == SaveFileFormat.Auto && isDevelopmentBuild);
             settings = new JsonSerializerSettings()
             {
-                // READABILITY (Debug vs Release) LATER : have this as a option in config
-                Formatting = Formatting.Indented,
+                // READABILITY: the "Save file format" setting in the config
+                Formatting = isReadable ? Formatting.Indented : Formatting.None,
 
                 // SAFETY (Prevents Unity Crashes)
                 ReferenceLoopHandling = ReferenceLoopHandling.Ignore,

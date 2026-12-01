@@ -40,7 +40,8 @@
             ["api/SaveSystemConfigSO.html", "SaveSystemConfigSO"],
             ["api/SaveLocation.html", "SaveLocation"],
             ["api/FileExtension.html", "FileExtension"],
-            ["api/SaveStartupPolicy.html", "SaveStartupPolicy"]
+            ["api/SaveStartupPolicy.html", "SaveStartupPolicy"],
+            ["api/SaveFileFormat.html", "SaveFileFormat"]
           ]
         },
         {

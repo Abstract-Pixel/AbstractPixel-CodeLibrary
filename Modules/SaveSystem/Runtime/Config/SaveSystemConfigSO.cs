@@ -28,6 +28,9 @@ namespace AbstractPixel.SaveSystem
         [field: SerializeField, Tooltip("The file type save files are written as.")]
         public FileExtension PrimaryFileExtension { get; private set; } = FileExtension.json;
 
+        [field: SerializeField, Tooltip("Auto writes readable (indented) files in the Editor and development builds, and compact one-line files in release builds.")]
+        public SaveFileFormat FileFormat { get; private set; } = SaveFileFormat.Auto;
+
         [field: SerializeField, Tooltip("Save every save file when the game quits.")]
         public bool SaveOnQuit { get; private set; } = false;
 
