@@ -11,3 +11,9 @@ WHAT YOU CAN DO NOW: The save config has a new "Save file format" setting (Auto,
 IT ALSO: Adds a hand-run timing test (`SaveAllTimingTests`). Editor tools that only read saves still use the readable format. Its Play run left health 65 and an "A1Gem" item in the Lab's sample 01 save data.
 NOT SURE ABOUT: Row 6: no "Together" sample exists (the planner's wrong name; the orchestrator changed the row to samples 01 and 03). Sample 01 was played twice with domain reload off, values set by calling methods, not real input, so not marked passed. PlayMode 34/34, samples 13/13. Compact output in a release build is only covered by tests.
 YOU NEED TO: Nothing (the orchestrator fixed the sample name; the checker plays samples 01 and 03 with real input).
+
+## Checker (Sonnet high), rows 1-7
+WHAT YOU CAN DO NOW: Saves write each changed file once; a save with nothing changed writes nothing (tests, and in a real sample 01 Play the file time stamps did not move). The "Save file format" setting works; one address module. EditMode 419/419, PlayMode 34/34, samples 13/13, compile clean.
+IT ALSO: The manifest is no longer rewritten by a save that changed nothing or only global files. Some `SaveStorage` error texts name the file instead of the class. A failed disk write deletes its `.tmp`. Play and test runs re-save sample 01's scene with Unity 7 changes (reverted each time).
+NOT SURE ABOUT: Row 6 with real clicks: neither the Pipeline pointer command nor Windows mouse clicks pressed the sample's IMGUI buttons; sample 03 not played. Row 7 timing not re-run (builder numbers). One fix made: `SaveStorage` without a running session ignored the format setting (test first, one line, 6db9e1a).
+YOU NEED TO: The 4 walk steps in `Sessions/OWNER-WALK.md`. Release-build compact output and the Web path wait for a build (exit row AX4).

@@ -8,3 +8,6 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01	A2	orchestrator	opus-5.5	owner_decision					judge per ticket: A2 b1 Opus medium, A2 b2 Sonnet high
 2026-12-01	A1	builder	sonnet-5.5-medium	child_end		182	51	58	outcome=BUILT
 2026-12-01	A1	orchestrator	opus-5.5	owner_decision					Unity pop-ups section added to PIPELINE.md and child prompts
+2026-12-01	A1	checker	sonnet-5.5-high	child_end		190	58	64	outcome=DONE PASS
+2026-12-01	A1	orchestrator	opus-5.5	ticket_close			41	64	actual=4 planned_side_effects=4 found_surprises=3 bug_rounds=0
+2026-12-01	A2	orchestrator	opus-5.5	ticket_open			64		estimate=6

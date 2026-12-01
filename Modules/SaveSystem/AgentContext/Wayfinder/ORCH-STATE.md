@@ -1,10 +1,10 @@
 # Orchestrator state: mega A (save back end)
 
 Run start: 2026-12-01. Orchestrator: Opus 5.5 (this session). Weekly meter at start: 7%. 5-hour at start: 41%.
-Points spent this run (weekly): 3 (after A1 builder 2) (orchestrator's own share counted at each stage close).
+Points spent this run (weekly): 4 (after A1 close). Forecast: A2 6 + A3 4 + A4 3 + exit/hand-off ~2 = 15 -> mega A ~19. (orchestrator's own share counted at each stage close).
 Order: A1 -> A2 -> A3 -> A4 -> exit check (AX1-AX6) -> Haiku hand-off. Push library main at each stage close.
-Current: A1, step checker (Sonnet high).
-Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 medium), started at 5h 41%, weekly 7%; A1 builder 2 = local_0f29c643-5f82-4766-a623-e3f16a77487c (sonnet-5.5 medium), started at 5h 51%, weekly 9%
+Current: A2, step builder batch 1 (rows 1-4), Opus medium.
+Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 medium), started at 5h 41%, weekly 7%; A1 builder 2 = local_0f29c643-5f82-4766-a623-e3f16a77487c (sonnet-5.5 medium), started at 5h 51%, weekly 9%; A1 checker = local_a79fe818-cd68-441d-a1f8-178ebe9b4803 (sonnet-5.5 high), started at 5h 58%, weekly 10%
 
 ## Decided without you
 - The owner's `/feature-run run mega-A.md` counts as the go: A1-A4 set `approved: yes`, status `todo` in TICKETS.md.
@@ -27,6 +27,8 @@ Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 me
 ## Ledger (role | model | 5h before-after | weekly before-after | ctx start-end k | outcome)
 - A1 builder 1 | opus-5.5 medium | 41-51 | 7-9 | 100-260 | CONTINUE, rows 1-4 done (3eb087b, f931822); gate ok after orchestrator regenerated glossary-data.js; lint 3 old findings left for A3
 - A1 builder 2 | sonnet-5.5 medium | 51-58 | 9-10 | ?-182 | BUILT rows 5-7 (5aba36a, 24374cd, 460da81); gate ok; row 6 sample name wrong in ticket, fixed
+- A1 checker | sonnet-5.5 high | 58-64 | 10-11 | ?-190 | DONE PASS, 1 fix (6db9e1a); row 6 OWNER (IMGUI clicks impossible); push denied to child, orchestrator pushes
+- A1 CLOSED. Real cost 4 weekly points (7->11) against estimate 4.
 
 ## NEXT-PROMPT
 (see A1 builder batch 1 in the run log)
