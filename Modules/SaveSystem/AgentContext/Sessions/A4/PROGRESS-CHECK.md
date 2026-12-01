@@ -1,0 +1,4 @@
+- pass 1 state, lint, EditMode: done
+- pass 2 row 4 PLAY: done, ctx 221k
+- pass 3 row 5 LOOK: done, ctx 221k
+- pass 4 fixes (menu, texts, warnings), EditMode 469/469, lint 0: done, ctx about 250k
