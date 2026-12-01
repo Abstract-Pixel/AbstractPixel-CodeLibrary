@@ -8,6 +8,9 @@ namespace AbstractPixel.GameManagement.Editor
     /// The help button ("?") and "Learn more" link every Game Management surface uses to open the documentation at the
     /// part about it: the documentation engine's buttons, wired to the Game Management documentation.
     /// </summary>
+    #if UNITY_7000_0_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class GameManagementHelp
     {
         public const string ButtonClass = DocsHelpButtons.ButtonClass;

@@ -9,6 +9,9 @@ namespace AbstractPixel.GameManagement.Documentation
     /// that game code or the developer reaches. Small enums and small data types sit on the page of the type that owns them
     /// (the table in <see cref="OwnerNames"/>), so a page can hold several types. The coverage test and the page writer both read this.
     /// </summary>
+    #if UNITY_7000_0_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class GameManagementApiTypes
     {
         private const string RuntimeNamespace = "AbstractPixel.GameManagement";
