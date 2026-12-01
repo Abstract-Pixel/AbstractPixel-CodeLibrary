@@ -1,0 +1,21 @@
+AX6 warning counts (save module only: files under Modules/SaveSystem)
+
+NOW, Lab Unity 7 (7000.0.0a16), library main bcec9462, after a clean script rebuild (CleanBuildCache), Console warnings: 344 in all, 13 from the save module:
+  UAL0010/UAL0013 (statics): 0
+  CS0618 obsolete Unity API: 6 (IProcessSceneWithReport in SavableBridgeSceneBuildGuard.cs and SamplesBuildGuard.cs, FindObjectsByType in two sample test files)
+  UAC1001: 5 (SavableTarget x4, SaveFileEntry x1)   UAC1015: 2 (SaveFileData, GameProfileManifest)
+
+Unity 6.7 (6000.7.0b4), throwaway project, library at 8ae6b38 (before mega A): 11 (4 CS0618, 5 UAC1001, 2 UAC1015), 0 errors
+Unity 6.7 (6000.7.0b4), same project, library at bcec9462 (now): 11 (4 CS0618, 5 UAC1001, 2 UAC1015), 0 errors
+  (6.7 b4 prints no UAL warnings and not the 2 IProcessSceneWithReport ones.)
+
+Unity 7 count BEFORE mega A was not measured (no second Unity 7 project). Stage notes: A4 fix round took the save module from 74 to 13 on Unity 7 (61 UAL to 0).
+
+Save-module files mega A touched that still warn:
+  SaveFileEntry.cs UAC1001 (JToken), GameProfileManifest.cs UAC1015 (dictionary): left on purpose, a fix could change saved data
+  SavableBridgeSceneBuildGuard.cs CS0618: moved by A3 (git mv), owner walk sheet A3 item 3 says left on purpose
+Outside the save module, files mega A touched that warn:
+  SceneManagement/Editor/Settings/SceneSystemSettingsAssets.cs UAL0010 (line 16) and UAL0013 (line 22)  -> BUG-1
+  Core/Editor/PreloadedAssetsList.cs, Settings/Editor/SettingDebugToolbarDrawer.cs, Settings/Tests/PlayMode/SettingsSaveTests.cs: no warnings
+
+Console warnings raised in the Play runs of AX3 and AX5: only the scene system's 'no scene group' start-up notice (not the save module).

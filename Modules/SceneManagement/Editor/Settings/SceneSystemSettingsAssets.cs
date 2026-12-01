@@ -13,6 +13,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// scenes go into Core's scene field. &lt;see cref="Changed"/&gt; tells open windows to refresh.
     /// </summary>
     [InitializeOnLoad]
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class SceneSystemSettingsAssets
     {
         private const string CacheKey = "AbstractPixel.SceneSystem.SettingsGuid";

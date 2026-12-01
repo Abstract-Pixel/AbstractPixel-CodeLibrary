@@ -55,3 +55,7 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01T15:45Z	A	orchestrator		owner_decision			76		owner: finish current fix round, then wait for 5-hour reset before the exit checker if it will not fit
 2026-12-01T16:00Z	A4	builder-fix	sonnet-5.5 medium	child_end			76		outcome=FIXED A4-N1 renames, UAL 61->0 (597051e8); EditMode 469, PlayMode 47, samples 13
 2026-12-01T16:01Z	A4	orchestrator		ticket_close					A4 closed; rows 1-5 PASS, row 6 BUILD -> exit checker AX4; pushed main
+2026-12-01T16:00Z	A	orchestrator		waited			80		waiting for 5-hour reset 16:40 UTC before exit checker (owner rule)
+2026-12-01T16:41Z	A	checker-exit	sonnet-5.5 high	child_start			0		reset reached; reused local_a79fe818 (cleared, effort high), sent A-exit/PROMPT-exit-checker.md
+2026-12-01T17:25Z	A	checker-exit	sonnet-5.5 high	child_end					AX1-AX5 PASS, AX6 FAIL (BUG-1 SceneSystemSettingsAssets UAL)
+2026-12-01T17:45Z	A	orchestrator		gate_pass					BUG-1 fixed by orchestrator (3 lines, SMALL_BUG); Lab rebuild 0 err, file 0 warn; save EditMode 469/469; AX6 PASS

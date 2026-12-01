@@ -1,0 +1,4 @@
+WHAT YOU CAN DO NOW: the save system saves, quits and restores in the Editor (samples 01 and 03) and in a Lab development player; old files load, and a data version 1 object upgrades with a copy in `Backups/`. All 469 EditMode, 34 PlayMode and 13 sample tests pass, lint is 0, and the Lab (Unity 7) and Unity 6.7 compile with 0 errors.
+IT ALSO: in a development player the default "Auto" format writes indented files (compact only in release builds, or with Always compact), which is what you chose in A1 but not what the exit row says.
+NOT SURE ABOUT: a real mouse click on the sample buttons (I called the same methods from code; the walk sheet lists the click), and the Unity 7 warning count before mega A (not measured; 61 statics warnings went to 0 in the A4 fix round).
+YOU NEED TO: nothing now. The one open bug (a statics warning in `SceneSystemSettingsAssets.cs`, which A4 changed) is fixed: 0 warnings in that file, 469 EditMode tests still pass.

@@ -3,10 +3,11 @@
 Run start: 2026-12-01. Orchestrator: Opus 5.5 (this session). Weekly meter at start: 7%. 5-hour at start: 41%.
 Points spent this run (weekly): 9 (after A2 close: A1 4, A2 5). Forecast: A3 4-5 + A4 3 + exit/hand-off ~2 -> mega A ~19 of the 60-point line.
 Order: A1 -> A2 -> A3 -> A4 -> exit check (AX1-AX6) -> Haiku hand-off. Push library main at each stage close.
-Current: A4, step fix round (A4-N1 bare names + BUG-5 UAL statics), Sonnet medium, RUNNING in local_0f29c643 since 15:41 UTC. Checker passed rows 1-5 (40f9dba3). Next: short re-check of names by orchestrator gate, close A4, exit checker (Sessions/A-exit/PROMPT-exit-checker.md).
+Current: mega A exit check done: AX1-AX5 PASS, AX6 PASS after the orchestrator's 3-line fix (BUG-1). Next: commit + push library main, Lab pointer, Haiku hand-off (60 lines max), owner milestone message.
 Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 medium), started at 5h 41%, weekly 7%; A1 builder 2 = local_0f29c643-5f82-4766-a623-e3f16a77487c (sonnet-5.5 medium), started at 5h 51%, weekly 9%; A1 checker = local_a79fe818-cd68-441d-a1f8-178ebe9b4803 (sonnet-5.5 high), started at 5h 58%, weekly 10%; A2 builder 1 = local_d73b2d46 (cleared and reused, opus-5.5 medium), started at 5h 64%, weekly 11%; A2 builder 2 = local_a79fe818 (cleared and reused, sonnet-5.5 high), started 11:41 UTC just after the 5h reset (meter still showed a stale 83%), weekly 14%
 
 ## Decided without you
+- Exit check BUG-1 (statics warning in `SceneManagement/Editor/Settings/SceneSystemSettingsAssets.cs`): 3 lines in one file, inside SMALL_BUG, so I fixed it myself instead of a builder round (cheaper, same guarded attribute as the save files). The scene module's other editor files still warn; mega A did not touch them: follow-up.
 - A3 row 8 (novice read) failed on names. Fixed without asking, per the owner's novice rule: the save file class `SaveFiles.GameProfile` becomes `SaveFiles.GameProfileData`; public "slot" names become "game profile"; `SaveFileReference` string constructor internal; new configs default to Auto Set Up plus a clear error when saving with no game profile open. Saved JSON keys and file names unchanged. Owner may reverse.
 - Owner (2026-12-01 10:44): the A3 API must be extremely easy, so a novice engineer can understand and use it. Added "The owner's rule" to the A3 ticket (Quick start in 10 lines or fewer, plain names, plain XML summaries, advanced reached from daily calls, wrong use names the right call) and must-have row 8 (a LOOK novice check by the checker). A3 batch 1 moved from Sonnet medium to Opus medium because the API shape is what every future game learns first.
 - Owner (2026-12-01): A3 builder batch 1 runs on **Opus low**, with a tightly scoped prompt (`Sessions/A3/PROMPT-builder-1.md`: one goal, the five novice checks as pass/fail, allowed files, order of work, report format). Checker stays Sonnet high. The module has no README.md, so batch 1 writes one with the Quick start (ticket rule 1 now names that path). Callers and doc pages that name a changed call are in scope (name-only edits), because a rename that breaks them would fail row 1.
@@ -47,9 +48,13 @@ Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 me
 For the rest of mega A (A4 builder, A4 checker, any fix round, exit checker AX1-AX6, hand-off) do NOT wait at USAGE_WAIT_5H 70: keep starting children up to the 5-hour limit to finish and confirm mega A. Only if the limit is actually hit, wait for the reset and resume. Mega B and later: back to 70.
 UPDATE (owner, 2026-12-01 ~15:45 UTC): let the running A4 fix round finish (then gate and close A4). Do NOT start the exit checker unless the 5-hour window has room for it (a Sonnet high checker costs about 10-15 points): otherwise wait for the reset (16:40 UTC) with a background sleep, then start it.
 
-## Child effort (owner, 2026-12-01)
-UPDATE: owner allowed set_session_effort in settings (2026-12-01), so raising effort no longer asks. Set each child's effort freely; model switches upward still ask.
-Never raise a child's effort above the orchestrator's own effort (medium now), whatever the model: the app compares effort level alone, so Sonnet high from an Opus medium orchestrator asks the owner, which breaks the autonomous run. Pick an idle child already at the needed effort (local_a79fe818 and local_0f29c643 are both high now); lowering is fine (no prompt). If none fits, run at the nearest lower effort and note it under "Decided without you".
+## Child effort (owner, 2026-12-01, FINAL)
+NEVER call set_session_effort or set_session_model. The app still asked the owner even after the allow rule, so changing effort is banned for this run.
+Fixed children, effort never changed again:
+- local_a79fe818 = Sonnet high: every checker, re-checker and exit checker (re-checks run at high, not one step lower).
+- local_0f29c643 = Sonnet medium: every builder and fix builder (a fix that needs high goes to local_a79fe818 instead).
+- local_d73b2d46 = Opus low: only where a ticket names Opus low.
+Only clear_session + send_message to reuse them.
 
 ## NEXT-PROMPT
 

@@ -1,0 +1,6 @@
+== AX5 console (Play, scratch [DataVersion(2)] on Health + step 1 to 2) ==
+log [AX5 scratch] step 1 to 2 ran on {"current":15}
+log [SaveSystem] Upgraded the saved data of '5eecb91f-dd23-56ec-bae7-e2a92363af39/27062df3-1951-5d7b-b27d-b0209e587853' in 'GameProfiles/32690a/GameProfile' from data version 1 to 2 of Health. The file as it was is kept in 'Backups/before-Health-v1-to-v2/GameProfiles/32690a/GameProfile'.
+Backups folder listing after the run:
+DebugSaveFiles/Backups/before-Health-v1-to-v2/GameProfiles/32690a/GameProfile.json  (held "current": 15, the file as it was)
+File after the next SaveAll: Health "current": 25 and "dataVersion": 2
