@@ -20,8 +20,12 @@ namespace AbstractPixel.SaveSystem
         readonly SaveJson serializer;
         readonly UpgradeChain formatUpgrades;
 
-        // Files whose upgrade failed this session. They loaded nothing, so saving would replace the player's data.
-        readonly HashSet<string> keysNotToWrite = new HashSet<string>();
+        const string UpgradeFailedReason = "because it couldn't be upgraded when it loaded (the earlier error says why). Its original text stays on disk, so a fixed upgrade step can still load it after a restart.";
+
+        // Files that must not be saved this session, each with the reason shown when a save is tried. A file whose
+        // upgrade failed loaded nothing, and a file from a newer game build holds data this build can't read back, so
+        // saving either would replace the player's data.
+        readonly Dictionary<string, string> keysNotToWrite = new Dictionary<string, string>();
 
         public SaveFileStore(IDataStorageService storage, SaveJson serializer) : this(storage, serializer, new UpgradeChain(FormatUpgradeSteps()))
         {
@@ -177,7 +181,7 @@ namespace AbstractPixel.SaveSystem
             {
                 return true;
             }
-            if (keysNotToWrite.Contains(key))
+            if (keysNotToWrite.ContainsKey(key))
             {
                 return Nothing(out text, out content);
             }
@@ -200,7 +204,7 @@ namespace AbstractPixel.SaveSystem
                 SaveLog.Warning($"[SaveSystem] The save key '{key}' {problem}, so its backup was loaded instead. The next save replaces it.");
                 return true;
             }
-            if (keysNotToWrite.Contains(key))
+            if (keysNotToWrite.ContainsKey(key))
             {
                 return Nothing(out text, out content);
             }
@@ -276,7 +280,7 @@ namespace AbstractPixel.SaveSystem
             string folderName = $"before-v{storedVersion}-to-v{CurrentFormatVersion}";
             if (!TryKeepBeforeUpgradeCopy(key, text, folderName, out string copyKey))
             {
-                keysNotToWrite.Add(key);
+                keysNotToWrite[key] = UpgradeFailedReason;
                 return false;
             }
 
@@ -284,7 +288,7 @@ namespace AbstractPixel.SaveSystem
             if (!formatUpgrades.TryRun(text, storedVersion, CurrentFormatVersion, out string upgradedText, out UpgradeFailure failure))
             {
                 SaveLog.Error($"[SaveSystem] The save file '{key}' is at format version {storedVersion}, but {failure.Describe("format version")}. {notLoaded} Update the Abstract Pixel Library, or report this file to its makers.");
-                keysNotToWrite.Add(key);
+                keysNotToWrite[key] = UpgradeFailedReason;
                 return false;
             }
 
@@ -294,7 +298,7 @@ namespace AbstractPixel.SaveSystem
             if (!serializer.TryDeserialize(upgradedText, out content))
             {
                 SaveLog.Error($"[SaveSystem] The save file '{key}' was upgraded from format version {storedVersion} to {CurrentFormatVersion}, but the result doesn't read as a save file. {notLoaded} Report this file to the makers of the Abstract Pixel Library.");
-                keysNotToWrite.Add(key);
+                keysNotToWrite[key] = UpgradeFailedReason;
                 return false;
             }
             text = upgradedText;
@@ -332,11 +336,11 @@ namespace AbstractPixel.SaveSystem
 
         bool IsWriteAllowed(string key)
         {
-            if (!keysNotToWrite.Contains(key))
+            if (!keysNotToWrite.TryGetValue(key, out string reason))
             {
                 return true;
             }
-            SaveLog.Error($"[SaveSystem] The save file '{key}' was not saved, because it couldn't be upgraded when it loaded (the earlier error says why). Its original text stays on disk, so a fixed upgrade step can still load it after a restart.");
+            SaveLog.Error($"[SaveSystem] The save file '{key}' was not saved, {reason}");
             return false;
         }
 
@@ -347,9 +351,10 @@ namespace AbstractPixel.SaveSystem
             return false;
         }
 
-        static void WarnAboutNewerFormat(string key, int storedVersion)
+        void WarnAboutNewerFormat(string key, int storedVersion)
         {
-            SaveLog.Warning($"[SaveSystem] The save key '{key}' has FormatVersion {storedVersion}, but this save system writes {CurrentFormatVersion}. It was loaded as is; it will be saved in the current format.");
+            keysNotToWrite[key] = $"because it was written by a newer game build (format version {storedVersion}, this build writes {CurrentFormatVersion}) and saving would lose what this build can't read. Its text stays on disk. Run the game with the newer build, or update this one.";
+            SaveLog.Warning($"[SaveSystem] The save key '{key}' has FormatVersion {storedVersion}, but this save system writes {CurrentFormatVersion}. It was loaded as is, and it will not be saved over this session.");
         }
     }
 }
