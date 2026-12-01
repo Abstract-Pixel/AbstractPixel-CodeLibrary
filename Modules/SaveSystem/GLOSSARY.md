@@ -61,7 +61,7 @@ Facts about the save system as a whole, kept in Global, such as which game profi
 _Avoid_: last profile, system metadata
 
 **Save system config**:
-The one settings asset for the save system, in any folder under `Assets` (`Assets/Settings/SaveSystem` by default), kept in Player Settings > Preloaded Assets. It is the source of truth for folders, file type, the save file list and game profile names. `SaveSystemConfigCreator.CreateConfig()` makes it.
+The one settings asset for the save system, in any folder under `Assets` (`Assets/Settings/SaveSystem` by default), kept in Player Settings > Preloaded Assets. It is the source of truth for folders, file type, the save file list and game profile names. The menu item Create Config makes it.
 _Avoid_: save settings, save manager config
 
 ## What gets saved

@@ -7,6 +7,7 @@ namespace AbstractPixel.SaveSystem.Editor
     public static class SaveSystemConfigCreator
     {
         /// <summary>Creates the config in Assets/Settings/SaveSystem and selects it, unless the project already has one.</summary>
+        [MenuItem("Tools/External Project Tools/Save System/Create Config")]
         public static void CreateConfig()
         {
             SaveSystemConfigSO config = SaveSystemConfigFinder.FindInProject();
