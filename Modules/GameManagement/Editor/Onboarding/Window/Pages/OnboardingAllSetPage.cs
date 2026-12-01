@@ -154,9 +154,7 @@ namespace AbstractPixel.GameManagement.Editor
             text.AddToClassList("gm-note-text");
             card.Add(text);
 
-            Button learnMore = new Button(GameManagementSettingsProvider.OpenReadMe);
-            learnMore.text = "Learn more";
-            learnMore.AddToClassList("gm-link");
+            Button learnMore = GameManagementHelp.LearnMore(GameManagementDocTopics.OnboardingAllSet);
             learnMore.AddToClassList("gm-inline-link");
             card.Add(learnMore);
             return card;

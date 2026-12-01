@@ -93,7 +93,7 @@ namespace AbstractPixel.GameManagement.Editor
             VisualElement title = EditorUI.Row();
             title.AddToClassList("gm-page-title");
             title.Add(new Label("Game Management"));
-            title.Add(HelpButton());
+            title.Add(HelpButton(GameManagementDocTopics.SettingsPage));
             page.Add(title);
 
             GameManagementSettings settings = GameManagementSettingsAssets.Find();
@@ -105,32 +105,21 @@ namespace AbstractPixel.GameManagement.Editor
             page.schedule.Execute(() => page.scrollOffset = scroll);
         }
 
-        private static Button HelpButton()
+        private static Button HelpButton(string _topicId)
         {
-            Button help = EditorUI.Button("?", "Opens the Game Management read-me", OpenReadMe);
+            Button help = GameManagementHelp.Button(_topicId, "Opens the Game Management documentation about this");
             help.AddToClassList("gm-help-button");
             return help;
         }
 
-        internal static void OpenReadMe()
-        {
-            Object readMe = AssetDatabase.LoadAssetAtPath<TextAsset>("Packages/com.abstractpixel.library/Modules/GameManagement/README.md");
-            if (readMe == null)
-            {
-                Debug.LogWarning("[Game management] The read-me is missing from Modules/GameManagement. Reimport the library.");
-                return;
-            }
-            AssetDatabase.OpenAsset(readMe);
-        }
-
-        internal static VisualElement Card(string _title, out VisualElement _header)
+        internal static VisualElement Card(string _title, string _topicId, out VisualElement _header)
         {
             _header = EditorUI.Row();
             _header.AddToClassList("gm-section-header");
             Label label = new Label(_title);
             label.AddToClassList("gm-section-title");
             _header.Add(label);
-            _header.Add(HelpButton());
+            _header.Add(HelpButton(_topicId));
             page.Add(_header);
             VisualElement card = new VisualElement();
             card.AddToClassList("gm-card");
@@ -165,7 +154,7 @@ namespace AbstractPixel.GameManagement.Editor
 
         private static void BuildSetup(GameManagementSettings _settings)
         {
-            VisualElement card = Card("1. Setup", out VisualElement _);
+            VisualElement card = Card("1. Setup", GameManagementDocTopics.SetupCard, out VisualElement _);
             VisualElement dotRow = new VisualElement();
             ObjectField field = new ObjectField("Set up");
             field.objectType = typeof(GameManagementSettings);
@@ -275,7 +264,7 @@ namespace AbstractPixel.GameManagement.Editor
 
         private static void BuildStates(GameManagementSettings _settings)
         {
-            VisualElement card = Card("2. States", out VisualElement header);
+            VisualElement card = Card("2. States", GameManagementDocTopics.StatesCard, out VisualElement header);
             GameStateCatalog catalog = _settings != null ? _settings.Catalog : null;
             List<StateProblem> problems = StateListValidator.Find(catalog);
 

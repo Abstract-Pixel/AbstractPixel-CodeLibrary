@@ -19,9 +19,7 @@ namespace AbstractPixel.GameManagement.Editor
                 fix.AddToClassList("gm-fix-button");
                 actions.Add(fix);
             }
-            Button learnMore = EditorUI.Button("Learn more", "Opens the Game Management read-me", GameManagementSettingsProvider.OpenReadMe);
-            learnMore.AddToClassList("gm-link");
-            actions.Add(learnMore);
+            actions.Add(GameManagementHelp.LearnMore(GameManagementDocTopics.ForProblem(_problem.Kind)));
             box.Add(actions);
             return box;
         }

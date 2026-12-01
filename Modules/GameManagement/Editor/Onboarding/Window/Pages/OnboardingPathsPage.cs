@@ -137,7 +137,7 @@ namespace AbstractPixel.GameManagement.Editor
                 }
                 _onPrefab(picked);
             });
-            card.Q<Button>("learnMore").clicked += GameManagementSettingsProvider.OpenReadMe;
+            card.Q<Button>("learnMore").clicked += () => GameManagementDocs.Open(GameManagementDocTopics.OnboardingPaths);
             return card;
         }
 

@@ -18,6 +18,7 @@ namespace AbstractPixel.GameManagement.Editor
             SettingsProvider provider = new SettingsProvider(PagePath, SettingsScope.User);
             provider.label = "Game Management";
             provider.keywords = new HashSet<string> { "game management", "state", "setup window", "onboarding", "welcome", "new project", "help", "help boxes", "hints" };
+            provider.titleBarGuiHandler = () => GameManagementHelp.TitleBarButton(GameManagementDocTopics.Preferences);
             provider.activateHandler = (_search, _root) => _root.Add(BuildPage());
             return provider;
         }

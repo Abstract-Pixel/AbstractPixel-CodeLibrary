@@ -46,6 +46,8 @@ namespace AbstractPixel.GameManagement.Editor
                 Debug.LogError("[Game management] The state Inspector style sheet is missing at " + StyleSheetPath + ". Reimport the library.");
             }
 
+            Add(GameManagementHelp.HelpRow("What this state is and what it controls while it is on top.", GameManagementDocTopics.StateInspector));
+
             VisualElement subLine = new VisualElement();
             subLine.AddToClassList("si-sub-line");
             Add(subLine);

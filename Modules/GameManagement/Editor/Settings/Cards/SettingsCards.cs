@@ -12,7 +12,7 @@ namespace AbstractPixel.GameManagement.Editor
     {
         internal static void BuildBetweenScenes(GameManagementSettings _settings)
         {
-            VisualElement body = GameManagementSettingsProvider.Body(GameManagementSettingsProvider.Card("3. Between scenes", out VisualElement _), _settings);
+            VisualElement body = GameManagementSettingsProvider.Body(GameManagementSettingsProvider.Card("3. Between scenes", GameManagementDocTopics.BetweenScenesCard, out VisualElement _), _settings);
             DropdownField time = new DropdownField("When no state is active", new List<string> { "Keep last time scale", "Set time to 1" }, 0);
             time.tooltip = "What happens to time while no state is active, such as between scenes.";
             if (_settings != null)
@@ -31,7 +31,7 @@ namespace AbstractPixel.GameManagement.Editor
 
         internal static void BuildInput(GameManagementSettings _settings)
         {
-            VisualElement body = GameManagementSettingsProvider.Body(GameManagementSettingsProvider.Card("4. Input", out VisualElement _), _settings);
+            VisualElement body = GameManagementSettingsProvider.Body(GameManagementSettingsProvider.Card("4. Input", GameManagementDocTopics.InputCard, out VisualElement _), _settings);
             DropdownField source = new DropdownField("Input source", new List<string> { "None", "Project-wide actions", "Chosen asset" }, 0);
             source.tooltip = "Which input actions states switch on and off. None leaves input alone.";
             body.Add(source);
@@ -65,7 +65,7 @@ namespace AbstractPixel.GameManagement.Editor
 
         internal static void BuildDebugger(GameManagementSettings _settings)
         {
-            VisualElement body = GameManagementSettingsProvider.Body(GameManagementSettingsProvider.Card("5. Debugger", out VisualElement _), _settings);
+            VisualElement body = GameManagementSettingsProvider.Body(GameManagementSettingsProvider.Card("5. Debugger", GameManagementDocTopics.DebuggerCard, out VisualElement _), _settings);
             if (_settings == null)
             {
                 // No settings: the same three fields, empty and disabled with the card.

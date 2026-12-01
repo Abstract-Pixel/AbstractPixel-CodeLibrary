@@ -5,6 +5,8 @@
         "AbstractPixel.GameManagement",
         "AbstractPixel.Core",
         "AbstractPixel.GameManagement.Editor",
+        "AbstractPixel.GameManagement.Editor.Documentation",
+        "AbstractPixel.EditorModules.Documentation",
         "AbstractPixel.GameManagement.Debugger",
         "Unity.InputSystem",
         "UnityEngine.UI",
