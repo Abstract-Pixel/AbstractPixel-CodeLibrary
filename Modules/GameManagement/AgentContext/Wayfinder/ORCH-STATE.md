@@ -29,3 +29,5 @@ Resume: `/feature-run resume C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abst
 
 ## NEXT-PROMPT
 FINAL CLOSED: library main 5bcd420 pushed, Lab pointer 8565f32. Round 2: cold read 2 done (COLD-READ-2.md, 19 items, mostly clear); layout stills done 26cc4c9 (16 stills, requesters page fixed; engine toolbar B1 worse at 480 px: history text unreadable, Next/Previous text overlaps box, owner decides). Fix builder gm14-b2 local_01912277 running PROMPT-FIX2.md (weekly 96%). After it ends: STATUS, gate (lint --since 5bcd420, git status), add 3 lines to HANDOFF.md and DOCS-REVIEW.md (round 2 results, engine 480 px notes), commit by path, push main, Lab pointer commit, final report. Stop at weekly 99%.
+
+## Extra 2026-12-01 (owner real message): API change. Builder gm14-b3 local_80a50bb1 (cleared) runs Sessions/14-mega-docs-and-final/stage-6/PROMPT-API.md: Request/Leave return a result, new GameStates.LeaveTop, docs updated. Weekly 97%: after it ends: STATUS, gate (lint --since 6cb45d0, tests, git status), commit docs by path if needed, push main, Lab pointer, report. Hard stop 99%.

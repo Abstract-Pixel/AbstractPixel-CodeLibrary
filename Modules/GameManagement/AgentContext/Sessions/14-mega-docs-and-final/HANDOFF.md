@@ -91,3 +91,6 @@ UNVERIFIED means not checked or not run. Full reasons: `C:\Users\avig7\Desktop\A
 
 ## Round 2 (docs, after this hand-off was first written)
 Commits 26cc4c9 (layout stills, Requesters page fix) and fca21de (second cold read fixes, win-state steps, decision table, flow picture). Details: `DOCS-REVIEW.md` "Round 2". Open for the owner: toolbar and Next/Previous button overlap at 480 px in the shared docs engine; the wizard shell for onboarding windows is not shared between modules (a possible refactor for the architecture pass).
+
+## Extra: API change (14-6, commit 40c4655)
+`GameStates.Request` and `Leave` now return a `StateCallResult` (outcome: Applied, Ignored, Refused, Waiting or Queued, plus the same reason text as the journal). New call `GameStates.LeaveTop`. Calls that ignore the result behave exactly as before. 581 of 581 module tests, lint clean. Not run on Rally 6.3 (needs your library copy moved). Docs: Daily API, StateCallResult page, README, GLOSSARY, CHANGELOG. Notes: `stage-6/BUILD-NOTES.md`.
