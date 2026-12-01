@@ -20,14 +20,21 @@ Every component below is in Add Component > Abstract Pixel > Game Management.
 
 The machine never decides when the player wins or loses. Your game decides that, in its own code, a Poll Requester, an Event Requester or a UnityEvent. Then it asks with `GameStates.Request(state, requester)`. The machine only decides whether the ask is allowed (rank rules and parents) and runs the effects.
 
-This is the Poll Requester, the library's own script. You derive from it and write `IsMet`, for example "health is zero". The check sends one request each time it turns true.
+The simplest way: derive from `StateRequesterBase`, hook your own game event to its `Fire()` call, and pick the state in the inspector (for example Game Over). `Fire()` is the call to hook your events to. This sample script asks when the health reaches zero.
 
-```cs source=lib:Modules/GameManagement/Runtime/Requesters/PollRequester.cs
-protected abstract bool IsMet();
+```cs source=lib:Modules/GameManagement/Samples/01 Minimal Game/Scripts/MinimalGameDeathRequester.cs
+private void OnEnable()
+{
+    health.Died += Fire;
+}
+// ...
 ```
+
+For a check that you would rather poll each frame, derive from Poll Requester and write `IsMet`.
 
 Pick the way that fits your game:
 
+- **Derive from `StateRequesterBase`:** your game event calls `Fire()`. This is the simplest way for win and lose.
 - **Poll Requester:** a check that becomes true, such as health at zero. The only code is `IsMet`.
 - **Event Requester:** an event or animation calls its `Raise`, for example the last enemy dies.
 - **`GameStates.Request` in your code:** your code knows the moment, for example a timer ends.
