@@ -103,7 +103,7 @@ namespace AbstractPixel.SaveSystem
 
         /// <summary>
         /// A save file could not be written. Gives the save file class and a reason to show the player, such as
-        /// "Saved failed". The previous good save on disk is untouched; check the console for exactly what went wrong.
+        /// "The save file could not be written. The previous save is kept.". The previous good save on disk is untouched; check the console for exactly what went wrong.
         /// </summary>
         public static event Action<Type, string> OnSaveFailed;
 

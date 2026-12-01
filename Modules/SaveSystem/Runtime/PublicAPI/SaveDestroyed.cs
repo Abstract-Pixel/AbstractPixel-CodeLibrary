@@ -17,6 +17,7 @@ namespace AbstractPixel.SaveSystem
         [Save] bool isInTheScene = true;
 #pragma warning restore CS0414
 
+        /// <summary>Forgets this GameObject's saved data, then destroys it. Call it where you would call Destroy(gameObject).</summary>
         public void DestroyAndForget()
         {
             SaveActions.Forget(gameObject);

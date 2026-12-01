@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace AbstractPixel.SaveSystem
 {
-    /// <summary>Lets any saved script on a spawned copy's GameObject give it its own save ID.</summary>
+    /// <summary>Adds <c>SetSaveId</c> to every saved script, for giving a spawned copy its own save ID.</summary>
     public static class SavedScriptExtensions
     {
         /// <summary>

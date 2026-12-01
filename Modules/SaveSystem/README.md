@@ -34,5 +34,8 @@ The value you write on the field (`coins` starts at 0 here) is what a brand new 
 - A plain C# class (no GameObject): add `SaveActions.Register(this);` as the last line of its constructor.
 - Save only one file: `SaveActions.Save<SaveFiles.Settings>();`. Run code after loading:
   `SaveEventBus.AddLoadListener<SaveFiles.Settings>(ApplySettings);`.
+- Continue, New Game and delete a save: a save slot is a game profile. Use `SaveActions.GameProfiles`: `LastOpened?.Open()`
+  for Continue, `CreateNew().Open()` for New Game, `Current.Delete()` to delete the open one. Set **Startup Policy** to
+  **Manual** if you build your own save slot screen.
 - Save slots, scenes, your own save files and whole-file tools (`SaveStorage`): see the samples in `Samples/` and the
   in-editor docs (the `?` button on any save system component).

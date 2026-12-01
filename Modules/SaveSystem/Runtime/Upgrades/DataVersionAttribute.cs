@@ -10,8 +10,10 @@ namespace AbstractPixel.SaveSystem
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, Inherited = false)]
     public sealed class DataVersionAttribute : Attribute
     {
+        /// <summary>The data version of the class, starting at 1.</summary>
         public int Version { get; }
 
+        /// <summary>Sets the data version. Example: <c>[DataVersion(2)] public class PlayerData { }</c></summary>
         public DataVersionAttribute(int version)
         {
             Version = version;
