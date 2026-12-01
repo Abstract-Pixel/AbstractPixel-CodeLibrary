@@ -21,8 +21,11 @@ namespace AbstractPixel.GameManagement
             owner = _owner;
         }
 
+        /// <summary>The state became active.</summary>
         public event Action Entered;
+        /// <summary>The state is active and has waited its delay.</summary>
         public event Action Applied;
+        /// <summary>The state was closed.</summary>
         public event Action Left;
         /// <summary>The state is still active but another state is now on top of it (a sub-state such as Settings over Pause).</summary>
         public event Action Covered;
@@ -34,6 +37,7 @@ namespace AbstractPixel.GameManagement
         // Later events come through the machine, which already guards its handlers.
         private bool isBinding;
 
+        /// <summary>Starts listening. Call it in OnEnable. An active state raises Entered at once.</summary>
         public void Bind()
         {
             Unbind();
@@ -53,6 +57,7 @@ namespace AbstractPixel.GameManagement
             }
         }
 
+        /// <summary>Stops listening. Call it in OnDisable.</summary>
         public void Unbind()
         {
             GameStates.Changed -= HandleChanged;

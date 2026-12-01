@@ -17,6 +17,7 @@ namespace AbstractPixel.GameManagement
             slots = new TransitionRecord[_capacity];
         }
 
+        /// <summary>Adds a step. It drops the oldest when the journal is full.</summary>
         public void Add(TransitionRecord _record)
         {
             Version++;
@@ -28,6 +29,7 @@ namespace AbstractPixel.GameManagement
             }
         }
 
+        /// <summary>The steps in order, oldest first.</summary>
         public IEnumerable<TransitionRecord> Records
         {
             get

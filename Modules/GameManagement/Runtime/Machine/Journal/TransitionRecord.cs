@@ -6,14 +6,23 @@ namespace AbstractPixel.GameManagement
     /// <summary>One step of the machine: what was asked, by whom, the result and why, the stack and effects around it.</summary>
     public class TransitionRecord
     {
+        /// <summary>What happened: entered, left, refused and so on.</summary>
         public TransitionKind Kind;
+        /// <summary>The state the step was about.</summary>
         public StateSO State;
+        /// <summary>The name of whoever asked.</summary>
         public string Requester;
+        /// <summary>Why a step was refused. Empty when it was accepted.</summary>
         public string Reason;
+        /// <summary>Real time of the step in seconds.</summary>
         public double Time;
+        /// <summary>The stack before the step, bottom first.</summary>
         public StateSO[] StackBefore = new StateSO[0];
+        /// <summary>The stack after the step, bottom first.</summary>
         public StateSO[] StackAfter = new StateSO[0];
+        /// <summary>The effects before the step.</summary>
         public GameEffects EffectsBefore;
+        /// <summary>The effects after the step.</summary>
         public GameEffects EffectsAfter;
 
         private WeakReference requesterObject;
@@ -42,11 +51,13 @@ namespace AbstractPixel.GameManagement
             requesterObject = _object != null ? new WeakReference(_object) : null;
         }
 
+        /// <summary>True unless the step was refused.</summary>
         public bool Accepted
         {
             get { return Kind != TransitionKind.Refused; }
         }
 
+        /// <summary>The step as one line of text.</summary>
         public override string ToString()
         {
             string name = State != null ? State.name : "(none)";

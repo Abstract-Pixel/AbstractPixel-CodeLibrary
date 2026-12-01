@@ -37,6 +37,7 @@ namespace AbstractPixel.GameManagement
             get { return textBuildCount; }
         }
 
+        /// <summary>Starts watching the machine and the scene events.</summary>
         public void Start()
         {
             Stop();
@@ -45,12 +46,14 @@ namespace AbstractPixel.GameManagement
             world.SceneEventHappened += HandleSceneEvent;
         }
 
+        /// <summary>Stops watching.</summary>
         public void Stop()
         {
             machine.Changed -= HandleMachineChanged;
             world.SceneEventHappened -= HandleSceneEvent;
         }
 
+        /// <summary>Checks the game against the top state once. Call it every frame.</summary>
         public void Step()
         {
             if (!settings.WarnWhenEffectsDiffer)

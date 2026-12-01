@@ -15,6 +15,7 @@ namespace AbstractPixel.GameManagement
         // The Editor sets this once when it loads. A statics cleanup at the start of Play would empty it for good.
         [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 #endif
+        /// <summary>Editor only: how the Editor finds the settings asset. Set by the Game Management Editor code; game code leaves it alone.</summary>
         public static Func<GameManagementSettings> EditorLookup;
 
         /// <summary>The project's settings, or null when there are none.</summary>

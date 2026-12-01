@@ -7,11 +7,13 @@ namespace AbstractPixel.GameManagement.Editor
     /// <summary>Preferences &gt; Abstract Pixel &gt; Game Management: tools for you, in this project.</summary>
     public static class GameManagementPreferencesProvider
     {
+        /// <summary>The path of the Preferences page.</summary>
         public const string PagePath = "Preferences/Abstract Pixel/Game Management";
         internal const string AutoOpenToggleName = "autoOpenToggle";
         internal const string HelpToggleName = "helpBoxesToggle";
         internal const string HelpResetName = "helpBoxesResetButton";
 
+        /// <summary>Builds the Preferences page. Unity calls this.</summary>
         [SettingsProvider]
         public static SettingsProvider Create()
         {

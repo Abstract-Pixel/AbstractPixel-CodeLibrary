@@ -11,7 +11,9 @@ namespace AbstractPixel.GameManagement
     /// </remarks>
     public class WatchdogRule
     {
+        /// <summary>The default grace period: 3 seconds.</summary>
         public const float DefaultGraceSeconds = 3f;
+        /// <summary>How close the time scale must be to count as equal.</summary>
         public const float TimeTolerance = 0.01f;
 
         private readonly float graceSeconds;
@@ -23,6 +25,7 @@ namespace AbstractPixel.GameManagement
             graceSeconds = _graceSeconds;
         }
 
+        /// <summary>How long a difference may last before a warning.</summary>
         public float GraceSeconds
         {
             get { return graceSeconds; }

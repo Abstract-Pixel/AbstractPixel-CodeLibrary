@@ -22,12 +22,14 @@ namespace AbstractPixel.GameManagement
             requesterObject = _requester;
         }
 
+        /// <summary>Starts listening for the event that opens the next state.</summary>
         public void Bind()
         {
             GameStates.Changed -= HandleChanged;
             GameStates.Changed += HandleChanged;
         }
 
+        /// <summary>Stops listening.</summary>
         public void Unbind()
         {
             GameStates.Changed -= HandleChanged;

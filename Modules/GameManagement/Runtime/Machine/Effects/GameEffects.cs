@@ -8,19 +8,26 @@ namespace AbstractPixel.GameManagement
     /// <summary>The effects the stack wants. A null field means "leave it as it is".</summary>
     public struct GameEffects : IEquatable<GameEffects>
     {
+        /// <summary>The time scale the stack wants, or null to leave it as it is.</summary>
         public float? TimeScale;
+        /// <summary>Real seconds the time scale takes to reach its new value. 0 means at once.</summary>
         public float TimeScaleEaseSeconds;
+        /// <summary>The shape of the ease from the old time scale to the new one. Empty means a straight line.</summary>
         public UnityEngine.AnimationCurve TimeScaleEaseCurve;
+        /// <summary>The cursor mode the stack wants, or null to leave the cursor as it is.</summary>
         public GameCursorMode? Cursor;
+        /// <summary>True to show the HUD, false to hide it, null to leave it as it is.</summary>
         public bool? HudVisible;
         /// <summary>The legacy input list: only these maps on, every other map of the input source off.</summary>
         public IReadOnlyList<InputActionMap> InputMaps;
         /// <summary>The maps a state's input map rules turn on. Null together with MapsOff means "no rules, keep".</summary>
         public IReadOnlyList<InputActionMap> MapsOn;
+        /// <summary>The input maps the input map rules turn off. Null together with MapsOn means no rules.</summary>
         public IReadOnlyList<InputActionMap> MapsOff;
         /// <summary>Which state set the rules and what it set, for the journal and the watchdog ("Pause: UI on, Player off").</summary>
         public string InputRuleText;
 
+        /// <summary>True when every effect is the same in both values.</summary>
         public bool Equals(GameEffects _other)
         {
             return TimeScale == _other.TimeScale
@@ -33,16 +40,19 @@ namespace AbstractPixel.GameManagement
                 && SameMaps(MapsOff, _other.MapsOff);
         }
 
+        /// <summary>True when every effect is the same in both values.</summary>
         public override bool Equals(object _other)
         {
             return _other is GameEffects effects && Equals(effects);
         }
 
+        /// <summary>A hash code that matches Equals.</summary>
         public override int GetHashCode()
         {
             return (TimeScale, Cursor, HudVisible).GetHashCode();
         }
 
+        /// <summary>The effects as one line of text, for logs and the debugger.</summary>
         public override string ToString()
         {
             string maps = InputMaps == null ? "keep" : string.Join("+", MapNames(InputMaps));

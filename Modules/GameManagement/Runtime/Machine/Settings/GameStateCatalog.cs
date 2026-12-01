@@ -7,9 +7,11 @@ namespace AbstractPixel.GameManagement
     [CreateAssetMenu(fileName = "GameStateCatalog", menuName = "Abstract Pixel/Game Management/State Catalog")]
     public class GameStateCatalog : ScriptableObject
     {
+        /// <summary>Every state, in rank order. A state higher in the list wins over one below it.</summary>
         [Tooltip("Every state of the game, top to bottom. A state higher in the list wins over the ones below it.")]
         public List<StateSO> States = new List<StateSO>();
 
+        /// <summary>True when the state is in the catalog.</summary>
         public bool Contains(StateSO _state)
         {
             return _state != null && States.Contains(_state);

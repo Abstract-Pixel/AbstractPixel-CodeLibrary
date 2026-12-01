@@ -23,6 +23,7 @@ namespace AbstractPixel.GameManagement
             }
         }
 
+        /// <summary>Builds the input source the settings ask for. It returns null for None.</summary>
         public static IInputSource FromSettings(GameManagementSettings _settings)
         {
             if (_settings == null)

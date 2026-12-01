@@ -6,9 +6,11 @@ namespace AbstractPixel.GameManagement
     [Serializable]
     public class InputMapRule
     {
+        /// <summary>The name or id of the input map the rule works on.</summary>
         public string MapId;
         /// <summary>For display and as a fallback when the id is not found. Never the only way to find the map.</summary>
         public string MapName;
+        /// <summary>Whether the rule turns the map on or off.</summary>
         public InputMapSwitch Switch = InputMapSwitch.On;
 
         public InputMapRule()

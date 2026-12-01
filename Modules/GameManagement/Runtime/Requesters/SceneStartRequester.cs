@@ -15,6 +15,7 @@ namespace AbstractPixel.GameManagement
         [Tooltip("Off: ask once, when this scene starts. On: ask again at every scene change. Use it on an object that stays across scenes, such as a boot prefab.")]
         [SerializeField] private bool fireOnEverySceneChange;
 
+        /// <summary>Off: asks once when the scene starts. On: asks again after every scene change.</summary>
         public bool FireOnEverySceneChange
         {
             get { return fireOnEverySceneChange; }

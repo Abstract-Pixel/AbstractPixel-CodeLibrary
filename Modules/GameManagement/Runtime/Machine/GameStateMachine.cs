@@ -36,6 +36,7 @@ namespace AbstractPixel.GameManagement
         /// <summary>The top state's effects were applied: its delay ended, or a sub-state above it closed.</summary>
         public event Action<StateSO> Applied;
 
+        /// <summary>The record of every step this machine took, refusals included.</summary>
         public TransitionJournal Journal { get; }
 
         public GameStateMachine(GameManagementSettings _settings, IGameClock _clock, IGameEffectSink _sink)
@@ -88,11 +89,13 @@ namespace AbstractPixel.GameManagement
             return settings == _settings;
         }
 
+        /// <summary>True when the state is anywhere in the stack, not only on top.</summary>
         public bool IsActive(StateSO _state)
         {
             return stack.Contains(_state);
         }
 
+        /// <summary>Asks to open the state. It is refused with a reason in the journal when the rules say no.</summary>
         /// <param name="_requester">A name for the journal.</param>
         /// <param name="_requesterObject">Optional. The object that asked, so the debugger window can select it. Never kept alive by the journal.</param>
         public void Request(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
@@ -100,6 +103,7 @@ namespace AbstractPixel.GameManagement
             Enqueue(new MachineStep { Kind = MachineStepKind.Request, State = _state, Requester = _requester, RequesterObject = _requesterObject });
         }
 
+        /// <summary>Asks to close the state. It is refused with a reason in the journal when the rules say no.</summary>
         public void Leave(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
             Enqueue(new MachineStep { Kind = MachineStepKind.Leave, State = _state, Requester = _requester, RequesterObject = _requesterObject });

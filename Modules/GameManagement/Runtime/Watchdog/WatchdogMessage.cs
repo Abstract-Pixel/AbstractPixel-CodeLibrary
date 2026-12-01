@@ -5,6 +5,7 @@ namespace AbstractPixel.GameManagement
     /// <summary>Turns a <see cref="WatchdogWarning"/> into the one message the developer reads.</summary>
     public static class WatchdogMessage
     {
+        /// <summary>Builds the warning text for the console.</summary>
         /// <param name="_topStateName">The state on top, or null when no state is active.</param>
         public static string Build(WatchdogWarning _warning, string _topStateName, float _graceSeconds)
         {

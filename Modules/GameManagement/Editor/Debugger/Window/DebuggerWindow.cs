@@ -7,6 +7,7 @@ namespace AbstractPixel.GameManagement.Editor
     /// <summary>The Game State Debugger window: the machine's journal as a list, with the selected row's changes underneath. Dockable; follows Play mode live.</summary>
     public class DebuggerWindow : EditorWindow
     {
+        /// <summary>The menu item that opens the debugger window.</summary>
         public const string MenuPath = "Tools/External Project Tools/Game Management/Game State Debugger";
         private const float PollSeconds = 0.1f;
 
@@ -16,6 +17,7 @@ namespace AbstractPixel.GameManagement.Editor
 
         private DebuggerWindowView view;
 
+        /// <summary>Opens the debugger window.</summary>
         [MenuItem(MenuPath)]
         public static void Open()
         {

@@ -11,6 +11,7 @@ namespace AbstractPixel.GameManagement
         private float elapsed;
         private AnimationCurve curve;
 
+        /// <summary>True while an ease is running.</summary>
         public bool IsRunning { get; private set; }
 
         /// <summary>Starts from <paramref name="_current"/>. Zero seconds means the target is reached on the next step.</summary>

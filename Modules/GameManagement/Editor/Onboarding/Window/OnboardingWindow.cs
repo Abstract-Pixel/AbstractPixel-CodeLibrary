@@ -11,6 +11,7 @@ namespace AbstractPixel.GameManagement.Editor
     /// </summary>
     public class OnboardingWindow : EditorWindow
     {
+        /// <summary>The menu item that opens the setup window.</summary>
         public const string MenuPath = "Tools/External Project Tools/Game Management/Set Up Game Management";
 
         private List<OnboardingPage> pages;

@@ -10,9 +10,13 @@ namespace AbstractPixel.GameManagement
         /// <summary>Unscaled realtime in seconds.</summary>
         float Now { get; }
 
+        /// <summary>The current time scale.</summary>
         float TimeScale { get; }
+        /// <summary>True when the cursor is shown.</summary>
         bool IsCursorVisible { get; }
+        /// <summary>True when the cursor is locked to the window.</summary>
         bool IsCursorLocked { get; }
+        /// <summary>True when the HUD is shown.</summary>
         bool IsHudVisible { get; }
 
         /// <summary>True while the time scale ease is running.</summary>
@@ -30,6 +34,7 @@ namespace AbstractPixel.GameManagement
         /// <summary>Whether exactly the wanted maps are enabled, or null when the input source cannot be read.</summary>
         bool? AreOnlyTheseMapsEnabled(IReadOnlyList<InputActionMap> _wanted);
 
+        /// <summary>Says in words which input maps are on now.</summary>
         string DescribeEnabledMaps();
 
         /// <summary>For a state with map rules: null when every map in _on is enabled and every map in _off is disabled, else the broken ones ("UI is off, Player is on"). Maps no rule lists are never checked.</summary>

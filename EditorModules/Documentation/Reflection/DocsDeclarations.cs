@@ -43,7 +43,9 @@ namespace AbstractPixel.EditorModules.Documentation
         /// </summary>
         public static int MemberLine(string[] _lines, string _name, IList<string> _parameterNames, bool _inInterface)
         {
-            string access = _inInterface ? "" : @"\b(public|protected|internal|private)\b[^=(]*";
+            // A type may hold parentheses inside angle brackets (a tuple in a List), and an interface member has no modifier, only a type before the name.
+            string beforeName = @"(?:[^=(<;{]|<[^=;{]*?>)*?";
+            string access = _inInterface ? beforeName : @"\b(public|protected|internal|private)\b" + beforeName;
             Regex declaration = new Regex(@"^\s*(\[[^\]]*\]\s*)*" + access + @"\b" + Regex.Escape(_name) + @"\s*(\(|<|\{|=|;|,|$)");
             for (int index = 0; index < _lines.Length; index++)
             {

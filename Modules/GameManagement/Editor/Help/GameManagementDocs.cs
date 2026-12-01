@@ -11,6 +11,7 @@ namespace AbstractPixel.GameManagement.Editor
     #if UNITY_7000_0_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
+    /// <summary>Opens the Game Management documentation window, at a page or at a heading of a page.</summary>
     public static class GameManagementDocs
     {
         /// <summary>The menu item that opens the documentation at Home.</summary>

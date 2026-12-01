@@ -107,6 +107,7 @@ namespace AbstractPixel.GameManagement
             return true;
         }
 
+        /// <summary>True when there is no gate state or the gate state is active.</summary>
         public static bool IsGateOpen(StateSO _gate)
         {
             return _gate == null || GameStates.IsActive(_gate);

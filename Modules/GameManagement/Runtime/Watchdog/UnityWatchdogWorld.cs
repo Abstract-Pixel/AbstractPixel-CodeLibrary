@@ -21,38 +21,46 @@ namespace AbstractPixel.GameManagement
             sink = _sink;
         }
 
+        /// <summary>Raised when a scene is loaded, unloaded or made active.</summary>
         public event Action SceneEventHappened;
 
+        /// <summary>Real time in seconds.</summary>
         public float Now
         {
             get { return Time.unscaledTime; }
         }
 
+        /// <summary>Unity's Time.timeScale.</summary>
         public float TimeScale
         {
             get { return Time.timeScale; }
         }
 
+        /// <summary>True when the cursor is shown.</summary>
         public bool IsCursorVisible
         {
             get { return Cursor.visible; }
         }
 
+        /// <summary>True when the cursor is locked.</summary>
         public bool IsCursorLocked
         {
             get { return Cursor.lockState == CursorLockMode.Locked; }
         }
 
+        /// <summary>True when the HUD is shown.</summary>
         public bool IsHudVisible
         {
             get { return GameHud.IsVisible; }
         }
 
+        /// <summary>True while a time scale ease is running.</summary>
         public bool IsEasing
         {
             get { return sink != null && sink.IsEasing; }
         }
 
+        /// <summary>True while a scene is loading, unloading or becoming active.</summary>
         public bool IsSceneChanging
         {
             get
@@ -79,6 +87,7 @@ namespace AbstractPixel.GameManagement
             SceneManager.activeSceneChanged += HandleActiveSceneChanged;
         }
 
+        /// <summary>Stops listening to scene events.</summary>
         public void Unhook()
         {
             SceneManager.sceneLoaded -= HandleSceneLoaded;
@@ -86,11 +95,13 @@ namespace AbstractPixel.GameManagement
             SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
         }
 
+        /// <summary>Gives the cursor the game should show for this mode on the device in use now.</summary>
         public void GetExpectedCursor(GameCursorMode _mode, out bool _isVisible, out bool _isLocked)
         {
             GameCursorController.GetExpectedCursor(_mode, out _isVisible, out _isLocked);
         }
 
+        /// <summary>True when exactly these maps are on, or null when the input source cannot be read.</summary>
         public bool? AreOnlyTheseMapsEnabled(IReadOnlyList<InputActionMap> _wanted)
         {
             InputActionAssetSource source = sink != null ? sink.InputSource as InputActionAssetSource : null;
@@ -117,6 +128,7 @@ namespace AbstractPixel.GameManagement
             return true;
         }
 
+        /// <summary>Says in words which input maps are on now.</summary>
         public string DescribeEnabledMaps()
         {
             InputActionAssetSource source = sink != null ? sink.InputSource as InputActionAssetSource : null;
@@ -136,6 +148,7 @@ namespace AbstractPixel.GameManagement
             return names.Length == 0 ? "none" : names.ToString();
         }
 
+        /// <summary>Says in words which maps were wanted on or off but are not.</summary>
         public string DescribeBrokenMapRules(IReadOnlyList<InputActionMap> _on, IReadOnlyList<InputActionMap> _off)
         {
             List<string> broken = new List<string>();

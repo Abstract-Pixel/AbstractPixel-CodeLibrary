@@ -8,6 +8,7 @@ namespace AbstractPixel.GameManagement
     /// <summary>Works out the wanted effects from a stack, top state first. Pure.</summary>
     public static class StateEffectResolver
     {
+        /// <summary>Works out the effects of a stack from the top state down. Nothing is stored or restored.</summary>
         /// <param name="_projectAsset">The project's input asset (from the settings), used by states whose input asset choice is Project default. Null when there is none.</param>
         public static GameEffects Resolve(IReadOnlyList<StateSO> _stack, NoStateTimeScale _noStateTime, InputActionAsset _projectAsset = null)
         {

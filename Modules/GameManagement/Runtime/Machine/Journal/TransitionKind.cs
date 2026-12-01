@@ -2,6 +2,7 @@ using System.Collections.Generic;
 
 namespace AbstractPixel.GameManagement
 {
+    /// <summary>What one step of the machine did.</summary>
     public enum TransitionKind
     {
         /// <summary>A request the machine turned down; see the reason.</summary>

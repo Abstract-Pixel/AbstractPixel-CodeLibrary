@@ -6,6 +6,7 @@ namespace AbstractPixel.GameManagement
     [AddComponentMenu("Abstract Pixel/Game Management/Event Requester")]
     public class EventRequester : StateRequesterBase
     {
+        /// <summary>Asks for the state now. Call it from a UnityEvent or from your own code.</summary>
         public void Raise()
         {
             Fire();

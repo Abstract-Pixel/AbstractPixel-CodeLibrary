@@ -15,6 +15,7 @@ namespace AbstractPixel.GameManagement
             asset = _asset;
         }
 
+        /// <summary>The input action asset this source switches maps on.</summary>
         public InputActionAsset Asset
         {
             get { return asset; }
@@ -31,6 +32,7 @@ namespace AbstractPixel.GameManagement
             return new InputActionAssetSource(InputSystem.actions);
         }
 
+        /// <summary>Turns these maps on and every other map of the asset off.</summary>
         public void EnableOnly(IReadOnlyList<InputActionMap> _maps)
         {
             foreach (InputActionMap map in asset.actionMaps)

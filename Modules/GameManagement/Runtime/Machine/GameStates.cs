@@ -17,11 +17,13 @@ namespace AbstractPixel.GameManagement
         /// <summary>Every step of the machine, refusals included. Handlers move to a new machine on <see cref="Use"/>.</summary>
         public static event Action<TransitionRecord> Changed;
 
+        /// <summary>True when a machine already exists. Reading it never creates one.</summary>
         public static bool HasMachine
         {
             get { return machine != null; }
         }
 
+        /// <summary>The machine, built from the project settings on first use. Null with a warning when no settings asset exists.</summary>
         public static GameStateMachine Machine
         {
             get
@@ -41,11 +43,13 @@ namespace AbstractPixel.GameManagement
             }
         }
 
+        /// <summary>The state on top of the stack, or null when no state is active.</summary>
         public static StateSO Top
         {
             get { return Machine?.Top; }
         }
 
+        /// <summary>Uses this machine instead of building one from the settings. Mostly for tests.</summary>
         public static void Use(GameStateMachine _machine)
         {
             if (machine != null)
@@ -60,21 +64,25 @@ namespace AbstractPixel.GameManagement
             }
         }
 
+        /// <summary>Asks to open the state. Pass a short requester name for the journal, and optionally the object that asked (the Editor holds it weakly, a player build never stores it).</summary>
         public static void Request(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
             Machine?.Request(_state, _requester, _requesterObject);
         }
 
+        /// <summary>Asks to close the state. Pass a short requester name for the journal, and optionally the object that asked.</summary>
         public static void Leave(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
             Machine?.Leave(_state, _requester, _requesterObject);
         }
 
+        /// <summary>True when the state is active, on top or not.</summary>
         public static bool IsActive(StateSO _state)
         {
             return Machine != null && machine.IsActive(_state);
         }
 
+        /// <summary>Forgets the machine at the start of every Play session. It runs by itself; game code never calls it.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void ResetForNewPlaySession()
         {

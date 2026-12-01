@@ -31,6 +31,7 @@ namespace AbstractPixel.GameManagement
             get { return ease.IsRunning; }
         }
 
+        /// <summary>Sets the time scale, cursor, HUD and input maps to these effects.</summary>
         public void Apply(GameEffects _effects)
         {
             List<Exception> failures = new List<Exception>();

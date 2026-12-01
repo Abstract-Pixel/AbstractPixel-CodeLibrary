@@ -87,6 +87,7 @@ namespace AbstractPixel.GameManagement
             driver.Drive(_machine, unitySink, _machine.Settings);
         }
 
+        /// <summary>Runs the machine each frame and applies its effects through the sink. GameStates does this for you.</summary>
         /// <param name="_settings">Optional. With settings, the Editor and Development Builds also run the warn-only watchdog.</param>
         public void Drive(GameStateMachine _machine, UnityEffectSink _sink, GameManagementSettings _settings = null)
         {
