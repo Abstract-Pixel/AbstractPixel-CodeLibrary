@@ -23,3 +23,7 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01T12:20Z	A2	checker	sonnet-5.5 high	child_end		137	6	9	outcome=TESTED; rows 1-6 PASS, row 7 OWNER, BUG-1 owner decision
 2026-12-01T12:20Z	A2	orchestrator		owner_decision					BUG-1 kept per-object (safer, all promises hold), on OWNER-WALK to confirm
 2026-12-01T12:21Z	A2	orchestrator		ticket_close				9	actual=5 planned_side_effects=4 found_surprises=4 bug_rounds=0
+2026-12-01T12:21Z	A3	orchestrator		ticket_open			9		estimate=4
+2026-12-01T12:21Z	A3	builder	opus-5.5 low	child_start			9		reused local_d73b2d46 (cleared, effort set low), sent PROMPT-builder-1.md
+2026-12-01T12:40Z	A3	builder	opus-5.5 low	child_end		224	9	20	outcome=BUILT batch 1 (6a488d3); rows 1-3 TEST, row 4 open-only, row 8 prepared
+2026-12-01T12:40Z	A3	orchestrator		gate_fail					3 NEW failing HierarchyBadgeRowsTests (passed at 03c7cda); builder near WRAP_AT, so handed to batch 2 as its first item
