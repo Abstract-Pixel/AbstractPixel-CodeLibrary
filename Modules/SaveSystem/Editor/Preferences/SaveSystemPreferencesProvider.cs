@@ -12,24 +12,24 @@ namespace AbstractPixel.SaveSystem.Editor
         internal const string OnlyProblemsToggleName = "onlyProblemsToggle";
 
         [SettingsProvider]
-        internal static SettingsProvider Create()
+        internal static SettingsProvider CreateSaveSystemSettingsProvider()
         {
             SettingsProvider provider = new SettingsProvider(PagePath, SettingsScope.User);
             provider.label = "Save System";
             provider.keywords = new HashSet<string> { "save", "save system", "hierarchy", "label", "badge", "setup wrong" };
-            provider.activateHandler = (searchContext, root) => root.Add(BuildPage());
+            provider.activateHandler = (searchContext, root) => root.Add(BuildSaveSystemPreferencesPage());
             return provider;
         }
 
-        internal static VisualElement BuildPage()
+        internal static VisualElement BuildSaveSystemPreferencesPage()
         {
             VisualElement page = new VisualElement();
             page.style.paddingLeft = 10;
             page.style.paddingTop = 6;
 
-            Toggle showLabels = CreateToggle(ShowLabelsToggleName, "Show save labels in the Hierarchy",
+            Toggle showLabels = CreateSwitchToggle(ShowLabelsToggleName, "Show save labels in the Hierarchy",
                 "Turns every save label in the Hierarchy on or off. Only you see this: it is not saved in the project.");
-            Toggle onlyProblems = CreateToggle(OnlyProblemsToggleName, "Only show problems",
+            Toggle onlyProblems = CreateSwitchToggle(OnlyProblemsToggleName, "Only show problems",
                 "Shows only the red 'Setup wrong' labels and hides the rest, so a big scene stays calm.");
 
             showLabels.SetValueWithoutNotify(HierarchyLabelPreferences.ShowLabels);
@@ -47,7 +47,7 @@ namespace AbstractPixel.SaveSystem.Editor
             return page;
         }
 
-        static Toggle CreateToggle(string name, string label, string tooltip)
+        static Toggle CreateSwitchToggle(string name, string label, string tooltip)
         {
             Toggle toggle = new Toggle(label);
             toggle.name = name;

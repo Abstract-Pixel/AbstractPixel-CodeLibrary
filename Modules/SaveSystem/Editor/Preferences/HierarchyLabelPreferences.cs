@@ -17,24 +17,24 @@ namespace AbstractPixel.SaveSystem.Editor
         const string OnlyProblemsKey = "AbstractPixel.SaveSystem.ShowOnlyHierarchyProblems";
 
         /// <summary>Raised after either switch changed, so open Hierarchy windows redraw at once.</summary>
-        internal static event Action Changed;
+        internal static event Action HierarchyLabelSwitchChanged;
 
         /// <summary>The master switch. On by default.</summary>
         internal static bool ShowLabels
         {
             get => EditorPrefs.GetBool(ShowLabelsKey, true);
-            set => Write(ShowLabelsKey, value);
+            set => WriteSwitch(ShowLabelsKey, value);
         }
 
         /// <summary>When on, only the red "Setup wrong" labels show. Off by default.</summary>
         internal static bool OnlyShowProblems
         {
             get => EditorPrefs.GetBool(OnlyProblemsKey, false);
-            set => Write(OnlyProblemsKey, value);
+            set => WriteSwitch(OnlyProblemsKey, value);
         }
 
         /// <summary>Whether a badge of this kind may be drawn, given both switches. Pure.</summary>
-        internal static bool IsShown(HierarchyBadgeKind kind, bool showLabels, bool onlyShowProblems)
+        internal static bool IsBadgeKindShown(HierarchyBadgeKind kind, bool showLabels, bool onlyShowProblems)
         {
             if (kind == HierarchyBadgeKind.None || !showLabels)
             {
@@ -43,10 +43,10 @@ namespace AbstractPixel.SaveSystem.Editor
             return !onlyShowProblems || kind == HierarchyBadgeKind.SetupWrong;
         }
 
-        static void Write(string key, bool value)
+        static void WriteSwitch(string key, bool value)
         {
             EditorPrefs.SetBool(key, value);
-            Changed?.Invoke();
+            HierarchyLabelSwitchChanged?.Invoke();
         }
     }
 }

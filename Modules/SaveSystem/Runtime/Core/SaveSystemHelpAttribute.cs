@@ -9,6 +9,9 @@ namespace AbstractPixel.SaveSystem
     /// (SaveSystemGuide); in a build there is none.
     /// </summary>
     [AttributeUsage(AttributeTargets.Class)]
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal sealed class SaveSystemHelpAttribute : HelpURLAttribute
     {
         /// <summary>Set by the Editor: turns a guide section id, such as "config", into a link.</summary>

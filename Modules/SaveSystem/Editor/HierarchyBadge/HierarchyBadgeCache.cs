@@ -38,7 +38,7 @@ namespace AbstractPixel.SaveSystem.Editor
             }
 
             // The switches are applied here, not cached, so a change shows on the next redraw without working every badge out again.
-            bool isShown = HierarchyLabelPreferences.IsShown(worked.Kind, HierarchyLabelPreferences.ShowLabels, HierarchyLabelPreferences.OnlyShowProblems);
+            bool isShown = HierarchyLabelPreferences.IsBadgeKindShown(worked.Kind, HierarchyLabelPreferences.ShowLabels, HierarchyLabelPreferences.OnlyShowProblems);
             return isShown ? worked : new HierarchyBadgeInfo(HierarchyBadgeKind.None, string.Empty);
         }
 

@@ -48,7 +48,7 @@ namespace AbstractPixel.SaveSystem.Editor
             ObjectChangeEvents.changesPublished += OnObjectChanged;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
             SaveActivity.Changed += Forget;
-            HierarchyLabelPreferences.Changed += Redraw;
+            HierarchyLabelPreferences.HierarchyLabelSwitchChanged += Redraw;
         }
 
         static void OnHierarchyChanged()

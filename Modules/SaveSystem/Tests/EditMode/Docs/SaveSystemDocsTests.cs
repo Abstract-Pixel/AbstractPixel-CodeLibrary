@@ -16,6 +16,9 @@ namespace AbstractPixel.SaveSystem.Tests
     /// [SaveSystemHelp] target exists, the term tooltip data matches GLOSSARY.md, and every public type has an api/
     /// page that lists every one of its public members.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public class SaveSystemDocsTests
     {
         static readonly Regex HrefOrSrc = new Regex("(?:href|src)=\"([^\"]+)\"");

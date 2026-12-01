@@ -28,7 +28,7 @@ namespace AbstractPixel.SaveSystem.Tests
         {
             SaveSystemConfigSource.EditorLookup = () => config;
 
-            Assert.AreSame(config, SaveSystemConfigSource.Find());
+            Assert.AreSame(config, SaveSystemConfigSource.FindSaveSystemConfig());
         }
 
         [Test]
@@ -36,7 +36,7 @@ namespace AbstractPixel.SaveSystem.Tests
         {
             SaveSystemConfigSource.EditorLookup = null;
 
-            Assert.IsNotNull(SaveSystemConfigSource.Find());
+            Assert.IsNotNull(SaveSystemConfigSource.FindSaveSystemConfig());
         }
     }
 }

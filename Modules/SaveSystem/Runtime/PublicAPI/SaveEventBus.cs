@@ -9,6 +9,9 @@ namespace AbstractPixel.SaveSystem
     /// already happened is called right away, so it never matters whether it subscribed early or late.
     /// <example><c>SaveEventBus.AddLoadListener&lt;SaveFiles.Settings&gt;(ApplySettings);</c></example>
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class SaveEventBus
     {
         static Action<Type> loadCompleted;

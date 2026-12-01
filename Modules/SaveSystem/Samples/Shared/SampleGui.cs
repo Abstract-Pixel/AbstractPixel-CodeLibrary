@@ -8,6 +8,9 @@ namespace AbstractPixel.SaveSystem.Samples
     /// reads the same way. Sample-only; a real game draws its own UI. Call it only from OnGUI.
     /// Use: BeginPanel, then Value / Hint / Button / Row, then Footer, then EndPanel.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class SampleGui
     {
         // Everything is laid out for a 1280x720 screen and scaled to the real one, like a Canvas Scaler.

@@ -13,7 +13,7 @@ namespace AbstractPixel.Core.Editor
         /// The list without empty entries and without any other asset of type <typeparamref name="TAsset"/>,
         /// with <paramref name="assetToKeep"/> in it once (added at the end when it was missing). Pure.
         /// </summary>
-        public static Object[] WithOnly<TAsset>(Object[] preloaded, TAsset assetToKeep) where TAsset : Object
+        public static Object[] WithOneAssetOfType<TAsset>(Object[] preloaded, TAsset assetToKeep) where TAsset : Object
         {
             List<Object> kept = new List<Object>();
             if (preloaded != null)
@@ -38,7 +38,7 @@ namespace AbstractPixel.Core.Editor
         }
 
         /// <summary>True when both lists hold the same objects in the same order.</summary>
-        public static bool AreSame(Object[] first, Object[] second)
+        public static bool HaveSameAssetsInSameOrder(Object[] first, Object[] second)
         {
             if (first.Length != second.Length)
             {

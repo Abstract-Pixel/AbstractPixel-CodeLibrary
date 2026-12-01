@@ -8,6 +8,9 @@ namespace AbstractPixel.SaveSystem
     /// save file name and save ID. The Hierarchy badge and the inspector's runtime previewer read this instead of
     /// keeping their own record.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class SaveActivity
     {
         internal sealed class Record

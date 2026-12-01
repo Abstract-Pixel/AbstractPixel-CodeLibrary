@@ -7,6 +7,9 @@ namespace AbstractPixel.SaveSystem
     /// Every game profile, as <see cref="GameProfile"/> handles: <c>SaveActions.GameProfiles</c>.
     /// It is never null. Without a save system config it is an empty list whose methods log one clear error.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public sealed class GameProfileList
     {
         /// <summary>The list used while the save system has no config.</summary>

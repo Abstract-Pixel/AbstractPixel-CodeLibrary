@@ -11,6 +11,9 @@ namespace AbstractPixel.SaveSystem
     /// SaveActions.SaveAll();        // whenever the game should save
     /// </code></example>
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class SaveActions
     {
         static SaveSession session;

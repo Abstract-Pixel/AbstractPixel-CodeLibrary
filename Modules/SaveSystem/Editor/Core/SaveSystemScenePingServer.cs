@@ -12,6 +12,9 @@ namespace AbstractPixel.SaveSystem.Editor
     /// while the Editor is open. If nothing answers, the docs page falls back on its own (see docs.js).
     /// </summary>
     [InitializeOnLoad]
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class SaveSystemScenePingServer
     {
         const int Port = 58357;

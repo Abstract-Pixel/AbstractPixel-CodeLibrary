@@ -36,7 +36,7 @@ namespace AbstractPixel.SaveSystem.Editor
                 return existing;
             }
 
-            SaveSystemConfigAssets.CreateFolders(System.IO.Path.GetDirectoryName(assetPath).Replace('\\', '/'));
+            SaveSystemConfigAssets.CreateAssetFolders(System.IO.Path.GetDirectoryName(assetPath).Replace('\\', '/'));
             SaveSystemConfigSO config = ScriptableObject.CreateInstance<SaveSystemConfigSO>();
             SaveFileListSync.AddMissingRows(config.EditableSaveFileList, SaveFileListSync.FindModuleSaveFileClasses());
             AssetDatabase.CreateAsset(config, assetPath);

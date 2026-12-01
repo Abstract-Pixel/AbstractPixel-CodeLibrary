@@ -16,6 +16,9 @@ namespace AbstractPixel.SaveSystem.Tests
 
         // No [Save] attribute: SavedFieldRules.ProblemWith only looks at a field's shape, so this stays invisible
         // to the project-wide [Save] scan while still proving ProblemsFromFields finds the same problem.
+#if UNITY_6000_7_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
         class BadFieldShape
         {
             public static int staticField;

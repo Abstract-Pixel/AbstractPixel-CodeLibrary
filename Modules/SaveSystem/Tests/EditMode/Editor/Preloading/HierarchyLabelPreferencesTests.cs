@@ -16,7 +16,7 @@ namespace AbstractPixel.SaveSystem.Tests
         public void IsShown_FollowsBothSwitches(string kindName, bool showLabels, bool onlyShowProblems, bool expected)
         {
             HierarchyBadgeKind kind = (HierarchyBadgeKind)System.Enum.Parse(typeof(HierarchyBadgeKind), kindName);
-            Assert.AreEqual(expected, HierarchyLabelPreferences.IsShown(kind, showLabels, onlyShowProblems));
+            Assert.AreEqual(expected, HierarchyLabelPreferences.IsBadgeKindShown(kind, showLabels, onlyShowProblems));
         }
     }
 }

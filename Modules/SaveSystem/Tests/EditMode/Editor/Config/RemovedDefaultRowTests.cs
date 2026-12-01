@@ -7,6 +7,9 @@ using NUnit.Framework;
 namespace AbstractPixel.SaveSystem.Tests
 {
     // The owner can remove a default row (Scene, Settings, Input, Achievements, or a module's row) and it stays removed.
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public class RemovedDefaultRowTests
     {
         [SaveFileDefaults("Module Stats", SaveLocation.Global)]

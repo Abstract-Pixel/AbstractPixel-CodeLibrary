@@ -14,6 +14,9 @@ namespace AbstractPixel.SaveSystem.Editor
     /// cards.
     /// </summary>
     [InitializeOnLoad]
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class HeldSavedObjectsHeader
     {
         static bool showData;

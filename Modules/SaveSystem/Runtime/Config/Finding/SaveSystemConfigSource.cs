@@ -18,7 +18,7 @@ namespace AbstractPixel.SaveSystem
         internal static Func<SaveSystemConfigSO> EditorLookup;
 
         /// <summary>The project's save system config, or null when there is none.</summary>
-        internal static SaveSystemConfigSO Find()
+        internal static SaveSystemConfigSO FindSaveSystemConfig()
         {
             if (EditorLookup != null)
             {

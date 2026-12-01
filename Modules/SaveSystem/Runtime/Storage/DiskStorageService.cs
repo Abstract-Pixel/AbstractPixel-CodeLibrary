@@ -13,6 +13,9 @@ namespace AbstractPixel.SaveSystem
     /// <c>&lt;root folder&gt;/Global/Settings.json</c>. Writes go to a temporary file first, so a crash
     /// mid-write never destroys the previous save.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal sealed class DiskStorageService : IDataStorageService
     {
         const string ReleaseFolderName = "SaveFiles";

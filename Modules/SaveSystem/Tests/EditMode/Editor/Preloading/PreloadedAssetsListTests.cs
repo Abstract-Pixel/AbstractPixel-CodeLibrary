@@ -29,7 +29,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void WithOnly_WhenTheConfigIsMissing_AddsItOnce()
         {
-            Object[] result = PreloadedAssetsList.WithOnly(new Object[] { otherAsset }, configA);
+            Object[] result = PreloadedAssetsList.WithOneAssetOfType(new Object[] { otherAsset }, configA);
 
             CollectionAssert.AreEqual(new Object[] { otherAsset, configA }, result);
         }
@@ -37,7 +37,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void WithOnly_RemovesDuplicatesOfTheConfig()
         {
-            Object[] result = PreloadedAssetsList.WithOnly(new Object[] { configA, otherAsset, configA }, configA);
+            Object[] result = PreloadedAssetsList.WithOneAssetOfType(new Object[] { configA, otherAsset, configA }, configA);
 
             CollectionAssert.AreEqual(new Object[] { configA, otherAsset }, result);
         }
@@ -45,7 +45,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void WithOnly_RemovesOtherConfigsAndEmptyEntries_ButKeepsOtherAssets()
         {
-            Object[] result = PreloadedAssetsList.WithOnly(new Object[] { configB, null, otherAsset }, configA);
+            Object[] result = PreloadedAssetsList.WithOneAssetOfType(new Object[] { configB, null, otherAsset }, configA);
 
             CollectionAssert.AreEqual(new Object[] { otherAsset, configA }, result);
         }
@@ -55,9 +55,9 @@ namespace AbstractPixel.SaveSystem.Tests
         {
             Object[] already = { otherAsset, configA };
 
-            Object[] result = PreloadedAssetsList.WithOnly(already, configA);
+            Object[] result = PreloadedAssetsList.WithOneAssetOfType(already, configA);
 
-            Assert.IsTrue(PreloadedAssetsList.AreSame(already, result));
+            Assert.IsTrue(PreloadedAssetsList.HaveSameAssetsInSameOrder(already, result));
         }
     }
 }

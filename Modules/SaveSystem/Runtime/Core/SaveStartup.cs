@@ -8,6 +8,9 @@ namespace AbstractPixel.SaveSystem
     /// It also resets everything when play mode starts and stops, which keeps play mode working
     /// with domain reload turned off (and with Unity 7's code reload).
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class SaveStartup
     {
         static bool saveOnQuit;
@@ -32,7 +35,7 @@ namespace AbstractPixel.SaveSystem
         /// <summary>Starts the save system with the project's config and real save files on disk.</summary>
         internal static void StartFromConfig()
         {
-            SaveSystemConfigSO config = SaveSystemConfigSource.Find();
+            SaveSystemConfigSO config = SaveSystemConfigSource.FindSaveSystemConfig();
             IDataStorageService storage = config == null ? null : new DiskStorageService(config);
             Start(config, storage, new UnitySceneInfo(), () => Time.realtimeSinceStartupAsDouble);
         }

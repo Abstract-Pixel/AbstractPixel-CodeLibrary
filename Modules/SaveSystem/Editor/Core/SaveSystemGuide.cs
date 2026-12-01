@@ -8,6 +8,9 @@ namespace AbstractPixel.SaveSystem.Editor
 {
     /// <summary>The save system guide that ships in the package (Modules/SaveSystem/Documentation/index.html).</summary>
     [InitializeOnLoad]
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class SaveSystemGuide
     {
         static string docsRoot;

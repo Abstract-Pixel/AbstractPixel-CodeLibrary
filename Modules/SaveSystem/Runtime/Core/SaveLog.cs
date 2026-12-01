@@ -10,6 +10,9 @@ namespace AbstractPixel.SaveSystem
     /// but not printed, so a test run leaves no errors in the Console. In a game nothing is ever expected,
     /// so every message prints.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class SaveLog
     {
         readonly struct Expectation

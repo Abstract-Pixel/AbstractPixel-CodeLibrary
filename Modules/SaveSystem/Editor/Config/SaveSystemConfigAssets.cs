@@ -32,8 +32,8 @@ namespace AbstractPixel.SaveSystem.Editor
             }
 
             Object[] current = PlayerSettings.GetPreloadedAssets();
-            Object[] wanted = PreloadedAssetsList.WithOnly(current, config);
-            if (PreloadedAssetsList.AreSame(current, wanted))
+            Object[] wanted = PreloadedAssetsList.WithOneAssetOfType(current, config);
+            if (PreloadedAssetsList.HaveSameAssetsInSameOrder(current, wanted))
             {
                 return false;
             }
@@ -66,7 +66,7 @@ namespace AbstractPixel.SaveSystem.Editor
                 return string.Empty;
             }
 
-            CreateFolders(folder);
+            CreateAssetFolders(folder);
             string to = folder + "/" + System.IO.Path.GetFileName(from);
             string problem = AssetDatabase.ValidateMoveAsset(from, to);
             if (!string.IsNullOrEmpty(problem))
@@ -80,7 +80,7 @@ namespace AbstractPixel.SaveSystem.Editor
             return string.Empty;
         }
 
-        internal static void CreateFolders(string folder)
+        internal static void CreateAssetFolders(string folder)
         {
             string[] folderNames = folder.Split('/');
             string parentFolder = folderNames[0];

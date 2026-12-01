@@ -13,6 +13,9 @@ namespace AbstractPixel.SaveSystem.Editor
     /// calls this right after a saved script is added and after each compile. Never at play time or build time;
     /// SavableBridgeSceneBuildGuard and SetupCheck report a scene that still needs one instead.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class SavableBridgeAdder
     {
         // Remembers, for this Editor session, which GameObject already had a bridge the last time this ran. Lets a

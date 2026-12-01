@@ -13,6 +13,9 @@ namespace AbstractPixel.SaveSystem.Editor
     /// so a mistake is reported once and blocks both the same way.
     /// </summary>
     [InitializeOnLoad]
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class SavedFieldScan
     {
         public static bool HasProblems { get; private set; }

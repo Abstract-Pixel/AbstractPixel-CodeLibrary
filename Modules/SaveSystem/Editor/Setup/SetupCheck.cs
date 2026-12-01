@@ -17,6 +17,9 @@ namespace AbstractPixel.SaveSystem.Editor
     /// change the answer happens.
     /// </summary>
     [InitializeOnLoad]
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class SetupCheck
     {
         static List<SetupProblem> cachedProblems;

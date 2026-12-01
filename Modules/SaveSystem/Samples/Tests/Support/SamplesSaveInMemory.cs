@@ -16,7 +16,7 @@ namespace AbstractPixel.SaveSystem.Samples.Tests
 
         public void BeforeTest(ITest test)
         {
-            SaveSystemConfigSO config = SaveSystemConfigSource.Find();
+            SaveSystemConfigSO config = SaveSystemConfigSource.FindSaveSystemConfig();
             SaveStartup.Start(config, new MemoryStorageService(), new UnitySceneInfo(), () => Time.realtimeSinceStartupAsDouble);
         }
 

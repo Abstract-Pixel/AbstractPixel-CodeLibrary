@@ -12,6 +12,9 @@ namespace AbstractPixel.SaveSystem.Editor
     /// its save ID behind a button. Built from a SavedObjectDescription. Used by the bridge inspector (T1), the
     /// mistake HelpBoxes (T2) and the Saved Objects window (T5).
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal sealed partial class SavedObjectCard : VisualElement
     {
         const string StyleSheetPath = "Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectCard.uss";

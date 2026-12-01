@@ -51,7 +51,7 @@ namespace AbstractPixel.SaveSystem
                 return session.FileAccess;
             }
 
-            SaveSystemConfigSO config = SaveSystemConfigSource.Find();
+            SaveSystemConfigSO config = SaveSystemConfigSource.FindSaveSystemConfig();
             if (config == null)
             {
                 SaveLog.Error($"[SaveSystem] SaveStorage found no save system config, so it did nothing. Create or move one: {SaveSystemConfigMessages.HowToGetOne}");
