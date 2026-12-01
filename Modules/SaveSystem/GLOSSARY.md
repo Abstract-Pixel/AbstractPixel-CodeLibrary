@@ -183,11 +183,11 @@ The version of one saved data class in a game, set by the game on that class (1 
 _Avoid_: class version, model version
 
 **Upgrade step**:
-A small class that turns the text of a save file from one version to the next (text in, text out). Steps run in order, oldest first, before the text becomes typed data.
+A small class that turns saved text from one version to the next (text in, text out): a game's step turns the JSON of one saved object of its data class, a library step turns a whole save file. Steps run in order, oldest first, before the text becomes typed data. A game step extends `UpgradeStep<TData>` and is named for what it upgrades, such as `PlayerDataUpgradeStepFrom1To2`.
 _Avoid_: migrator, converter (except for a whole old save layout, such as Rally's v1 converter)
 
 **Before-upgrade backup**:
-The copy of a save file taken just before an upgrade, kept in `Backups/before-v<old>-to-v<new>/`. The library never deletes it.
+The copy of a save file taken just before an upgrade, kept in `Backups/before-v<old>-to-v<new>/` for a format version upgrade and `Backups/before-<DataClass>-v<old>-to-v<new>/` for a data version upgrade. The library never deletes it, and never replaces one that is already there.
 _Avoid_: migration backup
 
 **Save file format**:

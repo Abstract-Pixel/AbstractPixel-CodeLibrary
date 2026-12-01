@@ -86,6 +86,13 @@
           ]
         },
         {
+          name: "Keeping old saves working",
+          items: [
+            ["api/DataVersionAttribute.html", "DataVersionAttribute"],
+            ["api/UpgradeStep.html", "UpgradeStep<TData>"]
+          ]
+        },
+        {
           name: "No-code components",
           items: [
             ["api/SaveTransform.html", "SaveTransform"],

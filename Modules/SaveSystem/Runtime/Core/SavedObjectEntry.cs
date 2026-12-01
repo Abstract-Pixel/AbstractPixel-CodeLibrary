@@ -49,6 +49,12 @@ namespace AbstractPixel.SaveSystem
         public string GameProfileId { get; set; }
 
         public Type DataType { get; }
+
+        /// <summary>
+        /// The class whose <see cref="DataVersionAttribute"/> sets this entry's data version: the TData of
+        /// ISavable&lt;TData&gt;, or the script itself when its data is its [Save] fields (stored as plain JSON).
+        /// </summary>
+        public Type DataClass => DataType == typeof(JToken) ? SavedObject.GetType() : DataType;
         public Func<object> Capture { get; }
         public Action<object> Restore { get; }
 

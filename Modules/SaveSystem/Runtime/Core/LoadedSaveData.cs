@@ -30,12 +30,14 @@ namespace AbstractPixel.SaveSystem
 
         readonly SaveFileStore store;
         readonly SaveJson serializer;
+        readonly DataUpgrades dataUpgrades;
         readonly Dictionary<string, LoadedFile> filesByKey = new Dictionary<string, LoadedFile>();
 
         public LoadedSaveData(SaveFileStore store, SaveJson serializer)
         {
             this.store = store;
             this.serializer = serializer;
+            dataUpgrades = new DataUpgrades(store);
         }
 
         public IReadOnlyList<string> ChangedKeys => filesByKey.Where(pair => pair.Value.Changed).Select(pair => pair.Key).ToList();
@@ -65,8 +67,13 @@ namespace AbstractPixel.SaveSystem
                 return false;
             }
 
-            string consequence = $"The saved data stays in '{address.Key}', and this object isn't saved over it until it restores. Fix RestoreData or the saved data, then reload. The other saved objects still restore.";
-            bool restored = TryRestoreFrom(stored.Data, entry, "save ID", consequence);
+            // Data that can't be upgraded is treated like data that failed to restore: it stays in the file untouched.
+            bool restored = dataUpgrades.TryUpgrade(entry, stored, address.Key, out JToken data);
+            if (restored)
+            {
+                string consequence = $"The saved data stays in '{address.Key}', and this object isn't saved over it until it restores. Fix RestoreData or the saved data, then reload. The other saved objects still restore.";
+                restored = TryRestoreFrom(data, entry, "save ID", consequence);
+            }
             if (restored)
             {
                 file.SaveIdsThatFailedToRestore.Remove(entry.SaveId);
@@ -110,15 +117,17 @@ namespace AbstractPixel.SaveSystem
                 return;
             }
 
+            int dataVersion = dataUpgrades.DataVersionOf(entry.DataClass);
             bool isUnchanged = file.Data.Entries.TryGetValue(entry.SaveId, out SaveFileEntry stored)
                 && stored.Name == entry.EntryName
+                && stored.DataVersion == dataVersion
                 && JToken.DeepEquals(stored.Data, captured);
             if (isUnchanged)
             {
                 return;
             }
 
-            file.Data.Entries[entry.SaveId] = new SaveFileEntry { Name = entry.EntryName, Data = captured };
+            file.Data.Entries[entry.SaveId] = new SaveFileEntry { Name = entry.EntryName, Data = captured, DataVersion = dataVersion };
             file.Changed = true;
         }
 

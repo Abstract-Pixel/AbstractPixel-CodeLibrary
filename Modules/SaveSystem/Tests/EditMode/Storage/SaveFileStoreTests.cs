@@ -120,11 +120,12 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
-        public void TryRead_DifferentFormatVersion_LogsAWarning()
+        // An older format version now goes through the format upgrade steps (FormatUpgradeTests).
+        public void TryRead_NewerFormatVersion_LogsAWarning()
         {
-            SaveFileData olderFile = SaveFileWithVolume(5);
-            olderFile.FormatVersion = 1;
-            store.Write(Key, olderFile);
+            SaveFileData newerFile = SaveFileWithVolume(5);
+            newerFile.FormatVersion = SaveFileStore.CurrentFormatVersion + 1;
+            store.Write(Key, newerFile);
             SaveLogAssert.Expect(LogType.Warning, new Regex("FormatVersion"));
 
             Assert.IsTrue(store.TryRead(Key, out SaveFileData loaded));

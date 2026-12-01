@@ -66,6 +66,15 @@ namespace AbstractPixel.SaveSystem
         }
 
         /// <summary>
+        /// Where a save file's original is copied before it is upgraded, such as
+        /// <c>Backups/before-v1-to-v2/Global/Settings</c>. Outside the folders the library deletes, so it is never deleted.
+        /// </summary>
+        public static string GetBeforeUpgradeCopyKey(string key, string folderName)
+        {
+            return $"{BackupsFolder}/{folderName}/{key}";
+        }
+
+        /// <summary>
         /// Where the text of a save file that couldn't be read is kept before the file is saved over, so the player's
         /// data can still be recovered by hand. Outside GameProfiles/, so it is never mistaken for a game profile.
         /// </summary>

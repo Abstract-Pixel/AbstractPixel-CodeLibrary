@@ -1,0 +1,155 @@
+using System.Linq;
+using System.Text.RegularExpressions;
+using Newtonsoft.Json.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace AbstractPixel.SaveSystem.Tests
+{
+    /// <summary>
+    /// A file written in an older format version goes through the library's format upgrade steps when it is read.
+    /// The steps here are made up: format 0 kept the entries under "Items", format 1 under "Stuff", format 2 under "Entries".
+    /// </summary>
+    public class FormatUpgradeTests
+    {
+        const string Key = "Global/Settings";
+        const string OtherKey = "Global/Input";
+        const string BeforeUpgradeCopyKey = "Backups/before-v0-to-v2/Global/Settings";
+        const string FormatZeroText = "{\"FormatVersion\":0,\"FileName\":\"Settings\",\"Items\":{\"volume\":{\"name\":\"volume\",\"data\":7}}}";
+
+        MemoryStorageService storage;
+
+        [SetUp]
+        public void SetUp()
+        {
+            storage = new MemoryStorageService();
+        }
+
+        static string Rename(string text, string oldName, string newName)
+        {
+            JObject file = JObject.Parse(text);
+            file[newName] = file[oldName];
+            file.Remove(oldName);
+            return file.ToString();
+        }
+
+        // Listed newest first on purpose: the chain must still run them oldest first.
+        static UpgradeChain WorkingSteps()
+        {
+            return new UpgradeChain(new IUpgradeStep[]
+            {
+                new FakeFormatUpgradeStep(1, text => Rename(text, "Stuff", "Entries")),
+                new FakeFormatUpgradeStep(0, text => Rename(text, "Items", "Stuff"))
+            });
+        }
+
+        SaveFileStore StoreWith(UpgradeChain formatSteps)
+        {
+            return new SaveFileStore(storage, new SaveJson(), formatSteps);
+        }
+
+        static Regex Mentions(params string[] parts)
+        {
+            return new Regex(string.Join(".*", parts.Select(Regex.Escape)));
+        }
+
+        static int VolumeOf(SaveFileData saveFile)
+        {
+            return (int)saveFile.Entries["volume"].Data;
+        }
+
+        [Test]
+        public void OlderFormatVersion_RunsEveryStepInOrder_AndLoadsAsTheCurrentFormat()
+        {
+            storage.Write(Key, FormatZeroText);
+            SaveFileStore store = StoreWith(WorkingSteps());
+
+            Assert.IsTrue(store.TryRead(Key, out SaveFileData loaded));
+
+            Assert.AreEqual(7, VolumeOf(loaded));
+            Assert.AreEqual(SaveFileStore.CurrentFormatVersion, loaded.FormatVersion);
+        }
+
+        [Test]
+        public void OlderFormatVersion_AfterSaving_IsStoredInTheCurrentFormat()
+        {
+            storage.Write(Key, FormatZeroText);
+            SaveFileStore store = StoreWith(WorkingSteps());
+            store.TryRead(Key, out SaveFileData loaded);
+
+            Assert.IsTrue(store.Write(Key, loaded));
+
+            Assert.IsTrue(storage.TryRead(Key, out string savedText));
+            Assert.AreEqual(SaveFileStore.CurrentFormatVersion, (int)JObject.Parse(savedText)["FormatVersion"]);
+        }
+
+        [Test]
+        public void OlderFormatVersion_CopiesTheOriginalToTheBeforeUpgradeBackup_AndSavingNeverChangesIt()
+        {
+            storage.Write(Key, FormatZeroText);
+            SaveFileStore store = StoreWith(WorkingSteps());
+
+            store.TryRead(Key, out SaveFileData loaded);
+            Assert.IsTrue(storage.TryRead(BeforeUpgradeCopyKey, out string copiedText));
+            Assert.AreEqual(FormatZeroText, copiedText);
+
+            store.Write(Key, loaded);
+            store.Write(Key, loaded);
+            store.Delete(Key);
+
+            Assert.IsTrue(storage.TryRead(BeforeUpgradeCopyKey, out string copiedTextAfterSaving));
+            Assert.AreEqual(FormatZeroText, copiedTextAfterSaving);
+        }
+
+        [Test]
+        public void MissingFormatStep_LogsOneErrorNamingTheFileAndTheMissingVersion_AndLoadsNothing()
+        {
+            storage.Write(Key, FormatZeroText);
+            SaveFileStore store = StoreWith(new UpgradeChain(new IUpgradeStep[] { new FakeFormatUpgradeStep(0, text => Rename(text, "Items", "Stuff")) }));
+            SaveLogAssert.Expect(LogType.Error, Mentions(Key, "format version 1 to 2", BeforeUpgradeCopyKey));
+
+            Assert.IsFalse(store.TryRead(Key, out SaveFileData loaded));
+
+            Assert.IsNull(loaded);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void FormatStepThatThrows_LoadsNothing_KeepsTheFile_AndRefusesToSaveOverIt()
+        {
+            storage.Write(Key, FormatZeroText);
+            SaveFileStore store = StoreWith(new UpgradeChain(new IUpgradeStep[]
+            {
+                new FakeFormatUpgradeStep(0, text => throw new System.InvalidOperationException("format step exploded")),
+                new FakeFormatUpgradeStep(1, text => Rename(text, "Stuff", "Entries"))
+            }));
+            SaveLogAssert.Expect(LogType.Error, Mentions(Key, nameof(FakeFormatUpgradeStep), "format version 0 to 1", "format step exploded", BeforeUpgradeCopyKey));
+
+            Assert.IsFalse(store.TryRead(Key, out SaveFileData loaded));
+
+            SaveLogAssert.Expect(LogType.Error, Mentions(Key, "not saved"));
+            Assert.IsFalse(store.Write(Key, new SaveFileData("Settings")));
+            Assert.IsTrue(storage.TryRead(Key, out string textOnDisk));
+            Assert.AreEqual(FormatZeroText, textOnDisk);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void FormatStepThatThrows_OtherFilesStillLoadAndSave()
+        {
+            storage.Write(Key, FormatZeroText);
+            SaveFileStore store = StoreWith(new UpgradeChain(new IUpgradeStep[]
+            {
+                new FakeFormatUpgradeStep(0, text => throw new System.InvalidOperationException("format step exploded"))
+            }));
+            Assert.IsTrue(store.Write(OtherKey, new SaveFileData("Input")));
+            SaveLogAssert.Expect(LogType.Error, Mentions(Key, "format step exploded"));
+            store.TryRead(Key, out SaveFileData _);
+
+            Assert.IsTrue(store.TryRead(OtherKey, out SaveFileData other));
+            Assert.AreEqual("Input", other.FileName);
+            Assert.IsTrue(store.Write(OtherKey, other));
+        }
+    }
+}

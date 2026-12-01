@@ -1,24 +1,38 @@
-using UnityEngine;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace AbstractPixel.SaveSystem
 {
     /// <summary>
     /// Reads and writes stored data safely. When a save file keeps a backup, every write moves the previous good
     /// version into the Backups folder in the same swap, and every read falls back to it when the main text is
-    /// missing or corrupt.
+    /// missing or corrupt. A file in an older format version is upgraded as it is read, after its original is copied
+    /// to a before-upgrade backup.
     /// </summary>
     internal sealed class SaveFileStore
     {
-        /// <summary>The shape stored data is written in today. Older files are upgraded in <see cref="Migrate{T}"/>.</summary>
+        /// <summary>The shape stored data is written in today. Older files are upgraded by <see cref="FormatUpgradeSteps"/>.</summary>
         public const int CurrentFormatVersion = 2;
+
 
         readonly IDataStorageService storage;
         readonly SaveJson serializer;
+        readonly UpgradeChain formatUpgrades;
 
-        public SaveFileStore(IDataStorageService storage, SaveJson serializer)
+        // Files whose upgrade failed this session. They loaded nothing, so saving would replace the player's data.
+        readonly HashSet<string> keysNotToWrite = new HashSet<string>();
+
+        public SaveFileStore(IDataStorageService storage, SaveJson serializer) : this(storage, serializer, new UpgradeChain(FormatUpgradeSteps()))
+        {
+        }
+
+        /// <summary>Tests pass made-up format steps here; the save system always uses <see cref="FormatUpgradeSteps"/>.</summary>
+        public SaveFileStore(IDataStorageService storage, SaveJson serializer, UpgradeChain formatUpgrades)
         {
             this.storage = storage;
             this.serializer = serializer;
+            this.formatUpgrades = formatUpgrades;
         }
 
         /// <summary>
@@ -27,7 +41,7 @@ namespace AbstractPixel.SaveSystem
         /// </summary>
         public bool Write<T>(string key, T content, bool keepBackup = true) where T : IVersionedSaveData
         {
-            return TrySerialize(key, content, out string newText) && WriteCheckedText<T>(key, newText, keepBackup);
+            return IsWriteAllowed(key) && TrySerialize(key, content, out string newText) && WriteCheckedText<T>(key, newText, keepBackup);
         }
 
         /// <summary>
@@ -36,12 +50,16 @@ namespace AbstractPixel.SaveSystem
         /// </summary>
         public bool WriteOverCheckedFile<T>(string key, T content, bool keepBackup) where T : IVersionedSaveData
         {
-            return TrySerialize(key, content, out string newText) && WriteOver(key, newText, keepBackup, currentTextIsGood: true);
+            return IsWriteAllowed(key) && TrySerialize(key, content, out string newText) && WriteOver(key, newText, keepBackup, currentTextIsGood: true);
         }
 
         /// <summary>Like <see cref="Write{T}"/>, for text that is already JSON. Text that doesn't read back as T is refused.</summary>
         public bool WriteText<T>(string key, string text, bool keepBackup = true) where T : IVersionedSaveData
         {
+            if (!IsWriteAllowed(key))
+            {
+                return false;
+            }
             if (!serializer.TryDeserialize(text, out T _))
             {
                 SaveLog.Error($"[SaveSystem] The text given for '{key}' is not a valid save file, so nothing was written. Pass the JSON of a whole save file, such as text read with SaveStorage.ReadText.");
@@ -155,10 +173,13 @@ namespace AbstractPixel.SaveSystem
         bool TryReadChecked<T>(string key, bool useBackup, out string text, out T content, out bool mainTextIsChecked) where T : IVersionedSaveData
         {
             mainTextIsChecked = true;
-            if (TryReadAndParse(key, out text, out content))
+            if (TryReadAndParse(key, key, out text, out content))
             {
-                CheckFormatVersion(key, content);
                 return true;
+            }
+            if (keysNotToWrite.Contains(key))
+            {
+                return Nothing(out text, out content);
             }
 
             bool mainExists = storage.Exists(key);
@@ -173,12 +194,15 @@ namespace AbstractPixel.SaveSystem
             }
 
             string backupKey = SavePathGenerator.GetBackupKey(key);
-            if (TryReadAndParse(backupKey, out text, out content))
+            if (TryReadAndParse(backupKey, key, out text, out content))
             {
                 string problem = mainExists ? "is corrupt" : "is missing";
                 SaveLog.Warning($"[SaveSystem] The save key '{key}' {problem}, so its backup was loaded instead. The next save replaces it.");
-                CheckFormatVersion(key, content);
                 return true;
+            }
+            if (keysNotToWrite.Contains(key))
+            {
+                return Nothing(out text, out content);
             }
 
             // Nothing stored yet is normal on a first launch, so it isn't an error.
@@ -189,15 +213,131 @@ namespace AbstractPixel.SaveSystem
             return Nothing(out text, out content);
         }
 
-        bool TryReadAndParse<T>(string key, out string text, out T content)
+        // The library's own steps, one per older format version. Games never add to this list. A method, not a static
+        // field, so there is nothing to reset between play sessions.
+        static IUpgradeStep[] FormatUpgradeSteps()
+        {
+            return new IUpgradeStep[] { };
+        }
+
+        // Reads the text under readKey (the file itself or its backup) as T. Text in an older format version is
+        // upgraded first; when that fails, the file's key is blocked from saving.
+        bool TryReadAndParse<T>(string readKey, string key, out string text, out T content) where T : IVersionedSaveData
         {
             content = default;
-            bool isReadable = storage.TryRead(key, out text) && serializer.TryDeserialize(text, out content);
-            if (!isReadable)
+            if (!storage.TryRead(readKey, out text))
             {
                 text = null;
+                return false;
             }
-            return isReadable;
+            bool isParsed = serializer.TryDeserialize(text, out content);
+            if (isParsed && content.FormatVersion == CurrentFormatVersion)
+            {
+                return true;
+            }
+            bool isOlderFormat = TryReadStoredFormatVersion(text, out int storedVersion) && storedVersion < CurrentFormatVersion;
+            if (isOlderFormat)
+            {
+                return TryUpgradeFormat(key, storedVersion, ref text, out content);
+            }
+            if (isParsed)
+            {
+                WarnAboutNewerFormat(key, content.FormatVersion);
+                return true;
+            }
+            text = null;
+            return false;
+        }
+
+        // The FormatVersion written in the text. A file without one is in the current format: every file the
+        // library has written since format version 2 has the field.
+        static bool TryReadStoredFormatVersion(string text, out int version)
+        {
+            version = CurrentFormatVersion;
+            try
+            {
+                JObject file = JObject.Parse(text);
+                JToken versionToken = file[nameof(IVersionedSaveData.FormatVersion)];
+                if (versionToken != null && versionToken.Type == JTokenType.Integer)
+                {
+                    version = (int)versionToken;
+                }
+                return true;
+            }
+            catch (JsonException)
+            {
+                return false;
+            }
+        }
+
+        bool TryUpgradeFormat<T>(string key, int storedVersion, ref string text, out T content) where T : IVersionedSaveData
+        {
+            content = default;
+            string folderName = $"before-v{storedVersion}-to-v{CurrentFormatVersion}";
+            if (!TryKeepBeforeUpgradeCopy(key, text, folderName, out string copyKey))
+            {
+                keysNotToWrite.Add(key);
+                return false;
+            }
+
+            string notLoaded = $"The file was not loaded, so its data starts from defaults this session, and it is not saved over, so a fixed upgrade step can still load it. The file as it was is also kept in '{copyKey}'.";
+            if (!formatUpgrades.TryRun(text, storedVersion, CurrentFormatVersion, out string upgradedText, out UpgradeFailure failure))
+            {
+                SaveLog.Error($"[SaveSystem] The save file '{key}' is at format version {storedVersion}, but {failure.Describe("format version")}. {notLoaded} Update the Abstract Pixel Library, or report this file to its makers.");
+                keysNotToWrite.Add(key);
+                return false;
+            }
+
+            JObject upgradedFile = JObject.Parse(upgradedText);
+            upgradedFile[nameof(IVersionedSaveData.FormatVersion)] = CurrentFormatVersion;
+            upgradedText = upgradedFile.ToString(Formatting.None);
+            if (!serializer.TryDeserialize(upgradedText, out content))
+            {
+                SaveLog.Error($"[SaveSystem] The save file '{key}' was upgraded from format version {storedVersion} to {CurrentFormatVersion}, but the result doesn't read as a save file. {notLoaded} Report this file to the makers of the Abstract Pixel Library.");
+                keysNotToWrite.Add(key);
+                return false;
+            }
+            text = upgradedText;
+            SaveLog.Info($"[SaveSystem] Upgraded the save file '{key}' from format version {storedVersion} to {CurrentFormatVersion}. The file as it was is kept in '{copyKey}'.");
+            return true;
+        }
+
+        /// <summary>
+        /// Copies the stored text of the file (or its backup, when the file itself is missing) to the before-upgrade
+        /// backup in <paramref name="folderName"/>, such as "before-v1-to-v2". A copy that is already there is the
+        /// older original, so it is kept. False, with one error, when the copy can't be made: then nothing may be upgraded.
+        /// </summary>
+        public bool TryKeepBeforeUpgradeCopy(string key, string folderName, out string copyKey)
+        {
+            bool hasText = storage.TryRead(key, out string text) || storage.TryRead(SavePathGenerator.GetBackupKey(key), out text);
+            if (!hasText)
+            {
+                copyKey = SavePathGenerator.GetBeforeUpgradeCopyKey(key, folderName);
+                SaveLog.Error($"[SaveSystem] The save file '{key}' needs an upgrade, but its text couldn't be read to copy it to '{copyKey}' first, so it was not upgraded. Check that no other program has the file open.");
+                return false;
+            }
+            return TryKeepBeforeUpgradeCopy(key, text, folderName, out copyKey);
+        }
+
+        bool TryKeepBeforeUpgradeCopy(string key, string originalText, string folderName, out string copyKey)
+        {
+            copyKey = SavePathGenerator.GetBeforeUpgradeCopyKey(key, folderName);
+            if (storage.Exists(copyKey) || storage.Write(copyKey, originalText))
+            {
+                return true;
+            }
+            SaveLog.Error($"[SaveSystem] The save file '{key}' needs an upgrade, but its original couldn't be copied to '{copyKey}' first, so it was not upgraded and is not saved over. Check that the save folder can be written to.");
+            return false;
+        }
+
+        bool IsWriteAllowed(string key)
+        {
+            if (!keysNotToWrite.Contains(key))
+            {
+                return true;
+            }
+            SaveLog.Error($"[SaveSystem] The save file '{key}' was not saved, because it couldn't be upgraded when it loaded (the earlier error says why). Its original text stays on disk, so a fixed upgrade step can still load it after a restart.");
+            return false;
         }
 
         static bool Nothing<T>(out string text, out T content)
@@ -207,19 +347,9 @@ namespace AbstractPixel.SaveSystem
             return false;
         }
 
-        void CheckFormatVersion<T>(string key, T content) where T : IVersionedSaveData
+        static void WarnAboutNewerFormat(string key, int storedVersion)
         {
-            if (content.FormatVersion == CurrentFormatVersion)
-            {
-                return;
-            }
-            SaveLog.Warning($"[SaveSystem] The save key '{key}' has FormatVersion {content.FormatVersion}, but this save system writes {CurrentFormatVersion}. It was loaded as is; it will be saved in the current format.");
-            Migrate(content, content.FormatVersion);
-        }
-
-        // Later versions of the save system add upgrade steps here, one per older FormatVersion.
-        static void Migrate<T>(T content, int storedFormatVersion)
-        {
+            SaveLog.Warning($"[SaveSystem] The save key '{key}' has FormatVersion {storedVersion}, but this save system writes {CurrentFormatVersion}. It was loaded as is; it will be saved in the current format.");
         }
     }
 }

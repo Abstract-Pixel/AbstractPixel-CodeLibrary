@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -22,5 +23,13 @@ namespace AbstractPixel.SaveSystem
         /// </summary>
         [JsonProperty("gone", DefaultValueHandling = DefaultValueHandling.Ignore)]
         public bool Gone;
+
+        /// <summary>
+        /// The data version of the saved data class when this entry was written. Left out of the file when 1, and a
+        /// missing field reads as 1, so files written before data versions existed read as version 1.
+        /// </summary>
+        [JsonProperty("dataVersion", DefaultValueHandling = DefaultValueHandling.Ignore)]
+        [DefaultValue(1)]
+        public int DataVersion = 1;
     }
 }
