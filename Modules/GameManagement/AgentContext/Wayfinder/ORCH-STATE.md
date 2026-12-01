@@ -28,4 +28,4 @@ Resume: `/feature-run resume C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abst
 |---|---|---|---|---|---|
 
 ## NEXT-PROMPT
-After the final commit and push: second cold read (Sonnet subagent, fresh) of get-started, set-up-a-game, requesters, troubleshooting; fix builder on cleared gm14-b2 with prompt file; stills 480/1200; stop at weekly 99%. Then final report.
+FINAL CLOSED: library main 5bcd420 pushed, Lab pointer 8565f32. Round 2: cold read 2 done (COLD-READ-2.md, 19 items, mostly clear); layout stills done 26cc4c9 (16 stills, requesters page fixed; engine toolbar B1 worse at 480 px: history text unreadable, Next/Previous text overlaps box, owner decides). Fix builder gm14-b2 local_01912277 running PROMPT-FIX2.md (weekly 96%). After it ends: STATUS, gate (lint --since 5bcd420, git status), add 3 lines to HANDOFF.md and DOCS-REVIEW.md (round 2 results, engine 480 px notes), commit by path, push main, Lab pointer commit, final report. Stop at weekly 99%.

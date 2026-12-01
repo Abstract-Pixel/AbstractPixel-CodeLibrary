@@ -88,3 +88,6 @@ UNVERIFIED means not checked or not run. Full reasons: `C:\Users\avig7\Desktop\A
 - The next ticket per the map is not recorded in these inputs. First step: the owner works through OWNER-WALK.md (53 rows and 4 decisions from ticket 13), and decides the toolbar bug and the Minimal Game scene.
 - Do not redo the stage 1 to 3 checks. The Rally 6.3 compile needs a worktree commit on game-management-rework, then a checkout there.
 - Nothing is pushed. The library rule is to push when a ticket closes and its tests pass.
+
+## Round 2 (docs, after this hand-off was first written)
+Commits 26cc4c9 (layout stills, Requesters page fix) and fca21de (second cold read fixes, win-state steps, decision table, flow picture). Details: `DOCS-REVIEW.md` "Round 2". Open for the owner: toolbar and Next/Previous button overlap at 480 px in the shared docs engine; the wizard shell for onboarding windows is not shared between modules (a possible refactor for the architecture pass).

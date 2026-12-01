@@ -38,3 +38,10 @@ The checker took three 760 px stills; the 480 and 1200 px stills were not taken,
 4. api/daily-api, then 5. guide/troubleshooting
 
 The 760 px toolbar overlap is still open (shared docs engine); see HANDOFF.md.
+
+## Round 2 (added after the first hand-off, on the owner's request)
+- Second cold read (a fresh reader): `COLD-READ-2.md`, 19 items, verdict "mostly clear". Applied in 14-4b: steps to add a Win state, a whole paste-able class in Get started, where the Play asset is, the pause key note near the top, one decision table for "which way do I ask for a state", and a small numbered flow picture (game event, Fire(), rules check, opens or Refused) on Requesters. Notes: `stage-4b/BUILD-NOTES.md`.
+- Layout stills at 480 and 1200 px for 8 pages (16 stills): `stage-4-stills/`. Requesters was fixed (a table broke words at 480 px). All other pages passed.
+- Engine problems seen, not changed: the history text in the toolbar is unreadable at 480 px (worse than at 760 px), and the Next / Previous button text overlaps its box. They are in the shared engine and the Scene docs window probably has them too: your yes is needed.
+- Set up a game is now about 107 lines (asked: about 80). It was not split, because a split needs new topic ids.
+- Tests after round 2: 573 of 573 module tests, Scene docs tests green.
