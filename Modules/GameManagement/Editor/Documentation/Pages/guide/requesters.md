@@ -12,15 +12,40 @@ Every component below is in Add Component > Abstract Pixel > Game Management.
 | State Button Requester | A button should change state | Enter, Leave or Toggle, picked on the button | The menu or level changes on click |
 | Input Toggle Requester | A key should open and close a state | Its state, when the action is pressed | Pause opens on the key and closes on the next press |
 | Back Requester | A Back key should close a state | To leave its state, only while it is on top | Settings closes back to Pause |
-| Event Requester | An event or animation should ask | Its state, when you call Raise | Whatever the state does |
+| Event Requester | An event or animation should ask | Its state, when a UnityEvent or an animation event calls Raise | Whatever the state does |
 | Poll Requester | Your own check should ask | Its state, each time your check becomes true | Game Over when health is zero, for example |
-| Next State Requester | One state should follow another | Its go-to state, when the first one leaves | Main Menu after Game Over closes |
+| Next State Requester | One state should follow another | Choose the state to watch and the state to open when it closes | Main Menu after Game Over closes |
+
+## Trigger a state from your game rules (win, lose, bonus) <!-- level 1 -->
+
+The machine never decides when the player wins or loses. Your game decides that, in its own code, a Poll Requester, an Event Requester or a UnityEvent. Then it asks with `GameStates.Request(state, requester)`. The machine only decides whether the ask is allowed (rank rules and parents) and runs the effects.
+
+This is the Poll Requester, the library's own script. You derive from it and write `IsMet`, for example "health is zero". The check sends one request each time it turns true.
+
+```cs source=lib:Modules/GameManagement/Runtime/Requesters/PollRequester.cs
+protected abstract bool IsMet();
+```
+
+Pick the way that fits your game:
+
+- **Poll Requester:** a check that becomes true, such as health at zero. The only code is `IsMet`.
+- **Event Requester:** an event or animation calls its `Raise`, for example the last enemy dies.
+- **`GameStates.Request` in your code:** your code knows the moment, for example a timer ends.
+- **State Button Requester:** a button asks, for example Quit.
+
+If a higher state is active, such as Game Over while you ask for a bonus, the ask is refused. It waits only when a higher state is the reason, and runs when that state leaves. The journal row gives the reason.
+
+The rule itself (health, score, timer) stays in your game. It is never in the library.
+
+## Which one for a key?
+
+There are two ways to bind a key such as Pause, and you need only one. The **Open and close** group on the state asset is the default: the setup window leaves it empty, and the key you put there opens and closes the state with no component. An Input Toggle Requester on a scene object does the same job from the scene. Use it when the key must work only in one scene.
 
 ## Scene Start Requester
 
-Off by default, it asks once. With its fire-on-every-scene-change option on, it asks again at every scene change. Use that on an object that stays across scenes, such as a boot prefab.
+It asks once when its scene starts. Tick Fire on every scene change to ask again at each scene change. Use that on an object that stays across scenes, such as a boot prefab.
 
-A request refused only because a higher state is still active waits. It runs again when that state leaves.
+The waiting rule below applies to every requester: a request refused only because a higher state is active waits. It runs again when that state leaves.
 
 ## State Button Requester
 

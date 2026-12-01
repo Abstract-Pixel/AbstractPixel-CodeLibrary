@@ -16,7 +16,7 @@ The first call builds the machine from your settings, so there is no start-up ca
 
 ## Request
 
-`GameStates.Request(state, requester)` asks to open a state. The requester is a short name that shows in the journal. It only asks: if the rules refuse, nothing opens and the journal row says Refused with the reason.
+`GameStates.Request(state, requester)` asks to open a state. The second argument is the asker name, a short text that shows in the journal. Pass `name` from a MonoBehaviour, or your class name. It is not the requester component and not the requester object below. It only asks: if the rules refuse, nothing opens and the journal row says Refused with the reason.
 
 ```cs source=lib:Modules/GameManagement/Samples/01 Minimal Game/Scripts/MinimalGameSceneFlow.cs
 GameStates.Request(play, name);

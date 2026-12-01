@@ -2,13 +2,13 @@
 
 <!-- layout new -->
 
-Something broke: find the symptom, read the Console line, apply the fix. Each Console line below starts with `[Game management]`. In the lines, NAME stands for a name from your project.
+Something broke: find the symptom, read the Console line, apply the fix. Each Console line below starts with `[Game management]`. In the lines, NAME stands for a name from your project: an object, a state, an asset or a settings location. The text after each line says which.
 
-Setup mistakes shown in the state list or the state inspector are on [Find a problem](../reference/find-a-problem.md).
+Use this page when something breaks in the Console or in Play mode. Setup mistakes shown in the state list or the state inspector are on [Find a problem](../reference/find-a-problem.md).
 
 ## Nothing happens
 
-<details><summary>A state request is ignored</summary>
+### A state request is ignored
 
 - **Settings missing:** the settings asset is not in Preloaded Assets, or the project has none.
 
@@ -16,17 +16,18 @@ Setup mistakes shown in the state list or the state inspector are on [Find a pro
 
 NAME is Project Settings > Abstract Pixel > Game Management.
 
-- **State not in the list:** the request names a state that is not in the state catalog.
+- **State not in the list:** the request names a state that is not in the state list (the state catalog).
 
 **The message.** `[Game management] 'NAME' asked for NAME, but NAME is not in the state catalog. Add it to the state list in NAME.`
 
-- **No state on the requester:**
+In order, the NAMEs are: the object that asked, the state it asked for, the state again, and Project Settings > Abstract Pixel > Game Management. You did not add the state to the state list. Fix: add it there.
+
+- **No state on the requester:** you did not fill the State field. Fix: drag a state in.
 
 **The message.** `[Game management] 'NAME' has no state assigned, so its request was ignored. Assign a state in its State field. For a State Button Requester, the state is the argument of the On Click event that calls it.`
 
-</details>
 
-<details><summary>A key does nothing</summary>
+### A key does nothing
 
 **The message.** `[Game management] 'NAME' has no input action, so it never sends a request. Assign one in its Action field: drag an action (for example Pause) from your Input Actions asset in the Project window. See the README, NAME.`
 
@@ -36,9 +37,8 @@ NAME is the section The pause key in the module README.
 
 **The message.** `[Game management] 'NAME' did nothing: NAME is active, but NAME is on top of it. Close NAME first, then this key works on NAME.`
 
-</details>
 
-<details><summary>A menu or HUD does not show</summary>
+### A menu or HUD does not show
 
 **The message.** `[Game management] The State Menu on 'NAME' has no content assigned, so it can never show a menu. Drag the menu's object (a child of this one) into its Content field.`
 
@@ -48,15 +48,14 @@ NAME is the section The pause key in the module README.
 
 **The message.** `[Game management] The HUD Toggle on 'NAME' uses its own object as the HUD, so hiding the HUD would switch the toggle itself off for good. Put the HUD on a child object and assign that child. The HUD toggle does nothing until you do.`
 
-</details>
 
 ## A request is refused
 
-<details><summary>The journal says Refused</summary>
+### The journal says Refused
 
-A refused request changes nothing. The row in the [debugger](debugger.md) journal says Refused and gives one of these reasons. Each one names the fix.
+A refused request changes nothing. One rule has an extra step: a request refused because a higher state is active is pending. It waits and runs when that state leaves. Every other refusal is dropped. The row in the [debugger](debugger.md) journal says Refused and gives one of these reasons. Each one names the fix.
 
-- **A higher state is active:** the rank rule. The state higher in the state list wins.
+- **A higher state is active:** the rank rule. The state higher in the state list wins. This is the pending refusal.
 
 **The message.** `NAME is higher. Leave NAME first, or move NAME above it in the state list in NAME.`
 
@@ -68,33 +67,30 @@ NAME at the end is Project Settings > Abstract Pixel > Game Management.
 
 **The message.** `NAME is a sub-state, but its Parents list has no state assigned. Open the NAME asset and assign its parent under Parents.`
 
-- **The top state is in its execution delay:**
+- **The top state is in its execution delay:** a state waits a few seconds, for example for a fade, before its effects apply. Wait for it, or lower the delay on the state asset.
 
 **The message.** `NAME is in its execution delay. Wait for it to end, call SkipDelay, or lower its Execution Delay on the state asset.`
 
-- **No state list in the settings:**
+- **No state list in the settings:** the settings asset has no state list yet. Fix: assign one.
 
 **The message.** `the Game Management settings have no state list. Assign a state catalog in NAME.`
 
-</details>
 
 ## Input
 
-<details><summary>States leave input alone</summary>
+### States leave input alone
 
 **The message.** `[Game management] The input source is 'Project Wide Actions', but none are set. Assign them in Project Settings > Input System Package, or pick another input source.`
 
 **The message.** `[Game management] 'NAME' uses a chosen input asset, but none is assigned. Assign one in its Input Actions field, or set the input source to None.`
 
-</details>
 
 ## Time stays at zero
 
-<details><summary>The game is frozen</summary>
+### The game is frozen
 
 Pause, Game Over and Game Win set time to 0 on purpose. If time stays at 0 for more than 3 seconds, the [watchdog](debugger.md#the-watchdog) warns. Find the script that sets `Time.timeScale` and make it restore time, or leave the state with a key.
 
-</details>
 
 ## The machine stopped
 
@@ -116,16 +112,14 @@ The line ends with the exception text.
 
 ## The debugger
 
-<details><summary>The overlay stays closed</summary>
+### The overlay stays closed
 
 **The message.** `[Game management] The in-game debugger's UI assets were not found, so it stays closed. In a player build they are included only in a Development build, or in a release build when 'Include debugger in release builds' is on in the game management settings. In the Editor, reimport the Abstract Pixel Library package.`
 
-</details>
 
 ## BroAudio
 
-<details><summary>Missing Script where a Game State Audio Trigger was</summary>
+### Missing Script where a Game State Audio Trigger was
 
 The BroAudio package is not installed. Only Game State Audio Trigger needs it. Install BroAudio and the component comes back. The Editor logs one warning that names the package when such a scene opens.
 
-</details>

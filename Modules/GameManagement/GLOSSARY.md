@@ -1,7 +1,6 @@
 # Game management
 
-The words of the game state system. They describe the **target design** ([AgentContext/DESIGN.md](AgentContext/DESIGN.md)).
-Today's code still says "register" for entering and uses a number for priority. New names come from this list.
+The words of the game state system. New names come from this list.
 
 ## Language
 
@@ -9,12 +8,18 @@ Today's code still says "register" for entering and uses a number for priority. 
 One named situation of the game, such as Main Menu, Play, Pause or Game Over. It is an asset.
 
 **State catalog**:
-The ordered list of every state. Higher in the list wins.
+The ordered list of every state. The editor shows it as the state list. Higher in the list wins.
 _Avoid_: priority number
 
 **Rank**:
 A main state's place in the state catalog. Sub-states have no rank: they open over any parent, whatever their place.
 _Avoid_: priority
+
+**State machine**:
+The part that checks each request, opens and closes states and runs their effects. Each thing it does is a step, and each step is a journal row in the debugger.
+
+**Entered, Applied, Left, Refused**:
+The journal events of a state. Entered: the request was allowed and the state is active. Applied: its delay passed and its effects are in force. Left: it closed. Refused: the machine said no, and the row gives the reason.
 
 **Top state**:
 The state currently in control. Its effects apply.
@@ -27,7 +32,7 @@ A state that opens over one of its parents and returns to it on close.
 A state that a sub-state may open over. A sub-state may have several.
 
 **Suspended**:
-A parent under an open sub-state: still active, not in control.
+A parent under an open sub-state: still active, not in control. The docs also say "covered".
 _Avoid_: evicted
 
 **Effect**:
@@ -42,7 +47,7 @@ _Avoid_: input mask, map filter
 The first input group on a state: the actions that open or toggle it and the actions that only close it (Leave State input actions). It never switches input maps.
 
 **Input maps** (group):
-The second input group on a state: the input asset (Project default or Own) and each map as Leave, On or Off. It never opens or closes the state.
+The second input group on a state: the input asset (Project-wide actions or Chosen asset, as the Input card says) and each map as Leave, On or Off. It never opens or closes the state.
 
 **Legacy input list**:
 The old `InputMaps` list on a state: one action per map to turn on, every other map of the project's input source off. It still works for states that have no input map rules.
