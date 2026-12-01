@@ -56,5 +56,5 @@ Mega A is closed. Exit rows AX1 to AX6 all PASS. Library main c615a790 is the ve
 - The owner must say go on BRIEF.md before B1 starts.
 - Before any Rally Play or player run: back up `%USERPROFILE%\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles` with hashes. Never overwrite a backup. Compare after. Recipe: `RALLY-DOGFOOD.md`.
 - Mega B: wait for the 5-hour reset at 70%. Never change child session effort or model.
-- Do first: the owner's go, then commit the Lab pointer to c615a790 (pointer only).
+- Do first: get the owner's go. The Lab pointer is already committed (library 6ad44d93).
 - Do not redo: A1 to A4 checks have passed. Rerun only if code changes.
