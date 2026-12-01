@@ -64,6 +64,10 @@ void ShowGhosts()
 <div class="body">Subscribing while one is already open calls the handler right away.</div>
 </details>
 <details>
+<summary><code class="cs">public static event Action OnSaveSystemStarted</code><span class="desc"><span class="kind k-event">event</span> The save system started and read the Global save files. Not sticky.</span></summary>
+<div class="body">No game profile is open yet. Use it to import a game's save files from an older layout, once, before anything restores. It is kept when the save system restarts, so subscribe from <code>[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]</code>.</div>
+</details>
+<details>
 <summary><code class="cs">public static event Action&lt;Type&gt; OnSaveCompleted</code><span class="desc"><span class="kind k-event">event</span> One save file was written.</span></summary>
 <div class="body"><code>Save&lt;TFile&gt;()</code> raises it for that file. <code>SaveAll</code> raises it once per file it wrote.</div>
 </details>

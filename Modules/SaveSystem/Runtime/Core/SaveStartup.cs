@@ -24,6 +24,7 @@ namespace AbstractPixel.SaveSystem
         static void ResetWhenPlayModeStarts()
         {
             Stop();
+            SaveEventBus.ClearSaveSystemStartedListeners();
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -54,6 +55,7 @@ namespace AbstractPixel.SaveSystem
             SaveSession session = new SaveSession(config, storage, new SaveJson(config.FileFormat, Debug.isDebugBuild), sceneInfo, unscaledTime);
             SaveActions.Start(session);
             session.ReadGlobalSaveFiles();
+            SaveEventBus.RaiseSaveSystemStarted();
             ApplyStartupPolicy(config.StartupPolicy, session.ProfileManager);
 
             saveOnQuit = config.SaveOnQuit;

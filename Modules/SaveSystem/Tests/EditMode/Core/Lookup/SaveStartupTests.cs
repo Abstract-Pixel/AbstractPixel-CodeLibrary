@@ -24,6 +24,7 @@ namespace AbstractPixel.SaveSystem.Tests
         public void TearDown()
         {
             SaveStartup.Stop();
+            SaveEventBus.ClearSaveSystemStartedListeners();
         }
 
         SaveSystemConfigSO ConfigWith(SaveStartupPolicy policy, bool saveOnFocusLoss = false)
@@ -185,6 +186,40 @@ namespace AbstractPixel.SaveSystem.Tests
             StartWith(ConfigWith(SaveStartupPolicy.AutoSetUp));
 
             Assert.IsNull(SaveStartup.CurrentAutosaveTicker);
+        }
+
+        [Test]
+        public void OnSaveSystemStarted_SubscribedBeforeStart_RunsOnceBeforeAnyGameProfileOpens()
+        {
+            int calls = 0;
+            bool wasGameProfileOpen = true;
+            SaveEventBus.OnSaveSystemStarted += () =>
+            {
+                calls++;
+                wasGameProfileOpen = SaveActions.GameProfiles.Current != null;
+            };
+
+            StartWith(ConfigWith(SaveStartupPolicy.AutoSetUp));
+
+            Assert.AreEqual(1, calls);
+            Assert.IsFalse(wasGameProfileOpen);
+        }
+
+        [Test]
+        public void OnSaveSystemStarted_HandlerOpensAGameProfile_AutoSetUpKeepsItOpen()
+        {
+            string importedId = null;
+            SaveEventBus.OnSaveSystemStarted += () =>
+            {
+                GameProfile imported = SaveActions.GameProfiles.CreateNew();
+                imported.Open();
+                importedId = imported.Id;
+            };
+
+            StartWith(ConfigWith(SaveStartupPolicy.AutoSetUp));
+
+            Assert.AreEqual(importedId, SaveActions.GameProfiles.Current.Id);
+            Assert.AreEqual(1, SaveActions.GameProfiles.All.Count);
         }
     }
 }

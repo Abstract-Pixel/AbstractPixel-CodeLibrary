@@ -17,6 +17,7 @@ namespace AbstractPixel.SaveSystem
         static Action<Type> loadCompleted;
         static Action loadAllCompleted;
         static Action<GameProfile> gameProfileOpened;
+        static Action saveSystemStarted;
 
         // The Action<Type> each AddLoadListener<TFile> call actually subscribed with, so RemoveLoadListener<TFile>
         // can unsubscribe that exact one. Keyed by both the handler and TFile, so the same handler can listen to
@@ -99,6 +100,17 @@ namespace AbstractPixel.SaveSystem
         }
 
         /// <summary>
+        /// The save system started and read the Global save files; no game profile is open yet. The place to import a
+        /// game's save files from an older layout, once, before anything restores. Not sticky, and kept when the save
+        /// system restarts, so subscribe from <c>[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]</c>.
+        /// </summary>
+        public static event Action OnSaveSystemStarted
+        {
+            add => saveSystemStarted += value;
+            remove => saveSystemStarted -= value;
+        }
+
+        /// <summary>
         /// One save file was written to disk. Gives the save file class. Save&lt;TFile&gt;() always fires it for that
         /// file; SaveAll fires it only for the files that had something new to write.
         /// </summary>
@@ -118,6 +130,17 @@ namespace AbstractPixel.SaveSystem
         internal static void RaiseLoadAllCompleted()
         {
             InvokeEach(loadAllCompleted, nameof(OnLoadAllCompleted));
+        }
+
+        internal static void RaiseSaveSystemStarted()
+        {
+            InvokeEach(saveSystemStarted, nameof(OnSaveSystemStarted));
+        }
+
+        // Only when play mode starts: Clear runs on every save system start, and that would drop these handlers.
+        internal static void ClearSaveSystemStartedListeners()
+        {
+            saveSystemStarted = null;
         }
 
         internal static void RaiseGameProfileOpened(GameProfile profile)
