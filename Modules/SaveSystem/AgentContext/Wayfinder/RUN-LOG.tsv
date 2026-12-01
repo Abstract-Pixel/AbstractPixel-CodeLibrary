@@ -27,3 +27,5 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-01T12:21Z	A3	builder	opus-5.5 low	child_start			9		reused local_d73b2d46 (cleared, effort set low), sent PROMPT-builder-1.md
 2026-12-01T12:40Z	A3	builder	opus-5.5 low	child_end		224	9	20	outcome=BUILT batch 1 (6a488d3); rows 1-3 TEST, row 4 open-only, row 8 prepared
 2026-12-01T12:40Z	A3	orchestrator		gate_fail					3 NEW failing HierarchyBadgeRowsTests (passed at 03c7cda); builder near WRAP_AT, so handed to batch 2 as its first item
+2026-12-01T12:41Z	A3	builder	sonnet-5.5 medium	child_start			20		reused local_0f29c643 (cleared), sent PROMPT-builder-2.md
+2026-12-01T12:43Z	C5	orchestrator		owner_decision					owner: stranger must set up data versions unaided, no untested steps; decide auto Project Settings version after C5
