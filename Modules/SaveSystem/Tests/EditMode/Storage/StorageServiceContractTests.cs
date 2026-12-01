@@ -55,6 +55,30 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
+        public void WriteWithABackupKey_MovesThePreviousTextToTheBackup_InTheSameWrite()
+        {
+            storage.Write("Global/Settings", "old");
+
+            Assert.IsTrue(storage.Write("Global/Settings", "new", "Backups/Global/Settings"));
+
+            Assert.IsTrue(storage.TryRead("Global/Settings", out string text));
+            Assert.AreEqual("new", text);
+            Assert.IsTrue(storage.TryRead("Backups/Global/Settings", out string backupText));
+            Assert.AreEqual("old", backupText);
+        }
+
+        [Test]
+        public void WriteWithABackupKey_ForANewKey_LeavesAnOlderBackupAlone()
+        {
+            storage.Write("Backups/Global/Settings", "older backup");
+
+            Assert.IsTrue(storage.Write("Global/Settings", "new", "Backups/Global/Settings"));
+
+            Assert.IsTrue(storage.TryRead("Backups/Global/Settings", out string backupText));
+            Assert.AreEqual("older backup", backupText);
+        }
+
+        [Test]
         public void TryRead_MissingKey_ReturnsFalse()
         {
             Assert.IsFalse(storage.TryRead("Global/Missing", out string text));

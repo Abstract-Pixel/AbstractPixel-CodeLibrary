@@ -20,7 +20,7 @@ namespace AbstractPixel.SaveSystem.Tests
             readonly MemoryStorageService inner = new MemoryStorageService();
             public bool IsLocked;
 
-            public bool Write(string key, string text) => inner.Write(key, text);
+            public bool Write(string key, string text, string backupKey = null) => inner.Write(key, text, backupKey);
 
             public bool TryRead(string key, out string text)
             {

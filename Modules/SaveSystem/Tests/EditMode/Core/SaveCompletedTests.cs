@@ -138,10 +138,10 @@ namespace AbstractPixel.SaveSystem.Tests
 
             public string FailKeysEndingWith;
 
-            public bool Write(string key, string text)
+            public bool Write(string key, string text, string backupKey = null)
             {
                 bool shouldFail = FailKeysEndingWith != null && key.EndsWith(FailKeysEndingWith, StringComparison.Ordinal);
-                return !shouldFail && memory.Write(key, text);
+                return !shouldFail && memory.Write(key, text, backupKey);
             }
 
             public bool TryRead(string key, out string text) => memory.TryRead(key, out text);

@@ -8,11 +8,15 @@ namespace AbstractPixel.SaveSystem
     {
         readonly Dictionary<string, string> textByKey = new Dictionary<string, string>();
 
-        public bool Write(string key, string text)
+        public bool Write(string key, string text, string backupKey = null)
         {
             if (!StorageKey.IsValid(key))
             {
                 return false;
+            }
+            if (backupKey != null && textByKey.TryGetValue(key, out string previousText))
+            {
+                textByKey[backupKey] = previousText;
             }
             textByKey[key] = text;
             return true;

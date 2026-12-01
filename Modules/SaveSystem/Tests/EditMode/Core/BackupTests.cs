@@ -115,6 +115,7 @@ namespace AbstractPixel.SaveSystem.Tests
             StartSession(ConfigWithEveryBackupOff());
             GameProfile profile = SaveActions.GameProfiles.CreateNew();
             profile.Open();
+            SaveActions.Register(new PlayerHealth { Current = 40 });
             SaveActions.SaveAll();
             profile.Open();
 

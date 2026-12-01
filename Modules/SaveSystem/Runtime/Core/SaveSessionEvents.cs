@@ -31,7 +31,10 @@ namespace AbstractPixel.SaveSystem
         {
             foreach (SaveFileDefinition definition in saveFiles.AllDefinitions.Where(definition => definition.Location == location))
             {
-                loadedData.EnsureRead(addresses.AddressOf(definition, sceneName));
+                if (addresses.TryGetAddress(definition, sceneName, out SaveFileAddress address))
+                {
+                    loadedData.EnsureRead(address);
+                }
                 loadEvents.RecordLoad(saveFileClasses.Find(definition), location, sceneName);
             }
         }

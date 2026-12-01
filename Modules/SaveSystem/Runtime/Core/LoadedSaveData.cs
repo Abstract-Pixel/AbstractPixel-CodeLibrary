@@ -19,6 +19,10 @@ namespace AbstractPixel.SaveSystem
             public bool Changed;
             public bool KeepsBackup;
 
+            // The stored text read back as a save file, or there was none, so a save can write over it without
+            // reading it again. False after loading from the backup, until the first successful write.
+            public bool StoredTextIsChecked;
+
             // Save IDs whose stored data failed to restore. Their object never got that data, so capturing it would
             // write new-game values over the player's progress. Dropping the file (a reload) clears this.
             public readonly HashSet<string> SaveIdsThatFailedToRestore = new HashSet<string>();
@@ -169,9 +173,10 @@ namespace AbstractPixel.SaveSystem
         /// Writes every changed save file, or only those the filter accepts, and adds each written file's name to
         /// <paramref name="writtenFileNames"/> when one is given. A Scene file is written once per scene, so its name
         /// is only added when every scene's copy was written. Each failed file's name goes in
-        /// <paramref name="failedFileNames"/> when one is given. Returns false if any write failed.
+        /// <paramref name="failedFileNames"/> when one is given, and each written storage key in
+        /// <paramref name="writtenKeys"/>. Returns false if any write failed.
         /// </summary>
-        public bool WriteChanged(Func<SaveFileData, bool> filter = null, List<string> writtenFileNames = null, List<string> failedFileNames = null)
+        public bool WriteChanged(Func<SaveFileData, bool> filter = null, List<string> writtenFileNames = null, List<string> failedFileNames = null, List<string> writtenKeys = null)
         {
             HashSet<string> failed = new HashSet<string>();
             foreach (KeyValuePair<string, LoadedFile> loadedFile in filesByKey)
@@ -185,13 +190,20 @@ namespace AbstractPixel.SaveSystem
 
                 file.Data.Version = Application.version;
                 file.Data.Timestamp = DateTime.UtcNow.ToString("o");
-                if (!store.Write(loadedFile.Key, file.Data, file.KeepsBackup))
+                bool written = file.StoredTextIsChecked
+                    ? store.WriteOverCheckedFile(loadedFile.Key, file.Data, file.KeepsBackup)
+                    : store.Write(loadedFile.Key, file.Data, file.KeepsBackup);
+                if (!written)
                 {
                     failed.Add(file.Data.FileName);
                     continue;
                 }
                 file.Changed = false;
+                file.StoredTextIsChecked = true;
+                writtenKeys?.Add(loadedFile.Key);
+#if UNITY_EDITOR
                 SaveActivity.RecordWrite(file.Data.FileName, file.Data.Entries.Keys);
+#endif
                 bool isFirstWriteOfThisFile = writtenFileNames != null && !writtenFileNames.Contains(file.Data.FileName);
                 if (isFirstWriteOfThisFile)
                 {
@@ -268,7 +280,10 @@ namespace AbstractPixel.SaveSystem
                 return false;
             }
 
+#if UNITY_EDITOR
+            // Only the editor's runtime previewer shows this text, so a build never pays for it.
             SaveActivity.RecordRestore(entry.SaveFileName, entry.SaveId, data.ToString(Newtonsoft.Json.Formatting.Indented));
+#endif
 
             // Every restore path funnels through here, so this is the one place IOnRestored needs to fire from.
             NotifyRestored(entry);
@@ -302,11 +317,11 @@ namespace AbstractPixel.SaveSystem
             }
 
             // A file that doesn't exist yet starts empty and is created on the first save.
-            if (!store.TryRead(address.Key, out SaveFileData data, address.KeepsBackup))
+            if (!store.TryRead(address.Key, out SaveFileData data, address.KeepsBackup, out bool storedTextIsChecked))
             {
                 data = new SaveFileData(address.FileName, address.GameProfileId);
             }
-            file = new LoadedFile { Data = data, KeepsBackup = address.KeepsBackup };
+            file = new LoadedFile { Data = data, KeepsBackup = address.KeepsBackup, StoredTextIsChecked = storedTextIsChecked };
             filesByKey.Add(address.Key, file);
             return file;
         }

@@ -106,7 +106,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void GameProfileSaveFile_NoGameProfileOpen_LogsAnErrorThatSaysToPassOne()
         {
-            SaveLogAssert.Expect(LogType.Error, new Regex("no game profile is open.*SaveStorage.ReadText<TestGameFile>\\(profile, out json\\)"));
+            SaveLogAssert.Expect(LogType.Error, new Regex("SaveStorage.ReadText<TestGameFile>.*no game profile is open.*or pass one"));
 
             Assert.IsFalse(SaveStorage.ReadText<TestGameFile>(out string _));
         }
@@ -187,7 +187,7 @@ namespace AbstractPixel.SaveSystem.Tests
         {
             GameProfile profile = SaveActions.GameProfiles.CreateNew();
             profile.Open();
-            SaveLogAssert.Expect(LogType.Error, new Regex("SaveStorage.ReadText.*TestChestsFile.*SceneField is null"));
+            SaveLogAssert.Expect(LogType.Error, new Regex("SaveStorage.ReadText.*TestChestsFile.*kept per scene.*no scene was given"));
 
             Assert.IsFalse(SaveStorage.ReadText<TestChestsFile>((SceneField)null, out string _));
         }
@@ -197,7 +197,7 @@ namespace AbstractPixel.SaveSystem.Tests
         {
             GameProfile profile = SaveActions.GameProfiles.CreateNew();
             profile.Open();
-            SaveLogAssert.Expect(LogType.Error, new Regex("SaveStorage.ReadText.*TestChestsFile.*SceneField has no scene"));
+            SaveLogAssert.Expect(LogType.Error, new Regex("SaveStorage.ReadText.*TestChestsFile.*kept per scene.*the scene has no name"));
 
             Assert.IsFalse(SaveStorage.ReadText<TestChestsFile>(new SceneField(string.Empty), out string _));
         }

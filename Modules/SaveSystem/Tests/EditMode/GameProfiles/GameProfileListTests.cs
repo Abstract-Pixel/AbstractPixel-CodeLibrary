@@ -161,6 +161,7 @@ namespace AbstractPixel.SaveSystem.Tests
             Assert.IsNull(profile.LastSaved, "A game profile that was never saved has no last saved time.");
             clock.Seconds = 70;
             scene.ActiveSceneName = "Castle";
+            SaveActions.Register(new PlayerHealth { Current = 40 });
 
             SaveActions.SaveAll();
 

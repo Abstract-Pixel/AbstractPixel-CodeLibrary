@@ -360,6 +360,7 @@ namespace AbstractPixel.SaveSystem.Tests
             string gameProfileId = CreateAndOpenGameProfile();
             clock.Seconds = 25;
             scene.ActiveSceneName = "Castle";
+            SaveActions.Register(new PlayerHealth { Current = 40 });
 
             SaveActions.SaveAll();
 

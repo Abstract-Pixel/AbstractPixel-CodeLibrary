@@ -60,7 +60,7 @@ namespace AbstractPixel.SaveSystem
             ProfileManager = new SaveProfileManager(store, storage, config.GameProfileGuidLength, config.DefaultGameProfileName);
             GameProfiles = new GameProfileList(ProfileManager);
             addresses = new SaveFileAddresses(saveFiles, ProfileManager);
-            FileAccess = new SaveFileAccess(saveFiles, storage, store, GameProfiles);
+            FileAccess = new SaveFileAccess(saveFiles, addresses, storage, store, GameProfiles);
             events = new SaveSessionEvents(saveFiles, loadedData, addresses, sceneInfo, LoadEvents, saveFileClasses);
             SavedObjects = new SavedObjectTracker(loadedData, addresses, ProfileManager);
             FileAccess.FileChanged += OnFileChangedThroughSaveStorage;
@@ -159,7 +159,7 @@ namespace AbstractPixel.SaveSystem
                 sceneName = string.IsNullOrEmpty(sceneName) ? sceneInfo.ActiveSceneName : sceneName;
                 if (string.IsNullOrEmpty(sceneName))
                 {
-                    SaveLog.Error($"[SaveSystem] Save ID '{saveId}' ({scriptType.Name}) uses the Scene save file '{saveFileName}', but no scene is active. Register it from inside a loaded scene.");
+                    SaveLog.Error($"[SaveSystem] Save ID '{saveId}' ({scriptType.Name}): {SaveFileAddresses.NoSceneProblem(saveFileName)}");
                     return;
                 }
             }
@@ -192,8 +192,9 @@ namespace AbstractPixel.SaveSystem
         {
             SavedObjects.CaptureAll();
             List<string> failedFileNames = new List<string>();
-            loadedData.WriteChanged(null, null, failedFileNames);
-            FinishSave();
+            List<string> writtenKeys = new List<string>();
+            loadedData.WriteChanged(null, null, failedFileNames, writtenKeys);
+            FinishSave(writtenKeys);
             // Like Save(definition): a file with nothing new to write counts as saved, so a Save button always
             // answers. Only a failed write is left out.
             foreach (string fileName in loadedData.FileNamesWithSavedData)
@@ -234,8 +235,9 @@ namespace AbstractPixel.SaveSystem
             SavedObjects.CaptureAll(entry => entry.SaveFileName == definition.FileName);
             // A file with nothing to write counts as saved, so a "Saved" message shows. A failed write raises
             // OnSaveFailed instead of OnSaveCompleted, so the game never tells the player the file is safe.
-            bool everyWriteWorked = loadedData.WriteChanged(file => file.FileName == definition.FileName);
-            FinishSave();
+            List<string> writtenKeys = new List<string>();
+            bool everyWriteWorked = loadedData.WriteChanged(file => file.FileName == definition.FileName, null, null, writtenKeys);
+            FinishSave(writtenKeys);
             if (everyWriteWorked)
             {
                 events.RaiseSaveCompleted(definition.FileName);
@@ -358,19 +360,24 @@ namespace AbstractPixel.SaveSystem
             LoadEvents.ForgetGameProfileLoads();
         }
 
-        void FinishSave()
+        // The manifest says when the game profile was last saved, so it is written only when one of its files was.
+        void FinishSave(List<string> writtenKeys)
         {
-            UpdateOpenGameProfileManifest();
-        }
-
-        void UpdateOpenGameProfileManifest()
-        {
-            // The handle's own manifest is updated, so custom fields the game set on it are written too.
             GameProfile openGameProfile = GameProfiles.Current;
             if (openGameProfile == null)
             {
                 return;
             }
+            string gameProfileKeyPrefix = SavePathGenerator.GetGameProfileKeyPrefix(openGameProfile.Id);
+            if (writtenKeys.Exists(key => key.StartsWith(gameProfileKeyPrefix, StringComparison.Ordinal)))
+            {
+                UpdateManifest(openGameProfile);
+            }
+        }
+
+        // The handle's own manifest is updated, so custom fields the game set on it are written too.
+        void UpdateManifest(GameProfile openGameProfile)
+        {
 
             GameProfileManifest manifest = openGameProfile.Manifest;
             double now = unscaledTime();

@@ -28,6 +28,7 @@ namespace AbstractPixel.SaveSystem
 
         readonly string rootFolder;
         readonly string fileExtension;
+        readonly int[] swapRetryDelays;
 
         /// <summary>Uses the config's folder and file type, the same ones the game uses.</summary>
         public DiskStorageService(SaveSystemConfigSO config)
@@ -35,11 +36,21 @@ namespace AbstractPixel.SaveSystem
         {
         }
 
-        // Tests pass their own temporary folder. Game code never chooses a folder.
-        internal DiskStorageService(string rootFolder, FileExtension extension)
+        // Tests pass their own temporary folder, and their own retry waits. Game code never chooses either.
+        internal DiskStorageService(string rootFolder, FileExtension extension, int[] swapRetryDelays = null)
         {
             this.rootFolder = Path.GetFullPath(rootFolder);
             fileExtension = "." + extension.ToString().ToLowerInvariant();
+            this.swapRetryDelays = swapRetryDelays ?? SwapRetryDelaysFor(Application.platform == RuntimePlatform.WebGLPlayer);
+        }
+
+        /// <summary>
+        /// The waits before each new try of a locked swap. A single-threaded platform (Web) gets none: a wait there
+        /// freezes the whole game, and nothing else can let go of the file meanwhile.
+        /// </summary>
+        internal static int[] SwapRetryDelaysFor(bool isSingleThreaded)
+        {
+            return isSingleThreaded ? Array.Empty<int>() : SwapRetryDelaysInMilliseconds;
         }
 
         /// <summary>The folder save files live in. The editor tools use this so they find the same folder as the game.</summary>
@@ -53,18 +64,24 @@ namespace AbstractPixel.SaveSystem
             return Path.Combine(Application.persistentDataPath, ReleaseFolderName);
         }
 
-        public bool Write(string key, string text)
+        public bool Write(string key, string text, string backupKey = null)
         {
-            if (!StorageKey.IsValid(key))
+            bool hasValidKeys = StorageKey.IsValid(key) && (backupKey == null || StorageKey.IsValid(backupKey));
+            if (!hasValidKeys)
             {
                 return false;
             }
 
             string path = ToPath(key);
             string temporaryPath = path + TemporaryFileSuffix;
+            string backupPath = backupKey == null ? null : ToPath(backupKey);
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
+                if (backupPath != null)
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(backupPath));
+                }
 
                 // A leftover temporary file means an earlier write was interrupted. It is never valid data.
                 if (File.Exists(temporaryPath))
@@ -73,12 +90,13 @@ namespace AbstractPixel.SaveSystem
                 }
 
                 WriteAndFlush(temporaryPath, text);
-                SwapIn(temporaryPath, path);
+                SwapIn(temporaryPath, path, backupPath);
                 return true;
             }
             catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
             {
-                SaveLog.Error($"[SaveSystem] Could not write the save key '{key}' to '{path}': {exception.Message} Check that the folder is writable and the disk isn't full. The previous save is untouched.");
+                DeleteQuietly(temporaryPath);
+                SaveLog.Error($"[SaveSystem] Could not write the save key '{key}' to '{path}': {exception.Message} Check that the folder is writable, the disk isn't full and no other program has the file open. The previous save is untouched.");
                 return false;
             }
         }
@@ -179,8 +197,9 @@ namespace AbstractPixel.SaveSystem
             return withoutExtension.Replace(Path.DirectorySeparatorChar, '/');
         }
 
-        // Moves the finished temporary file into place. File.Replace keeps the old file intact if the swap fails.
-        static void SwapIn(string temporaryPath, string path)
+        // Moves the finished temporary file into place, and the old file to the backup path when one is given.
+        // File.Replace keeps the old file intact if the swap fails.
+        void SwapIn(string temporaryPath, string path, string backupPath)
         {
             for (int attempt = 0; ; attempt++)
             {
@@ -188,7 +207,7 @@ namespace AbstractPixel.SaveSystem
                 {
                     if (File.Exists(path))
                     {
-                        File.Replace(temporaryPath, path, null);
+                        File.Replace(temporaryPath, path, backupPath);
                     }
                     else
                     {
@@ -196,10 +215,22 @@ namespace AbstractPixel.SaveSystem
                     }
                     return;
                 }
-                catch (IOException) when (attempt < SwapRetryDelaysInMilliseconds.Length)
+                catch (IOException) when (attempt < swapRetryDelays.Length)
                 {
-                    Thread.Sleep(SwapRetryDelaysInMilliseconds[attempt]);
+                    Thread.Sleep(swapRetryDelays[attempt]);
                 }
+            }
+        }
+
+        // Cleanup after a failed write. The write's own error is the one worth reporting, so this one is not.
+        static void DeleteQuietly(string path)
+        {
+            try
+            {
+                File.Delete(path);
+            }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
+            {
             }
         }
 

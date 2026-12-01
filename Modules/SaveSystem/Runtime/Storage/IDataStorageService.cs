@@ -9,8 +9,12 @@ namespace AbstractPixel.SaveSystem
     /// </summary>
     internal interface IDataStorageService
     {
-        /// <summary>Writes the text. A write either fully succeeds or leaves the previous text untouched.</summary>
-        bool Write(string key, string text);
+        /// <summary>
+        /// Writes the text. A write either fully succeeds or leaves the previous text untouched. With a
+        /// <paramref name="backupKey"/>, the text that was there moves to that key in the same swap; when there was
+        /// none, an older backup is left alone.
+        /// </summary>
+        bool Write(string key, string text, string backupKey = null);
 
         bool TryRead(string key, out string text);
 

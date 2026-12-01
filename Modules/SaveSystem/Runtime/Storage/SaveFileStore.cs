@@ -3,8 +3,9 @@ using UnityEngine;
 namespace AbstractPixel.SaveSystem
 {
     /// <summary>
-    /// Reads and writes stored data safely. When a save file keeps a backup, every write first copies the previous
-    /// good version into the Backups folder, and every read falls back to it when the main text is missing or corrupt.
+    /// Reads and writes stored data safely. When a save file keeps a backup, every write moves the previous good
+    /// version into the Backups folder in the same swap, and every read falls back to it when the main text is
+    /// missing or corrupt.
     /// </summary>
     internal sealed class SaveFileStore
     {
@@ -26,12 +27,16 @@ namespace AbstractPixel.SaveSystem
         /// </summary>
         public bool Write<T>(string key, T content, bool keepBackup = true) where T : IVersionedSaveData
         {
-            if (!serializer.TrySerialize(content, out string newText))
-            {
-                SaveLog.Error($"[SaveSystem] Could not turn the data for save key '{key}' into text, so nothing was written. Check that every saved field is serializable.");
-                return false;
-            }
-            return WriteCheckedText<T>(key, newText, keepBackup);
+            return TrySerialize(key, content, out string newText) && WriteCheckedText<T>(key, newText, keepBackup);
+        }
+
+        /// <summary>
+        /// Like <see cref="Write{T}"/>, for a file whose stored text this store already read and checked, or found
+        /// missing: <see cref="TryRead{T}(string, out T, bool, out bool)"/> said so. The text is not read again.
+        /// </summary>
+        public bool WriteOverCheckedFile<T>(string key, T content, bool keepBackup) where T : IVersionedSaveData
+        {
+            return TrySerialize(key, content, out string newText) && WriteOver(key, newText, keepBackup, currentTextIsGood: true);
         }
 
         /// <summary>Like <see cref="Write{T}"/>, for text that is already JSON. Text that doesn't read back as T is refused.</summary>
@@ -60,13 +65,32 @@ namespace AbstractPixel.SaveSystem
         /// <summary>Reads the content. With <paramref name="useBackup"/> a missing or corrupt main text falls back to the backup.</summary>
         public bool TryRead<T>(string key, out T content, bool useBackup = true) where T : IVersionedSaveData
         {
-            return TryReadChecked(key, useBackup, out string _, out content);
+            return TryReadChecked(key, useBackup, out string _, out content, out bool _);
         }
 
-        /// <summary>Like <see cref="TryRead{T}"/>, but gives the stored text itself. It is only given if it reads back as T.</summary>
+        /// <summary>
+        /// Like <see cref="TryRead{T}(string, out T, bool)"/>, and also says whether the main text read back as T or
+        /// is missing. Then <see cref="WriteOverCheckedFile{T}"/> can save over it without reading it again.
+        /// </summary>
+        public bool TryRead<T>(string key, out T content, bool useBackup, out bool mainTextIsChecked) where T : IVersionedSaveData
+        {
+            return TryReadChecked(key, useBackup, out string _, out content, out mainTextIsChecked);
+        }
+
+        /// <summary>Like <see cref="TryRead{T}(string, out T, bool)"/>, but gives the stored text itself. It is only given if it reads back as T.</summary>
         public bool TryReadText<T>(string key, out string text, bool useBackup = true) where T : IVersionedSaveData
         {
-            return TryReadChecked(key, useBackup, out text, out T _);
+            return TryReadChecked(key, useBackup, out text, out T _, out bool _);
+        }
+
+        bool TrySerialize<T>(string key, T content, out string text)
+        {
+            if (serializer.TrySerialize(content, out text))
+            {
+                return true;
+            }
+            SaveLog.Error($"[SaveSystem] Could not turn the data for save key '{key}' into text, so nothing was written. Check that every saved field is serializable.");
+            return false;
         }
 
         bool WriteCheckedText<T>(string key, string newText, bool keepBackup) where T : IVersionedSaveData
@@ -81,21 +105,20 @@ namespace AbstractPixel.SaveSystem
             {
                 return false;
             }
+            return WriteOver(key, newText, keepBackup, isCurrentTextValid || currentText == null);
+        }
 
+        // One swap writes the new text and, with a backup kept, moves the current text to the backup. Only good text
+        // moves there, so a corrupt file never replaces a good backup.
+        bool WriteOver(string key, string newText, bool keepBackup, bool currentTextIsGood)
+        {
             string backupKey = SavePathGenerator.GetBackupKey(key);
-            if (keepBackup)
-            {
-                // Back up the current text only if it is valid, so a corrupt file never replaces a good backup.
-                if (isCurrentTextValid)
-                {
-                    storage.Write(backupKey, currentText);
-                }
-            }
-            else if (storage.Exists(backupKey))
+            if (!keepBackup && storage.Exists(backupKey))
             {
                 storage.Delete(backupKey);
             }
-            return storage.Write(key, newText);
+            string swapBackupKey = keepBackup && currentTextIsGood ? backupKey : null;
+            return storage.Write(key, newText, swapBackupKey);
         }
 
         // The text stored under the key now, or null when there is none. False when a file is there but can't be
@@ -129,8 +152,9 @@ namespace AbstractPixel.SaveSystem
             return true;
         }
 
-        bool TryReadChecked<T>(string key, bool useBackup, out string text, out T content) where T : IVersionedSaveData
+        bool TryReadChecked<T>(string key, bool useBackup, out string text, out T content, out bool mainTextIsChecked) where T : IVersionedSaveData
         {
+            mainTextIsChecked = true;
             if (TryReadAndParse(key, out text, out content))
             {
                 CheckFormatVersion(key, content);
@@ -138,6 +162,7 @@ namespace AbstractPixel.SaveSystem
             }
 
             bool mainExists = storage.Exists(key);
+            mainTextIsChecked = !mainExists;
             if (!useBackup)
             {
                 if (mainExists)
