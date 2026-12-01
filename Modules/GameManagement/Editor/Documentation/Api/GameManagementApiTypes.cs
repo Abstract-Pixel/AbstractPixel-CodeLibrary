@@ -39,6 +39,7 @@ namespace AbstractPixel.GameManagement.Documentation
             { "InputAssetChoice", "InputMapRule" },
             { "InputMapSwitch", "InputMapRule" },
             { "TransitionKind", "TransitionRecord" },
+            { "StateCallOutcome", "StateCallResult" },
             { "NoStateTimeScale", "GameManagementSettings" },
             { "StateRequestKind", "StateRequesterBase" },
             { "MenuRevealTiming", "StateMenuReactor" },

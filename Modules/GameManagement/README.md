@@ -37,7 +37,7 @@ public class Flow : MonoBehaviour
 }
 ```
 
-`Request` and `Leave` return nothing. A refused request (a higher state is active, or the state is not in the catalog) shows in the debugger journal,
+`Request`, `Leave` and `LeaveTop` return a `StateCallResult` (Applied, Ignored, Refused, Waiting or Queued, with the journal reason) that you may ignore. A refused request (a higher state is active, or the state is not in the catalog) shows in the debugger journal,
 and in the Console when the cause is a setup mistake. `Changed` fires `Entered` when the state joins the stack and `Applied` once its delay has passed
 and its effects are on. Leaving a state fires `Left` for it, and `Applied` again for the state that is on top afterwards.
 

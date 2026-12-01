@@ -54,7 +54,7 @@ The old `InputMaps` list on a state: one action per map to turn on, every other 
 _Avoid_: old list, input list
 
 **Request / Leave**:
-Asking the state machine to enter or to exit a state.
+Asking the state machine to enter or to exit a state. Each call returns a result (Applied, Ignored, Refused, Waiting or Queued) that game code may ignore. **LeaveTop** closes the state on top.
 _Avoid_: register, activate, unregister, deactivate
 
 **Refusal**:

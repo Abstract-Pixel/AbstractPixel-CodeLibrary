@@ -46,6 +46,29 @@ namespace AbstractPixel.GameManagement
             get { return requesterObject != null; }
         }
 
+        /// <summary>Builds the record of one step. The requester object is stored only in the Editor, where the debugger window selects it.</summary>
+        internal static TransitionRecord Create(TransitionKind _kind, StateSO _state, string _requester, string _reason, double _time, StateSO[] _before, StateSO[] _after, GameEffects _effectsBefore, GameEffects _effectsAfter, UnityEngine.Object _requesterObject)
+        {
+            TransitionRecord record = new TransitionRecord
+            {
+                Kind = _kind,
+                State = _state,
+                Requester = _requester,
+                Reason = _reason,
+                Time = _time,
+                StackBefore = _before,
+                StackAfter = _after,
+                EffectsBefore = _effectsBefore,
+                EffectsAfter = _effectsAfter,
+            };
+            // A reference check, not Unity's null check: a destroyed requester still says what kind it was.
+            record.RequesterType = (object)_requesterObject != null ? _requesterObject.GetType() : null;
+#if UNITY_EDITOR
+            record.RememberRequesterObject(_requesterObject);
+#endif
+            return record;
+        }
+
         internal void RememberRequesterObject(UnityEngine.Object _object)
         {
             requesterObject = _object != null ? new WeakReference(_object) : null;

@@ -68,15 +68,23 @@ namespace AbstractPixel.GameManagement
         }
 
         /// <summary>Asks to open the state. Pass a short requester name for the journal, and optionally the object that asked (the Editor holds it weakly, a player build never stores it).</summary>
-        public static void Request(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
+        /// <returns>What happened: applied, ignored, refused, waiting for a higher state to leave, or queued. Ignored too when there are no settings (a warning says so).</returns>
+        public static StateCallResult Request(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Machine?.Request(_state, _requester, _requesterObject);
+            return Machine == null ? new StateCallResult(StateCallOutcome.Ignored) : machine.Request(_state, _requester, _requesterObject);
         }
 
         /// <summary>Asks to close the state. Pass a short requester name for the journal, and optionally the object that asked.</summary>
-        public static void Leave(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
+        /// <returns>What happened. Leaving a state that is not active is ignored.</returns>
+        public static StateCallResult Leave(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Machine?.Leave(_state, _requester, _requesterObject);
+            return Machine == null ? new StateCallResult(StateCallOutcome.Ignored) : machine.Leave(_state, _requester, _requesterObject);
+        }
+
+        /// <summary>Asks to close the state on top, whatever it is. Ignored when no state is active.</summary>
+        public static StateCallResult LeaveTop(string _requester = "", UnityEngine.Object _requesterObject = null)
+        {
+            return Machine == null ? new StateCallResult(StateCallOutcome.Ignored) : machine.LeaveTop(_requester, _requesterObject);
         }
 
         /// <summary>True when the state is active, on top or not.</summary>

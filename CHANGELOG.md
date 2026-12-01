@@ -6,12 +6,15 @@
 - **Removed:** `Runtime/StateConfigurations/` held one game's state assets. A project that references them must copy them, with their `.meta` files, into its own `Assets` before it updates.
 - **Added:** module README, GLOSSARY and an EditMode test assembly.
 
+## [Unreleased] - game management 14-6 (2026-12-01)
+- **Feature:** `GameStates.Request` and `Leave` (and the machine's) return a `StateCallResult`: Applied, Ignored, Refused, Waiting or Queued, with the journal reason. Ignoring it works as before. New `GameStates.LeaveTop` closes the state on top.
+
 ## [Unreleased] - game management 14-5a (2026-12-01)
 **Docs, API section and warning cleanup.**
 - **Feature:** Game Management documentation window: seven guide pages, one API page per public type, daily API page, Find a problem page, "?" and "Learn more" buttons everywhere.
 - **Fix (Unity 6.7 and 7):** `NoAutoStaticsCleanup` on every Game Management and docs-engine type that keeps static fields (UAL0010, UAL0013), guarded by `UNITY_6000_7_OR_NEWER`; CS0108 in `StateInputMapsPanel` (field renamed); CS0618 in the Minimal Game sample test.
 - **Known:** Unity 7 no longer defines `DEVELOPMENT_BUILD` (UAC0009, seven places in Game Management); the watchdog is compiled only in the Editor there until the guard is changed and checked in a development player.
-- **Note:** `GameStates.Request` and `Leave` return `void`, so a refusal cannot be seen in code; there is no leave-top call (see the module README).
+- **Note:** `GameStates.Request` and `Leave` returned `void` here; 14-6 added a result and `LeaveTop`.
 
 ## [Unreleased] - scene system 5B (2026-11-26)
 **Hardening.**

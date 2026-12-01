@@ -2,12 +2,13 @@
 
 <!-- layout new -->
 
-Looking up a call: five members of `GameStates` are all most games need. You need the settings asset and at least one state. [Get started](../guide/get-started.md) sets both up.
+Looking up a call: six members of `GameStates` are all most games need. You need the settings asset and at least one state. [Get started](../guide/get-started.md) sets both up.
 
 | You want to | Use |
 |---|---|
 | Open a state | `Request` |
 | Close a state | `Leave` |
+| Close the state on top | `LeaveTop` |
 | Ask if a state is active | `IsActive` |
 | Read the state on top | `Top` |
 | React to every step | `Changed` |
@@ -16,18 +17,38 @@ The first call builds the machine from your settings, so there is no start-up ca
 
 ## Request
 
-`GameStates.Request(state, askerName)` asks to open a state. The second argument is the asker name, a short text that shows in the journal. Pass `name` from a MonoBehaviour, or your class name. It is not the requester component and not the requester object below. It only asks: if the rules refuse, nothing opens and the journal row says Refused with the reason. To react to a refusal, subscribe to `Changed` below. Your own lines look like `GameStates.Request(gameOver, name);` and `if (GameStates.IsActive(pause))`.
+`GameStates.Request(state, askerName)` asks to open a state. The second argument is the asker name, a short text that shows in the journal. Pass `name` from a MonoBehaviour, or your class name. It is not the requester component and not the requester object below. It only asks: if the rules refuse, nothing opens and the journal row says Refused with the reason. The call also returns a [StateCallResult](StateCallResult.md) that says what happened. You may ignore it. To react to every step, subscribe to `Changed` below. Your own lines look like `GameStates.Request(gameOver, name);` and `if (GameStates.IsActive(pause))`.
 
 ```cs source=lib:Modules/GameManagement/Samples/01 Minimal Game/Scripts/MinimalGameSceneFlow.cs
 GameStates.Request(play, name);
 ```
 
+To read the answer, look at `Outcome`. It is one of these:
+
+- `Applied`: the state opened.
+- `Ignored`: the state was already active.
+- `Refused`: the rules said no. `Reason` is the text the journal shows.
+- `Waiting`: a higher state is active. The request runs when that state leaves. `Reason` says which.
+- `Queued`: you called from inside a `Changed` handler. The call runs right after, so its answer is only in the journal.
+
+```cs source=lib:Modules/GameManagement/Tests/Machine/MachineCallResultTests.cs
+StateCallResult opened = GameStates.Request(rig.Play, "test");
+```
+
 ## Leave
 
-`GameStates.Leave(state, askerName)` asks to close a state, for example `GameStates.Leave(pause, name);`. Like `Request`, it can be refused, and the journal says why.
+`GameStates.Leave(state, askerName)` asks to close a state, for example `GameStates.Leave(pause, name);`. Like `Request`, it returns a result. Leaving a state that is not active is `Ignored`.
 
 ```cs source=lib:Modules/GameManagement/Runtime/Requesters/KeyPresses/StateToggleInput.cs
 GameStates.Leave(_press.State, "Leave State input actions on " + _press.State.name, null);
+```
+
+## LeaveTop
+
+`GameStates.LeaveTop(askerName)` closes the state on top, whatever it is. With no state active it returns `Ignored` and logs nothing.
+
+```cs source=lib:Modules/GameManagement/Tests/Machine/MachineCallResultTests.cs
+StateCallResult closed = GameStates.LeaveTop("test");
 ```
 
 ## IsActive

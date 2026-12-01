@@ -98,15 +98,23 @@ namespace AbstractPixel.GameManagement
         /// <summary>Asks to open the state. It is refused with a reason in the journal when the rules say no.</summary>
         /// <param name="_requester">A name for the journal.</param>
         /// <param name="_requesterObject">Optional. The object that asked, so the debugger window can select it. Never kept alive by the journal.</param>
-        public void Request(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
+        /// <returns>What happened: applied, ignored, refused (with the journal's reason), waiting for a higher state to leave, or queued behind a running step.</returns>
+        public StateCallResult Request(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Enqueue(new MachineStep { Kind = MachineStepKind.Request, State = _state, Requester = _requester, RequesterObject = _requesterObject });
+            return Enqueue(new MachineStep { Kind = MachineStepKind.Request, State = _state, Requester = _requester, RequesterObject = _requesterObject });
         }
 
         /// <summary>Asks to close the state. It is refused with a reason in the journal when the rules say no.</summary>
-        public void Leave(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
+        /// <returns>What happened. Leaving a state that is not active is ignored.</returns>
+        public StateCallResult Leave(StateSO _state, string _requester = "", UnityEngine.Object _requesterObject = null)
         {
-            Enqueue(new MachineStep { Kind = MachineStepKind.Leave, State = _state, Requester = _requester, RequesterObject = _requesterObject });
+            return Enqueue(new MachineStep { Kind = MachineStepKind.Leave, State = _state, Requester = _requester, RequesterObject = _requesterObject });
+        }
+
+        /// <summary>Asks to close the state on top, whatever it is. Ignored, with nothing journaled, when no state is active.</summary>
+        public StateCallResult LeaveTop(string _requester = "", UnityEngine.Object _requesterObject = null)
+        {
+            return Leave(Top, _requester, _requesterObject);
         }
 
         /// <summary>Called on a scene change: states marked to leave on scene change leave, and a pending delay is cancelled with them.</summary>
@@ -130,19 +138,19 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-        private void Enqueue(MachineStep _step)
+        private StateCallResult Enqueue(MachineStep _step)
         {
             queue.Enqueue(_step);
             if (isRunningSteps)
             {
-                return;
+                return new StateCallResult(StateCallOutcome.Queued);
             }
 
             isRunningSteps = true;
             handlerGuard.StartRun();
             try
             {
-                RunQueuedSteps();
+                return RunQueuedSteps();
             }
             finally
             {
@@ -150,8 +158,10 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-        private void RunQueuedSteps()
+        /// <summary>Runs the queue and returns the answer for the first step, the one the caller asked for. Retried requests behind it do not change it.</summary>
+        private StateCallResult RunQueuedSteps()
         {
+            StateCallResult firstResult = default(StateCallResult);
             int stepsRun = 0;
             MachineStep lastStep = default(MachineStep);
             while (queue.Count > 0)
@@ -159,24 +169,30 @@ namespace AbstractPixel.GameManagement
                 if (stepsRun >= MaxStepsPerCall)
                 {
                     StopRunaway(lastStep);
-                    return;
+                    return firstResult;
                 }
                 stepsRun++;
                 lastStep = queue.Dequeue();
-                RunGuarded(lastStep);
+                StateCallResult result = RunGuarded(lastStep);
+                if (stepsRun == 1)
+                {
+                    firstResult = result;
+                }
             }
+            return firstResult;
         }
 
-        private void RunGuarded(MachineStep _step)
+        private StateCallResult RunGuarded(MachineStep _step)
         {
             try
             {
-                Run(_step);
+                return Run(_step);
             }
             catch (Exception exception)
             {
                 stepRequesterObject = null;
                 UnityEngine.Debug.LogError($"[Game management] The step '{_step}' threw an exception inside the machine. The machine carried on with the next step. Please report it. {exception}");
+                return new StateCallResult(StateCallOutcome.Refused, exception.Message);
             }
         }
 
@@ -187,16 +203,17 @@ namespace AbstractPixel.GameManagement
             pending.Clear();
         }
 
-        private void Run(MachineStep _step)
+        private StateCallResult Run(MachineStep _step)
         {
             stepRequesterObject = _step.RequesterObject;
+            StateCallResult result = new StateCallResult(StateCallOutcome.Applied);
             switch (_step.Kind)
             {
                 case MachineStepKind.Request:
-                    RunRequest(_step);
+                    result = RunRequest(_step);
                     break;
                 case MachineStepKind.Leave:
-                    RunLeave(_step.State, _step.Requester);
+                    result = RunLeave(_step.State, _step.Requester);
                     break;
                 case MachineStepKind.LeaveOnSceneChange:
                     RunLeaveOnSceneChange(_step.Requester);
@@ -214,6 +231,7 @@ namespace AbstractPixel.GameManagement
 
             // Only the step being run may hold its requester, or the machine would keep the last one alive for the whole session.
             stepRequesterObject = null;
+            return result;
         }
 
         private void RetryPendingRequests()
@@ -224,33 +242,29 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-        private void RunRequest(MachineStep _step)
+        private StateCallResult RunRequest(MachineStep _step)
         {
             StateSO state = _step.State;
             string requester = _step.Requester;
             if (state == null)
             {
-                RefuseSetupMistake(null, requester, RefusalText.NoState());
-                return;
+                return RefuseSetupMistake(null, requester, RefusalText.NoState());
             }
             if (IsActive(state))
             {
-                return;
+                return new StateCallResult(StateCallOutcome.Ignored);
             }
             if (settings.Catalog == null)
             {
-                RefuseSetupMistake(state, requester, RefusalText.NoCatalog());
-                return;
+                return RefuseSetupMistake(state, requester, RefusalText.NoCatalog());
             }
             if (!settings.Catalog.Contains(state))
             {
-                RefuseSetupMistake(state, requester, RefusalText.NotInCatalog(state));
-                return;
+                return RefuseSetupMistake(state, requester, RefusalText.NotInCatalog(state));
             }
             if (IsInDelay)
             {
-                Refuse(state, requester, RefusalText.InDelay(Top));
-                return;
+                return Refuse(state, requester, RefusalText.InDelay(Top));
             }
 
             bool isSubState = state.Parents.Count > 0;
@@ -258,8 +272,7 @@ namespace AbstractPixel.GameManagement
             {
                 if (Top == null || !state.Parents.Contains(Top))
                 {
-                    Refuse(state, requester, RefusalText.NeedsParentOnTop(state));
-                    return;
+                    return Refuse(state, requester, RefusalText.NeedsParentOnTop(state));
                 }
             }
             else if (stack.Count > 0)
@@ -267,25 +280,28 @@ namespace AbstractPixel.GameManagement
                 StateSO main = stack[0];
                 if (settings.Catalog.Outranks(main, state))
                 {
-                    Refuse(state, requester, RefusalText.LowerThanActive(state, main));
+                    string reason = RefusalText.LowerThanActive(state, main);
+                    Refuse(state, requester, reason);
                     pending.Keep(_step, main);
-                    return;
+                    return new StateCallResult(StateCallOutcome.Waiting, reason);
                 }
                 CloseFrom(0, requester);
             }
 
             Enter(state, requester);
+            return new StateCallResult(StateCallOutcome.Applied);
         }
 
-        private void RunLeave(StateSO _state, string _requester)
+        private StateCallResult RunLeave(StateSO _state, string _requester)
         {
             int index = stack.IndexOf(_state);
             if (index < 0)
             {
-                return;
+                return new StateCallResult(StateCallOutcome.Ignored);
             }
             CloseFrom(index, _requester);
             ApplyEffects(_requester);
+            return new StateCallResult(StateCallOutcome.Applied);
         }
 
         private void RunLeaveOnSceneChange(string _requester)
@@ -358,37 +374,22 @@ namespace AbstractPixel.GameManagement
 
         private readonly SetupMistakeWarnings setupMistakes = new SetupMistakeWarnings();
 
-        private void RefuseSetupMistake(StateSO _state, string _requester, string _reason)
+        private StateCallResult RefuseSetupMistake(StateSO _state, string _requester, string _reason)
         {
-            Refuse(_state, _requester, _reason);
+            StateCallResult result = Refuse(_state, _requester, _reason);
             setupMistakes.Warn(_state, _requester, _reason);
+            return result;
         }
 
-        private void Refuse(StateSO _state, string _requester, string _reason)
+        private StateCallResult Refuse(StateSO _state, string _requester, string _reason)
         {
             Record(TransitionKind.Refused, _state, _requester, _reason, stack.ToArray(), lastApplied, lastApplied);
+            return new StateCallResult(StateCallOutcome.Refused, _reason);
         }
 
         private void Record(TransitionKind _kind, StateSO _state, string _requester, string _reason, StateSO[] _before, GameEffects _effectsBefore, GameEffects _effectsAfter)
         {
-            TransitionRecord record = new TransitionRecord
-            {
-                Kind = _kind,
-                State = _state,
-                Requester = _requester,
-                Reason = _reason,
-                Time = clock.Now,
-                StackBefore = _before,
-                StackAfter = stack.ToArray(),
-                EffectsBefore = _effectsBefore,
-                EffectsAfter = _effectsAfter,
-            };
-            // A reference check, not Unity's null check: a destroyed requester still says what kind it was.
-            record.RequesterType = (object)stepRequesterObject != null ? stepRequesterObject.GetType() : null;
-#if UNITY_EDITOR
-            // Only the Editor's debugger window selects requesters, so a player build neither stores nor allocates this.
-            record.RememberRequesterObject(stepRequesterObject);
-#endif
+            TransitionRecord record = TransitionRecord.Create(_kind, _state, _requester, _reason, clock.Now, _before, stack.ToArray(), _effectsBefore, _effectsAfter, stepRequesterObject);
             Journal.Add(record);
             handlerGuard.Raise(Changed, record, "Changed");
         }

@@ -80,6 +80,7 @@
 - [DebuggerWindow](api/DebuggerWindow.md)
 - [GameWatchdog](api/GameWatchdog.md)
 - [IWatchdogWorld](api/IWatchdogWorld.md)
+- [StateCallResult](api/StateCallResult.md)
 - [TransitionJournal](api/TransitionJournal.md)
 - [TransitionRecord](api/TransitionRecord.md)
 - [UnityWatchdogWorld](api/UnityWatchdogWorld.md)
