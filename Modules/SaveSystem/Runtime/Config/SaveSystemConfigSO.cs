@@ -7,7 +7,7 @@ namespace AbstractPixel.SaveSystem
     /// <summary>
     /// The save system config: the one settings asset for the save system. It can be in any folder under Assets; the library keeps it in Player Settings > Preloaded Assets.
     /// It is the source of truth for folders, file type, the save file list and game profile names.
-    /// SaveSystemConfigCreator.CreateConfig() makes it, in Assets/Settings/SaveSystem.
+    /// The menu Tools > External Project Tools > Save System > Create Config makes it, in Assets/Settings/SaveSystem.
     /// </summary>
     [SaveSystemHelp("api/SaveSystemConfigSO.html")]
     public class SaveSystemConfigSO : ScriptableObject

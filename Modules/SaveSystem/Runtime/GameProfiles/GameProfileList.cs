@@ -198,7 +198,7 @@ namespace AbstractPixel.SaveSystem
             {
                 return true;
             }
-            SaveLog.Error($"[SaveSystem] SaveActions.GameProfiles.{methodName} did nothing: there is no save system config, so there are no game profiles. Call SaveSystemConfigCreator.CreateConfig() from the Editor to make one.");
+            SaveLog.Error($"[SaveSystem] SaveActions.GameProfiles.{methodName} did nothing: there is no save system config, so there are no game profiles. Pick Tools > External Project Tools > Save System > Create Config to make one.");
             return false;
         }
     }

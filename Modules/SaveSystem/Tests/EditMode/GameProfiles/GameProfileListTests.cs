@@ -192,7 +192,7 @@ namespace AbstractPixel.SaveSystem.Tests
             Assert.IsNotNull(SaveActions.GameProfiles);
             Assert.IsEmpty(SaveActions.GameProfiles.All);
             Assert.IsNull(SaveActions.GameProfiles.Current);
-            SaveLogAssert.Expect(LogType.Error, new Regex("no save system config.*CreateConfig"));
+            SaveLogAssert.Expect(LogType.Error, new Regex("no save system config.*Create Config"));
             Assert.IsNull(SaveActions.GameProfiles.CreateNew());
         }
 
