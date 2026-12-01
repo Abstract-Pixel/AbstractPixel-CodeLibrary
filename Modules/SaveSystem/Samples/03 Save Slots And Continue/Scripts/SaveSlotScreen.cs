@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 namespace AbstractPixel.SaveSystem.Samples.SaveSlots
 {
-    // A simple save slot screen: create, open, list and delete game profiles by slot number.
+    // A simple game profile list screen: create, open, list and delete game profiles by number.
     // Each button calls a public method, so tests and tools can press it from code too.
     public class SaveSlotScreen : MonoBehaviour
     {
@@ -27,9 +27,9 @@ namespace AbstractPixel.SaveSystem.Samples.SaveSlots
             return SaveActions.GameProfiles.CreateNew();
         }
 
-        public void OpenSlot(int slotNumber)
+        public void OpenGameProfile(int profileNumber)
         {
-            GameProfile profile = SaveActions.GameProfiles.Get(slotNumber);
+            GameProfile profile = SaveActions.GameProfiles.Get(profileNumber);
             if (profile == null)
             {
                 return;
@@ -59,9 +59,9 @@ namespace AbstractPixel.SaveSystem.Samples.SaveSlots
             SaveActions.GameProfiles.CloseCurrent();
         }
 
-        public void DeleteSlot(int slotNumber)
+        public void DeleteGameProfile(int profileNumber)
         {
-            GameProfile profile = SaveActions.GameProfiles.Get(slotNumber);
+            GameProfile profile = SaveActions.GameProfiles.Get(profileNumber);
             if (profile == null)
             {
                 return;
@@ -126,22 +126,22 @@ namespace AbstractPixel.SaveSystem.Samples.SaveSlots
             GUI.enabled = true;
         }
 
-        // Two lines per slot: its name, then when it was last saved and how long it was played.
+        // Two lines per game profile: its name, then when it was last saved and how long it was played.
         void DrawSlot(GameProfile profile)
         {
             string openMarker = profile.IsOpen ? "  (open)" : "";
             SampleGui.BeginRow();
             GUILayout.BeginVertical();
-            SampleGui.Value($"Slot {profile.SlotNumber}: ", profile.DisplayName + openMarker);
+            SampleGui.Value($"Game profile {profile.ProfileNumber}: ", profile.DisplayName + openMarker);
             SampleGui.Hint($"Last saved {FormatLastSaved(profile.LastSaved)} · played {FormatPlaytime(profile.Playtime)}");
             GUILayout.EndVertical();
             if (!profile.IsOpen && SampleGui.SmallButton("Open", 100))
             {
-                OpenSlot(profile.SlotNumber);
+                OpenGameProfile(profile.ProfileNumber);
             }
             if (SampleGui.SmallButton("Delete", 100))
             {
-                DeleteSlot(profile.SlotNumber);
+                DeleteGameProfile(profile.ProfileNumber);
             }
             SampleGui.EndRow();
         }

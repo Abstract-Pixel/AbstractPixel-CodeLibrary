@@ -105,7 +105,7 @@ namespace AbstractPixel.SaveSystem
         {
             if (!hasFocus && saveOnFocusLoss)
             {
-                SaveActions.SaveAll();
+                SaveActions.Session?.SaveAll();
             }
         }
 
@@ -114,14 +114,14 @@ namespace AbstractPixel.SaveSystem
         {
             if (saveOnQuit)
             {
-                SaveActions.SaveAll();
+                SaveActions.Session?.SaveAll();
             }
             Stop();
         }
 
         static void ApplyStartupPolicy(SaveStartupPolicy policy, SaveProfileManager gameProfiles)
         {
-            // Manual waits for the game to open a game profile, for example from a save slot screen.
+            // Manual waits for the game to open a game profile, for example from a game profile list screen.
             if (policy != SaveStartupPolicy.AutoSetUp)
             {
                 return;

@@ -14,7 +14,7 @@ namespace AbstractPixel.SaveSystem.Tests
             return new SaveFileLookup(config);
         }
 
-        [TestCase(typeof(SaveFiles.GameProfile), "GameProfile", SaveLocation.GameProfile)]
+        [TestCase(typeof(SaveFiles.GameProfileData), "GameProfile", SaveLocation.GameProfile)]
         [TestCase(typeof(SaveFiles.Scene), "Scene", SaveLocation.Scene)]
         [TestCase(typeof(SaveFiles.Settings), "Settings", SaveLocation.Global)]
         [TestCase(typeof(SaveFiles.Input), "Input", SaveLocation.Global)]

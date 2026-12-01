@@ -16,12 +16,12 @@ _Avoid_: system data, shared data, the Global save file
 One playthrough of the game, such as "Game Profile 1", and the save location for data about that playthrough, such as the player's health and inventory. Game Profile is the default save location. In code, a game profile is a `GameProfile` you hold and call `Open()` or `Delete()` on; you never type its ID.
 _Avoid_: game, profile, save slot
 
-**Slot number**:
-The number a game profile shows on the save slot screen: 1, 2, 3. It never changes. Deleting slot 2 leaves slot 3 as slot 3, and the next new game profile takes the lowest free number.
+**Game profile number**:
+The number a game profile shows in a game profile list: 1, 2, 3. It never changes. Deleting number 2 leaves number 3 as number 3, and the next new game profile takes the lowest free number.
 _Avoid_: index, profile index
 
 **Default game profile name**:
-The name the config gives every new game profile, followed by its slot number, such as "Game Profile 2". A custom name is optional.
+The name the config gives every new game profile, followed by its number, such as "Game Profile 2". A custom name is optional.
 _Avoid_: profile name template
 
 **Scene**:
@@ -53,7 +53,7 @@ The previous good copy of a save file, kept in the `Backups` folder. Only save f
 _Avoid_: bak file, fallback file
 
 **Game profile manifest**:
-The summary of one game profile that a save slot screen shows, such as its name, slot number, last saved time, playtime and last scene.
+The summary of one game profile that a game profile list screen shows, such as its name, number, last saved time, playtime and last scene.
 _Avoid_: slot details, profile metadata
 
 **Save system metadata**:
@@ -161,7 +161,7 @@ _Avoid_: auto-persist, background save
 | Reading or writing a save file directly, in play mode or editor tools | `SaveStorage` |
 | Game profile | `GameProfile`, listed by `SaveActions.GameProfiles` |
 | Save file class | `ISaveFile` |
-| Built-in save file | `SaveFiles.GameProfile`, `SaveFiles.Scene`, `SaveFiles.Settings`, `SaveFiles.Input`, `SaveFiles.Achievements` |
+| Built-in save file | `SaveFiles.GameProfileData`, `SaveFiles.Scene`, `SaveFiles.Settings`, `SaveFiles.Input`, `SaveFiles.Achievements` |
 | Game save file | `GameSaveFiles.<Name>`, written by the editor into `GameSaveFiles.cs` |
 | Save system config | `SaveSystemConfigSO` |
 | Saved field, former field name | `[Save]`, `[Save(Formerly = "...")]` |

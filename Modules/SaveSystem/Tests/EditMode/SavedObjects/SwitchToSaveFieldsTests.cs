@@ -55,9 +55,9 @@ namespace AbstractPixel.SaveSystem.Tests
             SaveActions.Register(oldHealth, "player-health");
             oldHealth.Current = value;
             SaveActions.SaveAll();
-            int slotNumber = SaveActions.GameProfiles.Current.SlotNumber;
+            int profileNumber = SaveActions.GameProfiles.Current.ProfileNumber;
             Relaunch();
-            SaveActions.GameProfiles.Get(slotNumber).Open();
+            SaveActions.GameProfiles.Get(profileNumber).Open();
         }
 
         [Test]

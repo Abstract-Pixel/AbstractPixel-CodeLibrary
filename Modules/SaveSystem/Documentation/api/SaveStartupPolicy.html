@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>SaveStartupPolicy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SaveStartupPolicy decides whether the save system opens a game profile before the first scene, or waits for your save slot screen.">
+<meta name="description" content="SaveStartupPolicy decides whether the save system opens a game profile before the first scene, or waits for your game profile list screen.">
 <link rel="stylesheet" href="../assets/docs.css">
 <script src="../assets/glossary-data.js" defer></script>
 </head>
@@ -14,7 +14,7 @@
 <main>
 <div class="crumbs" id="crumbs"></div>
 <h1>SaveStartupPolicy <span class="lv lv2">2 choices</span></h1>
-<p class="lede">Decides whether the save system opens a <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> on its own before the first scene, or waits for your save slot screen to call <code>OpenSlot</code>.</p>
+<p class="lede">Decides whether the save system opens a <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> on its own before the first scene, or waits for your game profile list screen to call <code>OpenGameProfile</code>.</p>
 <dl class="meta">
 <dt>Kind</dt><dd>Enum</dd>
 <dt>Namespace</dt><dd><code>AbstractPixel.SaveSystem</code></dd>
@@ -33,7 +33,7 @@
 <div class="members">
 <details>
 <summary><code class="cs">Manual = 0</code><span class="desc"><span class="kind k-attr">value</span> The save system doesn't load or save anything on its own.</span></summary>
-<div class="body">Your save slot screen calls <code>OpenSlot</code> or <code>NewGame</code> when the player chooses.</div>
+<div class="body">Your game profile list screen calls <code>OpenGameProfile</code> or <code>NewGame</code> when the player chooses.</div>
 </details>
 <details>
 <summary><code class="cs">AutoSetUp = 1</code><span class="desc"><span class="kind k-attr">value</span> Opens the most recently used game profile before the first scene, making one if none exists.</span></summary>

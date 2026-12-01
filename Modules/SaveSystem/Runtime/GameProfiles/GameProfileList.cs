@@ -18,7 +18,7 @@ namespace AbstractPixel.SaveSystem
         readonly Dictionary<string, GameProfile> handlesById = new Dictionary<string, GameProfile>();
         readonly List<GameProfile> sortedHandles = new List<GameProfile>();
 
-        // The manager's change count when sortedHandles was last built. A save slot screen reads All every frame,
+        // The manager's change count when sortedHandles was last built. A game profile list screen reads All every frame,
         // so the files are only read again after something changed.
         int handlesBuiltAtChange = -1;
 
@@ -27,7 +27,7 @@ namespace AbstractPixel.SaveSystem
             this.manager = manager;
         }
 
-        /// <summary>Every game profile, sorted by slot number.</summary>
+        /// <summary>Every game profile, sorted by number.</summary>
         public IReadOnlyList<GameProfile> All
         {
             get
@@ -50,7 +50,7 @@ namespace AbstractPixel.SaveSystem
             }
         }
 
-        /// <summary>How many game profiles exist. For a save slot screen that only needs the count.</summary>
+        /// <summary>How many game profiles exist. For a game profile list screen that only needs the count.</summary>
         public int Count => All.Count;
 
         /// <summary>
@@ -69,13 +69,13 @@ namespace AbstractPixel.SaveSystem
             }
         }
 
-        /// <summary>Creates a game profile named "&lt;default game profile name&gt; &lt;slot number&gt;" in the lowest free slot. It doesn't open it.</summary>
+        /// <summary>Creates a game profile named "&lt;default game profile name&gt; &lt;number&gt;" with the lowest free number. It doesn't open it.</summary>
         public GameProfile CreateNew()
         {
             return CreateNew(null);
         }
 
-        /// <summary>Creates a game profile with a custom name in the lowest free slot. It doesn't open it.</summary>
+        /// <summary>Creates a game profile with a custom name and the lowest free number. It doesn't open it.</summary>
         public GameProfile CreateNew(string displayName)
         {
             if (!HasSaveSystem(nameof(CreateNew)))
@@ -91,8 +91,8 @@ namespace AbstractPixel.SaveSystem
             return GetById(gameProfileId);
         }
 
-        /// <summary>The game profile in this slot, or null if the slot is empty.</summary>
-        public GameProfile Get(int slotNumber)
+        /// <summary>The game profile with this number, or null if there is none.</summary>
+        public GameProfile Get(int profileNumber)
         {
             if (!HasSaveSystem(nameof(Get)))
             {
@@ -101,7 +101,7 @@ namespace AbstractPixel.SaveSystem
 
             foreach (GameProfile profile in All)
             {
-                if (profile.SlotNumber == slotNumber)
+                if (profile.ProfileNumber == profileNumber)
                 {
                     return profile;
                 }

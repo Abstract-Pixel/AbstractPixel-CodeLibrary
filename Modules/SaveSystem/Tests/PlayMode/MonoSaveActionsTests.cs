@@ -8,7 +8,7 @@ using UnityEngine.TestTools;
 
 namespace AbstractPixel.SaveSystem.PlayModeTests
 {
-    // S7: the UnityEvents designers wire with no code, plus Reload Chosen File, Open Slot N and New Game.
+    // S7: the UnityEvents designers wire with no code, plus Reload Chosen File, Open Game Profile N and New Game.
     // PlayMode, not EditMode: OnEnable is not guaranteed to run synchronously from AddComponent in edit mode,
     // but this component relies on it to subscribe to SaveEventBus.
     public class MonoSaveActionsTests
@@ -45,7 +45,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
         public IEnumerator SaveChosenFile_FiresOnSaved_OnlyForTheChosenFile()
         {
             yield return null;
-            ChooseFile<SaveFiles.GameProfile>();
+            ChooseFile<SaveFiles.GameProfileData>();
             SaveActions.GameProfiles.CreateNew().Open();
             bool savedFired = false;
             actions.OnSaved.AddListener(() => savedFired = true);
@@ -61,7 +61,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
         public IEnumerator OnLoaded_Fires_WhenTheChosenFileLoads()
         {
             yield return null;
-            ChooseFile<SaveFiles.GameProfile>();
+            ChooseFile<SaveFiles.GameProfileData>();
             bool loadedFired = false;
             actions.OnLoaded.AddListener(() => loadedFired = true);
 
@@ -93,7 +93,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
         [UnityTest]
         public IEnumerator ReloadChosenFile_ThrowsAwayUnsavedChanges()
         {
-            ChooseFile<SaveFiles.GameProfile>();
+            ChooseFile<SaveFiles.GameProfileData>();
             SaveActions.GameProfiles.CreateNew().Open();
             InventoryForTests inventory = CreateInventoryObject();
             yield return null;
@@ -115,21 +115,21 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
         }
 
         [Test]
-        public void OpenSlot_OpensTheGameProfileInThatSlot()
+        public void OpenGameProfile_OpensTheGameProfileWithThatNumber()
         {
             GameProfile profile = SaveActions.GameProfiles.CreateNew();
 
-            actions.OpenSlot(profile.SlotNumber);
+            actions.OpenGameProfile(profile.ProfileNumber);
 
             Assert.AreSame(profile, SaveActions.GameProfiles.Current);
         }
 
         [Test]
-        public void OpenSlot_OnAnEmptySlot_LogsOneWarning_AndOpensNothing()
+        public void OpenGameProfile_WithNoSuchNumber_LogsOneWarning_AndOpensNothing()
         {
-            SaveLogAssert.Expect(LogType.Warning, new Regex("slot 3.*empty"));
+            SaveLogAssert.Expect(LogType.Warning, new Regex("game profile 3.*none"));
 
-            actions.OpenSlot(3);
+            actions.OpenGameProfile(3);
 
             Assert.IsNull(SaveActions.GameProfiles.Current);
         }

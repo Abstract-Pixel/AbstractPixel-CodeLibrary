@@ -19,7 +19,7 @@ The public surface has 27 types and many overlapping calls, so a developer has t
 needs, and one event name says something it does not do. Dead settings and stale files ship in the package.
 
 ## What you will see
-A developer finds fewer ways to do each thing: `SaveStorage` has 4 methods with an optional game profile and scene,
+A developer finds fewer ways to do each thing: `SaveStorage` has 5 methods with an optional game profile and scene,
 `SaveActions.Register` has 2 forms, and `OnSaveCompleted` fires only for files that were really written. Every save
 warning and error reads the same way: what went wrong, which object or file, how to fix it, with a click to the object or
 the settings page. The save module passes the lint with no old findings.
@@ -49,7 +49,7 @@ the settings page. The save module passes the lint with no old findings.
 ## Must-have rows
 | Id | Row | Verify by | Evidence expected |
 |---|---|---|---|
-| 1 | `SaveStorage` is 4 methods, `Register` 2 overloads, the removed members are gone, all samples and the Settings module compile | TEST | compile, test names |
+| 1 | `SaveStorage` is 5 methods (the fifth, EditSavedObject, is the public call row 3 needs), `Register` 2 overloads, the removed members are gone, all samples and the Settings module compile | TEST | compile, test names |
 | 2 | `OnSaveCompleted` fires only for files written in that save | TEST | test name |
 | 3 | Settings module reads one saved object through the new public call; its `InternalsVisibleTo` entry is gone | TEST | test name, diff |
 | 4 | Cut list done; the Lab config asset and every sample scene load with no missing-field warning | PLAY | console excerpt after opening each sample scene |

@@ -9,8 +9,8 @@ namespace AbstractPixel.SaveSystem
     /// <see cref="SaveActions"/> instead. Works in play mode and in edit mode.
     /// <code>
     /// SaveStorage.ReadText&lt;SaveFiles.Settings&gt;(out string json);                        // a Global file
-    /// SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(out string json);                     // the open game profile
-    /// SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(out string json, profile: otherProfile);
+    /// SaveStorage.ReadText&lt;SaveFiles.GameProfileData&gt;(out string json);                     // the open game profile
+    /// SaveStorage.ReadText&lt;SaveFiles.GameProfileData&gt;(out string json, profile: otherProfile);
     /// SaveStorage.ReadText&lt;SaveFiles.Scene&gt;(out string json, forestScene);              // one scene's file
     /// </code>
     /// Leave out the scene and the game profile unless you need them: no game profile means the open one, and only a

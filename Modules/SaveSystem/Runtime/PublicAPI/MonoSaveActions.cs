@@ -71,19 +71,19 @@ namespace AbstractPixel.SaveSystem
             SaveActions.Reload(chosenSaveFile);
         }
 
-        /// <summary>Opens the game profile in this slot. Does nothing, and logs a warning, if the slot is empty.</summary>
-        public void OpenSlot(int slotNumber)
+        /// <summary>Opens the game profile with this number. Does nothing, and logs a warning, if there is none.</summary>
+        public void OpenGameProfile(int profileNumber)
         {
-            GameProfile profile = SaveActions.GameProfiles.Get(slotNumber);
+            GameProfile profile = SaveActions.GameProfiles.Get(profileNumber);
             if (profile == null)
             {
-                SaveLog.Warning($"[SaveSystem] '{name}' was asked to open slot {slotNumber}, but it is empty. Call NewGame instead, or check SaveActions.GameProfiles.Count first.", this);
+                SaveLog.Warning($"[SaveSystem] '{name}' was asked to open game profile {profileNumber}, but there is none. Call NewGame instead, or check SaveActions.GameProfiles.Count first.", this);
                 return;
             }
             profile.Open();
         }
 
-        /// <summary>Creates a new game profile in the lowest free slot and opens it.</summary>
+        /// <summary>Creates a new game profile with the lowest free number and opens it.</summary>
         public void NewGame() => SaveActions.GameProfiles.CreateNew()?.Open();
 
         bool RequireChosenFile(string methodName)

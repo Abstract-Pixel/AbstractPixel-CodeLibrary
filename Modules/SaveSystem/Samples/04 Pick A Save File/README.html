@@ -37,7 +37,7 @@
 public class PlayerCoins : MonoBehaviour            // no ISaveIn: the GameProfile file
 public class VolumeSetting : MonoBehaviour, ISaveIn&lt;SaveFiles.Settings&gt;  // Global: shared by every game profile
 SaveActions.Save&lt;SaveFiles.Settings&gt;();             // write one file
-SaveActions.Reload&lt;SaveFiles.GameProfile&gt;();        // throw away unsaved changes to one file
+SaveActions.Reload&lt;SaveFiles.GameProfileData&gt;();        // throw away unsaved changes to one file
 SaveEventBus.AddLoadListener&lt;SaveFiles.Scene&gt;(CountSceneFileLoad);  // sticky: hears files that loaded earlier</code></pre>
 </figure>
 <p>The config decides where each save file lives. A script only names the file's class. Use a built-in class (<code><a class="term" href="../../Documentation/api/SaveFiles.html">SaveFiles</a>.GameProfile</code>, <code>Scene</code>, <code>Settings</code>, <code>Input</code>, <code>Achievements</code>) or one of your own rows from <code>GameSaveFiles</code>.</p>

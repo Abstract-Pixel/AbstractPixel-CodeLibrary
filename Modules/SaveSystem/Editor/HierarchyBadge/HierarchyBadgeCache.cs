@@ -130,7 +130,7 @@ namespace AbstractPixel.SaveSystem.Editor
             {
                 string scriptName = ObjectNames.NicifyVariableName(target.Identification.ClassName);
                 Type saveFileClass = SavedScript.SaveFileClassOf(target.Script.GetType());
-                bool isDefaultFile = saveFileClass == null || saveFileClass == typeof(SaveFiles.GameProfile);
+                bool isDefaultFile = saveFileClass == null || saveFileClass == typeof(SaveFiles.GameProfileData);
                 names.Add(isDefaultFile ? scriptName : $"{scriptName} ({saveFileClass.Name})");
             }
             foreach (SavedObjectEntry entry in heldEntries)

@@ -4,14 +4,14 @@ using UnityEngine;
 
 namespace AbstractPixel.SaveSystem
 {
-    /// <summary>The summary of one game profile that a save slot screen shows.</summary>
+    /// <summary>The summary of one game profile that a game profile list screen shows.</summary>
     [Serializable]
     internal sealed class GameProfileManifest : IVersionedSaveData
     {
         public int FormatVersion = SaveFileStore.CurrentFormatVersion;
         public string GameProfileId;
 
-        /// <summary>The number the save slot screen shows: 1, 2, 3. It never changes, even when other game profiles are deleted.</summary>
+        /// <summary>The number the game profile list screen shows: 1, 2, 3. It never changes, even when other game profiles are deleted.</summary>
         public int SlotNumber;
 
         /// <summary>The name players see, for example "Game Profile 1".</summary>
@@ -26,13 +26,13 @@ namespace AbstractPixel.SaveSystem
         public double PlaytimeSeconds;
         public string LastScene;
 
-        /// <summary>Unused until a later step adds save slot screenshots.</summary>
+        /// <summary>Unused until a later step adds game profile list screenshots.</summary>
         public string ScreenshotFile;
 
         /// <summary>The app version that last wrote this manifest.</summary>
         public string AppVersion;
 
-        /// <summary>Game-specific fields for the save slot screen, such as difficulty or chapter.</summary>
+        /// <summary>Game-specific fields for the game profile list screen, such as difficulty or chapter.</summary>
         public Dictionary<string, string> Custom = new Dictionary<string, string>();
 
         int IVersionedSaveData.FormatVersion => FormatVersion;

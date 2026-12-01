@@ -75,7 +75,7 @@ namespace AbstractPixel.SaveSystem.Tests
             SetField(inventory, "privatePotions", 0);
             SetField(inventory, "inheritedGold", 0);
             inventory.publicName = "Bag";
-            SaveActions.Reload<SaveFiles.GameProfile>();
+            SaveActions.Reload<SaveFiles.GameProfileData>();
 
             Assert.AreEqual(9, inventory.Potions, "A private field saves and restores.");
             Assert.AreEqual(99, inventory.InheritedGold, "A field inherited from a base class saves and restores.");
@@ -134,7 +134,7 @@ namespace AbstractPixel.SaveSystem.Tests
             SaveActions.SaveAll();
 
             inventory.publicName = "Bag";
-            SaveActions.Reload<SaveFiles.GameProfile>();
+            SaveActions.Reload<SaveFiles.GameProfileData>();
             Assert.AreEqual("Pouch", inventory.publicName, "With no ISaveIn, the data lives in GameProfile.");
         }
 

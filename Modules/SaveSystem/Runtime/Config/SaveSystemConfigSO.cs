@@ -21,8 +21,8 @@ namespace AbstractPixel.SaveSystem
         [field: SerializeField, Tooltip("The name every new game profile gets, followed by its slot number, such as \"Game Profile 2\".")]
         public string DefaultGameProfileName { get; private set; } = "Game Profile";
 
-        [field: SerializeField, Tooltip("AutoSetUp opens the last game profile, or makes one, before the first scene. Manual waits for your save slot screen.")]
-        public SaveStartupPolicy StartupPolicy { get; private set; } = SaveStartupPolicy.Manual;
+        [field: SerializeField, Tooltip("AutoSetUp opens the last game profile, or makes one, before the first scene. Manual waits for your game profile list screen.")]
+        public SaveStartupPolicy StartupPolicy { get; private set; } = SaveStartupPolicy.AutoSetUp;
 
         [field: SerializeField, Tooltip("The file type save files are written as.")]
         public FileExtension PrimaryFileExtension { get; private set; } = FileExtension.json;

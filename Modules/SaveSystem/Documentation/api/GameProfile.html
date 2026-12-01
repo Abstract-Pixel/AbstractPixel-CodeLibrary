@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>GameProfile</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="GameProfile is one playthrough of the game: hold it, show it on a save slot screen, and call Open or Delete on it.">
+<meta name="description" content="GameProfile is one playthrough of the game: hold it, show it on a game profile list screen, and call Open or Delete on it.">
 <link rel="stylesheet" href="../assets/docs.css">
 <script src="../assets/glossary-data.js" defer></script>
 </head>
@@ -14,7 +14,7 @@
 <main>
 <div class="crumbs" id="crumbs"></div>
 <h1>GameProfile <span class="lv lv2">2 choices</span></h1>
-<p class="lede" id="game-profile">One game profile, such as "Game Profile 1": one playthrough of the game, and the <a class="term" href="../api/SaveLocation.html#save-location">save location</a> for data about that playthrough, such as the player's health and inventory. Hold it, show it on a save slot screen, and call <code>Open()</code> or <code>Delete()</code> on it. You never type its ID.</p>
+<p class="lede" id="game-profile">One game profile, such as "Game Profile 1": one playthrough of the game, and the <a class="term" href="../api/SaveLocation.html#save-location">save location</a> for data about that playthrough, such as the player's health and inventory. Hold it, show it on a game profile list screen, and call <code>Open()</code> or <code>Delete()</code> on it. You never type its ID.</p>
 <dl class="meta">
 <dt>Kind</dt><dd>Class (sealed)</dd>
 <dt>Namespace</dt><dd><code>AbstractPixel.SaveSystem</code></dd>
@@ -39,10 +39,10 @@
 <section id="code">
 <h2>In code<a class="anchor" href="#code">#</a></h2>
 <figure class="code">
-<figcaption>Opening a game profile from a save slot screen</figcaption>
+<figcaption>Opening a game profile from a game profile list screen</figcaption>
 <pre><code class="cs">foreach (GameProfile profile in SaveActions.GameProfiles.All)
 {
-    Debug.Log($"Slot {profile.SlotNumber}: {profile.DisplayName}");
+    Debug.Log($"Game profile {profile.ProfileNumber}: {profile.DisplayName}");
 }
 
 GameProfile first = SaveActions.GameProfiles.Get(1);
@@ -53,16 +53,16 @@ first?.Open();</code></pre>
 
 <section id="members">
 <h2>Members<a class="anchor" href="#members">#</a></h2>
-<p id="game-profile-manifest">The properties below are the game profile manifest: the summary a save slot screen shows for one game profile, such as its name, slot number, last saved time, playtime and last scene.</p>
+<p id="game-profile-manifest">The properties below are the game profile manifest: the summary a game profile list screen shows for one game profile, such as its name, slot number, last saved time, playtime and last scene.</p>
 <h3>Properties</h3>
 <div class="members">
 <details>
-<summary><code class="cs">public Dictionary&lt;string, string&gt; Custom</code><span class="desc"><span class="kind k-prop">property</span> Your own fields for the save slot screen, such as difficulty or chapter.</span></summary>
+<summary><code class="cs">public Dictionary&lt;string, string&gt; Custom</code><span class="desc"><span class="kind k-prop">property</span> Your own fields for the game profile list screen, such as difficulty or chapter.</span></summary>
 <div class="body">Written on the next save. Read and write it like any dictionary.</div>
 </details>
 <details id="default-game-profile-name">
 <summary><code class="cs">public string DisplayName</code><span class="desc"><span class="kind k-prop">property</span> The name players see, such as "Game Profile 1" or a custom name.</span></summary>
-<div class="body">"Game Profile" plus its slot number is the default game profile name, set by the config. Call <code>Rename</code> to give it a custom name instead.</div>
+<div class="body">"Game Profile" plus its number is the default game profile name, set by the config. Call <code>Rename</code> to give it a custom name instead.</div>
 </details>
 <details>
 <summary><code class="cs">public bool IsOpen</code><span class="desc"><span class="kind k-prop">property</span> True while this is the open game profile.</span></summary>
@@ -80,9 +80,9 @@ first?.Open();</code></pre>
 <summary><code class="cs">public TimeSpan Playtime</code><span class="desc"><span class="kind k-prop">property</span> How long this game profile has been played, counted up to its last save.</span></summary>
 <div class="body"></div>
 </details>
-<details id="slot-number">
-<summary><code class="cs">public int SlotNumber</code><span class="desc"><span class="kind k-prop">property</span> The number the save slot screen shows. It never changes.</span></summary>
-<div class="body">Deleting slot 2 leaves slot 3 as slot 3 — slot numbers never shift. The next new game profile takes the lowest free number.</div>
+<details id="game-profile-number">
+<summary><code class="cs">public int ProfileNumber</code><span class="desc"><span class="kind k-prop">property</span> The number a game profile list shows: 1, 2, 3. It never changes.</span></summary>
+<div class="body">Deleting number 2 leaves number 3 as number 3: numbers never shift. The next new game profile takes the lowest free number.</div>
 </details>
 </div>
 <h3>Methods</h3>
@@ -96,7 +96,7 @@ first?.Open();</code></pre>
 <div class="body"></div>
 </details>
 <details>
-<summary><code class="cs">public void Rename(string newDisplayName)</code><span class="desc"><span class="kind k-method">method</span> Changes the name players see. The slot number stays the same.</span></summary>
+<summary><code class="cs">public void Rename(string newDisplayName)</code><span class="desc"><span class="kind k-method">method</span> Changes the name players see. The number stays the same.</span></summary>
 <div class="body"></div>
 </details>
 </div>

@@ -30,7 +30,7 @@ namespace AbstractPixel.SaveSystem.Editor
                     }
                     choices.Add(row.Name);
                     classNameByChoice.Add(row.Name, row.ClassFullName);
-                    if (row.ClassFullName == classNameProperty.stringValue)
+                    if (row.ClassFullName == SaveFileDefinition.CurrentClassName(classNameProperty.stringValue))
                     {
                         currentChoice = row.Name;
                     }

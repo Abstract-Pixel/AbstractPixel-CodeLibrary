@@ -8,7 +8,7 @@ namespace AbstractPixel.SaveSystem
     public static class SaveFiles
     {
         /// <summary>Data about one playthrough, such as health and inventory. Saved objects with no save file class use it.</summary>
-        public sealed class GameProfile : ISaveFile { }
+        public sealed class GameProfileData : ISaveFile { }
 
         /// <summary>Data about one scene within one game profile, such as which chests in the Forest are open.</summary>
         public sealed class Scene : ISaveFile { }

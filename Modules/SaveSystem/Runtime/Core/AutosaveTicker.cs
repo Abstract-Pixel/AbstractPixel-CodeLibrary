@@ -23,7 +23,7 @@ namespace AbstractPixel.SaveSystem
                 return;
             }
             elapsedSeconds = 0f;
-            SaveActions.SaveAll();
+            SaveActions.Session?.SaveAll();
         }
     }
 }

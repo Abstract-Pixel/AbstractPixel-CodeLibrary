@@ -907,7 +907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: AbstractPixel.SaveSystem::AbstractPixel.SaveSystem.MonoSaveActions
   chosenSaveFile:
-    classFullName: AbstractPixel.SaveSystem.SaveFiles+GameProfile
+    classFullName: AbstractPixel.SaveSystem.SaveFiles+GameProfileData
   onLoaded:
     m_PersistentCalls:
       m_Calls: []

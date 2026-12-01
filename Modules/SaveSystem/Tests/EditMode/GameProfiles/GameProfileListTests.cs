@@ -31,14 +31,14 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
-        public void CreateNew_NamesEachGameProfileFromTheConfigAndItsSlotNumber()
+        public void CreateNew_NamesEachGameProfileFromTheConfigAndItsNumber()
         {
             GameProfile first = SaveActions.GameProfiles.CreateNew();
             GameProfile second = SaveActions.GameProfiles.CreateNew();
 
-            Assert.AreEqual(1, first.SlotNumber);
+            Assert.AreEqual(1, first.ProfileNumber);
             Assert.AreEqual("Game Profile 1", first.DisplayName);
-            Assert.AreEqual(2, second.SlotNumber);
+            Assert.AreEqual(2, second.ProfileNumber);
             Assert.AreEqual("Game Profile 2", second.DisplayName);
         }
 
@@ -48,7 +48,7 @@ namespace AbstractPixel.SaveSystem.Tests
             GameProfile custom = SaveActions.GameProfiles.CreateNew("Hard run");
 
             Assert.AreEqual("Hard run", custom.DisplayName);
-            Assert.AreEqual(1, custom.SlotNumber);
+            Assert.AreEqual(1, custom.ProfileNumber);
         }
 
         [Test]
@@ -64,7 +64,7 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
-        public void SlotNumbersNeverMove_AndANewGameProfileTakesTheLowestFreeNumber()
+        public void NumbersNeverMove_AndANewGameProfileTakesTheLowestFreeNumber()
         {
             SaveActions.GameProfiles.CreateNew();
             GameProfile second = SaveActions.GameProfiles.CreateNew();
@@ -73,12 +73,12 @@ namespace AbstractPixel.SaveSystem.Tests
             second.Delete();
             GameProfile newest = SaveActions.GameProfiles.CreateNew();
 
-            Assert.AreEqual(3, third.SlotNumber, "Deleting slot 2 leaves slot 3 as slot 3.");
-            Assert.AreEqual(2, newest.SlotNumber);
+            Assert.AreEqual(3, third.ProfileNumber, "Deleting number 2 leaves number 3 as number 3.");
+            Assert.AreEqual(2, newest.ProfileNumber);
         }
 
         [Test]
-        public void SlotNumbers_SurviveARestart()
+        public void Numbers_SurviveARestart()
         {
             SaveActions.GameProfiles.CreateNew();
             SaveActions.GameProfiles.CreateNew().Delete();
@@ -90,7 +90,7 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
-        public void Get_FindsAGameProfileBySlotNumber_OrReturnsNull()
+        public void Get_FindsAGameProfileByNumber_OrReturnsNull()
         {
             SaveActions.GameProfiles.CreateNew("One");
             SaveActions.GameProfiles.CreateNew("Two");
@@ -100,7 +100,7 @@ namespace AbstractPixel.SaveSystem.Tests
         }
 
         [Test]
-        public void All_IsSortedBySlotNumber()
+        public void All_IsSortedByNumber()
         {
             SaveActions.GameProfiles.CreateNew("One");
             GameProfile two = SaveActions.GameProfiles.CreateNew("Two");
@@ -196,7 +196,7 @@ namespace AbstractPixel.SaveSystem.Tests
             Assert.IsNull(SaveActions.GameProfiles.CreateNew());
         }
 
-        // S7: Count and LastOpened, for a save slot screen's Continue button.
+        // S7: Count and LastOpened, for a game profile list screen's Continue button.
         [Test]
         public void Count_IsHowManyGameProfilesExist()
         {

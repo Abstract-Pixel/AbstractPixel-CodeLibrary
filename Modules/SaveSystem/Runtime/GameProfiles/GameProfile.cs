@@ -5,8 +5,8 @@ using System.Globalization;
 namespace AbstractPixel.SaveSystem
 {
     /// <summary>
-    /// One game profile, such as "Game Profile 1": one playthrough of the game. Hold it, show it on a save slot
-    /// screen, and call Open() or Delete() on it. You never type its ID.
+    /// One game profile, such as "Game Profile 1": one playthrough of the game. Hold it, show it in a game profile list screen,
+    /// and call Open() or Delete() on it. You never type its ID.
     /// </summary>
     public sealed class GameProfile
     {
@@ -23,8 +23,8 @@ namespace AbstractPixel.SaveSystem
             Manifest = manifest;
         }
 
-        /// <summary>The number the save slot screen shows. It never changes.</summary>
-        public int SlotNumber => Manifest.SlotNumber;
+        /// <summary>The number a game profile list shows: 1, 2, 3. It never changes, even when other game profiles are deleted.</summary>
+        public int ProfileNumber => Manifest.SlotNumber;
 
         /// <summary>The name players see, such as "Game Profile 1" or a custom name.</summary>
         public string DisplayName => Manifest.DisplayName;
@@ -49,7 +49,7 @@ namespace AbstractPixel.SaveSystem
         /// <summary>The scene that was active at the last save.</summary>
         public string LastScene => Manifest.LastScene;
 
-        /// <summary>Your own fields for the save slot screen, such as difficulty or chapter. They are written on the next save.</summary>
+        /// <summary>Your own fields for the game profile list screen, such as difficulty or chapter. They are written on the next save.</summary>
         public Dictionary<string, string> Custom => Manifest.Custom;
 
         /// <summary>True while this is the open game profile.</summary>
@@ -67,7 +67,7 @@ namespace AbstractPixel.SaveSystem
             list.Delete(this);
         }
 
-        /// <summary>Changes the name players see. The slot number stays the same.</summary>
+        /// <summary>Changes the name players see. The number stays the same.</summary>
         public void Rename(string newDisplayName)
         {
             list.Rename(this, newDisplayName);
@@ -75,7 +75,7 @@ namespace AbstractPixel.SaveSystem
 
         public override string ToString()
         {
-            return $"{SlotNumber}: {DisplayName}";
+            return $"{ProfileNumber}: {DisplayName}";
         }
     }
 }

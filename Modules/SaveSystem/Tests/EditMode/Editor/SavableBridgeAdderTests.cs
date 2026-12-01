@@ -19,6 +19,16 @@ namespace AbstractPixel.SaveSystem.Tests
         readonly List<GameObject> gameObjects = new List<GameObject>();
         readonly List<string> createdFolders = new List<string>();
 
+        // DontSave keeps a test object out of any scene file. An earlier version left such objects in two open sample
+        // scenes, where they showed as "missing script".
+        GameObject CreateTestObject(string name)
+        {
+            GameObject gameObject = new GameObject(name);
+            gameObject.hideFlags = HideFlags.DontSave;
+            gameObjects.Add(gameObject);
+            return gameObject;
+        }
+
         [TearDown]
         public void TearDown()
         {
@@ -47,8 +57,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void InPlayMode_NoBridgeIsAdded()
         {
-            GameObject gameObject = new GameObject("Chest");
-            gameObjects.Add(gameObject);
+            GameObject gameObject = CreateTestObject("Chest");
             gameObject.AddComponent<FieldScript>();
             SavableBridgeAdder.IsPlayingOverrideForTests = true;
 
@@ -60,8 +69,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void AddingASavedScript_AddsTheBridge_InTheSameUndoGroup()
         {
-            GameObject gameObject = new GameObject("Chest");
-            gameObjects.Add(gameObject);
+            GameObject gameObject = CreateTestObject("Chest");
 
             Undo.IncrementCurrentGroup();
             Undo.SetCurrentGroupName("Add Component");
@@ -81,8 +89,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void AScriptWithItsFirstSavedField_GetsABridgeWhenScanned()
         {
-            GameObject gameObject = new GameObject("Lamp");
-            gameObjects.Add(gameObject);
+            GameObject gameObject = CreateTestObject("Lamp");
             gameObject.AddComponent<FieldScript>();
 
             SavableBridgeAdder.EnsureBridges(new[] { gameObject });
@@ -126,8 +133,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void ARemovedBridge_ComesBackWithAWarning_InsteadOfAPlainAddedLog()
         {
-            GameObject gameObject = new GameObject("Chest");
-            gameObjects.Add(gameObject);
+            GameObject gameObject = CreateTestObject("Chest");
             gameObject.AddComponent<FieldScript>();
             SavableBridgeAdder.EnsureBridges(new[] { gameObject });
             Object.DestroyImmediate(gameObject.GetComponent<SavableBridge>());

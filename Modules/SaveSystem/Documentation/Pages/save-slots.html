@@ -38,7 +38,7 @@
 <figcaption>SaveSlotScreen.cs: listing every slot</figcaption>
 <pre><code class="cs">foreach (GameProfile profile in SaveActions.GameProfiles.All)
 {
-    Debug.Log($"{profile.SlotNumber} {profile.DisplayName} {profile.LastSaved}");
+    Debug.Log($"{profile.ProfileNumber} {profile.DisplayName} {profile.LastSaved}");
 }</code></pre>
 </figure>
 <p><a class="type" href="../api/GameProfileList.html">SaveActions.GameProfiles</a> is never null. With no save system config it's an empty list, and its methods log one clear error instead of throwing.</p>
@@ -50,7 +50,7 @@
 <figcaption>Creating a game profile</figcaption>
 <pre><code class="cs">GameProfile created = SaveActions.GameProfiles.CreateNew();</code></pre>
 </figure>
-<p>The new <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> gets the lowest free <a class="term" href="../api/GameProfile.html#slot-number">slot number</a> and a name like "Game Profile 3". <code>CreateNew</code> doesn't open it; call <code>Open()</code> next if the player should start playing right away.</p>
+<p>The new <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> gets the lowest free <a class="term" href="../api/GameProfile.html#game-profile-number">number</a> and a name like "Game Profile 3". <code>CreateNew</code> doesn't open it; call <code>Open()</code> next if the player should start playing right away.</p>
 </section>
 
 <section id="open">
@@ -83,7 +83,7 @@ if (lastOpened != null)
 <figcaption>Renaming</figcaption>
 <pre><code class="cs">slot.Rename("Hard mode");</code></pre>
 </figure>
-<p>Renaming changes <code>DisplayName</code> only. The slot number stays the same, so nothing else about the <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> moves.</p>
+<p>Renaming changes <code>DisplayName</code> only. The number stays the same, so nothing else about the <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> moves.</p>
 </section>
 
 <section id="delete">
@@ -99,7 +99,7 @@ if (lastOpened != null)
 <dt>Old values stay on screen after opening another game profile</dt>
 <dd>The scene wasn't reloaded. Reload your scenes after <code>Open()</code>.</dd>
 <dt>No game profile opens at startup</dt>
-<dd>The config's Startup Policy is <code>Manual</code>. Set it to <code>AutoSetUp</code>, or open one from your own main menu.</dd>
+<dd>The config's Startup Policy is <code>Manual</code>. Set it to <code>AutoSetUp</code>, or open one from your own main menu. Saving with none open logs an error that names this setting.</dd>
 </dl>
 </details>
 </section>

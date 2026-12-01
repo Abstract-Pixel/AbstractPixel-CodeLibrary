@@ -54,6 +54,7 @@ namespace AbstractPixel.SaveSystem.Tests
             Assert.IsNull(typeof(SaveFileDefinition).GetField("EncryptFile"));
             CollectionAssert.AreEquivalent(new[] { "json", "txt" }, Enum.GetNames(typeof(FileExtension)));
             Assert.IsNull(typeof(SavableBridge).GetMethod("SetSaveId", BindingFlags.Public | BindingFlags.Instance));
+            Assert.AreEqual(0, typeof(SaveFileReference).GetConstructors(BindingFlags.Public | BindingFlags.Instance).Length, "SaveFileReference.To<TFile>() is the only way in for code.");
         }
     }
 }

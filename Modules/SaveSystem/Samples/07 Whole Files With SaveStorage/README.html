@@ -33,14 +33,14 @@
 <h2>The lines that matter</h2>
 <figure class="code">
 <figcaption>SaveFileViewer.cs</figcaption>
-<pre data-source="Scripts/SaveFileViewer.cs"><code>bool found = SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(out string json);  // the open game profile's file
-bool written = SaveStorage.WriteText&lt;SaveFiles.GameProfile&gt;(json);  // in play mode, restores the objects in it too
-SaveStorage.Delete&lt;SaveFiles.GameProfile&gt;();        // the file and its backup
-SaveStorage.GetFilePath&lt;SaveFiles.GameProfile&gt;()    // where it is on disk</code></pre>
+<pre data-source="Scripts/SaveFileViewer.cs"><code>bool found = SaveStorage.ReadText&lt;SaveFiles.GameProfileData&gt;(out string json);  // the open game profile's file
+bool written = SaveStorage.WriteText&lt;SaveFiles.GameProfileData&gt;(json);  // in play mode, restores the objects in it too
+SaveStorage.Delete&lt;SaveFiles.GameProfileData&gt;();        // the file and its backup
+SaveStorage.GetFilePath&lt;SaveFiles.GameProfileData&gt;()    // where it is on disk</code></pre>
 </figure>
 <figure class="code">
 <figcaption>Other shapes (not used in this sample)</figcaption>
-<pre><code class="cs">SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(otherProfile, out json);  // another game profile's file
+<pre><code class="cs">SaveStorage.ReadText&lt;SaveFiles.GameProfileData&gt;(otherProfile, out json);  // another game profile's file
 SaveStorage.ReadText&lt;SaveFiles.Scene&gt;(forestScene, out json);  // a Scene file always needs its scene</code></pre>
 </figure>
 <p><code>SaveStorage</code> also works in edit mode, so an editor window can read and fix save files without pressing Play.</p>

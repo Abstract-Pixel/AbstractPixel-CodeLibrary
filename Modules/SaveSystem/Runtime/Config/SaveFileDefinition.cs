@@ -10,7 +10,7 @@ namespace AbstractPixel.SaveSystem
     /// and whether it keeps a backup. The row finds its save file class by the class's full name.
     /// </summary>
     [Serializable]
-    internal sealed class SaveFileDefinition
+    internal sealed class SaveFileDefinition : ISerializationCallbackReceiver
     {
         [Tooltip("The save file's name. For a game save file the editor writes a class with this name into GameSaveFiles.cs.")]
         [FormerlySerializedAs("DisplayName")]
@@ -42,6 +42,27 @@ namespace AbstractPixel.SaveSystem
 
         /// <summary>Where GameSaveFiles.cs compiles when it isn't inside an assembly definition folder.</summary>
         internal const string DefaultGameAssembly = "Assembly-CSharp";
+
+        /// <summary>The full name <c>SaveFiles.GameProfileData</c> had before it was renamed. Configs and scenes saved earlier still hold it.</summary>
+        internal const string FormerGameProfileClassName = "AbstractPixel.SaveSystem.SaveFiles+GameProfile";
+
+        /// <summary>A stored class name as it reads today: the former name of the game profile save file becomes its new name.</summary>
+        internal static string CurrentClassName(string storedClassName)
+        {
+            if (storedClassName == FormerGameProfileClassName)
+            {
+                return typeof(SaveFiles.GameProfileData).FullName;
+            }
+            return storedClassName;
+        }
+
+        void ISerializationCallbackReceiver.OnBeforeSerialize() { }
+
+        // Keeps configs saved before the rename working. The asset on disk is rewritten the next time it is saved.
+        void ISerializationCallbackReceiver.OnAfterDeserialize()
+        {
+            ClassFullName = CurrentClassName(ClassFullName);
+        }
 
         /// <summary>The name the file has on disk: the storage name, or the row's name if no storage name was set.</summary>
         public string FileName
@@ -143,7 +164,7 @@ namespace AbstractPixel.SaveSystem
             switch (builtIn)
             {
                 case BuiltInSaveFile.GameProfile:
-                    return typeof(SaveFiles.GameProfile);
+                    return typeof(SaveFiles.GameProfileData);
                 case BuiltInSaveFile.Scene:
                     return typeof(SaveFiles.Scene);
                 case BuiltInSaveFile.Settings:

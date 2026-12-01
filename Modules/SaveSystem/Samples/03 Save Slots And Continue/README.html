@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>03 Save Slots And Continue - Save System Samples</title>
-<meta name="description" content="A save slot screen: create, open, list and delete game profiles by slot number, plus a Continue button.">
+<meta name="description" content="A game profile list screen: create, open, list and delete game profiles by number, plus a Continue button.">
 <link rel="stylesheet" href="../../Documentation/assets/docs.css">
 </head>
 <body data-root="../../Documentation/">
 <main class="solo">
 <p class="crumbs"><a href="../../Documentation/index.html">Save System</a> › <a href="../README.html">Samples</a> › 03</p>
 <h1>03 Save Slots And Continue <span class="lv lv2">2 choices</span></h1>
-<p class="lede">A simple save slot screen with a Continue button. Create, open, list and delete <a class="term" href="../../Documentation/api/GameProfile.html#game-profile">game profiles</a>. Each one shows its name, last saved time and playtime.</p>
+<p class="lede">A simple game profile list screen with a Continue button. Create, open, list and delete <a class="term" href="../../Documentation/api/GameProfile.html#game-profile">game profiles</a>. Each one shows its name, last saved time and playtime.</p>
 <dl>
 <dt>Scene</dt><dd>Save Slots And Continue</dd>
 <dt>Scripts</dt><dd>SaveSlotScreen.cs, Score.cs</dd>
@@ -35,7 +35,7 @@
 <figcaption>SaveSlotScreen.cs, Score.cs</figcaption>
 <pre data-source="Scripts/SaveSlotScreen.cs Scripts/Score.cs"><code>[Save] int points;                                  // Score: each game profile has its own
 SaveActions.GameProfiles.CreateNew();               // named "Game Profile 3", not opened yet
-GameProfile profile = SaveActions.GameProfiles.Get(slotNumber);  // by the slot number the screen shows
+GameProfile profile = SaveActions.GameProfiles.Get(profileNumber);  // by the number the screen shows
 profile.Open();                                     // then reload the scene
 GameProfile lastOpened = SaveActions.GameProfiles.LastOpened;  // Continue; null on a first launch
 SaveActions.GameProfiles.Count                      // grey out Load when it's 0
@@ -48,7 +48,7 @@ profile.Delete();</code></pre>
 <h2>Next steps</h2>
 <ul>
 <li>A real main menu usually sets the config's Startup Policy to <b>Manual</b>, so nothing opens until the player picks Continue, Load or New Game. <b>AutoSetUp</b> opens the last game profile at startup.</li>
-<li>Designers can wire the same buttons with no code: <b>Open Slot</b>, <b>New Game</b> and the <b>On Game Profile Opened</b> event on the <b>Mono Save Actions</b> component (sample 02).</li>
+<li>Designers can wire the same buttons with no code: <b>Open Game Profile</b>, <b>New Game</b> and the <b>On Game Profile Opened</b> event on the <b>Mono Save Actions</b> component (sample 02).</li>
 </ul>
 
 <nav>

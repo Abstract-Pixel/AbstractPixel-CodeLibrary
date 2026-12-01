@@ -40,7 +40,7 @@ namespace AbstractPixel.SaveSystem.Samples.WholeFiles
                 FileText = "(no game profile is open, so there is no GameProfile file)";
                 return;
             }
-            bool found = SaveStorage.ReadText<SaveFiles.GameProfile>(out string json);
+            bool found = SaveStorage.ReadText<SaveFiles.GameProfileData>(out string json);
             FileText = found ? json : "(no GameProfile file yet: press Save first)";
         }
 
@@ -48,7 +48,7 @@ namespace AbstractPixel.SaveSystem.Samples.WholeFiles
         // Text that isn't a whole save file is refused, logged, and changes nothing.
         public bool WriteFile(string json)
         {
-            bool written = SaveStorage.WriteText<SaveFiles.GameProfile>(json);
+            bool written = SaveStorage.WriteText<SaveFiles.GameProfileData>(json);
             ReadFile();
             return written;
         }
@@ -57,13 +57,13 @@ namespace AbstractPixel.SaveSystem.Samples.WholeFiles
         // write the old data back.
         public void DeleteFile()
         {
-            SaveStorage.Delete<SaveFiles.GameProfile>();
+            SaveStorage.Delete<SaveFiles.GameProfileData>();
             ReadFile();
         }
 
         void OnGUI()
         {
-            SampleGui.BeginPanel(20, 20, 820, "The GameProfile file, as text", IsGameProfileOpen ? SaveStorage.GetFilePath<SaveFiles.GameProfile>() : "No game profile is open, so there is no file.");
+            SampleGui.BeginPanel(20, 20, 820, "The GameProfile file, as text", IsGameProfileOpen ? SaveStorage.GetFilePath<SaveFiles.GameProfileData>() : "No game profile is open, so there is no file.");
             SampleGui.BeginRow();
             SampleGui.Value("Visits, a [Save] field in this file: ", VisitCounter.Visits.ToString());
             GUILayout.FlexibleSpace();

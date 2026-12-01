@@ -17,6 +17,8 @@ namespace AbstractPixel.SaveSystem.Tests
         {
             SaveSystemConfigSO config = ScriptableObject.CreateInstance<SaveSystemConfigSO>();
             SetField(config, "<GameProfileGuidLength>k__BackingField", 6);
+            // Tests open their own game profiles, so they start Manual. A new config defaults to AutoSetUp.
+            SetField(config, "<StartupPolicy>k__BackingField", SaveStartupPolicy.Manual);
             SaveFileDefinition chestsRow = SaveFileDefinition.ForClass(typeof(TestChestsFile), ChestsFile, SaveLocation.Scene);
             chestsRow.StorageName = "Chests";
             config.ReplaceSaveFileList(new List<SaveFileDefinition>

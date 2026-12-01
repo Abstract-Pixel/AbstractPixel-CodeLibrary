@@ -67,7 +67,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
 
             first.gold = 0;
             second.gold = 0;
-            SaveActions.Reload<SaveFiles.GameProfile>();
+            SaveActions.Reload<SaveFiles.GameProfileData>();
 
             Assert.AreEqual(10, first.gold);
             Assert.AreEqual(20, second.gold);
@@ -85,7 +85,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
             copy.gold = 999;
             SaveActions.SaveAll();
             copy.gold = 0;
-            SaveActions.Reload<SaveFiles.GameProfile>();
+            SaveActions.Reload<SaveFiles.GameProfileData>();
 
             Assert.AreEqual(0, copy.gold, "An unregistered copy's field is never captured, so reloading can't bring 999 back.");
         }
@@ -131,7 +131,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
             Assert.AreEqual(7, original.gold, "The first object keeps its save ID and its data.");
             reloadedCopy.gold = 999;
             SaveActions.SaveAll();
-            SaveActions.Reload<SaveFiles.GameProfile>();
+            SaveActions.Reload<SaveFiles.GameProfileData>();
             Assert.AreEqual(7, original.gold, "The refused duplicate was never tracked, so its change was never captured.");
         }
 
@@ -148,7 +148,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
             chest.gold = 77;
             SaveActions.SaveAll();
             chest.gold = 0;
-            SaveActions.Reload<SaveFiles.GameProfile>();
+            SaveActions.Reload<SaveFiles.GameProfileData>();
 
             LogAssert.NoUnexpectedReceived();
             Assert.AreEqual(77, chest.gold, "Re-enabling a scene object registers it again, so its change is still saved.");
@@ -169,7 +169,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
             pooled.gold = 33;
             SaveActions.SaveAll();
             pooled.gold = 0;
-            SaveActions.Reload<SaveFiles.GameProfile>();
+            SaveActions.Reload<SaveFiles.GameProfileData>();
 
             Assert.AreEqual(33, pooled.gold);
         }

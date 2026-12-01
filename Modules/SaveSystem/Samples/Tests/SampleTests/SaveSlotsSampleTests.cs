@@ -11,16 +11,16 @@ namespace AbstractPixel.SaveSystem.Samples.SaveSlots.Tests
         const string SceneName = "Save Slots And Continue";
 
         [UnityTest]
-        public IEnumerator CreateOpenSaveAndDelete_AGameProfile_BySlotNumber()
+        public IEnumerator CreateOpenSaveAndDelete_AGameProfile_ByNumber()
         {
             yield return SampleScenes.LoadAndWait(SceneName);
             GameProfile previousGameProfile = SaveActions.GameProfiles.Current;
             SaveSlotScreen screen = Object.FindAnyObjectByType<SaveSlotScreen>();
 
             GameProfile created = screen.CreateGameProfile();
-            int slotNumber = created.SlotNumber;
-            Assert.AreSame(created, SaveActions.GameProfiles.Get(slotNumber));
-            StringAssert.EndsWith(" " + slotNumber, created.DisplayName, "A new game profile is named from the config and its slot number.");
+            int profileNumber = created.ProfileNumber;
+            Assert.AreSame(created, SaveActions.GameProfiles.Get(profileNumber));
+            StringAssert.EndsWith(" " + profileNumber, created.DisplayName, "A new game profile is named from the config and its number.");
 
             created.Open();
             yield return SampleScenes.LoadAndWait(SceneName);
@@ -34,7 +34,7 @@ namespace AbstractPixel.SaveSystem.Samples.SaveSlots.Tests
             Assert.IsNotNull(created.LastSaved, "Saving updates the game profile's last saved time.");
 
             created.Delete();
-            Assert.IsNull(SaveActions.GameProfiles.Get(slotNumber));
+            Assert.IsNull(SaveActions.GameProfiles.Get(profileNumber));
 
             if (previousGameProfile != null)
             {

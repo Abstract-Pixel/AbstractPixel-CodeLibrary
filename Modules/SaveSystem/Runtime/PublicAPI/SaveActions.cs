@@ -16,7 +16,7 @@ namespace AbstractPixel.SaveSystem
         static SaveSession session;
 
         /// <summary>
-        /// The save slots (game profiles): CreateNew, Current and Get(slot). Optional: with none open, the save
+        /// The game profiles: CreateNew, Current and Get(profileNumber). Optional: with none open, the save
         /// system makes or opens one as the config's startup setting says. Never null.
         /// </summary>
         public static GameProfileList GameProfiles
@@ -61,7 +61,15 @@ namespace AbstractPixel.SaveSystem
         /// written to disk.
         /// <example><c>SaveActions.SaveAll();</c></example>
         /// </summary>
-        public static void SaveAll() => session?.SaveAll();
+        public static void SaveAll()
+        {
+            if (session == null)
+            {
+                return;
+            }
+            NoGameProfileOpenError.LogIfSaveAllHasGameProfileDataButNoneIsOpen(session);
+            session.SaveAll();
+        }
 
         /// <summary>
         /// Like SaveAll, for one save file only.

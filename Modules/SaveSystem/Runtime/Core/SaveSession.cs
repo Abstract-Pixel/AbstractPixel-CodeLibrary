@@ -228,6 +228,11 @@ namespace AbstractPixel.SaveSystem
 
         void Save(SaveFileDefinition definition)
         {
+            if (definition.Location != SaveLocation.Global && ProfileManager.CurrentGameProfileId == null)
+            {
+                NoGameProfileOpenError.LogNoGameProfileOpen($"Saving the save file '{definition.FileName}'");
+                return;
+            }
             SavedObjects.CaptureAll(entry => entry.SaveFileName == definition.FileName);
             // A file with nothing to write counts as saved, so a "Saved" message shows. A failed write raises
             // OnSaveFailed instead of OnSaveCompleted, so the game never tells the player the file is safe.

@@ -35,15 +35,15 @@
 <h2>Read, write, and find the file<a class="anchor" href="#read-write">#</a></h2>
 <figure class="code">
 <figcaption>SaveFileViewer.cs: the open game profile's file</figcaption>
-<pre><code class="cs">bool found = SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(out string json);
-bool written = SaveStorage.WriteText&lt;SaveFiles.GameProfile&gt;(json);
-SaveStorage.Delete&lt;SaveFiles.GameProfile&gt;();
-string path = SaveStorage.GetFilePath&lt;SaveFiles.GameProfile&gt;();</code></pre>
+<pre><code class="cs">bool found = SaveStorage.ReadText&lt;SaveFiles.GameProfileData&gt;(out string json);
+bool written = SaveStorage.WriteText&lt;SaveFiles.GameProfileData&gt;(json);
+SaveStorage.Delete&lt;SaveFiles.GameProfileData&gt;();
+string path = SaveStorage.GetFilePath&lt;SaveFiles.GameProfileData&gt;();</code></pre>
 </figure>
 <p><code>ReadText</code>, <code>WriteText</code>, <code>Delete</code> and <code>GetFilePath</code> all take the same four shapes: nothing, a <a class="term" href="../api/GameProfile.html#game-profile">game profile</a>, a scene, or both. A Scene file always needs its scene, as a <code>SceneField</code> picked in the inspector, so the save system never has to guess which one.</p>
 <figure class="code">
 <figcaption>The other shapes</figcaption>
-<pre><code class="cs">SaveStorage.ReadText&lt;SaveFiles.GameProfile&gt;(otherProfile, out string json);
+<pre><code class="cs">SaveStorage.ReadText&lt;SaveFiles.GameProfileData&gt;(otherProfile, out string json);
 SaveStorage.ReadText&lt;SaveFiles.Scene&gt;(forestScene, out string json);
 SaveStorage.ReadText&lt;SaveFiles.Scene&gt;(forestScene, otherProfile, out string json);</code></pre>
 </figure>

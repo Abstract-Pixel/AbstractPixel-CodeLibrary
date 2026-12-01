@@ -52,7 +52,7 @@ namespace AbstractPixel.SaveSystem.Samples.PickASaveFile
         // Throws away unsaved changes to the coins by reading the GameProfile file back from disk.
         public void UndoUnsavedCoins()
         {
-            SaveActions.Reload<SaveFiles.GameProfile>();
+            SaveActions.Reload<SaveFiles.GameProfileData>();
         }
 
         public void NewGameProfile()

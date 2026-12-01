@@ -43,7 +43,7 @@ namespace AbstractPixel.SaveSystem.PlayModeTests
             SaveActions.SaveAll();
 
             inventory.gold = 0;
-            SaveActions.Reload<SaveFiles.GameProfile>();
+            SaveActions.Reload<SaveFiles.GameProfileData>();
 
             Assert.AreEqual(77, inventory.gold);
         }

@@ -53,7 +53,7 @@ if (last != null)
 <h3>Properties</h3>
 <div class="members">
 <details>
-<summary><code class="cs">public IReadOnlyList&lt;GameProfile&gt; All</code><span class="desc"><span class="kind k-prop">property</span> Every game profile, sorted by slot number.</span></summary>
+<summary><code class="cs">public IReadOnlyList&lt;GameProfile&gt; All</code><span class="desc"><span class="kind k-prop">property</span> Every game profile, sorted by number.</span></summary>
 <div class="body"></div>
 </details>
 <details>
@@ -76,11 +76,11 @@ if (last != null)
 <div class="body"></div>
 </details>
 <details>
-<summary><code class="cs">public GameProfile CreateNew()</code><span class="desc"><span class="kind k-method">method</span> Creates a game profile named with the default game profile name and slot number, in the lowest free slot. It doesn't open it.</span></summary>
+<summary><code class="cs">public GameProfile CreateNew()</code><span class="desc"><span class="kind k-method">method</span> Creates a game profile named with the default game profile name and number, with the lowest free number. It doesn't open it.</span></summary>
 <div class="body">An overload takes a custom <code>displayName</code> instead.</div>
 </details>
 <details>
-<summary><code class="cs">public GameProfile Get(int slotNumber)</code><span class="desc"><span class="kind k-method">method</span> The game profile in this slot, or null if the slot is empty.</span></summary>
+<summary><code class="cs">public GameProfile Get(int profileNumber)</code><span class="desc"><span class="kind k-method">method</span> The game profile with this number, or null if there is none.</span></summary>
 <div class="body"></div>
 </details>
 </div>

@@ -54,7 +54,7 @@ public class Chest : MonoBehaviour, ISaveIn&lt;SaveFiles.Scene&gt;
 <div class="table-wrap"><table>
 <thead><tr><th>Built-in save file</th><th>Save location</th><th>For</th></tr></thead>
 <tbody>
-<tr><td><code><a class="term" href="../api/SaveFiles.html">SaveFiles</a>.<a class="term" href="../api/GameProfile.html#game-profile">GameProfile</a></code></td><td>Game Profile</td><td>One playthrough. The default when a script names no file.</td></tr>
+<tr><td><code><a class="term" href="../api/SaveFiles.html">SaveFiles</a>.<a class="term" href="../api/GameProfile.html#game-profile">GameProfileData</a></code></td><td>Game Profile</td><td>One playthrough. The default when a script names no file.</td></tr>
 <tr><td><code>SaveFiles.Scene</code></td><td>Scene</td><td>One scene in one playthrough.</td></tr>
 <tr><td><code>SaveFiles.Settings</code></td><td>Global</td><td>Volume, graphics. The Settings module uses it.</td></tr>
 <tr><td><code>SaveFiles.Input</code></td><td>Global</td><td>Input bindings.</td></tr>
@@ -122,8 +122,8 @@ SaveActions.Save&lt;GameSaveFiles.Ghosts&gt;();</code></pre>
 <thead><tr><th>Config field</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Use Debug Path</td><td>Saves into a folder inside the project instead of the player's save folder, so you can read the files while you work.</td></tr>
-<tr><td>Startup Policy</td><td><code>AutoSetUp</code> opens the last <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> before the first scene. <code>Manual</code> waits for your save slot screen.</td></tr>
-<tr><td>Default Game Profile Name</td><td>The name every new game profile gets, followed by its slot number, such as "Game Profile 2".</td></tr>
+<tr><td>Startup Policy</td><td><code>AutoSetUp</code> opens the last <a class="term" href="../api/GameProfile.html#game-profile">game profile</a> before the first scene. <code>Manual</code> waits for your own game profile list screen. A new config starts on <code>AutoSetUp</code>.</td></tr>
+<tr><td>Default Game Profile Name</td><td>The name every new game profile gets, followed by its number, such as "Game Profile 2".</td></tr>
 <tr><td>Game Profile Guid Length</td><td>How many characters a game profile's folder name has.</td></tr>
 <tr><td>Primary File Extension</td><td>The file type save files are written as.</td></tr>
 <tr><td>Save On Quit, Save On Focus Loss</td><td>Autosave on quit, and when the game loses focus. Both off by default.</td></tr>
