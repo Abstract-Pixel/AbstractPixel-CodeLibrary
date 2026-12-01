@@ -10,6 +10,10 @@ namespace AbstractPixel.SaveSystem.Editor
     /// Decides which Hierarchy rows get a badge. Works out each GameObject once and remembers it, so a repaint
     /// never walks a GameObject's components or children again. Cleared on every hierarchy or object change.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    // The cache is built once when the Editor loads and is cleared by hierarchy changes, so Play must not reset it.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class HierarchyBadgeCache
     {
         const int MaxNamedChildren = 5;

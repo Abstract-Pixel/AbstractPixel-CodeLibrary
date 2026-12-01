@@ -10,6 +10,10 @@ namespace AbstractPixel.SaveSystem.Editor
     /// Hierarchy window draws rows with IMGUI and calls the row hook below. The UI Toolkit Hierarchy window
     /// (Unity 6.7 and 7) never calls that hook, so <see cref="HierarchyBadgeRows"/> adds the badge to its rows instead.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    // The Editor subscribes this once when it loads, so a statics cleanup at the start of Play must not touch it.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     [InitializeOnLoad]
     internal static class HierarchySavedBadge
     {
