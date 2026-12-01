@@ -6,15 +6,15 @@ Adding a state: a requester is a scene script that asks for a state to be entere
 
 Every component below is in Add Component > Abstract Pixel > Game Management.
 
-| Component | When you add it | What it asks for | What the player sees |
-|---|---|---|---|
-| Scene Start Requester | A scene should open in a state | Its state, once when the scene starts | Play in a level, or Main Menu in the menu scene |
-| State Button Requester | A button should change state | Enter, Leave or Toggle, picked on the button | The menu or level changes on click |
-| Input Toggle Requester | A key should open and close a state | Its state, when the action is pressed | Pause opens on the key and closes on the next press |
-| Back Requester | A Back key should close a state | To leave its state, only while it is on top | Settings closes back to Pause |
-| Event Requester | An event or animation should ask | Its state, when a UnityEvent or an animation event calls Raise | Whatever the state does |
-| Poll Requester | Your own check should ask | Its state, each time your check becomes true | Game Over when health is zero, for example |
-| Next State Requester | One state should follow another | Choose the state to watch and the state to open when it closes | Main Menu after Game Over closes |
+| Component | When you add it | What it asks for, and what the player sees |
+|---|---|---|
+| Scene Start Requester | A scene should open in a state | Its state, once when the scene starts. The player sees Play in a level, or Main Menu in the menu scene. |
+| State Button Requester | A button should change state | Enter, Leave or Toggle, picked on the button. The menu or level changes on click. |
+| Input Toggle Requester | A key should open and close a state | Its state, when the action is pressed. Pause opens on the key and closes on the next press. |
+| Back Requester | A Back key should close a state | To leave its state, only while it is on top. Settings closes back to Pause. |
+| Event Requester | An event or animation should ask | Its state, when a UnityEvent or an animation event calls Raise. The player sees whatever the state does. |
+| Poll Requester | Your own check should ask | Its state, each time your check becomes true. Game Over when health is zero, for example. |
+| Next State Requester | One state should follow another | Choose the state to watch and the state to open when it closes. Main Menu after Game Over closes. |
 
 ## Trigger a state from your game rules (win, lose, bonus) <!-- level 1 -->
 
@@ -34,10 +34,10 @@ For a check that you would rather poll each frame, derive from Poll Requester an
 
 Pick the way that fits your game:
 
-- **Derive from `StateRequesterBase`:** your game event calls `Fire()`. This is the simplest way for win and lose.
+- **Derive from StateRequesterBase:** your game event calls `Fire()`. This is the simplest way for win and lose.
 - **Poll Requester:** a check that becomes true, such as health at zero. The only code is `IsMet`.
 - **Event Requester:** an event or animation calls its `Raise`, for example the last enemy dies.
-- **`GameStates.Request` in your code:** your code knows the moment, for example a timer ends.
+- **GameStates.Request in your code:** your code knows the moment, for example a timer ends.
 - **State Button Requester:** a button asks, for example Quit.
 
 If a higher state is active, such as Game Over while you ask for a bonus, the ask is refused. It waits only when a higher state is the reason, and runs when that state leaves. The journal row gives the reason.
