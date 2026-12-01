@@ -8,9 +8,9 @@ Base: b403885
 - row 2: nothing changed writes nothing: PASS (TEST), f931822, ctx 243k
 - row 3: Web has no sleep: PASS (TEST), f931822, ctx 243k
 - row 4: one address module: PASS (TEST), f931822, ctx 243k
-- row 5: file format setting: (batch 2)
-- row 6: Together sample PLAY: (batch 2)
-- row 7: timing: (batch 2)
+- row 5: file format setting: PASS (TEST), 5aba36a + 460da81, ctx 122k
+- row 6: Together sample PLAY: UNVERIFIED for real clicks (no sample named Together); sample 01 two Plays restored, stills a1-play-phase1/2.png, ctx 174k
+- row 7: timing: PASS (TEST, explicit), 24374cd, before 83.43 ms, after 56.12 ms, ctx 174k
 
 Rows 1-4 were built in one go and measured once at the end (243k), close to WRAP_AT 250k.
 
@@ -35,3 +35,6 @@ Open findings:
    418 lines (was 417; one line added to a manifest test), and the `Runtime/Core` and `Tests/EditMode/Core` folders
    have 18 scripts each.
 3. PlayMode and sample tests were not run in this batch (row 6 covers Play mode).
+
+## Batch 2 (rows 5-7)
+Start size 97k. Done. No handover needed. Open finding 1 was fixed by the orchestrator (3e90eb4): docs tests pass.

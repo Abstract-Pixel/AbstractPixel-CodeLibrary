@@ -29,7 +29,7 @@ All paths are from the Lab root (`C:\Users\avig7\Desktop\AllUnity\ActiveProjects
 **Read at the start (all roles)**, nothing else:
 1. Your ticket, all of it. For a mega ticket: its run rules and your stage only.
 2. The library `CLAUDE.md`, `LIB/Modules/GameManagement/AgentContext/ENGINEERING-RULES.md`, and "Save rules" below.
-3. This file: Paths, Commands, Lint, Save rules, The owner's files.
+3. This file: Paths, Unity pop-ups, Commands, Lint, Save rules, The owner's files.
 4. `T/TRAPS.md` and `SAVE/GLOSSARY.md`.
 5. The previous hand-off: only its "Next session" or "Not done" heading.
 
@@ -64,6 +64,25 @@ choice goes to "Decisions made without you" in its notes, following DECISIONS.md
 7. **Saved data is sacred.** Never delete or overwrite a player save file without a backup first. Tests use the memory
    storage or a temp folder, never `persistentDataPath` of the Lab or Rally. Renames keep GUIDs and serialized names.
 8. **Unity 6.3 must compile** (Rally), as must 6.7 and 7 (Lab). Newer APIs go behind the version guards in CLAUDE.md.
+
+## Unity pop-ups (owner, 2026-12-01: a builder got stuck on a "reload scene" dialog)
+
+A Unity dialog blocks every `unity command` until someone clicks it. Nobody is at the desk, so you click it.
+`TOOLS=C:/Users/avig7/Desktop/AllUnity/ActiveProjects/ProjectRallyShift/AgentScripts/Tools`
+
+- **When to look:** any `unity command` that hangs, times out or says the Editor is busy for more than 30 seconds; right
+  after you change a scene, prefab or asset file on disk while the Editor has it open (git checkout, revert, a scratch
+  edit undone); after a test run or a build.
+- **Read it:** `timeout 40 powershell -NoProfile -ExecutionPolicy Bypass -File $TOOLS/ReadUnityDialog.ps1` prints the
+  title, message and buttons. Read-only.
+- **Press it:** `timeout 40 powershell -NoProfile -ExecutionPolicy Bypass -File $TOOLS/AcceptUnityDialog.ps1 -Buttons "<button>"`.
+  If the dialog is still there afterwards, run it again with `-RealClick` (some Unity dialogs ignore the plain press).
+- **Which button:** "scene(s) modified externally" -> `Reload` (you changed it on purpose). "Save changes to scene?" ->
+  `Don't Save` unless your task made that change. A file-lock "Try Again / Force Quit / Cancel" -> `Try Again` once, then
+  `Cancel`. Safe Mode or "Enter Safe Mode?" -> `Ignore`. An "Enable Build Report" or other Addressables prompt -> `Cancel`.
+  Anything you do not understand -> `Cancel`, and write its full text in your notes and the inbox.
+- Never press a button that deletes, overwrites a save, upgrades the project or changes the Unity version.
+- Write every dialog you pressed in your notes (title, button), so the next role knows.
 
 ## Commands
 

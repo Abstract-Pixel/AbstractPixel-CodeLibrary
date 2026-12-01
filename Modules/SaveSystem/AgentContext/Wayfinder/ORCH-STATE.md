@@ -1,10 +1,10 @@
 # Orchestrator state: mega A (save back end)
 
 Run start: 2026-12-01. Orchestrator: Opus 5.5 (this session). Weekly meter at start: 7%. 5-hour at start: 41%.
-Points spent this run (weekly): 2 (after A1 builder 1) (orchestrator's own share counted at each stage close).
+Points spent this run (weekly): 3 (after A1 builder 2) (orchestrator's own share counted at each stage close).
 Order: A1 -> A2 -> A3 -> A4 -> exit check (AX1-AX6) -> Haiku hand-off. Push library main at each stage close.
-Current: A1, step builder batch 2 (rows 5-7), Sonnet medium.
-Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 medium), started at 5h 41%, weekly 7%
+Current: A1, step checker (Sonnet high).
+Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 medium), started at 5h 41%, weekly 7%; A1 builder 2 = local_0f29c643-5f82-4766-a623-e3f16a77487c (sonnet-5.5 medium), started at 5h 51%, weekly 9%
 
 ## Decided without you
 - The owner's `/feature-run run mega-A.md` counts as the go: A1-A4 set `approved: yes`, status `todo` in TICKETS.md.
@@ -15,9 +15,18 @@ Sessions: A1 builder 1 = local_d73b2d46-7056-4953-8e0b-b7bc2c4e1719 (opus-5.5 me
   near its wrap point); A1 batch 2 and A2 builder go to Sonnet medium; Opus medium only if a Sonnet fix round fails.
 - Owner, 2026-12-01: use Sonnet high too, above all for checking. Ladder: Sonnet medium (plain builders) -> Sonnet
   high (hard logic builders such as A2, every checker and re-checker, fix rounds) -> Opus medium only after Sonnet high fails.
+- Owner, 2026-12-01 (then away, run autonomous): judge the model per ticket; use Opus when it is really required.
+  Picks: A1 b2 Sonnet medium (a setting, a Play check, timing). A2 b1 Opus medium (chain design, backups, failing
+  steps: a wrong design corrupts every future game's saves); A2 b2 Sonnet high. A3 Sonnet medium (cuts, renames, lint).
+  A4 Sonnet medium. Every checker Sonnet high. Fix rounds Sonnet high; Opus medium if the fix is in the A2 chain.
+- No "Together" sample exists: A1 row 6 and exit row AX3 now name sample 01 "Save A Field" and sample 03 "Save Slots
+  And Continue".
+- Owner: a builder got stuck on a Unity reload-scene dialog. PIPELINE.md gained "Unity pop-ups" (when to look, read,
+  press, which button) and every child prompt now points at it.
 
 ## Ledger (role | model | 5h before-after | weekly before-after | ctx start-end k | outcome)
 - A1 builder 1 | opus-5.5 medium | 41-51 | 7-9 | 100-260 | CONTINUE, rows 1-4 done (3eb087b, f931822); gate ok after orchestrator regenerated glossary-data.js; lint 3 old findings left for A3
+- A1 builder 2 | sonnet-5.5 medium | 51-58 | 9-10 | ?-182 | BUILT rows 5-7 (5aba36a, 24374cd, 460da81); gate ok; row 6 sample name wrong in ticket, fixed
 
 ## NEXT-PROMPT
 (see A1 builder batch 1 in the run log)

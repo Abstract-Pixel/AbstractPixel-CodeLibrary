@@ -48,7 +48,7 @@ nothing changed. In the Editor the files are still indented; in a release build 
 | 3 | A Web build path has no `Thread.Sleep` and no retry wait; a failed swap reports one clear error instead | TEST | test name, grep of Runtime for `Thread.Sleep` |
 | 4 | One address module turns save file + optional game profile + optional scene into a key; the session and `SaveStorage` both use it; every wrong combination gives the same error text from both paths | TEST | test names; `SaveFileAccess.TryGetKey` deleted or one line |
 | 5 | "Save file format" setting: Auto, Always readable, Always compact give indented or compact JSON as stated | TEST | test name |
-| 6 | The "Together" sample saves and restores in Play mode after the change | PLAY | stills, log lines |
+| 6 | Sample 01 "Save A Field" and sample 03 "Save Slots And Continue" save and restore in Play mode after the change (there is no "Together" sample; fixed by the orchestrator) | PLAY | stills, log lines |
 | 7 | Time of one SaveAll with 10 changed files, before and after, in the Editor (Stopwatch, 5 runs, median) | TEST | numbers in BUILD-NOTES.md |
 
 Angles for PLAY rows: enter Play twice with domain reload off.
