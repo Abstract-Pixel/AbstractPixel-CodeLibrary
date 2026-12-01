@@ -6,45 +6,6 @@ using UnityEngine;
 
 namespace AbstractPixel.SaveSystem.Editor
 {
-    internal enum HierarchyBadgeKind
-    {
-        None,
-
-        /// <summary>A saved script here, or its save file, has a setup problem SetupCheck found.</summary>
-        SetupWrong,
-
-        /// <summary>A Savable Bridge here is set up correctly, but nothing on it has been saved or loaded yet.</summary>
-        SetUp,
-
-        /// <summary>Something here is saved: on disk in edit mode, or written to its save file this play session.</summary>
-        Saved,
-
-        /// <summary>Something here was restored from its save file this play session, and hasn't been saved since.</summary>
-        Loaded,
-
-        /// <summary>Nothing saved on the GameObject itself, but something under it is.</summary>
-        ChildrenSave
-    }
-
-    internal readonly struct HierarchyBadgeInfo
-    {
-        public readonly HierarchyBadgeKind Kind;
-        public readonly string Tooltip;
-
-        public HierarchyBadgeInfo(HierarchyBadgeKind kind, string tooltip)
-        {
-            Kind = kind;
-            Tooltip = tooltip;
-        }
-    }
-
-    enum HierarchyBadgeActivity
-    {
-        None,
-        Saved,
-        Loaded
-    }
-
     /// <summary>
     /// Decides which Hierarchy rows get a badge. Works out each GameObject once and remembers it, so a repaint
     /// never walks a GameObject's components or children again. Cleared on every hierarchy or object change.

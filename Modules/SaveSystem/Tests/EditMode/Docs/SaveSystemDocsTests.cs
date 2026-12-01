@@ -55,7 +55,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void EveryLinkInTheDocs_PointsAtAFileAndAnchorThatExist()
         {
-            var broken = new List<string>();
+            List<string> broken = new List<string>();
             foreach (string page in HtmlPages())
             {
                 string html = File.ReadAllText(page);
@@ -98,7 +98,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void TheLinesThatMatter_InEachSampleReadme_StillAppearInItsScripts()
         {
-            var drifted = new List<string>();
+            List<string> drifted = new List<string>();
             foreach (string folder in SampleFolders())
             {
                 string readme = File.ReadAllText(Path.Combine(folder, "README.html"));
@@ -122,11 +122,11 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void EverySaveSystemHelpTarget_Exists()
         {
-            var broken = new List<string>();
+            List<string> broken = new List<string>();
             IEnumerable<Type> candidates = typeof(SaveActions).Assembly.GetTypes().Concat(typeof(SaveSystemGuide).Assembly.GetTypes());
             foreach (Type type in candidates)
             {
-                var attr = type.GetCustomAttributes(typeof(SaveSystemHelpAttribute), false).Cast<SaveSystemHelpAttribute>().FirstOrDefault();
+                SaveSystemHelpAttribute attr = type.GetCustomAttributes(typeof(SaveSystemHelpAttribute), false).Cast<SaveSystemHelpAttribute>().FirstOrDefault();
                 if (attr == null)
                 {
                     continue;
@@ -171,7 +171,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void NoDocsPage_LinksToTheRemovedGlossaryPage()
         {
-            var offenders = new List<string>();
+            List<string> offenders = new List<string>();
             foreach (string page in HtmlPages())
             {
                 if (File.ReadAllText(page).Contains("glossary.html"))
@@ -196,7 +196,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void EveryPublicType_HasAnApiPage()
         {
-            var missing = PublicSaveSystemTypes()
+            List<string> missing = PublicSaveSystemTypes()
                 .Select(PageNameFor)
                 .Distinct()
                 .Where(name => !File.Exists(Path.Combine(DocsRoot, "api", name + ".html")))
@@ -207,7 +207,7 @@ namespace AbstractPixel.SaveSystem.Tests
         [Test]
         public void EachTypePage_ListsEveryPublicMember()
         {
-            var missing = new List<string>();
+            List<string> missing = new List<string>();
             foreach (Type type in PublicSaveSystemTypes())
             {
                 string path = Path.Combine(DocsRoot, "api", PageNameFor(type) + ".html");
@@ -237,7 +237,7 @@ namespace AbstractPixel.SaveSystem.Tests
                 return Enum.GetNames(type);
             }
             const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
-            var names = new List<string>();
+            List<string> names = new List<string>();
             names.AddRange(type.GetMethods(flags).Where(m => !m.IsSpecialName && !TrivialObjectOverrides.Contains(m.Name)).Select(m => m.Name));
             names.AddRange(type.GetProperties(flags).Select(p => p.Name));
             names.AddRange(type.GetEvents(flags).Select(e => e.Name));

@@ -12,9 +12,9 @@ namespace AbstractPixel.SaveSystem.Editor
     /// its save ID behind a button. Built from a SavedObjectDescription. Used by the bridge inspector (T1), the
     /// mistake HelpBoxes (T2) and the Saved Objects window (T5).
     /// </summary>
-    internal sealed class SavedObjectCard : VisualElement
+    internal sealed partial class SavedObjectCard : VisualElement
     {
-        const string StyleSheetPath = "Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectCard.uss";
+        const string StyleSheetPath = "Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectCard.uss";
         const int MaxValueLength = 60;
 
         // Tests can't reliably enter real Play Mode here: the Lab's Enter Play Mode Settings reload the scene,
@@ -147,96 +147,6 @@ namespace AbstractPixel.SaveSystem.Editor
             RefreshLiveValues();
         }
 
-        // Play-mode only: "Now" (CaptureLiveValues again, in full, un-truncated), "Last loaded" (SaveActivity's
-        // record of the last restore) and "In the save file" (SaveSession.TryGetEntryJson, read-only: it never
-        // marks LoadedSaveData.ChangedKeys dirty). Closed by default, so opening it is always a deliberate look.
-        void BuildDataFoldout()
-        {
-            dataFoldout = new Foldout { text = "Data", value = false };
-            dataFoldout.AddToClassList("saved-object-card__data-foldout");
-            dataFoldout.viewDataKey = $"AbstractPixel.SaveSystem.SavedObjectCard.Data.{description.ViewDataKey}";
-            dataFoldout.RegisterValueChangedCallback(_ => RefreshDataFoldout());
-            body.Add(dataFoldout);
-
-            (VisualElement Row, Label Value) nowRow = BuildDataRow("Now");
-            (VisualElement Row, Label Value) lastLoadedRow = BuildDataRow("Last loaded");
-            (VisualElement Row, Label Value) inFileRow = BuildDataRow("In the save file");
-            nowValueLabel = nowRow.Value;
-            lastLoadedValueLabel = lastLoadedRow.Value;
-            inFileValueLabel = inFileRow.Value;
-            dataFoldout.Add(nowRow.Row);
-            dataFoldout.Add(lastLoadedRow.Row);
-            dataFoldout.Add(inFileRow.Row);
-        }
-
-        (VisualElement Row, Label Value) BuildDataRow(string title)
-        {
-            VisualElement row = new VisualElement();
-            row.AddToClassList("saved-object-card__data-row");
-
-            Label titleLabel = new Label(title);
-            titleLabel.AddToClassList("saved-object-card__data-row-title");
-            row.Add(titleLabel);
-
-            Label value = new Label();
-            value.AddToClassList("saved-object-card__data-row-value");
-            row.Add(value);
-
-            Button copy = new Button(() => EditorGUIUtility.systemCopyBuffer = value.text) { text = "Copy" };
-            copy.AddToClassList("saved-object-card__data-row-copy");
-            row.Add(copy);
-
-            return (row, value);
-        }
-
-        void RefreshDataFoldout()
-        {
-            if (dataFoldout == null)
-            {
-                return;
-            }
-
-            dataFoldout.style.display = IsPlaying ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!IsPlaying || !dataFoldout.value)
-            {
-                return;
-            }
-
-            nowValueLabel.text = SafeJson(description.CaptureLiveValues);
-
-            SavedObjectEntry entry = description.FindRegisteredEntry();
-            if (entry != null && SaveActivity.TryGet(entry.SaveFileName, entry.SaveId, out SaveActivity.Record record) && record.LastRestoredJson != null)
-            {
-                lastLoadedValueLabel.text = record.LastRestoredJson;
-            }
-            else
-            {
-                lastLoadedValueLabel.text = "Not loaded this session.";
-            }
-
-            if (entry != null && SaveActions.Session != null && SaveActions.Session.TryGetEntryJson(entry, out string fileJson))
-            {
-                inFileValueLabel.text = fileJson;
-            }
-            else
-            {
-                inFileValueLabel.text = "Not in the save file.";
-            }
-        }
-
-        static string SafeJson(Func<JToken> captureLiveValues)
-        {
-            try
-            {
-                JToken captured = captureLiveValues();
-                return captured?.ToString(Newtonsoft.Json.Formatting.Indented) ?? "null";
-            }
-            catch (Exception exception)
-            {
-                return $"Couldn't read the values: {exception.Message}";
-            }
-        }
-
         // Only the Saved Objects window gives a description something to ping.
         void BuildPingButton()
         {
@@ -294,12 +204,30 @@ namespace AbstractPixel.SaveSystem.Editor
         // A simple, Unity-muted category color for the field's type, the same idea as a Shader Graph port dot.
         static Color ColorForFieldType(Type type)
         {
-            if (type == typeof(bool)) return new Color(0.82f, 0.45f, 0.45f);
-            if (type == typeof(string)) return new Color(0.86f, 0.70f, 0.35f);
-            if (type == typeof(int) || type == typeof(long) || type == typeof(float) || type == typeof(double)) return new Color(0.40f, 0.62f, 0.86f);
-            if (type.IsEnum) return new Color(0.45f, 0.75f, 0.62f);
-            if (type == typeof(Vector2) || type == typeof(Vector3) || type == typeof(Vector4) || type == typeof(Quaternion)) return new Color(0.64f, 0.52f, 0.82f);
-            if (type == typeof(Color) || type == typeof(Color32)) return new Color(0.84f, 0.55f, 0.72f);
+            if (type == typeof(bool))
+            {
+                return new Color(0.82f, 0.45f, 0.45f);
+            }
+            if (type == typeof(string))
+            {
+                return new Color(0.86f, 0.70f, 0.35f);
+            }
+            if (type == typeof(int) || type == typeof(long) || type == typeof(float) || type == typeof(double))
+            {
+                return new Color(0.40f, 0.62f, 0.86f);
+            }
+            if (type.IsEnum)
+            {
+                return new Color(0.45f, 0.75f, 0.62f);
+            }
+            if (type == typeof(Vector2) || type == typeof(Vector3) || type == typeof(Vector4) || type == typeof(Quaternion))
+            {
+                return new Color(0.64f, 0.52f, 0.82f);
+            }
+            if (type == typeof(Color) || type == typeof(Color32))
+            {
+                return new Color(0.84f, 0.55f, 0.72f);
+            }
             return new Color(0.59f, 0.59f, 0.59f);
         }
 

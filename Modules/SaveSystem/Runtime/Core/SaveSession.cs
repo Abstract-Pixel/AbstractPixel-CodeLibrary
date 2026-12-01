@@ -126,7 +126,7 @@ namespace AbstractPixel.SaveSystem
             }
             foreach (string problem in fields.Problems)
             {
-                SaveLog.Error($"{problem} {savedObjectType.Name} is not registered.");
+                SaveLog.Error($"{problem} {savedObjectType.Name} is not registered, so it is not saved. Fix the field named above.");
             }
             return true;
         }

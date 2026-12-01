@@ -59,13 +59,13 @@ namespace AbstractPixel.SaveSystem
         {
             if (_data == null)
             {
-                SaveLog.Error("[SaveSystem] SaveJson: Cannot serialize null data.");
+                SaveLog.Error($"[SaveSystem] Could not turn null into a {typeof(T).Name} save file, so nothing was written. Pass an object with saved fields.");
                 _output = null;
                 return false;
             }
             if (_data is UnityEngine.Object)
             {
-                SaveLog.Error("[SaveSystem] SaveJson: Cannot serialize UnityEngine.Object types.");
+                SaveLog.Error($"[SaveSystem] Could not turn {typeof(T).Name}, a UnityEngine.Object, into a save file, so nothing was written. Save plain data instead: a class or struct with serializable fields.");
                 _output = null;
                 return false;
             }
@@ -78,7 +78,7 @@ namespace AbstractPixel.SaveSystem
             }
             catch (Exception e)
             {
-                SaveLog.Error($"[SaveSystem] SaveJson: Serialization failed with exception: {e.Message} {e.StackTrace}");
+                SaveLog.Error($"[SaveSystem] Could not turn {typeof(T).Name} into a save file, so nothing was written: {e.Message} Check that every saved field of {typeof(T).Name} is a serializable type. {e.StackTrace}");
                 _output = null;
                 return false;
             }

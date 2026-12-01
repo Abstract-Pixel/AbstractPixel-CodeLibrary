@@ -15,7 +15,7 @@ namespace AbstractPixel.SaveSystem
             SavableBridge bridge = savedScript.GetComponent<SavableBridge>();
             if (bridge == null)
             {
-                SaveLog.Error($"[SaveSystem] SetSaveId on '{savedScript.gameObject.name}' needs a Savable Bridge on the same GameObject.");
+                SaveLog.Error($"[SaveSystem] SetSaveId on '{savedScript.gameObject.name}' needs a Savable Bridge on the same GameObject, so no ID was set. Add a Savable Bridge component to it.", savedScript);
                 return;
             }
             bridge.SetSaveId(saveId);

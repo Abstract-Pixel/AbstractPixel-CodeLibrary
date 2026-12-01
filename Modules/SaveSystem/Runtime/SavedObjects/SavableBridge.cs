@@ -50,7 +50,10 @@ namespace AbstractPixel.SaveSystem
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            if (Application.isPlaying) return;
+            if (Application.isPlaying)
+            {
+                return;
+            }
 
             ValidateIdentity();
             SyncSavableTargets();
@@ -89,22 +92,34 @@ namespace AbstractPixel.SaveSystem
             foreach (SavableBridge bridge in FindObjectsByType<SavableBridge>(FindObjectsSortMode.None))
 #endif
             {
-                if (bridge == this || bridge == null || bridge.gameObject.scene != gameObject.scene) continue;
+                if (bridge == this || bridge == null || bridge.gameObject.scene != gameObject.scene)
+                {
+                    continue;
+                }
                 yield return (bridge.UniqueId, UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(bridge).ToString());
             }
         }
 
         private void SyncSavableTargets()
         {
-            if (savableTargets == null) savableTargets = new List<SavableTarget>();
+            if (savableTargets == null)
+            {
+                savableTargets = new List<SavableTarget>();
+            }
 
             MonoBehaviour[] allScripts = GetComponents<MonoBehaviour>();
             List<MonoBehaviour> validScripts = new List<MonoBehaviour>();
 
             foreach (MonoBehaviour script in allScripts)
             {
-                if (script == null) continue;
-                if (!SavedScript.IsSaved(script.GetType())) continue;
+                if (script == null)
+                {
+                    continue;
+                }
+                if (!SavedScript.IsSaved(script.GetType()))
+                {
+                    continue;
+                }
                 validScripts.Add(script);
             }
 
@@ -151,7 +166,10 @@ namespace AbstractPixel.SaveSystem
             isSpawnedCopy = WasAwokenAfterItsSceneWasReady();
             foreach (SavableTarget target in savableTargets)
             {
-                if (target == null || target.Script == null) continue;
+                if (target == null || target.Script == null)
+                {
+                    continue;
+                }
 
                 Type interfaceType = SavedScript.FindSavableInterface(target.Script.GetType());
                 if (interfaceType != null)
@@ -199,7 +217,7 @@ namespace AbstractPixel.SaveSystem
         {
             if (string.IsNullOrEmpty(saveId))
             {
-                SaveLog.Error($"[SaveSystem] SetSaveId on '{gameObject.name}' needs a non-empty ID.");
+                SaveLog.Error($"[SaveSystem] SetSaveId on '{gameObject.name}' needs a non-empty ID, so no ID was set. Pass a unique text, for example goblin.SetSaveId(\"goblin-1\").", this);
                 return;
             }
             spawnedCopySaveId = saveId;
@@ -209,11 +227,14 @@ namespace AbstractPixel.SaveSystem
         private void TryRegisterTargets()
         {
             // Start registers once Awake has run, using the save ID SetSaveId kept.
-            if (isRegistered || !hasAwoken) return;
+            if (isRegistered || !hasAwoken)
+            {
+                return;
+            }
 
             if (spawnedCopySaveId == null && isSpawnedCopy)
             {
-                SaveLog.Warning($"[SaveSystem] '{gameObject.name}' was spawned after its scene was already loaded, with no SetSaveId call, so it isn't saved. Call its SetSaveId right after Instantiate, before Start: goblin.SetSaveId(\"a unique id\");");
+                SaveLog.Warning($"[SaveSystem] '{gameObject.name}' was spawned after its scene was already loaded, with no SetSaveId call, so it isn't saved. Call its SetSaveId right after Instantiate, before Start: goblin.SetSaveId(\"a unique id\");", this);
                 return;
             }
 
@@ -235,15 +256,24 @@ namespace AbstractPixel.SaveSystem
         private bool RegisterTargets()
         {
             SaveSession session = SaveActions.Session;
-            if (session == null) return false;
+            if (session == null)
+            {
+                return false;
+            }
 
             // A spawned copy's data is forgotten outright; it has no gone marker to turn itself off with.
             Action turnOffSceneObject = spawnedCopySaveId == null ? TurnOffBecauseForgotten : null;
 
             foreach (SavableTarget target in savableTargets)
             {
-                if (target == null || target.Script == null || target.Identification == null) continue;
-                if (!RegisterOneTarget(session, target, turnOffSceneObject)) continue;
+                if (target == null || target.Script == null || target.Identification == null)
+                {
+                    continue;
+                }
+                if (!RegisterOneTarget(session, target, turnOffSceneObject))
+                {
+                    continue;
+                }
 
                 // A gone marker turned this object off; the rest of its scripts stay unregistered.
                 if (!gameObject.activeSelf)

@@ -25,7 +25,7 @@ namespace AbstractPixel.SaveSystem.Tests
         public void AMessageNobodyExpected_StillPrints()
         {
             // Catches what reaches Unity's logger, so the check itself doesn't print to the Console.
-            var printed = new CapturingLogHandler();
+            CapturingLogHandler printed = new CapturingLogHandler();
             ILogHandler unityHandler = Debug.unityLogger.logHandler;
             SaveLog.Expect(LogType.Error, new Regex("something else"));
             Debug.unityLogger.logHandler = printed;

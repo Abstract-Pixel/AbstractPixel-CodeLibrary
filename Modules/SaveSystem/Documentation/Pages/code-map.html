@@ -170,9 +170,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveAttribute</code> <span class="kind k-attr">attribute</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveAttribute.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/SaveAttribute.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveAttribute.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/SaveAttribute.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveAttribute</code> <span class="kind k-attr">attribute</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveAttribute.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveAttribute.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveAttribute.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveAttribute.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum"><code>[Save]</code>: marks a field to save and restore by name.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/SaveAttribute.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveAttribute.cs</span>
 </summary>
 <div class="map-body">
 <p>Put <code>[Save]</code> directly on any field you want captured and restored automatically &mdash; a health value, an inventory list, a position you track by hand. This is the first thing to reach for whenever a MonoBehaviour's field needs to survive a save and reload; most saved data in a typical game goes through this attribute rather than a custom <code>ISavable</code> implementation.</p>
@@ -183,9 +183,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveIdAttribute</code> <span class="kind k-attr">attribute</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveIdAttribute.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/SaveIdAttribute.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveIdAttribute.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/SaveIdAttribute.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveIdAttribute</code> <span class="kind k-attr">attribute</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveIdAttribute.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveIdAttribute.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveIdAttribute.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveIdAttribute.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum"><code>[SaveId]</code>: keeps a registered class's <a class="term" href="../api/SavableBridge.html#save-id">save ID</a> stable after a rename.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/SaveIdAttribute.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveIdAttribute.cs</span>
 </summary>
 <div class="map-body">
 <p>Use <code>[SaveId]</code> the moment you rename a plain C# class (not a MonoBehaviour) that registers itself with <code>SaveActions</code>, so existing save files keep matching it by its old name instead of losing their data. Skip it for scene scripts &mdash; <code>SavableBridge</code> already gives those a stable ID &mdash; this is specifically for classes that register themselves in code.</p>
@@ -196,9 +196,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">ISavable</code> <span class="kind k-interface">interface</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/ISavable.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/ISavable.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/ISavable.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/ISavable.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">ISavable</code> <span class="kind k-interface">interface</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISavable.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISavable.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISavable.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISavable.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">A saved object that captures and restores its own data instead of using <code>[Save]</code>.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/ISavable.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISavable.cs</span>
 </summary>
 <div class="map-body">
 <p>Implement <code>ISavable&lt;TData&gt;</code> when your object's data can't just be captured as a flat set of <code>[Save]</code> fields &mdash; it needs computing on the way out, converting on the way in, or it holds something JSON can't store directly, such as a runtime-only reference. Reach for it instead of <code>[Save]</code> whenever the shape of what you save has to differ from the shape the object actually keeps in memory.</p>
@@ -209,9 +209,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">ISaveIn</code> <span class="kind k-interface">interface</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/ISaveIn.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/ISaveIn.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/ISaveIn.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/ISaveIn.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">ISaveIn</code> <span class="kind k-interface">interface</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveIn.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveIn.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveIn.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveIn.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Picks the save file for a registered class's <code>[Save]</code> data.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/ISaveIn.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveIn.cs</span>
 </summary>
 <div class="map-body">
 <p>Implement <code>ISaveIn&lt;TFile&gt;</code> on any plain class or <code>ISavable</code> object whose data shouldn't go in the default GameProfile file &mdash; for example persistent unlocks that belong in a Settings-like file, or scene-scoped data. Without it, a registered plain class's data lands in the GameProfile file by default; add this interface the moment you need it somewhere else.</p>
@@ -222,9 +222,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">IOnRestored</code> <span class="kind k-interface">interface</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/IOnRestored.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/IOnRestored.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/IOnRestored.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/IOnRestored.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">IOnRestored</code> <span class="kind k-interface">interface</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/IOnRestored.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Interfaces/IOnRestored.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/IOnRestored.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Interfaces/IOnRestored.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Runs code right after each restore.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/IOnRestored.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/IOnRestored.cs</span>
 </summary>
 <div class="map-body">
 <p>Implement <code>IOnRestored</code> on a saved object when something needs to happen right after its data comes back &mdash; reapplying a buff, refreshing a UI element, re-subscribing to an event now that real values are in place. It fires after every restore, including the very first one when new-game values are set, so use it for setup that depends on final values rather than constructor-time defaults.</p>
@@ -235,9 +235,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">ISaveFile</code> <span class="kind k-interface">interface</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/ISaveFile.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/ISaveFile.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/ISaveFile.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/ISaveFile.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">ISaveFile</code> <span class="kind k-interface">interface</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveFile.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveFile.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveFile.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveFile.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Marks a save file class, such as <code><a class="term" href="../api/SaveFiles.html">SaveFiles</a>.Settings</code>.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/ISaveFile.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveFile.cs</span>
 </summary>
 <div class="map-body">
 <p>Implement this marker interface on a class whenever you need a type-safe way to refer to a save file in code &mdash; as the generic argument to <code>SaveActions.Save&lt;TFile&gt;()</code>, <code>SaveStorage</code>, or <code>ISaveIn&lt;TFile&gt;</code> &mdash; instead of passing the file's name as a loosely-typed string. The built-in <code>SaveFiles</code> nested classes already implement it; add your own only if a library module defines an extra save file.</p>
@@ -248,9 +248,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFiles</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveFiles.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/SaveFiles.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveFiles.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/SaveFiles.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFiles</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFiles.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFiles.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFiles.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFiles.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">The five built-in save files: <a class="term" href="../api/GameProfile.html#game-profile">GameProfile</a>, Scene, Settings, Input, Achievements.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/SaveFiles.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFiles.cs</span>
 </summary>
 <div class="map-body">
 <p>Use the five nested classes under <code>SaveFiles</code> (GameProfile, Scene, Settings, Input, Achievements) wherever a type argument or file reference is expected, such as <code>SaveActions.Save&lt;SaveFiles.Settings&gt;()</code>. Every game that uses more than the single default save file reaches for these constantly.</p>
@@ -261,9 +261,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFileDefaultsAttribute</code> <span class="kind k-attr">attribute</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveFileDefaultsAttribute.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/SaveFileDefaultsAttribute.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveFileDefaultsAttribute.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/SaveFileDefaultsAttribute.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFileDefaultsAttribute</code> <span class="kind k-attr">attribute</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveFileDefaultsAttribute.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveFileDefaultsAttribute.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveFileDefaultsAttribute.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveFileDefaultsAttribute.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum"><code>[SaveFileDefaults]</code>: gives a library module's save file class a starting config row.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/SaveFileDefaultsAttribute.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveFileDefaultsAttribute.cs</span>
 </summary>
 <div class="map-body">
 <p>Put <code>[SaveFileDefaults]</code> on a save file class you're shipping as part of a reusable library module, so the save system config automatically gets a starting row for it the first time a project imports the module, instead of making every consumer add the row by hand.</p>
@@ -274,9 +274,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFileReference</code> <span class="kind k-struct">struct</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveFileReference.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/SaveFileReference.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveFileReference.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/SaveFileReference.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFileReference</code> <span class="kind k-struct">struct</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFileReference.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFileReference.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFileReference.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFileReference.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">A save file picked in the Inspector from a dropdown of the config's save file list.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/SaveFileReference.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveFileReference.cs</span>
 </summary>
 <div class="map-body">
 <p>Use a <code>SaveFileReference</code> field on a MonoBehaviour or ScriptableObject when you want a designer to pick a save file from a dropdown in the Inspector, rather than hard-coding a <code>SaveFiles.X</code> type argument in code &mdash; handy for tools and debug buttons that should work against whichever file someone selects.</p>
@@ -300,9 +300,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveStorage</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveStorage.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/SaveStorage.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveStorage.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/SaveStorage.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveStorage</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveStorage.cs" title="Ping Modules/SaveSystem/Runtime/PublicAPI/Files/SaveStorage.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveStorage.cs" title="Open Modules/SaveSystem/Runtime/PublicAPI/Files/SaveStorage.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Reads and writes a whole save file as JSON text directly.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/SaveStorage.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveStorage.cs</span>
 </summary>
 <div class="map-body">
 <p>Call <code>SaveStorage</code> directly when you need the raw JSON text of a whole save file &mdash; for an editor tool, a debug button that dumps a file's contents, or a migration script &mdash; rather than going through the normal register/capture/restore flow. Most gameplay code never touches this; <code>SaveActions</code> is the everyday entry point instead.</p>
@@ -501,9 +501,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveRegistry</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveRegistry.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveRegistry.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveRegistry.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveRegistry.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveRegistry</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/SaveRegistry.cs" title="Ping Modules/SaveSystem/Runtime/Core/Registry/SaveRegistry.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/SaveRegistry.cs" title="Open Modules/SaveSystem/Runtime/Core/Registry/SaveRegistry.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Every registered saved object, stored by save file name and <a class="term" href="../api/SavableBridge.html#save-id">save ID</a>.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveRegistry.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/Registry/SaveRegistry.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: the live table of every registered saved object, keyed by which save file it belongs to and its save ID. This is what <code>SaveActions.Register</code>/<code>Unregister</code> actually update; read it when debugging whether a particular object is registered at all.</p>
@@ -513,9 +513,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SavedObjectEntry</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SavedObjectEntry.cs" title="Ping Modules/SaveSystem/Runtime/Core/SavedObjectEntry.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SavedObjectEntry.cs" title="Open Modules/SaveSystem/Runtime/Core/SavedObjectEntry.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SavedObjectEntry</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/SavedObjectEntry.cs" title="Ping Modules/SaveSystem/Runtime/Core/Registry/SavedObjectEntry.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/SavedObjectEntry.cs" title="Open Modules/SaveSystem/Runtime/Core/Registry/SavedObjectEntry.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">One registered saved object: its owner, where its data lives, and how to capture and restore it.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SavedObjectEntry.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/Registry/SavedObjectEntry.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: one row in the registry &mdash; a registered object's owner reference, which save file its data lives in, and the capture/restore functions to call on it. Worth reading if you need to see exactly what the registry remembers about a single saved object.</p>
@@ -525,9 +525,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SavedObjectTracker</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SavedObjectTracker.cs" title="Ping Modules/SaveSystem/Runtime/Core/SavedObjectTracker.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SavedObjectTracker.cs" title="Open Modules/SaveSystem/Runtime/Core/SavedObjectTracker.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SavedObjectTracker</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/SavedObjectTracker.cs" title="Ping Modules/SaveSystem/Runtime/Core/Registry/SavedObjectTracker.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/SavedObjectTracker.cs" title="Open Modules/SaveSystem/Runtime/Core/Registry/SavedObjectTracker.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Captures, restores and forgets registered saved objects, following the whichever-second rule.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SavedObjectTracker.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/Registry/SavedObjectTracker.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: does the actual capturing, restoring and forgetting of every registered object, applying the "whichever comes second" rule &mdash; an object gets its data as soon as both the object and its data exist. Read this to understand the exact timing of when capture/restore happens relative to registration.</p>
@@ -549,9 +549,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">LoadEventLog</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/LoadEventLog.cs" title="Ping Modules/SaveSystem/Runtime/Core/LoadEventLog.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/LoadEventLog.cs" title="Open Modules/SaveSystem/Runtime/Core/LoadEventLog.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">LoadEventLog</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Events/LoadEventLog.cs" title="Ping Modules/SaveSystem/Runtime/Core/Events/LoadEventLog.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Events/LoadEventLog.cs" title="Open Modules/SaveSystem/Runtime/Core/Events/LoadEventLog.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Remembers which save files have loaded, so a late subscriber's load event still fires (sticky).</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/LoadEventLog.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/Events/LoadEventLog.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: remembers which save files have already fired their load event this session, so that a script subscribing late to <code>SaveEventBus</code> still gets called immediately instead of missing the event. Read this if a sticky load event isn't firing when you expect.</p>
@@ -561,9 +561,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveSessionEvents</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveSessionEvents.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveSessionEvents.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveSessionEvents.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveSessionEvents.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveSessionEvents</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Events/SaveSessionEvents.cs" title="Ping Modules/SaveSystem/Runtime/Core/Events/SaveSessionEvents.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Events/SaveSessionEvents.cs" title="Open Modules/SaveSystem/Runtime/Core/Events/SaveSessionEvents.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Reads save files on startup and raises the load and save events on <code><a class="term" href="../api/SaveEventBus.html">SaveEventBus</a></code>.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveSessionEvents.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/Events/SaveSessionEvents.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: reads every save file on startup and raises the corresponding load (and later, save) events on <code>SaveEventBus</code>. This is the piece that actually fires the events other code subscribes to &mdash; read it to trace exactly when and why an event fires.</p>
@@ -573,9 +573,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFileLookup</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFileLookup.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveFileLookup.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFileLookup.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveFileLookup.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFileLookup</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileLookup.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileLookup.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileLookup.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileLookup.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Finds the config's save file list row for a save file class.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveFileLookup.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileLookup.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: given a save file class, finds its matching row in the config's save file list. Used internally whenever the save system needs to turn a <code>SaveFiles.X</code> type into its configured location and backup setting.</p>
@@ -585,9 +585,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFileAddress</code> <span class="kind k-struct">struct</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFileAddress.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveFileAddress.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFileAddress.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveFileAddress.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFileAddress</code> <span class="kind k-struct">struct</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddress.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddress.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddress.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddress.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Where one save file lives: its storage key and whether it keeps a backup.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveFileAddress.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddress.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: a small value &mdash; a storage key plus whether that file keeps a backup &mdash; describing exactly where one save file lives right now. Built fresh whenever the open game profile or scene changes, since both can shift where a file's data actually is.</p>
@@ -597,9 +597,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFileAddresses</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFileAddresses.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveFileAddresses.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFileAddresses.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveFileAddresses.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFileAddresses</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddresses.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddresses.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddresses.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddresses.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Works out every save file's address right now, which depends on the open game profile and scene.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveFileAddresses.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileAddresses.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: works out every save file's current address in one place, since the right answer depends on which game profile is open and which scene is loaded. Read this when tracing exactly which physical file a given save file class currently maps to.</p>
@@ -609,9 +609,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFileClassFinder</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFileClassFinder.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveFileClassFinder.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFileClassFinder.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveFileClassFinder.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFileClassFinder</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileClassFinder.cs" title="Ping Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileClassFinder.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileClassFinder.cs" title="Open Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileClassFinder.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Finds the save file class a config row stands for.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveFileClassFinder.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/SaveFiles/SaveFileClassFinder.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: given a config row, finds the actual save file class it stands for &mdash; reversing what <code>SaveFileLookup</code> does. Used when the save system needs to go from configuration data back to a concrete type.</p>
@@ -621,9 +621,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">AutomaticSaveIds</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/AutomaticSaveIds.cs" title="Ping Modules/SaveSystem/Runtime/Core/AutomaticSaveIds.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/AutomaticSaveIds.cs" title="Open Modules/SaveSystem/Runtime/Core/AutomaticSaveIds.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">AutomaticSaveIds</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/AutomaticSaveIds.cs" title="Ping Modules/SaveSystem/Runtime/Core/Registry/AutomaticSaveIds.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/AutomaticSaveIds.cs" title="Open Modules/SaveSystem/Runtime/Core/Registry/AutomaticSaveIds.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Gives a plain registered class with no save ID one of its own: its class name, then "Name 2", "Name 3".</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/AutomaticSaveIds.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/Registry/AutomaticSaveIds.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: when a plain registered class has no explicit save ID, this gives it one automatically &mdash; its class name, then "Name 2", "Name 3" for further live instances in the order they register. Read this if you're seeing unexpected automatic save IDs and want to know exactly how they're assigned.</p>
@@ -633,9 +633,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">LowestFreeNumber</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/LowestFreeNumber.cs" title="Ping Modules/SaveSystem/Runtime/Core/LowestFreeNumber.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/LowestFreeNumber.cs" title="Open Modules/SaveSystem/Runtime/Core/LowestFreeNumber.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">LowestFreeNumber</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/LowestFreeNumber.cs" title="Ping Modules/SaveSystem/Runtime/Core/Registry/LowestFreeNumber.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/Core/Registry/LowestFreeNumber.cs" title="Open Modules/SaveSystem/Runtime/Core/Registry/LowestFreeNumber.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Numbers that start at 1 and are reused, for slot numbers and automatic save IDs.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/LowestFreeNumber.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Runtime/Core/Registry/LowestFreeNumber.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: a small utility that hands out numbers starting at 1 and reuses ones that are freed, used both for save slot numbers and for the "Name 2", "Name 3" automatic save ID numbering. Not specific to saving conceptually &mdash; just counting logic two features share.</p>
@@ -1161,9 +1161,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFileDefinitionDrawer</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/Config/SaveFileDefinitionDrawer.cs" title="Ping Modules/SaveSystem/Editor/Config/SaveFileDefinitionDrawer.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/Config/SaveFileDefinitionDrawer.cs" title="Open Modules/SaveSystem/Editor/Config/SaveFileDefinitionDrawer.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFileDefinitionDrawer</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/Config/Drawers/SaveFileDefinitionDrawer.cs" title="Ping Modules/SaveSystem/Editor/Config/Drawers/SaveFileDefinitionDrawer.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/Config/Drawers/SaveFileDefinitionDrawer.cs" title="Open Modules/SaveSystem/Editor/Config/Drawers/SaveFileDefinitionDrawer.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Draws one save file list row: name, <a class="term" href="../api/SaveLocation.html#save-location">save location</a>, Backup box.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/Config/SaveFileDefinitionDrawer.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/Config/Drawers/SaveFileDefinitionDrawer.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: draws one row of the save file list in the config inspector &mdash; its name field, save-location dropdown, and Backup checkbox. Read this to change how an individual row is laid out.</p>
@@ -1173,9 +1173,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFileReferenceDrawer</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/Config/SaveFileReferenceDrawer.cs" title="Ping Modules/SaveSystem/Editor/Config/SaveFileReferenceDrawer.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/Config/SaveFileReferenceDrawer.cs" title="Open Modules/SaveSystem/Editor/Config/SaveFileReferenceDrawer.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFileReferenceDrawer</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/Config/Drawers/SaveFileReferenceDrawer.cs" title="Ping Modules/SaveSystem/Editor/Config/Drawers/SaveFileReferenceDrawer.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/Config/Drawers/SaveFileReferenceDrawer.cs" title="Open Modules/SaveSystem/Editor/Config/Drawers/SaveFileReferenceDrawer.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Shows a <code><a class="term" href="../api/SaveFileReference.html">SaveFileReference</a></code> field as a dropdown of the config's save files.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/Config/SaveFileReferenceDrawer.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/Config/Drawers/SaveFileReferenceDrawer.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: draws a <code>SaveFileReference</code> field in the Inspector as a dropdown of the config's save files, instead of the default raw-struct view. This is what makes <code>SaveFileReference</code> fields pickable by designers in the first place.</p>
@@ -1288,9 +1288,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SavableBridgeSceneCheck</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneCheck.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneCheck.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneCheck.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneCheck.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SavableBridgeSceneCheck</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneCheck.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneCheck.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneCheck.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneCheck.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Finds a scene's saved scripts with no Savable Bridge.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneCheck.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneCheck.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: finds every saved script in a scene that has no Savable Bridge on its GameObject &mdash; the shared check both the Play-mode warning and the build guard below are built on.</p>
@@ -1312,9 +1312,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SavableBridgeSceneBuildGuard</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneBuildGuard.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneBuildGuard.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneBuildGuard.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneBuildGuard.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SavableBridgeSceneBuildGuard</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneBuildGuard.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneBuildGuard.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneBuildGuard.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneBuildGuard.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Fails the build when a scene has a saved script with no bridge.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavableBridgeSceneBuildGuard.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavableBridgeSceneBuildGuard.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: fails the build if any scene being built has a saved script with no Savable Bridge, so the problem can't ship even if it was missed during Play-mode testing.</p>
@@ -1324,9 +1324,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SavedFieldScan</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldScan.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldScan.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldScan.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldScan.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SavedFieldScan</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedFieldScan.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedFieldScan.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedFieldScan.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedFieldScan.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Scans every <code><a class="type" href="../api/SaveAttribute.html">[Save]</a></code> field after each compile and logs one error per mistake.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldScan.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedFieldScan.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: scans every <code>[Save]</code> field in the project after each compile and logs one Console error per mistake it finds &mdash; the same checks <code>SavedFieldRules</code> defines. This is what actually surfaces a <code>[Save]</code> mistake to you as soon as you save a script.</p>
@@ -1348,9 +1348,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SavedFieldBuildGuard</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldBuildGuard.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldBuildGuard.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldBuildGuard.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldBuildGuard.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SavedFieldBuildGuard</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavedFieldBuildGuard.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavedFieldBuildGuard.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavedFieldBuildGuard.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavedFieldBuildGuard.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Fails the build while a <code>[Save]</code> mistake exists.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedFieldBuildGuard.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SavedFieldBuildGuard.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: fails the build while any <code>[Save]</code> field mistake exists, the build-time counterpart to the Play mode guard, so a known mistake can never make it into a shipped build.</p>
@@ -1360,9 +1360,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveSystemBodyGuard</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveSystemBodyGuard.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveSystemBodyGuard.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveSystemBodyGuard.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveSystemBodyGuard.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveSystemBodyGuard</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SaveSystemBodyGuard.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SaveSystemBodyGuard.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SaveSystemBodyGuard.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SaveSystemBodyGuard.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Reports a saved script whose save file class has no row in the config.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveSystemBodyGuard.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Guards/SaveSystemBodyGuard.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: reports a saved script whose save file class has no matching row in the config &mdash; a mismatch that would otherwise fail silently at runtime. Surfaces as a Console message so it gets caught during development.</p>
@@ -1372,9 +1372,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SaveFileRowCheck</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveFileRowCheck.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveFileRowCheck.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveFileRowCheck.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveFileRowCheck.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SaveFileRowCheck</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SaveFileRowCheck.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SaveFileRowCheck.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SaveFileRowCheck.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SaveFileRowCheck.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Whether a saved script's save file has a config row; shared by the Console check and the card.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SaveFileRowCheck.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SaveFileRowCheck.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: the shared check behind both <code>SaveSystemBodyGuard</code>'s Console message and the warning badge on a saved script's card &mdash; does this script's save file actually have a row in the config.</p>
@@ -1384,9 +1384,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SavedScriptMistakes</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedScriptMistakes.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedScriptMistakes.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedScriptMistakes.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedScriptMistakes.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SavedScriptMistakes</code> <span class="kind k-static">static class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedScriptMistakes.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedScriptMistakes.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedScriptMistakes.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedScriptMistakes.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">The mistakes one saved script's class can show on its card.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedScriptMistakes.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Checks/SavedScriptMistakes.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: collects the specific mistakes one saved script's class can show on its card in the bridge inspector or the Saved Objects window &mdash; missing config row, invalid <code>[Save]</code> field, and so on &mdash; so the card can display them together.</p>
@@ -1396,9 +1396,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SavedObjectCard</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectCard.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectCard.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectCard.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectCard.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SavedObjectCard</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectCard.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectCard.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectCard.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectCard.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">One saved script's card: its fields or custom data, live values in play mode, its save ID.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectCard.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectCard.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: draws one saved script's full card &mdash; its fields or custom data, live values while the game runs, and its save ID &mdash; reused by both the Savable Bridge inspector and the Saved Objects window so the two show saved scripts identically.</p>
@@ -1408,9 +1408,9 @@
 <li class="map-row">
 <details>
 <summary>
-<span class="map-head"><code class="map-name">SavedObjectDescription</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectDescription.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectDescription.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectDescription.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectDescription.cs in your default .cs editor">Open in Visual Studio</button></span></span>
+<span class="map-head"><code class="map-name">SavedObjectDescription</code> <span class="kind k-class">class</span><span class="map-actions"><button type="button" class="scene-btn" data-scene="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectDescription.cs" title="Ping Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectDescription.cs in Unity's Project window">Ping in Unity</button><button type="button" class="scene-btn file-btn" data-file="Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectDescription.cs" title="Open Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectDescription.cs in your default .cs editor">Open in Visual Studio</button></span></span>
 <span class="map-sum">Everything a card needs to draw, built from a bridge's saved script or a registered saved object.</span>
-<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/SavedObjectDescription.cs</span>
+<span class="map-path">Abstract Pixel Library/Modules/SaveSystem/Editor/SaveBridgeAndRegistration/Cards/SavedObjectDescription.cs</span>
 </summary>
 <div class="map-body">
 <p>Internal: gathers everything a <code>SavedObjectCard</code> needs to draw, built either from a bridge's saved script (in the editor) or from a live registered saved object (while the game runs) &mdash; the shared data model behind both views.</p>

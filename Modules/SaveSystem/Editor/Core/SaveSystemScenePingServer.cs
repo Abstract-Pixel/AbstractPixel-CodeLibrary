@@ -99,7 +99,7 @@ namespace AbstractPixel.SaveSystem.Editor
             UnityEngine.Object asset = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(assetPath);
             if (asset == null)
             {
-                SaveLog.Warning($"[SaveSystem] The docs' scene button couldn't find '{assetPath}'.");
+                SaveLog.Warning($"[SaveSystem] The docs' scene button couldn't find '{assetPath}', so nothing was selected. Reinstall the Abstract Pixel Library package, or open the sample scene from the Project window.");
                 return;
             }
             EditorApplication.ExecuteMenuItem("Window/General/Project");

@@ -112,7 +112,7 @@ namespace AbstractPixel.SaveSystem
             {
                 return;
             }
-            if (!TryCaptureToken(entry, "save ID", "Its previous saved data is kept.", out JToken captured))
+            if (!TryCaptureToken(entry, "save ID", "Its previous saved data is kept. Check its CaptureData.", out JToken captured))
             {
                 return;
             }
@@ -314,7 +314,7 @@ namespace AbstractPixel.SaveSystem
             }
             catch (Exception exception)
             {
-                SaveLog.Error($"[SaveSystem] OnRestored on {entry.Owner.GetType().Name} (save ID '{entry.SaveId}') failed: {exception.Message} The restored data is kept.");
+                SaveLog.Error($"[SaveSystem] OnRestored on {entry.Owner.GetType().Name} (save ID '{entry.SaveId}') failed: {exception.Message} The restored data is kept. Fix the error in that OnRestored method.");
             }
         }
 

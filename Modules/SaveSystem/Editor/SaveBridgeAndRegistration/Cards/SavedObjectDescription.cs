@@ -222,14 +222,38 @@ namespace AbstractPixel.SaveSystem.Editor
         /// <summary>A short, readable type name: "int", "List&lt;string&gt;", "Vector3".</summary>
         internal static string ShortTypeName(Type type)
         {
-            if (type == typeof(int)) return "int";
-            if (type == typeof(float)) return "float";
-            if (type == typeof(double)) return "double";
-            if (type == typeof(bool)) return "bool";
-            if (type == typeof(string)) return "string";
-            if (type == typeof(long)) return "long";
-            if (type.IsArray) return $"{ShortTypeName(type.GetElementType())}[]";
-            if (!type.IsGenericType) return type.Name;
+            if (type == typeof(int))
+            {
+                return "int";
+            }
+            if (type == typeof(float))
+            {
+                return "float";
+            }
+            if (type == typeof(double))
+            {
+                return "double";
+            }
+            if (type == typeof(bool))
+            {
+                return "bool";
+            }
+            if (type == typeof(string))
+            {
+                return "string";
+            }
+            if (type == typeof(long))
+            {
+                return "long";
+            }
+            if (type.IsArray)
+            {
+                return $"{ShortTypeName(type.GetElementType())}[]";
+            }
+            if (!type.IsGenericType)
+            {
+                return type.Name;
+            }
 
             string genericArguments = string.Join(", ", type.GetGenericArguments().Select(ShortTypeName));
             string nameWithoutArity = type.Name.Substring(0, type.Name.IndexOf('`'));

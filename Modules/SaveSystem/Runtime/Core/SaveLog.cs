@@ -52,7 +52,7 @@ namespace AbstractPixel.SaveSystem
         {
             lock (gate)
             {
-                var unmet = expected.ConvertAll(expectation => expectation.ToString());
+                List<string> unmet = expected.ConvertAll(expectation => expectation.ToString());
                 expected.Clear();
                 return unmet;
             }

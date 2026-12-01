@@ -20,7 +20,7 @@ namespace AbstractPixel.SaveSystem
         readonly SaveJson serializer;
         readonly UpgradeChain formatUpgrades;
 
-        const string UpgradeFailedReason = "because it couldn't be upgraded when it loaded (the earlier error says why). Its original text stays on disk, so a fixed upgrade step can still load it after a restart.";
+        const string UpgradeFailedReason = "because it couldn't be upgraded when it loaded (the earlier error says why). Its original text stays on disk, so a fixed upgrade step can still load it after a restart. Fix the upgrade step named in the earlier error.";
 
         // Files that must not be saved this session, each with the reason shown when a save is tried. A file whose
         // upgrade failed loaded nothing, and a file from a newer game build holds data this build can't read back, so
@@ -201,7 +201,7 @@ namespace AbstractPixel.SaveSystem
             if (TryReadAndParse(backupKey, key, out text, out content))
             {
                 string problem = mainExists ? "is corrupt" : "is missing";
-                SaveLog.Warning($"[SaveSystem] The save key '{key}' {problem}, so its backup was loaded instead. The next save replaces it.");
+                SaveLog.Warning($"[SaveSystem] The save key '{key}' {problem}, so its backup was loaded instead. The next save replaces it. Check what damaged the file, for example a program closing during a save.");
                 return true;
             }
             if (keysNotToWrite.ContainsKey(key))
@@ -354,7 +354,7 @@ namespace AbstractPixel.SaveSystem
         void WarnAboutNewerFormat(string key, int storedVersion)
         {
             keysNotToWrite[key] = $"because it was written by a newer game build (format version {storedVersion}, this build writes {CurrentFormatVersion}) and saving would lose what this build can't read. Its text stays on disk. Run the game with the newer build, or update this one.";
-            SaveLog.Warning($"[SaveSystem] The save key '{key}' has FormatVersion {storedVersion}, but this save system writes {CurrentFormatVersion}. It was loaded as is, and it will not be saved over this session.");
+            SaveLog.Warning($"[SaveSystem] The save key '{key}' has FormatVersion {storedVersion}, but this save system writes {CurrentFormatVersion}. It was loaded as is, and it will not be saved over this session. Run the game with the newer build, or update this one.");
         }
     }
 }

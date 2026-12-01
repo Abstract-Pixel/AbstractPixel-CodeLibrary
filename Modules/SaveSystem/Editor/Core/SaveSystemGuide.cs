@@ -25,7 +25,7 @@ namespace AbstractPixel.SaveSystem.Editor
             {
                 if (docsRoot == null)
                 {
-                    var package = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(SaveActions).Assembly);
+                    UnityEditor.PackageManager.PackageInfo package = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(SaveActions).Assembly);
                     docsRoot = package == null ? "" : Path.Combine(package.resolvedPath, "Modules", "SaveSystem", "Documentation");
                 }
                 return docsRoot.Length > 0 && Directory.Exists(docsRoot) ? docsRoot : null;
@@ -80,7 +80,7 @@ namespace AbstractPixel.SaveSystem.Editor
             string link = LinkTo(page);
             if (link == null)
             {
-                SaveLog.Error("[SaveSystem] Can't find the save system guide. It ships in the Abstract Pixel Library package under Modules/SaveSystem/Documentation/index.html.");
+                SaveLog.Error("[SaveSystem] Can't find the save system guide. It ships in the Abstract Pixel Library package under Modules/SaveSystem/Documentation/index.html. Reinstall the package, or open that file from the package folder.");
                 return;
             }
             Application.OpenURL(link);
