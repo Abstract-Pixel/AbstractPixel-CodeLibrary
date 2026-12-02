@@ -30,3 +30,4 @@ Mistake: a shell command run from the wrong folder re-encoded one Unity cache fi
 
 ## Handover
 Rows 8-15 (new engine blocks: try-it runner, step-through, file-format live preview, find-it-in header/tints, word cards + Console links, history fit, open-time) not started. Engine ready; Save pages exist under `Modules/SaveSystem/Editor/Documentation/Pages/`. Row 9-13 pages to touch: guide/save-data, guide/file-format, guide/migration. Reopen Editor with `unity open .`; refresh with `unity command editor invoke_menu "Assets/Refresh"` then `wait_compile.sh`. EditorProbe window type name is the short name (`SaveSystemDocsWindow`).
+Row 17 (orchestrator, for batch 3): the guide images inside the docs pages (`Modules/*/Editor/Documentation/Images/*.png`, including the 4 Save images copied from the old HTML docs) look blurry. Retake them sharp with `EditorProbe.ScaleUp` (2x; see TRAPS.md), update marks if positions move, and check them in a page still. Not started.
