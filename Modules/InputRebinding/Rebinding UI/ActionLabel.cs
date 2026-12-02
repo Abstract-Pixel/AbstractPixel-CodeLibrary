@@ -31,6 +31,13 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
 
         private static List<ActionLabel> s_InputActionUIs;
 
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            s_InputActionUIs = null;
+        }
+
         /// <summary>
         /// Reference to the action that is to be rebound.
         /// </summary>

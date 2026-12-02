@@ -15,6 +15,13 @@ namespace AbstractPixel.InputRebinding
     {
         public static Func<InputActionAsset> RuntimeInputAssetProvider { get; set; }
 
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            RuntimeInputAssetProvider = null;
+        }
+
         public InputActionReference ActionReference
         {
             get => m_Action;

@@ -9,6 +9,13 @@ namespace AbstractPixel.Core
     public class CoroutineWorkHorse : MonoBehaviour
     {
         public static CoroutineWorkHorse Instance;
+
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Instance = null;
+        }
         private void Awake()
         {
             if (Instance == null) Instance = this;

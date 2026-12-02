@@ -24,6 +24,14 @@ namespace AbstractPixel.Rumble
         /// <summary>Player setting (AdaptiveTriggersSetting). False keeps the DualSense triggers loose; rumble is unaffected.</summary>
         public static bool AreTriggersEnabled { get; set; } = true;
 
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            PlayerIntensity = 1f;
+            AreTriggersEnabled = true;
+        }
+
         [Header("Config")]
         [Tooltip("Output rates, feature switches and the backend dev toggle.")]
         [SerializeField] private RumbleOutputProfile profile;

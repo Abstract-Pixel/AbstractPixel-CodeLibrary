@@ -12,6 +12,14 @@ namespace AbstractPixel.Core
         private static Dictionary<string, ScriptDebugInfo> debuggableScriptsDictionary = new();
         private static bool isInitilized;
 
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            debuggableScriptsDictionary = new Dictionary<string, ScriptDebugInfo>();
+            isInitilized = false;
+        }
+
         public static void Initialize(DebugDataBase dataBase)
         {
             isInitilized = true;

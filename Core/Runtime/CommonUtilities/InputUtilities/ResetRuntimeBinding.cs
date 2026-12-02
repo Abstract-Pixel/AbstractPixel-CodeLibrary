@@ -27,6 +27,16 @@ namespace AbstractPixel.Core
         private static string factoryDefaultOverridesJson = string.Empty;
         private static bool hasCapturedFactoryDefaults = false;
 
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            RuntimeAsset = null;
+            OnResetCompleted = null;
+            factoryDefaultOverridesJson = string.Empty;
+            hasCapturedFactoryDefaults = false;
+        }
+
         public static void SetRuntimeAsset(InputActionAsset _asset)
         {
             RuntimeAsset = _asset;

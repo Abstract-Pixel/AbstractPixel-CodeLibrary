@@ -11,6 +11,13 @@ namespace AbstractPixel.Core
 
         public static MonoObjectPool Instance { get; private set; }
 
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Instance = null;
+        }
+
         [Header("Pool Configuration")]
         [SerializeField] private GameObject objectPrefab;
         [SerializeField] private int minToSpawn = 5;

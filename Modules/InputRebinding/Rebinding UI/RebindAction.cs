@@ -36,6 +36,15 @@ namespace AbstractPixel.InputRebinding
 
         private static readonly HashSet<RebindAction> activeSlots = new HashSet<RebindAction>();
 
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            RuntimeAsset = null;
+            OnAnyBindingChanged = null;
+            activeSlots.Clear();
+        }
+
         public static void SetRuntimeAsset(InputActionAsset _asset)
         {
             RuntimeAsset = _asset;

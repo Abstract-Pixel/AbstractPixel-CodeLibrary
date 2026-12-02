@@ -14,6 +14,17 @@ namespace AbstractPixel.Core
         public static bool HasInstance => instance != null;
         public static T TryGetInstance() => HasInstance ? instance : null;
 
+        // A generic class cannot have its own reset hook, so it joins StaticsResetter (same as PersistentSingleton).
+        static MonoSingleton()
+        {
+            StaticsResetter.OnResetStatics += ResetState;
+        }
+
+        private static void ResetState()
+        {
+            instance = null;
+        }
+
         public static T Instance
         {
             get

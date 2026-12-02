@@ -13,6 +13,14 @@ namespace AbstractPixel.Core
         // without breaking the loop. It is reused every frame, so ticking allocates nothing.
         static readonly List<Timer> timersToTick = new();
 
+        // Domain reload may be off, so a new Play session must not see the last one. Old timers would keep ticking.
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            timersSet.Clear();
+            timersToTick.Clear();
+        }
+
         public static void RegisterTimer(Timer timer)
         {
             timersSet.Add(timer);

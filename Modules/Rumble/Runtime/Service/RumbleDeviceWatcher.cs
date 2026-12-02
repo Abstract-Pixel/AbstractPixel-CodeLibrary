@@ -17,6 +17,13 @@ namespace AbstractPixel.Rumble
         /// <summary>Debug: how many watchers hold static subscriptions. Should be 0 or 1.</summary>
         public static int ActiveSubscriptionCount { get; private set; }
 
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            ActiveSubscriptionCount = 0;
+        }
+
         public event Action<InputDevice> ActiveDeviceChanged;
         public event Action<InputDevice> DeviceRemoved;
         public event Action DeviceListChanged;

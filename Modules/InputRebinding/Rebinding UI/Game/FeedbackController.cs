@@ -72,6 +72,14 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
         private const double kRecentThresholdSeconds = 3.0;
         private static readonly Dictionary<InputDevice, double> s_RecentlyUsedDevices = new Dictionary<InputDevice, double>();
         private static InputDevice s_MostRecentInputDevice;
+
+        // Domain reload may be off, so a new Play session must not see the last one.
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            s_RecentlyUsedDevices.Clear();
+            s_MostRecentInputDevice = null;
+        }
         private bool m_InvalidateLight;
         private bool m_InvalidateRumble;
 
