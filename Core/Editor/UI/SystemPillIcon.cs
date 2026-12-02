@@ -3,7 +3,7 @@ using UnityEngine;
 namespace AbstractPixel.Core.Editor.UI
 {
     /// <summary>A small flat white gear for the system pill, drawn in memory so no image asset is needed.</summary>
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 #endif
     internal static class SystemPillIcon

@@ -15,7 +15,7 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
     /// terms that resolve, code blocks still in their scripts, images and icons that exist, and actions that point at
     /// real things.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public class SceneDocsReferenceTests

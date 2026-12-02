@@ -9,7 +9,7 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
     /// The new page layout: the opt-in line, inline code that links to type pages, fact rows, flows and design
     /// decision status.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public class SceneDocsNewLayoutTests

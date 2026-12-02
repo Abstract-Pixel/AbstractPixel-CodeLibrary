@@ -6,7 +6,7 @@ namespace AbstractPixel.SceneManagement.Documentation
     /// The scene documentation's settings for the shared docs engine, and the one set of engine services built from
     /// them. The other Scene docs classes are thin: they pass the Scene's own values to these services.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public static class SceneDocsModule

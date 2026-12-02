@@ -9,13 +9,13 @@ namespace AbstractPixel.SceneManagement.Documentation.Tests
     /// <summary>
     /// The member tables read each member's kind, modifiers, type, parameters and comment, with one row per overload.
     /// </summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public class SceneDocsMemberReaderTests
     {
         // A type with no source file in the module, so everything comes from reflection.
-        #if UNITY_7000_0_OR_NEWER
+        #if UNITY_6000_7_OR_NEWER
         [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
         #endif
         public class Sample

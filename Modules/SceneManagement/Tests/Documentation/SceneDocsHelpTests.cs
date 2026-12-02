@@ -9,7 +9,7 @@ using NUnit.Framework;
 namespace AbstractPixel.SceneManagement.Documentation.Tests
 {
     /// <summary>Every help button opens a topic that exists, and every setup step, page section and problem has one.</summary>
-    #if UNITY_7000_0_OR_NEWER
+    #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
     public class SceneDocsHelpTests
