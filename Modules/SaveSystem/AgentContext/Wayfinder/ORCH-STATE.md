@@ -104,3 +104,5 @@ After B1 builder 1: gate (files, Rally compile, grep), then builder batch 2 rows
 ### Decided without you (2026-12-02, after B3 checker 2)
 - Owner: Steam may stay open for B3 player runs; re-run the Steam guard check (BX4) with Steam open. Safety kept: player always started with its own working folder (so no store build start), real save backed up, and the save folder must hold only the real save when the player exits (Steam uploads on exit).
 - Owner: replace the "Auto" file format with two settings: one for builds (any build, dev or release) and one for the Editor. Then the compact format is checked in a dev build; no release build by agents. Builder: new Sonnet high session (library + Rally config). Then a new checker re-runs BX4 and the compact row.
+
+- (owner, 2026-12-02) Start B4 although the BX2 visible ghost race was not watched (ghost data PASS). B4 builder: new Sonnet medium session; library main pushed first so Rally main never points at unpushed library commits.
