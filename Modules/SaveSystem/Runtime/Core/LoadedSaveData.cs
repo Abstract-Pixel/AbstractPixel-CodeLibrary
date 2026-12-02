@@ -330,6 +330,10 @@ namespace AbstractPixel.SaveSystem
             {
                 data = new SaveFileData(address.FileName, address.GameProfileId);
             }
+            // Events and Reload find the file by its save file row's name. The stored text can't be trusted for it: a
+            // format upgrade step may change it, and the key holds only a cleaned copy ("Player Data" -> "Player_Data").
+            data.FileName = address.FileName;
+            data.ProfileID = address.GameProfileId;
             file = new LoadedFile { Data = data, KeepsBackup = address.KeepsBackup, StoredTextIsChecked = storedTextIsChecked };
             filesByKey.Add(address.Key, file);
             return file;

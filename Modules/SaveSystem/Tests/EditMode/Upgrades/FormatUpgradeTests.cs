@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Newtonsoft.Json.Linq;
@@ -17,6 +18,8 @@ namespace AbstractPixel.SaveSystem.Tests
         const string OtherKey = "Global/Input";
         const string BeforeUpgradeCopyKey = "Backups/before-v0-to-v2/Global/Settings";
         const string FormatZeroText = "{\"FormatVersion\":0,\"FileName\":\"Settings\",\"Items\":{\"volume\":{\"name\":\"volume\",\"data\":7}}}";
+        const string NoNumberText = "{\"FileName\":\"Settings\",\"DataMap\":{\"volume\":7}}";
+        const string NoNumberCopyKey = "Backups/before-v1-to-v2/Global/Settings";
 
         MemoryStorageService storage;
 
@@ -114,9 +117,6 @@ namespace AbstractPixel.SaveSystem.Tests
             Assert.IsNull(loaded);
             LogAssert.NoUnexpectedReceived();
         }
-
-        const string NoNumberText = "{\"FileName\":\"Settings\",\"DataMap\":{\"volume\":7}}";
-        const string NoNumberCopyKey = "Backups/before-v1-to-v2/Global/Settings";
 
         [Test]
         public void FileWithoutFormatVersion_CountsAsFormatVersionOne_AndRunsTheStepFromOne()
@@ -227,53 +227,70 @@ namespace AbstractPixel.SaveSystem.Tests
             });
         }
 
-        [Test]
-        public void UpgradedGlobalFile_GetsItsFileNameFromTheKey_EvenWhenAStepChangedIt()
+        // Reads the file the way a game does, through LoadedSaveData, and returns the names events and Reload would see.
+        IReadOnlyList<string> FileNamesSeenAfterReading(SaveFileAddress address)
         {
-            storage.Write(Key, FormatZeroText);
-            SaveFileStore store = StoreWith(StepThatBreaksTheFileIdentity());
-
-            Assert.IsTrue(store.TryRead(Key, out SaveFileData loaded));
-
-            Assert.AreEqual("Settings", loaded.FileName);
-            Assert.IsTrue(string.IsNullOrEmpty(loaded.ProfileID));
+            LoadedSaveData loadedData = new LoadedSaveData(StoreWith(StepThatBreaksTheFileIdentity()), new SaveJson());
+            loadedData.EnsureRead(address);
+            return loadedData.FileNamesWithSavedData;
         }
 
         [Test]
-        public void UpgradedGameProfileFile_GetsItsFileNameAndProfileIdFromTheKey()
+        public void UpgradedGlobalFile_KeepsItsFileName_EvenWhenAStepChangedIt()
+        {
+            storage.Write(Key, FormatZeroText);
+
+            IReadOnlyList<string> names = FileNamesSeenAfterReading(new SaveFileAddress(Key, "Settings", null));
+
+            CollectionAssert.AreEqual(new[] { "Settings" }, names);
+        }
+
+        [Test]
+        public void UpgradedGameProfileFile_KeepsItsFileName()
         {
             string profileKey = SavePathGenerator.GetSaveFileKey("Settings", SaveLocation.GameProfile, "abc123", null);
             storage.Write(profileKey, FormatZeroText);
-            SaveFileStore store = StoreWith(StepThatBreaksTheFileIdentity());
 
-            Assert.IsTrue(store.TryRead(profileKey, out SaveFileData loaded));
+            IReadOnlyList<string> names = FileNamesSeenAfterReading(new SaveFileAddress(profileKey, "Settings", "abc123"));
 
-            Assert.AreEqual("Settings", loaded.FileName);
-            Assert.AreEqual("abc123", loaded.ProfileID);
+            CollectionAssert.AreEqual(new[] { "Settings" }, names);
         }
 
         [Test]
-        public void UpgradedSceneFile_GetsItsFileNameAndProfileIdFromTheKey()
+        public void UpgradedSceneFile_KeepsItsFileName()
         {
             string sceneKey = SavePathGenerator.GetSaveFileKey("Settings", SaveLocation.Scene, "abc123", "Forest");
             storage.Write(sceneKey, FormatZeroText);
-            SaveFileStore store = StoreWith(StepThatBreaksTheFileIdentity());
 
-            Assert.IsTrue(store.TryRead(sceneKey, out SaveFileData loaded));
+            IReadOnlyList<string> names = FileNamesSeenAfterReading(new SaveFileAddress(sceneKey, "Settings", "abc123"));
 
-            Assert.AreEqual("Settings", loaded.FileName);
-            Assert.AreEqual("abc123", loaded.ProfileID);
+            CollectionAssert.AreEqual(new[] { "Settings" }, names);
         }
 
         [Test]
-        public void UpgradedFileLoadedFromItsBackup_GetsItsFileNameFromTheMainKey()
+        public void UpgradedFileLoadedFromItsBackup_KeepsItsFileName()
         {
             storage.Write(SavePathGenerator.GetBackupKey(Key), FormatZeroText);
-            SaveFileStore store = StoreWith(StepThatBreaksTheFileIdentity());
 
-            Assert.IsTrue(store.TryRead(Key, out SaveFileData loaded));
+            IReadOnlyList<string> names = FileNamesSeenAfterReading(new SaveFileAddress(Key, "Settings", null));
 
-            Assert.AreEqual("Settings", loaded.FileName);
+            CollectionAssert.AreEqual(new[] { "Settings" }, names);
+        }
+
+        // A space is not allowed in a key, so "Player Data" is stored as "Global/Player_Data". The name must still be
+        // "Player Data", because events and Reload look the file up by its save file row's name, not by its key.
+        [Test]
+        public void UpgradedFileWithASpaceInItsName_KeepsItsRealName_SoReloadFindsIt()
+        {
+            string key = SavePathGenerator.GetSaveFileKey("Player Data", SaveLocation.Global, null, null);
+            storage.Write(key, FormatZeroText);
+            LoadedSaveData loadedData = new LoadedSaveData(StoreWith(StepThatBreaksTheFileIdentity()), new SaveJson());
+
+            loadedData.EnsureRead(new SaveFileAddress(key, "Player Data", null));
+
+            CollectionAssert.AreEqual(new[] { "Player Data" }, loadedData.FileNamesWithSavedData);
+            loadedData.DropFilesNamed("Player Data");
+            Assert.IsFalse(loadedData.IsRead(key));
         }
     }
 }
