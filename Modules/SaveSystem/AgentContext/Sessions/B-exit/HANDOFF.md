@@ -144,3 +144,8 @@ Exit rows, in plain words:
 - Save format: Editor and Build settings replace Auto (library 606d3c00, Rally c4652e33b). Checker 3 review PASS. Compact files in the dev build: PASS (library 855944b0).
 - BX4 with Steam open: the player launch was refused by the permission check, so it needs the owner's OK in checker 3's session. Starting Steam alone already synced the cloud: it set cloud Achievements.json back to the v1 file and downloaded the 13 incident test files into the local save folder (kept aside; the local save is the real v1 save, hashes match).
 - B4: still not run (BX4 not passed).
+
+## Update 2026-12-02 (BX4 done, library c88221a9)
+- BX4 Steam guard with Steam open: PASS for forced writes (achievement unlock, stat write, StoreStats each logged "[SteamWriteGuard] blocked"). Startup sync sent 0 (Steam already has all 16), so it never reached the guard: not a leak, not tested. Cloud Achievements.json still v1 (818 bytes, 237ffcb0...); no content upload. Real save restored, hashes match.
+- Exit rows now: BX1, BX3, BX4, BX5 PASS. BX2 PASS except the visible ghost race (needs a build with Level 7). V1-parity PARTLY.
+- B4 NOT run (orchestrator decision): the owner's rule is "B4 only if every B3 exit row is PASS"; the ghost race row is not.
