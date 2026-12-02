@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace AbstractPixel.EditorModules.Documentation
 {
-    /// <summary>A drag handle on the white line left of the history row. Dragging sets how wide the history row is; the width is kept in EditorPrefs.</summary>
+    /// <summary>A thin drag handle on the separator left of the history row. Dragging sets how wide the history row is; the width is kept in EditorPrefs.</summary>
     public class DocsTrailResizer
     {
         public const float MinWidth = 150f;
@@ -16,6 +16,7 @@ namespace AbstractPixel.EditorModules.Documentation
         private bool isDragging;
         private float dragStartMouseX;
         private float dragStartWidth;
+        private float draggedWidth;
 
         public DocsTrailResizer(VisualElement _trail)
         {
@@ -36,8 +37,10 @@ namespace AbstractPixel.EditorModules.Documentation
                 return;
             }
             isDragging = true;
+            handle.AddToClassList("docs-trail-handle-dragging");
             dragStartMouseX = _event.position.x;
             dragStartWidth = trail.resolvedStyle.width;
+            draggedWidth = dragStartWidth;
             handle.CapturePointer(_event.pointerId);
             _event.StopPropagation();
         }
@@ -47,7 +50,8 @@ namespace AbstractPixel.EditorModules.Documentation
         {
             if (isDragging)
             {
-                trail.style.width = Mathf.Max(MinWidth, dragStartWidth - (_event.position.x - dragStartMouseX));
+                draggedWidth = Mathf.Max(MinWidth, dragStartWidth - (_event.position.x - dragStartMouseX));
+                trail.style.width = draggedWidth;
             }
         }
 
@@ -58,8 +62,9 @@ namespace AbstractPixel.EditorModules.Documentation
                 return;
             }
             isDragging = false;
+            handle.RemoveFromClassList("docs-trail-handle-dragging");
             handle.ReleasePointer(_event.pointerId);
-            EditorPrefs.SetFloat(WidthKey, trail.resolvedStyle.width);
+            EditorPrefs.SetFloat(WidthKey, draggedWidth);
         }
     }
 }

@@ -9,8 +9,8 @@ namespace AbstractPixel.EditorModules.Documentation
     /// </summary>
     public static class DocsTint
     {
-        public const float PageHeaderStrength = 0.30f;
-        public const float SectionHeadingStrength = 0.20f;
+        public const float PageHeaderStrength = 0.12f;
+        public const float SectionHeadingStrength = 0.06f;
         private const float EdgeWidth = 4f;
 
         /// <param name="_strength">How much of the accent shows in the background, 0 to 1.</param>

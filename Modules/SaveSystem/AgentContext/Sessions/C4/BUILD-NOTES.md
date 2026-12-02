@@ -46,3 +46,10 @@ Not checked (UNVERIFIED): PLAY proof of row 13. A real save warning was not trig
 Surprises: every [SaveSystem] warning and error now ends with a link in the Editor (not in a build). Save guide pages gained 20 word links.
 ## Handover
 Done: 10b, 14, 18, 13 (code and tests). Left: row 13 PLAY proof, 17, 15. Context at end about 245k.
+
+# C4 batch 4a (rows 19, 20, 21)
+Built 19: history separator is a 4 px handle (1 px dim line, white on hover/drag, `docs-trail-dragging` class); row content left-aligned next to it; old always-white border removed; width saved from the dragged value. 20: header tint 0.30 -> 0.12, section 0.20 -> 0.06 (`DocsTint`). 21: `.docs-rail` gets the same darker colour as the contents sidebar.
+Checked: 20 LOOK `stills/r20-before-after.png`; 21 LOOK `r21-before-1300.png`/`r21-after-1300.png` (pixels 40 both panels after); 19 `r19-after-480/760/1300.png`, zoom `r19-zoom-default-vs-hover.png` (hover still not white in the still).
+PLAY 19 (synthetic Editor events via `SendEvent`): over trail text handle stays dim; over separator turns white; MouseDown+Drag changed trail width 538 -> 488. Unity does not turn a synthetic MouseUp into a pointer-up, so the saved width and reopen check are OWNER: drag the separator, close and reopen the docs window, width stays. Real OS mouse placement failed (screen mapping).
+Not done: separator is not aligned with the "On this page" edge (separate widths); owner may want a joint width.
+Tests: Docs and Save pass. Lint by hand: none found.

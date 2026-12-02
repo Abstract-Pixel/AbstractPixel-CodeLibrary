@@ -70,13 +70,11 @@
 .docs-trail {
     flex-direction: row;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     flex-grow: 0;
     flex-shrink: 0;
     overflow: hidden;
-    padding: 0 8px;
-    border-left-width: 1px;
-    border-left-color: rgba(255, 255, 255, 0.55);
+    padding: 0 8px 0 10px;
 }
 
 .docs-trail {
@@ -89,15 +87,19 @@
 
 .docs-trail-handle {
     position: absolute;
-    left: -3px;
+    left: 0;
     top: 0;
     bottom: 0;
-    width: 7px;
+    width: 4px;
     cursor: resize-horizontal;
+    border-left-width: 1px;
+    border-left-color: var(--unity-colors-default-border);
 }
 
-.docs-trail-handle:hover {
-    background-color: rgba(255, 255, 255, 0.25);
+/* Dim like the side panel separators; white only while the pointer is on it or it is dragged. */
+.docs-trail-handle:hover,
+.docs-trail-handle-dragging {
+    border-left-color: rgba(255, 255, 255, 0.85);
 }
 
 .docs-trail-lead {
@@ -825,7 +827,9 @@
     flex-shrink: 1;
 }
 
+/* Both side panels use the same darker colour (the contents on the left, "On this page" here), so the page in the middle is the focus. */
 .docs-rail {
+    background-color: var(--unity-colors-default-background);
     display: none;
     width: 280px;
     flex-shrink: 0;
