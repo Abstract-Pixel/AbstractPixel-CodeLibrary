@@ -2,7 +2,7 @@
 
 Found in Rally Play mode 2026-12-02 (CHECKS.md). None can hurt a player today: the library ships no format steps.
 
-1. **A format-upgraded file is never written back.** `SaveFileStore.TryUpgradeFormat` upgrades in memory only, and
+1. **(FIXED in gap 1 build) A format-upgraded file is never written back.** `SaveFileStore.TryUpgradeFormat` upgrades in memory only, and
    `LoadedSaveData.Capture` sees the data as unchanged (same entries, same dataVersion), so `Save` skips the file.
    Old text stays on disk; the chain runs again on every load. Proven: v1 Achievements, explicit Save, next Play
    upgraded again. Fix idea: mark the loaded file Changed (or write it once) when the read upgraded the format.

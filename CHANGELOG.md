@@ -6,6 +6,9 @@
 - **Removed:** `Runtime/StateConfigurations/` held one game's state assets. A project that references them must copy them, with their `.meta` files, into its own `Assets` before it updates.
 - **Added:** module README, GLOSSARY and an EditMode test assembly.
 
+## [Unreleased] - save system format upgrade write-back (2026-12-02)
+- **Fix:** a save file upgraded to the current format version when it is read is now marked changed, so the next save writes it in the current format. Before, the old text stayed on disk and the upgrade steps ran on every load. The before-upgrade backup is unchanged.
+
 ## [Unreleased] - game management 14-6 (2026-12-01)
 - **Feature:** `GameStates.Request` and `Leave` (and the machine's) return a `StateCallResult`: Applied, Ignored, Refused, Waiting or Queued, with the journal reason. Ignoring it works as before. New `GameStates.LeaveTop` closes the state on top.
 

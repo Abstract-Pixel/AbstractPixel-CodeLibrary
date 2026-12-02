@@ -334,7 +334,15 @@ namespace AbstractPixel.SaveSystem
             // format upgrade step may change it, and the key holds only a cleaned copy ("Player Data" -> "Player_Data").
             data.FileName = address.FileName;
             data.ProfileID = address.GameProfileId;
-            file = new LoadedFile { Data = data, KeepsBackup = address.KeepsBackup, StoredTextIsChecked = storedTextIsChecked };
+            // A format upgrade happened in memory only, so the file counts as changed: the next save writes it in the
+            // current format. The before-upgrade copy of the original was already made when it was read.
+            file = new LoadedFile
+            {
+                Data = data,
+                KeepsBackup = address.KeepsBackup,
+                StoredTextIsChecked = storedTextIsChecked,
+                Changed = store.IsStoredInOlderFormat(address.Key)
+            };
             filesByKey.Add(address.Key, file);
             return file;
         }

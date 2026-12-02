@@ -175,7 +175,7 @@ _Avoid_: auto-persist, background save
 ## Keeping old saves working
 
 **Format version**:
-The version of the library's own file layout, written in every save file. A file with no number is format version 1, so it goes through the upgrade steps from 1. The library upgrades older layouts by itself; a game never writes steps for it.
+The version of the library's own file layout, written in every save file. A file with no number is format version 1, so it goes through the upgrade steps from 1. The library upgrades older layouts by itself; a game never writes steps for it. An upgraded file is marked changed when it is read, so the next save writes it in the current format and the steps do not run again on the next load.
 _Avoid_: save version, schema version
 
 **Data version**:

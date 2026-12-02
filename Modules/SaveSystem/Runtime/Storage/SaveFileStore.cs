@@ -29,6 +29,10 @@ namespace AbstractPixel.SaveSystem
         // saving either would replace the player's data.
         readonly Dictionary<string, string> keysNotToWrite = new Dictionary<string, string>();
 
+        // Files whose stored text is still in an older format although a read upgraded it in memory. The next write
+        // of the key stores the current format, so it leaves this set.
+        readonly HashSet<string> keysUpgradedWhenRead = new HashSet<string>();
+
         public SaveFileStore(IDataStorageService storage, SaveJson serializer) : this(storage, serializer, new UpgradeChain(FormatUpgradeSteps()))
         {
         }
@@ -107,6 +111,15 @@ namespace AbstractPixel.SaveSystem
             return TryReadChecked(key, useBackup, out text, out T _, out bool _);
         }
 
+        /// <summary>
+        /// True when a read of this key upgraded its older format in memory and nothing has been written since, so
+        /// the stored text is still the old format. The caller marks the file changed so the next save writes it.
+        /// </summary>
+        public bool IsStoredInOlderFormat(string key)
+        {
+            return keysUpgradedWhenRead.Contains(key);
+        }
+
         bool TrySerialize<T>(string key, T content, out string text)
         {
             if (serializer.TrySerialize(content, out text))
@@ -142,7 +155,12 @@ namespace AbstractPixel.SaveSystem
                 storage.Delete(backupKey);
             }
             string swapBackupKey = keepBackup && currentTextIsGood ? backupKey : null;
-            return storage.Write(key, newText, swapBackupKey);
+            bool written = storage.Write(key, newText, swapBackupKey);
+            if (written)
+            {
+                keysUpgradedWhenRead.Remove(key);
+            }
+            return written;
         }
 
         // The text stored under the key now, or null when there is none. False when a file is there but can't be
@@ -306,6 +324,7 @@ namespace AbstractPixel.SaveSystem
                 return false;
             }
             text = upgradedText;
+            keysUpgradedWhenRead.Add(key);
             SaveLog.Info($"[SaveSystem] Upgraded the save file '{key}' from format version {storedVersion} to {CurrentFormatVersion}. The file as it was is kept in '{copyKey}'.");
             return true;
         }
