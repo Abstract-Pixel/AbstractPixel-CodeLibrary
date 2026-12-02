@@ -509,26 +509,7 @@ namespace AbstractPixel.Core.Editor
 
             if (types == null || types.Count == 0)
             {
-                types = new List<Type>();
-                Type baseType = GetFieldBaseType();
-                if (baseType != null)
-                {
-                    Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-                    foreach (Assembly assembly in assemblies)
-                    {
-                        try
-                        {
-                            foreach (Type type in assembly.GetTypes())
-                            {
-                                if (baseType.IsAssignableFrom(type) && !type.IsAbstract && !type.IsInterface && !type.IsGenericType)
-                                {
-                                    types.Add(type);
-                                }
-                            }
-                        }
-                        catch { }
-                    }
-                }
+                types = PolymorphicTypeUtility.GetConcreteTypesAssignableTo(GetFieldBaseType());
             }
 
             s_compatibleTypesCache[_baseTypeName] = types;
