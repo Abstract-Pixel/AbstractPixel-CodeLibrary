@@ -42,6 +42,24 @@ namespace AbstractPixel.SaveSystem.Documentation
             }
         }
 
+        private const string FieldGoodCode =
+            "public class Health : MonoBehaviour\n{\n    [Save] public int current = 70;\n\n    void Start()\n    {\n        // Leave the field alone: the save system already restored it.\n    }\n}";
+
+        private const string FieldMistakeCode =
+            "public class Health : MonoBehaviour\n{\n    [Save] public int current = 70;\n\n    void Start()\n    {\n        current = 100; // runs after the restore and throws the loaded value away\n    }\n}";
+
+        private const string SavableGoodCode =
+            "public class Player : ISavable<PlayerData>\n{\n    public string playerName;\n\n    public PlayerData CaptureData()\n    {\n        return new PlayerData { playerName = playerName };\n    }\n\n    public void RestoreData(PlayerData _loadedData)\n    {\n        playerName = _loadedData.playerName;\n    }\n}";
+
+        private const string SavableMistakeCode =
+            "public class Stash\n{\n    // Vector3 keys are written as text and cannot be read back.\n    [Save] public Dictionary<Vector3, int> coins;\n}";
+
+        private const string UpgradeGoodCode =
+            "public class NameUpgradeStep : UpgradeStep<Player>\n{\n    public override int FromDataVersion\n    {\n        get { return 1; }\n    }\n\n    public override string Upgrade(string _json)\n    {\n        return _json.Replace(\"\\\"name\\\"\", \"\\\"playerName\\\"\");\n    }\n}";
+
+        private const string UpgradeMistakeCode =
+            "public class Player\n{\n    // Renamed from name, but no UpgradeStep was added.\n    [Save] public string playerName;\n}";
+
         public static IList<DocsTryItLesson> All()
         {
             return new List<DocsTryItLesson>
@@ -49,14 +67,17 @@ namespace AbstractPixel.SaveSystem.Documentation
                 new DocsTryItLesson("[Save] field",
                     "Put [Save] on a field. The save system writes it to the file and puts the value back before Start runs.",
                     "Start sets the field to its new-game value. Start runs after the restore, so it throws away the loaded value.",
+                    FieldGoodCode, FieldMistakeCode,
                     RunSaveField),
                 new DocsTryItLesson("ISavable",
                     "Your data is not plain fields, so ISavable converts it to plain fields on the way in and back on the way out.",
                     "A dictionary keyed by Vector3 is saved as text keys. The file is written, but it cannot be read back into the dictionary.",
+                    SavableGoodCode, SavableMistakeCode,
                     RunSavable),
                 new DocsTryItLesson("UpgradeStep",
                     "The class changed: field \"name\" became \"playerName\". An UpgradeStep from data version 1 renames it in old files.",
                     "The class changed, but no UpgradeStep was written. The old file cannot be upgraded.",
+                    UpgradeGoodCode, UpgradeMistakeCode,
                     RunUpgrade)
             };
         }

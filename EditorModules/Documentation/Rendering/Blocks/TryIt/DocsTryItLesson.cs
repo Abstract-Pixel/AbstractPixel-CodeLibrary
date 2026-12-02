@@ -12,14 +12,20 @@ namespace AbstractPixel.EditorModules.Documentation
         public string Title { get; }
         public string GoodWayText { get; }
         public string MistakeText { get; }
+
+        /// <summary>The C# the good way and the mistake show above Run. Empty means no code is shown.</summary>
+        public string GoodWayCode { get; }
+        public string MistakeCode { get; }
         private readonly Func<bool, DocsTryItOutcome> run;
 
         /// <param name="_run">Does the lesson for real. Its argument is true for the mistake version.</param>
-        public DocsTryItLesson(string _title, string _goodWayText, string _mistakeText, Func<bool, DocsTryItOutcome> _run)
+        public DocsTryItLesson(string _title, string _goodWayText, string _mistakeText, string _goodWayCode, string _mistakeCode, Func<bool, DocsTryItOutcome> _run)
         {
             Title = _title;
             GoodWayText = _goodWayText;
             MistakeText = _mistakeText;
+            GoodWayCode = _goodWayCode;
+            MistakeCode = _mistakeCode;
             run = _run;
         }
 

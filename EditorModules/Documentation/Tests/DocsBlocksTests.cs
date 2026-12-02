@@ -35,7 +35,7 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
         [Test]
         public void ALessonThatThrowsBecomesAFailedOutcome()
         {
-            DocsTryItLesson lesson = new DocsTryItLesson("Broken", "good", "mistake", _isMistake => throw new InvalidOperationException("boom"));
+            DocsTryItLesson lesson = new DocsTryItLesson("Broken", "good", "mistake", "", "", _isMistake => throw new InvalidOperationException("boom"));
             DocsTryItOutcome outcome = lesson.Execute(false);
             Assert.IsFalse(outcome.Succeeded);
             StringAssert.Contains("boom", outcome.LogLines[0]);
@@ -44,7 +44,7 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
         [Test]
         public void ALessonGetsTheVersionTheReaderPicked()
         {
-            DocsTryItLesson lesson = new DocsTryItLesson("Lesson", "good", "mistake", _isMistake => Outcome(!_isMistake));
+            DocsTryItLesson lesson = new DocsTryItLesson("Lesson", "good", "mistake", "int good;", "int bad;", _isMistake => Outcome(!_isMistake));
             Assert.IsTrue(lesson.Execute(false).Succeeded);
             Assert.IsFalse(lesson.Execute(true).Succeeded);
         }
@@ -67,11 +67,11 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
         [Test]
         public void RunShowsAGreenOrRedResultForTheChosenVersion()
         {
-            DocsTryItLesson lesson = new DocsTryItLesson("Lesson", "good", "mistake", _isMistake => Outcome(!_isMistake));
-            VisualElement block = DocsTryItBlock.Create(new List<DocsTryItLesson> { lesson });
+            DocsTryItLesson lesson = new DocsTryItLesson("Lesson", "good", "mistake", "int good;", "int bad;", _isMistake => Outcome(!_isMistake));
+            VisualElement block = DocsTryItBlock.Create(new List<DocsTryItLesson> { lesson }, new DocsTypeColours(new string[0]));
             Click(block.Q<Button>(className: DocsTryItBlock.RunButtonClass));
             Assert.IsNotNull(block.Q<Label>(className: "docs-tryit-result-ok"));
-            Click(block.Query<Button>(className: DocsTryItBlock.VersionButtonClass).ToList()[1]);
+            Click(block.Query<Button>(className: DocsTabRow.TabClass).ToList()[2]);
             Assert.IsNull(block.Q<Label>(className: DocsTryItBlock.ResultClass), "Switching version clears the old result.");
             Click(block.Q<Button>(className: DocsTryItBlock.RunButtonClass));
             Assert.IsNotNull(block.Q<Label>(className: "docs-tryit-result-bad"));

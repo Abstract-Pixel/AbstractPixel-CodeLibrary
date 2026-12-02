@@ -38,9 +38,51 @@ namespace AbstractPixel.EditorModules.Documentation
             string assetPath = string.IsNullOrEmpty(source) ? null : _context.Host.ResolveSourcePath(source, _context.Page.Path);
             VisualElement box = new VisualElement();
             box.AddToClassList("docs-code");
-            box.Add(Header(_block, source, assetPath, _context.Settings.LogPrefix));
-            box.Add(Body(_block.Text, _context.Host.Module.Types.Colours));
+            bool isJson = LanguageOf(_block.Info) == JsonLanguage;
+            box.Add(Header(_block, source, assetPath, _context.Settings.LogPrefix, isJson ? "JSON" : "C#"));
+            box.Add(Body(_block.Text, LineHighlighter(isJson, _context.Host.Module.Types.Colours)));
             return box;
+        }
+
+        public const string JsonLanguage = "json";
+
+        /// <summary>A code block built from plain text, for blocks that show code of their own (the try-it lesson code, the written file).</summary>
+        public static VisualElement CreateFromText(string _code, string _title, bool _isJson, DocsTypeColours _colours)
+        {
+            VisualElement box = new VisualElement();
+            box.AddToClassList("docs-code");
+            VisualElement header = new VisualElement();
+            header.AddToClassList("docs-code-header");
+            Label language = new Label(_isJson ? "JSON" : "C#");
+            language.AddToClassList("docs-code-language");
+            header.Add(language);
+            Label titleLabel = new Label(_title);
+            titleLabel.AddToClassList("docs-code-title");
+            header.Add(titleLabel);
+            header.Add(DocsCodeIcons.Action(DocsCodeIcons.Copy(), "Copy", "Copies this code to the clipboard", () => EditorGUIUtility.systemCopyBuffer = _code));
+            box.Add(header);
+            box.Add(Body(_code, LineHighlighter(_isJson, _colours)));
+            return box;
+        }
+
+        private static System.Func<string, string> LineHighlighter(bool _isJson, DocsTypeColours _colours)
+        {
+            if (_isJson)
+            {
+                return DocsJsonHighlighter.Highlight;
+            }
+            return _line => DocsCodeHighlighter.Highlight(_line, _colours);
+        }
+
+        /// <summary>The language word at the start of a fence's info string ("json", "csharp"), lower case, or empty.</summary>
+        public static string LanguageOf(string _info)
+        {
+            if (string.IsNullOrEmpty(_info))
+            {
+                return "";
+            }
+            string[] words = _info.Trim().Split(' ');
+            return words[0].ToLowerInvariant();
         }
 
         /// <summary>The path after "source=" in a fence's info string, or null.</summary>
@@ -59,13 +101,13 @@ namespace AbstractPixel.EditorModules.Documentation
             return _info.Substring(start + "source=".Length).Trim();
         }
 
-        private static VisualElement Header(DocsBlock _block, string _source, string _assetPath, string _logPrefix)
+        private static VisualElement Header(DocsBlock _block, string _source, string _assetPath, string _logPrefix, string _languageName)
         {
             VisualElement header = new VisualElement();
             header.AddToClassList("docs-code-header");
             string title = string.IsNullOrEmpty(_source) ? "Example" : Path.GetFileName(_source.Replace("lib:", ""));
             // A small C# badge in the language's purple, before the language or file name.
-            Label language = new Label("C#");
+            Label language = new Label(_languageName);
             language.AddToClassList("docs-code-language");
             header.Add(language);
             Label titleLabel = new Label(title);
@@ -87,7 +129,7 @@ namespace AbstractPixel.EditorModules.Documentation
             return header;
         }
 
-        private static VisualElement Body(string _code, DocsTypeColours _colours)
+        private static VisualElement Body(string _code, System.Func<string, string> _highlightLine)
         {
             string[] lines = _code.Split('\n');
             ScrollView scroll = new ScrollView(ScrollViewMode.Horizontal);
@@ -96,7 +138,7 @@ namespace AbstractPixel.EditorModules.Documentation
             row.AddToClassList("docs-code-row");
             Label gutter = new Label(LineNumbers(lines.Length));
             gutter.AddToClassList("docs-code-gutter");
-            Label code = new Label(Highlight(lines, _colours));
+            Label code = new Label(Highlight(lines, _highlightLine));
             code.enableRichText = true;
             code.selection.isSelectable = true;
             code.focusable = true;
@@ -120,7 +162,7 @@ namespace AbstractPixel.EditorModules.Documentation
             _element.style.unityFontDefinition = FontDefinition.FromFont(font);
         }
 
-        private static string Highlight(string[] _lines, DocsTypeColours _colours)
+        private static string Highlight(string[] _lines, System.Func<string, string> _highlightLine)
         {
             System.Text.StringBuilder result = new System.Text.StringBuilder();
             for (int index = 0; index < _lines.Length; index++)
@@ -129,7 +171,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 {
                     result.Append('\n');
                 }
-                string highlighted = KeepIndent(DocsCodeHighlighter.Highlight(_lines[index], _colours));
+                string highlighted = KeepIndent(_highlightLine(_lines[index]));
                 bool needsMspace = MonoFont == null;
                 result.Append(needsMspace ? "<mspace=0.6em>" + highlighted + "</mspace>" : highlighted);
             }

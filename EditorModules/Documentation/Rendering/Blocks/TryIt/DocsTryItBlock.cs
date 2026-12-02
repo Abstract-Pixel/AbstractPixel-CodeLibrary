@@ -12,36 +12,34 @@ namespace AbstractPixel.EditorModules.Documentation
     public static class DocsTryItBlock
     {
         public const string RunButtonClass = "docs-tryit-run";
-        public const string VersionButtonClass = "docs-tryit-version";
-        public const string ResultClass = "docs-tryit-result";
+                public const string ResultClass = "docs-tryit-result";
 
-        public static VisualElement Create(IList<DocsTryItLesson> _lessons)
+        public static VisualElement Create(IList<DocsTryItLesson> _lessons, DocsTypeColours _colours)
         {
             List<DocsChipChoice> choices = new List<DocsChipChoice>();
             foreach (DocsTryItLesson lesson in _lessons)
             {
                 DocsTryItLesson picked = lesson;
-                choices.Add(new DocsChipChoice(lesson.Title, _panel => FillLesson(_panel, picked)));
+                choices.Add(new DocsChipChoice(lesson.Title, _panel => FillLesson(_panel, picked, _colours)));
             }
-            VisualElement block = DocsChipPanel.Create(choices);
+            VisualElement block = DocsChipPanel.Create(choices, 0, true);
             block.AddToClassList("docs-tryit");
             return block;
         }
 
-        private static void FillLesson(VisualElement _panel, DocsTryItLesson _lesson)
+        private static void FillLesson(VisualElement _panel, DocsTryItLesson _lesson, DocsTypeColours _colours)
         {
             bool isMistake = false;
-            VisualElement versions = new VisualElement();
-            versions.AddToClassList("docs-tryit-versions");
-            Button goodButton = new Button();
-            goodButton.text = "Good way";
-            Button mistakeButton = new Button();
-            mistakeButton.text = "Common mistake";
-            goodButton.AddToClassList(VersionButtonClass);
-            mistakeButton.AddToClassList(VersionButtonClass);
-            versions.Add(goodButton);
-            versions.Add(mistakeButton);
-            _panel.Add(versions);
+            DocsTabRow versions = null;
+            VisualElement codeArea = new VisualElement();
+            Action showVersion = null;
+            versions = new DocsTabRow(new List<string> { "Good way", "Common mistake" }, _index =>
+            {
+                isMistake = _index == 1;
+                showVersion();
+            });
+            versions.Root.AddToClassList("docs-tryit-versions");
+            _panel.Add(versions.Root);
 
             Label description = new Label();
             description.AddToClassList("docs-text");
@@ -50,33 +48,30 @@ namespace AbstractPixel.EditorModules.Documentation
             Button runButton = new Button();
             runButton.text = "Run";
             runButton.AddToClassList(RunButtonClass);
+
+            _panel.Add(codeArea);
             _panel.Add(runButton);
 
             VisualElement outcomeArea = new VisualElement();
             _panel.Add(outcomeArea);
 
-            Action showVersion = () =>
+            showVersion = () =>
             {
-                goodButton.EnableInClassList(DocsChipPanel.SelectedClass, !isMistake);
-                mistakeButton.EnableInClassList(DocsChipPanel.SelectedClass, isMistake);
+                versions.Select(isMistake ? 1 : 0);
                 description.text = isMistake ? _lesson.MistakeText : _lesson.GoodWayText;
+                codeArea.Clear();
+                string code = isMistake ? _lesson.MistakeCode : _lesson.GoodWayCode;
+                if (!string.IsNullOrEmpty(code))
+                {
+                    codeArea.Add(DocsCodeBlock.CreateFromText(code, _lesson.Title + (isMistake ? ": common mistake" : ": good way"), false, _colours));
+                }
                 outcomeArea.Clear();
             };
-            goodButton.clicked += () =>
-            {
-                isMistake = false;
-                showVersion();
-            };
-            mistakeButton.clicked += () =>
-            {
-                isMistake = true;
-                showVersion();
-            };
-            runButton.clicked += () => ShowOutcome(outcomeArea, _lesson.Execute(isMistake));
+            runButton.clicked += () => ShowOutcome(outcomeArea, _lesson.Execute(isMistake), _colours);
             showVersion();
         }
 
-        private static void ShowOutcome(VisualElement _area, DocsTryItOutcome _outcome)
+        private static void ShowOutcome(VisualElement _area, DocsTryItOutcome _outcome, DocsTypeColours _colours)
         {
             _area.Clear();
             Label result = new Label(_outcome.ResultLine);
@@ -91,12 +86,7 @@ namespace AbstractPixel.EditorModules.Documentation
             }
             if (_outcome.FileName != null)
             {
-                Label fileName = new Label(_outcome.FileName);
-                fileName.AddToClassList("docs-tryit-file-name");
-                _area.Add(fileName);
-                Label fileText = new Label(_outcome.FileText);
-                fileText.AddToClassList("docs-tryit-file");
-                _area.Add(fileText);
+                _area.Add(DocsCodeBlock.CreateFromText(_outcome.FileText, _outcome.FileName, true, _colours));
             }
         }
     }

@@ -8,13 +8,37 @@
     margin-top: 2px;
 }
 
-.docs-tryit-versions {
+/* Joined tab buttons: one row, a thin line between tabs, the picked tab lit. */
+.docs-tab-row {
     flex-direction: row;
-    margin-bottom: 6px;
+    flex-wrap: wrap;
+    align-self: flex-start;
+    margin: 4px 14px 8px 14px;
 }
 
-.docs-tryit-version {
-    margin: 0 6px 0 0;
+.docs-tab {
+    margin: 0;
+    padding: 3px 12px;
+    border-radius: 0;
+    border-width: 0;
+    border-right-width: 1px;
+    border-right-color: rgba(200, 200, 200, 0.35);
+}
+
+.docs-tab-last {
+    border-right-width: 0;
+}
+
+.docs-tab-selected {
+    background-color: rgba(120, 160, 220, 0.40);
+}
+
+.docs-tryit-versions {
+    margin-top: 2px;
+}
+
+.docs-tryit .docs-code {
+    margin: 4px 14px 8px 14px;
 }
 
 .docs-tryit-run {
@@ -43,22 +67,6 @@
     margin-bottom: 6px;
 }
 
-.docs-tryit-file-name {
-    font-size: 12px;
-    opacity: 0.7;
-    margin-top: 2px;
-}
-
-.docs-tryit-file {
-    background-color: rgba(0, 0, 0, 0.25);
-    border-width: 1px;
-    border-color: rgba(128, 128, 128, 0.35);
-    border-radius: 3px;
-    padding: 6px 8px;
-    font-size: 13px;
-    white-space: pre-wrap;
-    -unity-text-align: upper-left;
-}
 
 .docs-preview-switch {
     margin: 2px 0 6px 2px;
