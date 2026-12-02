@@ -25,6 +25,7 @@ Checked:
 Not checked: stills of 16 pages by eye; inspector "?" rows; page text accuracy vs old HTML (Haiku conversion, facts I wrote myself: file paths in Platforms/What is saved where, "Steam Cloud" advice, v1 converter line in Migration, Scene file path); toolbar history overlaps at 760 px (engine row 14); code-map page dropped (161 KB generated; API section replaces it); Samples README.html still link to old HTML.
 Surprises: the "Open Guide" menu item and the HelpURL "?" on 6 components are replaced by the docs window; code-map page and v1-to-v2 handoff are gone.
 Decided without you: teal accent (0.30,0.72,0.78); API topics are lower-case ("api/savetransform"); Auto format is not mentioned (code has only Readable and Compact).
+Stills (owner request): all stills retaken sharp with `EditorProbe.ScaleUp` (2x; 1.6x for the 1200 px ones, since 2400 px does not fit the 1920x1080 screen): `stills/save-*-760.png` 1520x1000, `gm-/scenes-480` 960x1000, `gm-/scenes-1200` 1920x992. Tried Preferences > UI Scaling first (`CustomEditorUIScale`=200, restart): the Editor reported 2x but still drew 1x, so reverted. Window heights are shorter now (500 logical), so only the top of each page shows.
 Mistake: a shell command run from the wrong folder re-encoded one Unity cache file (`Library/PackageCache/com.unity.ugui*/Documentation~/TextMeshPro/TextMeshPro.md`). It is a cache copy, not in git; a package re-import restores it.
 
 ## Handover

@@ -36,6 +36,36 @@ public static class EditorProbe
         return "opened " + w.position;
     }
 
+    // Sharp stills. This Editor draws at 1x, so the window is laid out at width x height, drawn at "factor" times the
+    // scale and sized to factor times the pixels. Call after Open, before Grab; Grab then saves width*factor x
+    // height*factor pixels. The screen is 1920x1080, so keep both under about 1900 x 1000 (height 500 at factor 2;
+    // factor 1.6 for a 1200 wide window). Close other floating windows first (EditorProbe.CloseWin). Call Unscale when
+    // done. (Preferences > UI Scaling needs an Editor restart and did not change the drawing.)
+    public static string ScaleUp(string typeName, int width, int height, float factor)
+    {
+        EditorWindow w = Find(typeName);
+        if (w == null) return "not open";
+        w.position = new Rect(0, 26, width * factor, height * factor);
+        VisualElement root = w.rootVisualElement;
+        root.style.width = width;
+        root.style.height = height;
+        root.style.transformOrigin = new TransformOrigin(0, 0);
+        root.style.scale = new Scale(new Vector2(factor, factor));
+        return factor + "x " + w.position;
+    }
+
+    public static string Unscale(string typeName)
+    {
+        EditorWindow w = Find(typeName);
+        if (w == null) return "not open";
+        VisualElement root = w.rootVisualElement;
+        root.style.width = StyleKeyword.Null;
+        root.style.height = StyleKeyword.Null;
+        root.style.transformOrigin = StyleKeyword.Null;
+        root.style.scale = StyleKeyword.Null;
+        return "1x";
+    }
+
     public static string Resize(string typeName, int width, int height)
     {
         EditorWindow w = Find(typeName);
