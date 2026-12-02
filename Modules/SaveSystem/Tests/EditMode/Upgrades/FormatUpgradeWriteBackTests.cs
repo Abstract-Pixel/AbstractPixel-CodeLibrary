@@ -1,5 +1,8 @@
 using Newtonsoft.Json.Linq;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace AbstractPixel.SaveSystem.Tests
 {
@@ -115,6 +118,41 @@ namespace AbstractPixel.SaveSystem.Tests
             LoadedSaveData loadedData = ReadThroughLoadedData(StoreThatCountsStepRuns());
 
             CollectionAssert.IsEmpty(loadedData.ChangedKeys);
+        }
+
+        [Test]
+        public void UpgradedFile_ReadTwiceBeforeSaving_IsStillWrittenOnce_AndKeepsTheFirstBackup()
+        {
+            storage.Write(Key, FormatZeroText);
+            SaveFileStore store = StoreThatCountsStepRuns();
+            ReadThroughLoadedData(store);
+
+            LoadedSaveData secondRead = ReadThroughLoadedData(store);
+            Assert.IsTrue(secondRead.WriteChanged());
+
+            Assert.AreEqual(SaveFileStore.CurrentFormatVersion, StoredFormatVersion());
+            Assert.IsTrue(storage.TryRead(BeforeUpgradeCopyKey, out string copiedText));
+            Assert.AreEqual(FormatZeroText, copiedText);
+            CollectionAssert.IsEmpty(ReadThroughLoadedData(store).ChangedKeys);
+        }
+
+        [Test]
+        public void FormatStepThatThrows_FileIsNotMarkedChanged_AndStaysAsItWas()
+        {
+            storage.Write(Key, FormatZeroText);
+            SaveFileStore store = new SaveFileStore(storage, new SaveJson(), new UpgradeChain(new IUpgradeStep[]
+            {
+                new FakeFormatUpgradeStep(0, text => throw new System.InvalidOperationException("format step exploded"))
+            }));
+            SaveLogAssert.Expect(LogType.Error, new Regex("format step exploded"));
+
+            LoadedSaveData loadedData = ReadThroughLoadedData(store);
+            loadedData.WriteChanged();
+
+            CollectionAssert.IsEmpty(loadedData.ChangedKeys);
+            Assert.IsTrue(storage.TryRead(Key, out string textOnDisk));
+            Assert.AreEqual(FormatZeroText, textOnDisk);
+            LogAssert.NoUnexpectedReceived();
         }
     }
 }
