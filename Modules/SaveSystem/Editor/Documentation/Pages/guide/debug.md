@@ -28,7 +28,7 @@ This is the Saved Objects window.
 In edit mode it only says to enter play mode.
 In play mode it lists every registered [saved object](term:saved-object), grouped by [save file](term:save-file), with Scene files split by scene.
 
-![The Saved Objects window: a GameProfile group with two cards, Backpack with items = Wooden Sword, and Health on Player with current = 90.](../../Images/save-system-saved-objects-window.png)
+![The Saved Objects window: a GameProfile group with two cards, Backpack with items = Wooden Sword, and Health on Player with current = 90.](../../Images/save-system-saved-objects-window@2x.png)
 
 [Sample 01](../samples/save-a-field.md) in play mode. Backpack is a plain C# class, so it shows here but on no GameObject.
 
