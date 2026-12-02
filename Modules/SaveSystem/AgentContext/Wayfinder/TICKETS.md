@@ -11,7 +11,7 @@
 | B1 | Rally's code on the v2 calls | big | done | yes | B | TEST 5, PLAY 1 | 4 |
 | B2 | Rally's v1 to v2 converter | big | done | yes | B | TEST 5, PLAY 1 | 4 |
 | B3 | Rally development build: everything v1 did, v2 does | big | blocked | yes | B | BUILD 4, PLAY 1 | 6 |
-| B4 | Merge and delete the rework branches | small | todo | yes | B | TEST 4 | 2 |
+| B4 | Merge and delete the rework branches | small | done | yes | B | TEST 4 | 2 |
 | C1 | Look prototypes (owner gate) | medium | open | no | C | LOOK 3, OWNER 2 | 2 |
 | C2 | Shared onboarding framework, Game Management moved onto it | big | open | no | C | TEST 4, LOOK 1 | 5 |
 | C3 | Save settings page and save onboarding | big | open | no | C | LOOK 4, PLAY 2 | 4 |
