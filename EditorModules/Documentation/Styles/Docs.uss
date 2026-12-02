@@ -131,6 +131,11 @@
     text-overflow: ellipsis;
 }
 
+/* The count must stay readable: the page names give up room first. */
+.docs-trail-more {
+    flex-shrink: 0;
+}
+
 .docs-trail-link:hover {
     -unity-font-style: bold;
 }
