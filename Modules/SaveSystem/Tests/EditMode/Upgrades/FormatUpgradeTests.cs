@@ -115,6 +115,65 @@ namespace AbstractPixel.SaveSystem.Tests
             LogAssert.NoUnexpectedReceived();
         }
 
+        const string NoNumberText = "{\"FileName\":\"Settings\",\"DataMap\":{\"volume\":7}}";
+        const string NoNumberCopyKey = "Backups/before-v1-to-v2/Global/Settings";
+
+        [Test]
+        public void FileWithoutFormatVersion_CountsAsFormatVersionOne_AndRunsTheStepFromOne()
+        {
+            storage.Write(Key, NoNumberText);
+            int stepRuns = 0;
+            SaveFileStore store = StoreWith(new UpgradeChain(new IUpgradeStep[]
+            {
+                new FakeFormatUpgradeStep(1, text =>
+                {
+                    stepRuns++;
+                    JObject file = JObject.Parse(text);
+                    file["Entries"] = new JObject { ["volume"] = new JObject { ["name"] = "volume", ["data"] = 7 } };
+                    file.Remove("DataMap");
+                    return file.ToString();
+                })
+            }));
+
+            Assert.IsTrue(store.TryRead(Key, out SaveFileData loaded));
+
+            Assert.AreEqual(1, stepRuns);
+            Assert.AreEqual(7, VolumeOf(loaded));
+            Assert.AreEqual(SaveFileStore.CurrentFormatVersion, loaded.FormatVersion);
+            Assert.IsTrue(storage.TryRead(NoNumberCopyKey, out string copiedText));
+            Assert.AreEqual(NoNumberText, copiedText);
+        }
+
+        [Test]
+        public void FileWithoutFormatVersion_AndNoStepFromOne_KeepsTheFile_LogsAnError_AndIsNotSavedOver()
+        {
+            storage.Write(Key, NoNumberText);
+            SaveFileStore store = StoreWith(new UpgradeChain(new IUpgradeStep[] { }));
+            SaveLogAssert.Expect(LogType.Error, Mentions(Key, "format version 1 to 2", NoNumberCopyKey));
+
+            Assert.IsFalse(store.TryRead(Key, out SaveFileData loaded));
+
+            Assert.IsNull(loaded);
+            SaveLogAssert.Expect(LogType.Error, Mentions(Key, "not saved"));
+            Assert.IsFalse(store.Write(Key, new SaveFileData("Settings")));
+            Assert.IsTrue(storage.TryRead(Key, out string textOnDisk));
+            Assert.AreEqual(NoNumberText, textOnDisk);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void NewFile_IsWrittenWithTheCurrentFormatVersion()
+        {
+            SaveFileStore store = StoreWith(new UpgradeChain(new IUpgradeStep[] { }));
+
+            Assert.IsTrue(store.Write(Key, new SaveFileData("Settings")));
+
+            Assert.IsTrue(storage.TryRead(Key, out string text));
+            Assert.AreEqual(SaveFileStore.CurrentFormatVersion, (int)JObject.Parse(text)["FormatVersion"]);
+            Assert.IsTrue(store.TryRead(Key, out SaveFileData loaded));
+            Assert.AreEqual("Settings", loaded.FileName);
+        }
+
         [Test]
         public void FormatStepThatThrows_LoadsNothing_KeepsTheFile_AndRefusesToSaveOverIt()
         {

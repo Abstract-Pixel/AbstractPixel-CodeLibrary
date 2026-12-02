@@ -15,6 +15,9 @@ namespace AbstractPixel.SaveSystem
         /// <summary>The shape stored data is written in today. Older files are upgraded by <see cref="FormatUpgradeSteps"/>.</summary>
         public const int CurrentFormatVersion = 2;
 
+        // What a file without a FormatVersion counts as.
+        const int FirstFormatVersion = 1;
+
 
         readonly IDataStorageService storage;
         readonly SaveJson serializer;
@@ -235,11 +238,13 @@ namespace AbstractPixel.SaveSystem
                 return false;
             }
             bool isParsed = serializer.TryDeserialize(text, out content);
-            if (isParsed && content.FormatVersion == CurrentFormatVersion)
+            // The number is read from the text, not from the parsed object: a missing number would look current there.
+            bool hasStoredVersion = TryReadStoredFormatVersion(text, out int storedVersion);
+            if (isParsed && hasStoredVersion && storedVersion == CurrentFormatVersion)
             {
                 return true;
             }
-            bool isOlderFormat = TryReadStoredFormatVersion(text, out int storedVersion) && storedVersion < CurrentFormatVersion;
+            bool isOlderFormat = hasStoredVersion && storedVersion < CurrentFormatVersion;
             if (isOlderFormat)
             {
                 return TryUpgradeFormat(key, storedVersion, ref text, out content);
@@ -253,11 +258,11 @@ namespace AbstractPixel.SaveSystem
             return false;
         }
 
-        // The FormatVersion written in the text. A file without one is in the current format: every file the
-        // library has written since format version 2 has the field.
+        // The FormatVersion written in the text. A file without one is format version 1: the library writes the
+        // number into every file since format version 2, so only the old format has none.
         static bool TryReadStoredFormatVersion(string text, out int version)
         {
-            version = CurrentFormatVersion;
+            version = FirstFormatVersion;
             try
             {
                 JObject file = JObject.Parse(text);
