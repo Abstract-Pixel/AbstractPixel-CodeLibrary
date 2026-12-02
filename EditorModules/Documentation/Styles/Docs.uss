@@ -30,6 +30,9 @@
 .docs-crumbs {
     flex-grow: 1;
     flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     -unity-text-align: middle-left;
@@ -69,7 +72,7 @@
     align-items: center;
     justify-content: flex-end;
     flex-grow: 0;
-    flex-shrink: 1;
+    flex-shrink: 0;
     max-width: 55%;
     overflow: hidden;
     padding: 0 8px;
@@ -92,6 +95,10 @@
     padding: 0 2px;
     color: var(--unity-colors-link-text);
     flex-shrink: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .docs-trail-link:hover {
@@ -110,6 +117,10 @@
     padding: 0 2px;
     margin: 0;
     flex-shrink: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .docs-split {

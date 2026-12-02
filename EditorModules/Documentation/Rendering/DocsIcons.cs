@@ -49,7 +49,6 @@ namespace AbstractPixel.EditorModules.Documentation
         public const string External = "Linked";
 
         // The tab icons a module may pick for its docs window (DocsModuleSettings.IconName).
-        public const string SaveDisk = "SaveAs";
         public const string SceneFile = "UnityEditor.SceneView";
         public const string GameView = "UnityEditor.GameView";
 
@@ -60,7 +59,7 @@ namespace AbstractPixel.EditorModules.Documentation
         };
 
         /// <summary>The module tab icons above, for the icon test.</summary>
-        public static readonly IReadOnlyList<string> ModuleIcons = new[] { Help, SaveDisk, SceneFile, GameView };
+        public static readonly IReadOnlyList<string> ModuleIcons = new[] { Help, SceneFile, GameView };
 
         /// <summary>
         /// The icon's texture for the current skin (the "d_" variant in the dark skin when there is one), or null when

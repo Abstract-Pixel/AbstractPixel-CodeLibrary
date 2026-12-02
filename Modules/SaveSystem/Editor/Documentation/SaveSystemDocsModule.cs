@@ -11,6 +11,9 @@ namespace AbstractPixel.SaveSystem.Documentation
     #endif
     public static class SaveSystemDocsModule
     {
+        // The floppy disk tab icon. It lives here, not in the docs engine, because the engine knows no module.
+        private const string SaveDiskIconName = "SaveAs";
+
         public const string LogPrefix = "[Save system documentation]";
         public const string WindowTitle = "Save System documentation";
 
@@ -30,7 +33,7 @@ namespace AbstractPixel.SaveSystem.Documentation
             settings.SourceFolders = new[] { Module };
             settings.LogPrefix = LogPrefix;
             settings.Title = WindowTitle;
-            settings.IconName = DocsIcons.SaveDisk;
+            settings.IconName = SaveDiskIconName;
             settings.Accent = new UnityEngine.Color(0.30f, 0.72f, 0.78f);
             settings.PrefsKeyPrefix = "AbstractPixel.SaveSystemDocs.";
             settings.ViewKeyPrefix = "save-docs";
