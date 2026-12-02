@@ -52,7 +52,7 @@ namespace AbstractPixel.SaveSystem
                 return false;
             }
 
-            SaveSession session = new SaveSession(config, storage, new SaveJson(config.FileFormat, Debug.isDebugBuild), sceneInfo, unscaledTime);
+            SaveSession session = new SaveSession(config, storage, new SaveJson(config.FileFormat), sceneInfo, unscaledTime);
             SaveActions.Start(session);
             session.ReadGlobalSaveFiles();
             SaveEventBus.RaiseSaveSystemStarted();

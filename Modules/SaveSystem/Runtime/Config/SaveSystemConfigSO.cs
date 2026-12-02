@@ -27,8 +27,26 @@ namespace AbstractPixel.SaveSystem
         [field: SerializeField, Tooltip("The file type save files are written as.")]
         public FileExtension PrimaryFileExtension { get; private set; } = FileExtension.json;
 
-        [field: SerializeField, Tooltip("Auto writes readable (indented) files in the Editor and development builds, and compact one-line files in release builds.")]
-        public SaveFileFormat FileFormat { get; private set; } = SaveFileFormat.Auto;
+        [field: SerializeField, Tooltip("How save files are written when you press Play in the Editor. Readable is indented so you can open and read them. Compact is one short line.")]
+        public SaveFileFormat EditorFileFormat { get; private set; } = SaveFileFormat.Readable;
+
+        // The old single "FileFormat" field becomes this one. An old Auto (0) is read as the default, Compact.
+        [field: SerializeField, FormerlySerializedAs("<FileFormat>k__BackingField"), Tooltip("How save files are written in any build, development or release. Compact is one short line and is best for players. Readable is indented, for looking at a build's files.")]
+        public SaveFileFormat BuildFileFormat { get; private set; } = SaveFileFormat.Compact;
+
+        /// <summary>The format to write now: the Editor setting inside the Editor, the build setting in any build.</summary>
+        public SaveFileFormat FileFormat => GetFileFormat(Application.isEditor);
+
+        internal SaveFileFormat GetFileFormat(bool isEditor)
+        {
+            if (isEditor)
+            {
+                bool isEditorSet = EditorFileFormat == SaveFileFormat.Readable || EditorFileFormat == SaveFileFormat.Compact;
+                return isEditorSet ? EditorFileFormat : SaveFileFormat.Readable;
+            }
+            bool isBuildSet = BuildFileFormat == SaveFileFormat.Readable || BuildFileFormat == SaveFileFormat.Compact;
+            return isBuildSet ? BuildFileFormat : SaveFileFormat.Compact;
+        }
 
         [field: SerializeField, Tooltip("Save every save file when the game quits.")]
         public bool SaveOnQuit { get; private set; } = false;

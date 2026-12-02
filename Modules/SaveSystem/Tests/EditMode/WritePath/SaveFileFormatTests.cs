@@ -1,8 +1,10 @@
 using NUnit.Framework;
+using System.Reflection;
+using UnityEngine;
 
 namespace AbstractPixel.SaveSystem.Tests
 {
-    // The "Save file format" setting: Auto is readable in the Editor and development builds, compact in release builds.
+    // The two file format settings: the Editor one is used in the Editor, the build one in every build (dev or release).
     public class SaveFileFormatTests
     {
         class Sample
@@ -11,45 +13,63 @@ namespace AbstractPixel.SaveSystem.Tests
             public string Name = "Ada";
         }
 
-        string Serialize(SaveFileFormat format, bool isDevelopmentBuild)
+        string Serialize(SaveFileFormat format)
         {
-            SaveJson json = new SaveJson(format, isDevelopmentBuild);
+            SaveJson json = new SaveJson(format);
             json.TrySerialize(new Sample(), out string text);
             return text;
         }
 
-        [Test]
-        public void Auto_InDevelopmentBuild_WritesIndentedText()
+        void SetField(SaveSystemConfigSO config, string name, SaveFileFormat value)
         {
-            Assert.That(Serialize(SaveFileFormat.Auto, true), Does.Contain("\n"));
+            typeof(SaveSystemConfigSO)
+                .GetField($"<{name}>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(config, value);
         }
 
         [Test]
-        public void Auto_InReleaseBuild_WritesOneCompactLine()
+        public void Readable_WritesIndentedText()
         {
-            string text = Serialize(SaveFileFormat.Auto, false);
+            Assert.That(Serialize(SaveFileFormat.Readable), Does.Contain("\n"));
+        }
+
+        [Test]
+        public void Compact_WritesOneCompactLine()
+        {
+            string text = Serialize(SaveFileFormat.Compact);
             Assert.That(text, Does.Not.Contain("\n"));
             Assert.That(text, Is.EqualTo("{\"Coins\":5,\"Name\":\"Ada\"}"));
         }
 
         [Test]
-        public void AlwaysReadable_InReleaseBuild_WritesIndentedText()
+        public void NewConfig_EditorIsReadable_BuildIsCompact()
         {
-            Assert.That(Serialize(SaveFileFormat.AlwaysReadable, false), Does.Contain("\n"));
+            SaveSystemConfigSO config = ScriptableObject.CreateInstance<SaveSystemConfigSO>();
+            Assert.That(config.GetFileFormat(true), Is.EqualTo(SaveFileFormat.Readable));
+            Assert.That(config.GetFileFormat(false), Is.EqualTo(SaveFileFormat.Compact));
+            Object.DestroyImmediate(config);
         }
 
         [Test]
-        public void AlwaysCompact_InDevelopmentBuild_WritesOneCompactLine()
+        public void InEditor_UsesEditorSetting_InBuild_UsesBuildSetting()
         {
-            Assert.That(Serialize(SaveFileFormat.AlwaysCompact, true), Does.Not.Contain("\n"));
+            SaveSystemConfigSO config = ScriptableObject.CreateInstance<SaveSystemConfigSO>();
+            SetField(config, "EditorFileFormat", SaveFileFormat.Compact);
+            SetField(config, "BuildFileFormat", SaveFileFormat.Readable);
+            Assert.That(config.GetFileFormat(true), Is.EqualTo(SaveFileFormat.Compact));
+            Assert.That(config.GetFileFormat(false), Is.EqualTo(SaveFileFormat.Readable));
+            Object.DestroyImmediate(config);
         }
 
         [Test]
-        public void NewConfig_DefaultsToAuto()
+        public void OldAutoValue_UsesTheDefaultForEachSetting()
         {
-            SaveSystemConfigSO config = UnityEngine.ScriptableObject.CreateInstance<SaveSystemConfigSO>();
-            Assert.That(config.FileFormat, Is.EqualTo(SaveFileFormat.Auto));
-            UnityEngine.Object.DestroyImmediate(config);
+            SaveSystemConfigSO config = ScriptableObject.CreateInstance<SaveSystemConfigSO>();
+            SetField(config, "EditorFileFormat", (SaveFileFormat)0);
+            SetField(config, "BuildFileFormat", (SaveFileFormat)0);
+            Assert.That(config.GetFileFormat(true), Is.EqualTo(SaveFileFormat.Readable));
+            Assert.That(config.GetFileFormat(false), Is.EqualTo(SaveFileFormat.Compact));
+            Object.DestroyImmediate(config);
         }
     }
 }

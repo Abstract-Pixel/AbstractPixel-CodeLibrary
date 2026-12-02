@@ -39,7 +39,8 @@
 <tr><td>Default Game Profile Name</td><td><a href="#member-defaultgameprofilename"><code>DefaultGameProfileName</code></a></td><td>The name every new game profile gets, followed by its number.</td></tr>
 <tr><td>Startup Policy</td><td><a href="#member-startuppolicy"><code>StartupPolicy</code></a></td><td>Whether the save system opens a game profile on its own at startup.</td></tr>
 <tr><td>Primary File Extension</td><td><a href="#member-primaryfileextension"><code>PrimaryFileExtension</code></a></td><td>The file type save files are written as.</td></tr>
-<tr><td>Save File Format</td><td><a href="#member-savefileformat"><code>FileFormat</code></a></td><td>Readable or compact save file text. Auto is readable in the Editor and development builds.</td></tr>
+<tr><td>Editor File Format</td><td><a href="#member-editorfileformat"><code>EditorFileFormat</code></a></td><td>Readable or compact save file text in the Editor. Default readable.</td></tr>
+<tr><td>Build File Format</td><td><a href="#member-buildfileformat"><code>BuildFileFormat</code></a></td><td>Readable or compact save file text in every build, development or release. Default compact.</td></tr>
 <tr><td>Save On Quit</td><td><a href="#member-saveonquit"><code>SaveOnQuit</code></a></td><td>Saves every save file when the game quits.</td></tr>
 <tr><td>Save On Focus Loss</td><td><a href="#member-saveonfocusloss"><code>SaveOnFocusLoss</code></a></td><td>Saves every save file when the game loses focus.</td></tr>
 <tr><td>Save On Scene Unload</td><td><a href="#member-saveonsceneunload"><code>SaveOnSceneUnload</code></a></td><td>Saves every save file when a scene unloads.</td></tr>
@@ -76,8 +77,16 @@
 <summary><code class="cs">public FileExtension PrimaryFileExtension</code><span class="desc"><span class="kind k-prop">property</span> The file type save files are written as.</span></summary>
 <div class="body"></div>
 </details>
+<details id="member-editorfileformat">
+<summary><code class="cs">public SaveFileFormat EditorFileFormat</code><span class="desc"><span class="kind k-prop">property</span> The format used in the Editor. Default Readable.</span></summary>
+<div class="body"></div>
+</details>
+<details id="member-buildfileformat">
+<summary><code class="cs">public SaveFileFormat BuildFileFormat</code><span class="desc"><span class="kind k-prop">property</span> The format used in every build, development or release. Default Compact.</span></summary>
+<div class="body"></div>
+</details>
 <details id="member-savefileformat">
-<summary><code class="cs">public SaveFileFormat FileFormat</code><span class="desc"><span class="kind k-prop">property</span> Readable (indented) or compact save file text.</span></summary>
+<summary><code class="cs">public SaveFileFormat FileFormat</code><span class="desc"><span class="kind k-prop">property</span> The format used now: the Editor setting in the Editor, the build setting in any build.</span></summary>
 <div class="body"></div>
 </details>
 <details id="member-saveonfocusloss">

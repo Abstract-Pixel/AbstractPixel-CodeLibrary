@@ -24,7 +24,7 @@
 
 <section id="inspector">
 <h2>In the Inspector<a class="anchor" href="#inspector">#</a></h2>
-<p>Set by the save system config's <strong>Save File Format</strong> field. See <a class="type" href="SaveSystemConfigSO.html">SaveSystemConfigSO</a>.</p>
+<p>Set by the save system config's <strong>Editor File Format</strong> field (used in the Editor, default Readable) and <strong>Build File Format</strong> field (used in every build, development or release, default Compact). An old config with Auto keeps those defaults. See <a class="type" href="SaveSystemConfigSO.html">SaveSystemConfigSO</a>.</p>
 </section>
 
 <section id="members">
@@ -32,15 +32,11 @@
 <h3>Values</h3>
 <div class="members">
 <details>
-<summary><code class="cs">Auto = 0</code><span class="desc"><span class="kind k-attr">value</span> Readable in the Editor and development builds, compact in release builds.</span></summary>
+<summary><code class="cs">Readable = 1</code><span class="desc"><span class="kind k-attr">value</span> Indented text, easy to open and read.</span></summary>
 <div class="body"></div>
 </details>
 <details>
-<summary><code class="cs">AlwaysReadable = 1</code><span class="desc"><span class="kind k-attr">value</span> Indented text in every build.</span></summary>
-<div class="body"></div>
-</details>
-<details>
-<summary><code class="cs">AlwaysCompact = 2</code><span class="desc"><span class="kind k-attr">value</span> One compact line in every build.</span></summary>
+<summary><code class="cs">Compact = 2</code><span class="desc"><span class="kind k-attr">value</span> One compact line.</span></summary>
 <div class="body"></div>
 </details>
 </div>

@@ -191,5 +191,5 @@ The copy of a save file taken just before an upgrade, kept in `Backups/before-v<
 _Avoid_: migration backup
 
 **Save file format**:
-The setting that writes save files readable (indented) or compact. Auto means readable in the Editor and development builds, compact in release builds.
+The setting that writes save files readable (indented) or compact. Two settings choose it: Editor File Format (used in the Editor) and Build File Format (used in every build, development or release).
 _Avoid_: pretty print, JSON formatting

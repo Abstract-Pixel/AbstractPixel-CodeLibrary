@@ -13,13 +13,13 @@ namespace AbstractPixel.SaveSystem
         JsonSerializer tokenSerializer;
 
         /// <summary>Readable text. Editor tools that only read saves use this one.</summary>
-        public SaveJson() : this(SaveFileFormat.AlwaysReadable, true)
+        public SaveJson() : this(SaveFileFormat.Readable)
         {
         }
 
-        public SaveJson(SaveFileFormat format, bool isDevelopmentBuild)
+        public SaveJson(SaveFileFormat format)
         {
-            bool isReadable = format == SaveFileFormat.AlwaysReadable || (format == SaveFileFormat.Auto && isDevelopmentBuild);
+            bool isReadable = format == SaveFileFormat.Readable;
             settings = new JsonSerializerSettings()
             {
                 // READABILITY: the "Save file format" setting in the config

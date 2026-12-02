@@ -51,8 +51,8 @@ namespace AbstractPixel.SaveSystem.Tests
         {
             SaveSystemConfigSO config = CreateConfig();
             typeof(SaveSystemConfigSO)
-                .GetField("<FileFormat>k__BackingField", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
-                .SetValue(config, SaveFileFormat.AlwaysCompact);
+                .GetField("<EditorFileFormat>k__BackingField", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .SetValue(config, SaveFileFormat.Compact);
             MemoryStorageService memoryStorage = new MemoryStorageService();
             SaveFileAccess compactFiles = SaveFileAccess.FromConfig(config, memoryStorage);
 
