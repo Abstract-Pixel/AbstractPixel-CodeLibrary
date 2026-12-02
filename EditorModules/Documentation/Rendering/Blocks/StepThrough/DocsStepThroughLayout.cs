@@ -32,10 +32,18 @@ namespace AbstractPixel.EditorModules.Documentation
         }
 
         /// <summary>The stage's size for these steps: every column and row any chip uses.</summary>
-        public static Vector2 StageSize(IReadOnlyList<DocsStepThroughStep> _steps)
+        public static Vector2 StageSize(IReadOnlyList<DocsStepThroughStep> _steps, IReadOnlyList<DocsStageZone> _zones = null)
         {
             int columns = 1;
             int rows = 1;
+            if (_zones != null)
+            {
+                foreach (DocsStageZone zone in _zones)
+                {
+                    columns = Mathf.Max(columns, zone.Column + zone.ColumnSpan);
+                    rows = Mathf.Max(rows, zone.Row + zone.RowSpan);
+                }
+            }
             foreach (DocsStepThroughStep step in _steps)
             {
                 foreach (DocsStagePlace place in step.Places)

@@ -29,7 +29,7 @@ namespace AbstractPixel.SaveSystem.Documentation
             switch (_directive.Name)
             {
                 case TryItDirective: return DocsTryItBlock.Create(SaveSystemTryItLessons.All(), Module.Types.Colours);
-                case SaveStepsDirective: return DocsStepThroughBlock.Create(SaveSystemSaveSteps.All());
+                case SaveStepsDirective: return DocsStepThroughBlock.Create(SaveSystemSaveSteps.All(), SaveSystemSaveSteps.Zones());
                 case FormatPreviewDirective: return SaveSystemFormatPreview.Create();
                 default: return null;
             }

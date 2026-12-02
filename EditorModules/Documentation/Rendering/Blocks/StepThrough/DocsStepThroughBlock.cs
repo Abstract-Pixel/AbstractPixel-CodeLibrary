@@ -15,17 +15,24 @@ namespace AbstractPixel.EditorModules.Documentation
         public const string NextButtonClass = "docs-stage-next";
         public const string ChipClass = "docs-stage-chip";
 
-        public static VisualElement Create(IReadOnlyList<DocsStepThroughStep> _steps)
+        public static VisualElement Create(IReadOnlyList<DocsStepThroughStep> _steps, IReadOnlyList<DocsStageZone> _zones = null)
         {
             VisualElement block = new VisualElement();
             block.AddToClassList("docs-stage-block");
 
-            Vector2 size = DocsStepThroughLayout.StageSize(_steps);
+            Vector2 size = DocsStepThroughLayout.StageSize(_steps, _zones);
             VisualElement stage = new VisualElement();
             stage.AddToClassList("docs-stage");
             int columns = Mathf.RoundToInt(size.x / DocsStepThroughLayout.CellWidth);
             stage.style.height = size.y;
             block.Add(stage);
+            if (_zones != null)
+            {
+                foreach (DocsStageZone zone in _zones)
+                {
+                    stage.Add(CreateZone(zone, columns));
+                }
+            }
 
             Dictionary<string, VisualElement> chips = new Dictionary<string, VisualElement>();
             foreach (DocsStepThroughStep step in _steps)
@@ -107,6 +114,21 @@ namespace AbstractPixel.EditorModules.Documentation
             chip.Add(label);
             _stage.Add(chip);
             return chip;
+        }
+
+        private static VisualElement CreateZone(DocsStageZone _zone, int _columns)
+        {
+            VisualElement frame = new VisualElement();
+            frame.AddToClassList("docs-stage-zone");
+            frame.style.left = LeftOf(_zone.Column, _columns);
+            frame.style.marginLeft = -8f;
+            frame.style.width = new Length(_zone.ColumnSpan * 100f / _columns - 1f, LengthUnit.Percent);
+            frame.style.top = _zone.Row * DocsStepThroughLayout.CellHeight;
+            frame.style.height = _zone.RowSpan * DocsStepThroughLayout.CellHeight - 4f;
+            Label label = new Label(_zone.Label);
+            label.AddToClassList("docs-stage-zone-label");
+            frame.Add(label);
+            return frame;
         }
 
         private static Length LeftOf(int _column, int _columns)
