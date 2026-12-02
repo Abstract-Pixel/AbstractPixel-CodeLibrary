@@ -13,3 +13,8 @@ Found in Rally Play mode 2026-12-02 (CHECKS.md). None can hurt a player today: t
    the field, so "missing = 1" seems right, but that is a design change; owner decision.
 3. **`FileName` is not set after a format upgrade.** `TryUpgradeFormat` keeps whatever the step returns. Same effect
    as B2's converter bug 1 (events and Reload can't find the file). Matters once format steps exist.
+
+## Owner decision 2026-12-02
+- Fix all three. One builder and one checker per gap, run one after another (same files).
+- Gap 2 rule: a file with no `FormatVersion` is format version 1.
+- Order: gap 2, then gap 3, then gap 1 (gap 1 builds on the other two).
