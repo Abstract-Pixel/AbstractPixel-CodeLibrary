@@ -98,3 +98,9 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-02	C4	orchestrator	opus	ticket_open			6		estimate=10
 2026-12-02	C4	orchestrator	opus	start_refused			6		Remote Control + session-started orchestrator; parent relay denied
 2026-12-02	C4	builder	sonnet-5.5 medium	child_start			8		local_93a0a460 batch 1 rows 1-3; weekly 66
+2026-12-02	C4	builder	sonnet-5.5 medium	child_end	97	168	8	12	outcome=BUILT rows 1-3 d9bcb0a4
+2026-12-02	C4	builder	sonnet-5.5 medium	start_refused			12		Remote Control event turn; reused local_93a0a460 via clear+send
+2026-12-02	C4S	orchestrator	opus	owner_decision					docs stranger + docs reader added after C4, est 3
+2026-12-02	C4	orchestrator	opus	owner_decision					stills must be 2x; builder told to retake
+2026-12-02	C4	builder	sonnet-5.5 low	gate_fail					Lab Editor crash on pipeline quit (CoreCLR ALC), guided reopen
+2026-12-02	C4	builder	sonnet-5.5 low	child_end	0	327	12	33	outcome=BUILT rows 4-7; over STOP_AT

@@ -16,6 +16,7 @@
 | C2 | Shared onboarding framework, Game Management moved onto it | big | open | yes | C | TEST 4, LOOK 1 | 5 |
 | C3 | Save settings page and save onboarding | big | open | yes | C | LOOK 5, PLAY 2 | 5 |
 | C4 | Save docs in the in-Editor docs engine | big | open | yes | C | LOOK 9, TEST 3, PLAY 3 | 10 |
+| C4S | Docs stranger and docs reader (owner request) | medium | open | yes | C | LOOK 1, PLAY 2, OWNER 1, TEST 2 | 3 |
 | C5 | Haiku stranger run and one fix round | big | open | yes | C | LOOK 1, OWNER 1, PLAY 1, TEST 2 | 4 |
 | X1 | Extra: public storage seam and web saving | medium | open | no | | TEST 2, BUILD 1 | 4 |
 | X2 | Extra: one name for a save file inside the session | medium | open | no | | TEST 2 | 3 |

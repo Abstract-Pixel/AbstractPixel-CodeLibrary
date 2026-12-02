@@ -14,6 +14,7 @@ Estimate: 26 weekly points (stages 2 + 5 + 5 + 10 + 4). C1 done 2026-12-02: look
 | C2 | [Shared onboarding framework, Game Management moved onto it](tickets/C2-onboarding-framework.md) | Opus medium | Sonnet high, 1 session | 5 |
 | C3 | [Save settings page and save onboarding](tickets/C3-settings-and-onboarding.md) | Sonnet medium, 2 batches | Sonnet high, 1 session | 5 |
 | C4 | [Save docs in the in-Editor docs engine](tickets/C4-docs.md) | Sonnet medium (text conversion by a Haiku helper), 3 batches: engine, pages, new blocks | Sonnet high, 2 sessions | 10 |
+| C4S | [Docs stranger and docs reader (owner, 2026-12-02)](tickets/C4S-docs-stranger-and-reader.md) | Sonnet medium setup, 2 Haiku medium | fix round Sonnet medium | 3 |
 | C5 | [Haiku stranger run and one fix round](tickets/C5-stranger.md) | Sonnet medium (setup and fixes), Haiku medium (stranger) | Sonnet high, 1 session | 4 |
 
 **Order with the owner gate:** C1 sends the owner its stills and stops C2 and C3 until the owner answers. While
