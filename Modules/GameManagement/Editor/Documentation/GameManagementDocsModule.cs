@@ -30,6 +30,8 @@ namespace AbstractPixel.GameManagement.Documentation
             settings.SourceFolders = new[] { Module };
             settings.LogPrefix = LogPrefix;
             settings.Title = WindowTitle;
+            settings.IconName = DocsIcons.GameView;
+            settings.Accent = new UnityEngine.Color(0.95f, 0.62f, 0.25f);
             settings.PrefsKeyPrefix = "AbstractPixel.GameManagementDocs.";
             settings.ViewKeyPrefix = "gm-docs";
             settings.ReporterName = "Game Management";

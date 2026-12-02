@@ -93,7 +93,7 @@ namespace AbstractPixel.EditorModules.Documentation
 
         private void ApplyTitle()
         {
-            titleContent = new GUIContent(Module.Settings.Title, DocsIcons.Load(DocsIcons.Help));
+            titleContent = new GUIContent(Module.Settings.Title, DocsIcons.Load(Module.Settings.IconName));
         }
 
         public void CreateGUI()
@@ -356,6 +356,9 @@ namespace AbstractPixel.EditorModules.Documentation
         {
             bool isNarrow = _event.newRect.width < NarrowWidth;
             rootVisualElement.EnableInClassList("docs-narrow", isNarrow);
+            bool isCollapsed = DocsToolbarLayout.IsCollapsed(_event.newRect.width);
+            rootVisualElement.EnableInClassList("docs-toolbar-collapsed", isCollapsed);
+            toolbar.SetCollapsed(isCollapsed);
             rootVisualElement.EnableInClassList("docs-wide", _event.newRect.width >= DocsPageRail.MinWindowWidth);
             bool wasNarrow = _event.oldRect.width < NarrowWidth && _event.oldRect.width > 0f;
             if (isNarrow == wasNarrow)

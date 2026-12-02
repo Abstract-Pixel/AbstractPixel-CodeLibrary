@@ -40,6 +40,9 @@ namespace AbstractPixel.EditorModules.Documentation
         /// <summary>The colour of a thin line under the window's toolbar. Null keeps the engine's neutral look.</summary>
         public UnityEngine.Color? Accent;
 
+        /// <summary>The built-in Editor icon on the window's tab (a name from <see cref="DocsIcons"/>).</summary>
+        public string IconName = DocsIcons.Help;
+
         /// <summary>Who reports the messages a "done-when" step waits for, said in a step's tooltip ("Ticks when the scene system reports ...").</summary>
         public string ReporterName = "the module";
 

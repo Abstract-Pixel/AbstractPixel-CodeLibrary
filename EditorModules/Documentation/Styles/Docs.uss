@@ -52,6 +52,13 @@
     width: 90px;
 }
 
+/* Icon-only toolbar: only the current page stays in the history, so the icons keep their room. */
+.docs-toolbar-collapsed .docs-trail-lead,
+.docs-toolbar-collapsed .docs-trail-link,
+.docs-toolbar-collapsed .docs-trail-separator {
+    display: none;
+}
+
 .docs-narrow .docs-crumbs {
     display: none;
 }

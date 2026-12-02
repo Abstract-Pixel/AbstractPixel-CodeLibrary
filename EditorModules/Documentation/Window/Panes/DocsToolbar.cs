@@ -17,6 +17,7 @@ namespace AbstractPixel.EditorModules.Documentation
         public DocsTrail Trail { get; private set; }
         public ToolbarMenu OnThisPage { get; private set; }
         public ToolbarSearchField SearchField { get; private set; }
+        private ToolbarButton homeButton;
 
         /// <param name="_navigate">Opens a topic (the Home button and the trail use it).</param>
         /// <param name="_titleOf">The title of a topic's page, for the trail.</param>
@@ -32,7 +33,7 @@ namespace AbstractPixel.EditorModules.Documentation
             }
             BackButton = IconButton(DocsIcons.GlyphBack, "Go back to the page you read before", _goBack);
             ForwardButton = IconButton(DocsIcons.GlyphForward, "Go forward again", _goForward);
-            ToolbarButton homeButton = new ToolbarButton(() => _navigate(_homeTopic));
+            homeButton = new ToolbarButton(() => _navigate(_homeTopic));
             homeButton.text = "Home";
             homeButton.tooltip = "Open the Home page";
             ToolbarButton sidebarButton = IconButton(DocsIcons.GlyphSidebar, "Show or hide the contents", _toggleSidebar);
@@ -61,6 +62,13 @@ namespace AbstractPixel.EditorModules.Documentation
             SearchField.RegisterValueChangedCallback(_change => _searchChanged(_change.newValue));
             SearchField.RegisterCallback<KeyDownEvent>(_event => _searchKey(_event), TrickleDown.TrickleDown);
             Root.Add(SearchField);
+        }
+
+        /// <summary>Swaps the words on the Home and "On this page" buttons for icons, or back.</summary>
+        public void SetCollapsed(bool _collapsed)
+        {
+            homeButton.text = _collapsed ? DocsIcons.GlyphHome : "Home";
+            OnThisPage.text = _collapsed ? DocsIcons.GlyphSections : "On this page";
         }
 
         private static ToolbarButton IconButton(string _glyph, string _tooltip, Action _clicked)
