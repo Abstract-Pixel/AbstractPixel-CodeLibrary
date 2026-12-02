@@ -14,15 +14,16 @@ namespace AbstractPixel.EditorModules.Documentation
         {
             VisualElement page = new VisualElement();
             page.AddToClassList("docs-page-content");
-            page.Add(TitleRow(_context.Page));
+            page.Add(TitleRow(_context.Page, _context.Settings));
             DocsSections.AddBlocks(page, _context.Page.Blocks, _context);
             return page;
         }
 
-        private static VisualElement TitleRow(DocsPage _page)
+        private static VisualElement TitleRow(DocsPage _page, DocsModuleSettings _settings)
         {
             VisualElement row = new VisualElement();
             row.AddToClassList("docs-title-row");
+            DocsTint.Apply(row, _settings, DocsTint.PageHeaderStrength);
             Label title = new Label(_page.Title ?? "");
             title.AddToClassList("docs-title");
             title.selection.isSelectable = true;
@@ -81,6 +82,10 @@ namespace AbstractPixel.EditorModules.Documentation
             row.AddToClassList("docs-heading-row");
             row.AddToClassList("docs-h" + _block.Level);
             row.name = _block.Id;
+            if (_block.Level == 2)
+            {
+                DocsTint.Apply(row, _context.Settings, DocsTint.SectionHeadingStrength);
+            }
             Label text = new Label(_block.Text);
             text.AddToClassList("docs-heading");
             text.selection.isSelectable = true;

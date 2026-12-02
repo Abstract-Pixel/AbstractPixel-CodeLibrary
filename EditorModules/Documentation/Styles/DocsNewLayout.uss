@@ -9,6 +9,7 @@
 
 .docs-layout-new .docs-title-row {
     margin-bottom: 12px;
+    padding: 8px 12px;
 }
 
 .docs-layout-new .docs-paragraph {
