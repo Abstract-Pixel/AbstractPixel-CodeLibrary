@@ -106,3 +106,13 @@ Tests: Docs engine tests 0 failed; Save tests not run (no code changed). Lint: n
 Surprises: none for the player. Traps: PopupWindow cannot be resized, so host `ScenePickerPopup.CreateGUI()` in a normal window and use ScaleUp; tall windows: window height H/2, root `top = -offset*factor`, grab twice, ffmpeg vstack; PropertyEditor opens via `EditorUtility.OpenPropertyEditor`.
 ## Handover
 Left: 10 images above, row 15 fix (migration/save-data first-visit time), row 13 PLAY. Context about 190k.
+
+# C4 batch 4g (row 15 done, row 17: 1 of 3 images)
+Built 15: `DocsTypeFinder` listed every project assembly and asked each one for every word in a code sample, again for every code block. Now it lists the assemblies once and keeps every answer (also "not found"). Found by timing each block: only code blocks were slow (148 to 354 ms each). Commit 87a38d04.
+Row 15 TEST, PASS (page closed first, domain reloaded before each; script `SaveSystemDocs.Open`): save-data 1141 -> 21 ms, migration 945 -> 54 ms, quick-start 483 -> 17 ms. Tests: DocsTypeFinderTests (3). Save 490/490. Docs tests: the earlier run listed no failure; the last run printed nothing (not counted).
+Built 17 (1 of 3): GM debugger retaken at 2x (`game-management-debugger-window@2x.png`, 1520x976, 12 real entries from the Minimal Game in Play, hint footer cropped, page ref updated). Read: sharp, same look.
+NOT retaken: Hierarchy badge, Savable Bridge inspector. Both are IMGUI: the ScaleUp trick does not scale them, so they can only be 1x (old ones were 1x too).
+Trap: a "Scene(s) Have Been Modified" dialog (my staged scene) blocked Play silently and made every `script run` and `test run` report nothing. `AcceptUnityDialog.ps1 -Buttons "Don't Save"` fixes it. Trap: the badge "Saved" needs a save file with the object (Play, then `SaveActions.Save<SaveFiles.Scene>()`); in edit mode it reads "Set up". A saved script type with one object lacking a bridge makes EVERY object with that type "Setup wrong"; use two script types (Chest for good ones, Health for the broken one). `SetExpandedRecursive` takes `EntityId.FromULong(handle.GetRawData())`. Staging scripts: scratchpad only (Hier.cs, Gm.cs).
+Surprises: none for the player.
+## Handover
+Left: Hierarchy badge and bridge inspector at 1x (Play, Chest objects, save once, floating hierarchy window 285x212; bridge: Player + Health + Savable Bridge, current = 90, Inspector 784x336), row 13 PLAY (OWNER steps in 4f), the 7 Scenes images and GM state inspector (deferred). Context about 235k.

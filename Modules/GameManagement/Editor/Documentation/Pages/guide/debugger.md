@@ -18,7 +18,7 @@ A read-only panel in the top right corner. It shows the state stack, the effects
 
 Tools > External Project Tools > Game Management > Game State Debugger opens a dockable window. It follows the running game's journal live. Outside Play it says "No transitions yet."
 
-![The Game State Debugger window](../../Images/game-management-debugger-window.png)
+![The Game State Debugger window](../../Images/game-management-debugger-window@2x.png)
 <!-- marks 1@0.07,0.08 "Outcome filter: pick which events to show"; 2@0.8,0.08 "Sort: Newest first or Oldest first"; 3@0.02,0.26 "Row number: 1 is the newest record in the full journal"; 4@0.42,0.26 "Requester: click to select the object that asked. Greyed here, because the requesters are names, not objects"; 5@0.7,0.26 "Reason: why a request was refused"; 6@0.5,0.73 "Footer: what the selected row changed, with the stacks before and after" -->
 
 - **List:** one row per record, with index, time, event, state, requester and reason.
