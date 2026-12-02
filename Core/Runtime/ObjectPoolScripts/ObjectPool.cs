@@ -13,7 +13,7 @@ namespace AbstractPixel.Core
         [SerializeField] private Transform parent;
         [SerializeField] private int maxToSpawn;
 
-        [SerializeField] private Stack<Type> inactivePool = new Stack<Type>();
+        private Stack<Type> inactivePool = new Stack<Type>();
         [SerializeField] private List<Type> activePool = new List<Type>();
 
         public int AvailableCount => inactivePool.Count;

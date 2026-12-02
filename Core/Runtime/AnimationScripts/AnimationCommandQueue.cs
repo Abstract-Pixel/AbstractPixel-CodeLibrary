@@ -13,7 +13,7 @@ namespace AbstractPixel.Core
     public class AnimationCommandQueue
     {
         [ReadOnly][SerializeField] private MonoBehaviour coroutineRunner;
-        [SerializeField] private Queue<IAnimationCommand> commandQueue = new Queue<IAnimationCommand>();
+        private Queue<IAnimationCommand> commandQueue = new Queue<IAnimationCommand>();
         [field: SerializeField] public bool IsBusy { get; private set; }
         bool isActive;
 
