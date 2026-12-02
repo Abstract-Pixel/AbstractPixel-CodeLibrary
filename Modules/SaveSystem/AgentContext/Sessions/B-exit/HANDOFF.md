@@ -7,7 +7,7 @@ only when every exit row passes.
 
 Exit rows, in plain words:
 - BX1 (Rally compiles and its tests pass): PASS, with 10 old tests failing for a known reason.
-- BX2 (the converted real save looks the same in the player: levels, ghosts, leaderboard, settings, input): UNVERIFIED.
+- BX2 (the converted real save looks the same in the player): PASS for settings, key rebind, gamepad and achievements (each kept after a relaunch). Ghost race: ghost data PASS, the visible race NOT POSSIBLE UNATTENDED (the dev build has Level1 only; the v1 ghost is for Level 7).
 - BX3 (finish a level, quit, relaunch, the result is still there): PASS, builder evidence only.
 - BX4 (no Steam write is allowed, the Steam guard files are unchanged): NOT POSSIBLE UNATTENDED.
 - BX5 (the owner's real save is restored and its hashes match): PASS.
@@ -35,7 +35,7 @@ Exit rows, in plain words:
    Update the tests or the times.
 7. Lab: Assets/_Recovery/ is an untracked Unity scene backup from a stuck dialog. Delete it or keep it.
 8. Compact save file format needs a release build, which agents never make. Steps are in Not done.
-9. Check the in-game parts by hand (BX2 list in Not done): settings, rebinds with a real pad, a visible ghost race.
+9. Play Level 8 once in a build with Level 7 to see the converted ghost race (the only BX2 part left).
 
 ## What you can do now
 - Rally reads and writes the new save format (B1). Level finish, runs and ghosts save. Settings and input use the new
@@ -65,7 +65,7 @@ Exit rows, in plain words:
 - B3 checker: BX1 PASS, BX5 PASS, BX2 UNVERIFIED, BX4 NOT POSSIBLE UNATTENDED, parity check PARTLY, compact format NEEDS BUILD.
 - B3 builder said BX2 PASS (weak), BX3 PASS, BX4 PASS. The checker overrules BX2 and BX4: no guard line appears in any log.
   The checker stopped before re-running BX3, so BX3 rests on the builder's evidence only.
-- Exit rows: PASS 3 (BX1, BX3, BX5), UNVERIFIED 1 (BX2), NOT POSSIBLE UNATTENDED 1 (BX4), not run 1 (BX6).
+- Exit rows: PASS 3 (BX1, BX3, BX5), PASS except the visible ghost race 1 (BX2, second checker, library 10725166), NOT POSSIBLE UNATTENDED 1 (BX4), not run 1 (BX6).
 - Library save tests: 471 of 471 pass (B2). Rally EditMode: 192 of 202 pass; the 10 failures are the known rank tests.
   Converter tests: 10 of 10.
 - Real save hashes matched the backup after each Play run (B1, B2, B3).
