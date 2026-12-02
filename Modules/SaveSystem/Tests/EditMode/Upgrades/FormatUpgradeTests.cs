@@ -210,5 +210,70 @@ namespace AbstractPixel.SaveSystem.Tests
             Assert.AreEqual("Input", other.FileName);
             Assert.IsTrue(store.Write(OtherKey, other));
         }
+
+        // The file name and game profile ID name the file for save events and reloads. A step must not be able to get them wrong.
+        static UpgradeChain StepThatBreaksTheFileIdentity()
+        {
+            return new UpgradeChain(new IUpgradeStep[]
+            {
+                new FakeFormatUpgradeStep(0, text => Rename(text, "Items", "Entries")),
+                new FakeFormatUpgradeStep(1, text =>
+                {
+                    JObject file = JObject.Parse(text);
+                    file["FileName"] = "SomeClassName";
+                    file.Remove("ProfileID");
+                    return file.ToString();
+                })
+            });
+        }
+
+        [Test]
+        public void UpgradedGlobalFile_GetsItsFileNameFromTheKey_EvenWhenAStepChangedIt()
+        {
+            storage.Write(Key, FormatZeroText);
+            SaveFileStore store = StoreWith(StepThatBreaksTheFileIdentity());
+
+            Assert.IsTrue(store.TryRead(Key, out SaveFileData loaded));
+
+            Assert.AreEqual("Settings", loaded.FileName);
+            Assert.IsTrue(string.IsNullOrEmpty(loaded.ProfileID));
+        }
+
+        [Test]
+        public void UpgradedGameProfileFile_GetsItsFileNameAndProfileIdFromTheKey()
+        {
+            string profileKey = SavePathGenerator.GetSaveFileKey("Settings", SaveLocation.GameProfile, "abc123", null);
+            storage.Write(profileKey, FormatZeroText);
+            SaveFileStore store = StoreWith(StepThatBreaksTheFileIdentity());
+
+            Assert.IsTrue(store.TryRead(profileKey, out SaveFileData loaded));
+
+            Assert.AreEqual("Settings", loaded.FileName);
+            Assert.AreEqual("abc123", loaded.ProfileID);
+        }
+
+        [Test]
+        public void UpgradedSceneFile_GetsItsFileNameAndProfileIdFromTheKey()
+        {
+            string sceneKey = SavePathGenerator.GetSaveFileKey("Settings", SaveLocation.Scene, "abc123", "Forest");
+            storage.Write(sceneKey, FormatZeroText);
+            SaveFileStore store = StoreWith(StepThatBreaksTheFileIdentity());
+
+            Assert.IsTrue(store.TryRead(sceneKey, out SaveFileData loaded));
+
+            Assert.AreEqual("Settings", loaded.FileName);
+            Assert.AreEqual("abc123", loaded.ProfileID);
+        }
+
+        [Test]
+        public void UpgradedFileLoadedFromItsBackup_GetsItsFileNameFromTheMainKey()
+        {
+            storage.Write(SavePathGenerator.GetBackupKey(Key), FormatZeroText);
+            SaveFileStore store = StoreWith(StepThatBreaksTheFileIdentity());
+
+            Assert.IsTrue(store.TryRead(Key, out SaveFileData loaded));
+
+            Assert.AreEqual("Settings", loaded.FileName);
+        }
     }
 }

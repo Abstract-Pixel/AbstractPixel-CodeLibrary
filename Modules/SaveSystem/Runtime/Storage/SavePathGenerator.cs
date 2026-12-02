@@ -89,6 +89,25 @@ namespace AbstractPixel.SaveSystem
             return $"{GameProfilesFolder}/{CleanKeyPart(gameProfileId)}/";
         }
 
+        /// <summary>The last part of a key: the file's name. "GameProfiles/abc/Scenes/Forest/Settings" gives "Settings".</summary>
+        public static string GetFileNameFromKey(string key)
+        {
+            return key.Substring(key.LastIndexOf('/') + 1);
+        }
+
+        /// <summary>The game profile ID in a key, or null for a key outside every game profile ("Global/Settings").</summary>
+        public static string GetGameProfileIdFromKey(string key)
+        {
+            string allProfilesPrefix = GetAllGameProfilesKeyPrefix();
+            if (!key.StartsWith(allProfilesPrefix))
+            {
+                return null;
+            }
+            string afterPrefix = key.Substring(allProfilesPrefix.Length);
+            int end = afterPrefix.IndexOf('/');
+            return end < 0 ? null : afterPrefix.Substring(0, end);
+        }
+
         public static string GetAllGameProfilesKeyPrefix()
         {
             return $"{GameProfilesFolder}/";

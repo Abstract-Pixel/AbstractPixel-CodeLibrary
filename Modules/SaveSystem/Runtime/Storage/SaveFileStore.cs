@@ -299,6 +299,13 @@ namespace AbstractPixel.SaveSystem
 
             JObject upgradedFile = JObject.Parse(upgradedText);
             upgradedFile[nameof(IVersionedSaveData.FormatVersion)] = CurrentFormatVersion;
+            if (typeof(T) == typeof(SaveFileData))
+            {
+                // The file name and game profile ID name the file for save events and reloads. They come from the key we
+                // loaded, not from the steps, so a step can't leave them empty or wrong.
+                upgradedFile[nameof(SaveFileData.FileName)] = SavePathGenerator.GetFileNameFromKey(key);
+                upgradedFile[nameof(SaveFileData.ProfileID)] = SavePathGenerator.GetGameProfileIdFromKey(key);
+            }
             upgradedText = upgradedFile.ToString(Formatting.None);
             if (!serializer.TryDeserialize(upgradedText, out content))
             {
