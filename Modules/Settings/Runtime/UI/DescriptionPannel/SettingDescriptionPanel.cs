@@ -4,6 +4,9 @@ using UnityEngine;
 namespace AbstractPixel.Settings
 {
     [RequireComponent(typeof(GlobalSelectionDescriptionSettingTrigger))]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class SettingDescriptionPanel : MonoBehaviour
     {
         public static MouseTriggerMode CurrentMouseTriggerMode { get; private set; } = MouseTriggerMode.OnHover;

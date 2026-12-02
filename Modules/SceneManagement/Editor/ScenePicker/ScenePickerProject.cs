@@ -12,6 +12,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// never writes an asset, never marks a scene dirty and never changes Build Settings.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class ScenePickerProject
     {
         /// <summary>Probes and tests replace these to read an empty or fake project; null means the real project.</summary>

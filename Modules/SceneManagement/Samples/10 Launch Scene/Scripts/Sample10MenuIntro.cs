@@ -6,6 +6,9 @@ namespace AbstractPixel.SceneManagement.Samples
     /// Sample 10: the Menu waits for the launch scene to let go before its camera moves in. RunWhenLaunchSceneReleased
     /// runs the action at once when nothing is held.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class Sample10MenuIntro : MonoBehaviour
     {
         private const int HeldLine = 1;

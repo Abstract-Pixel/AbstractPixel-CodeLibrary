@@ -8,6 +8,9 @@ namespace AbstractPixel.SceneManagement.Samples
     /// Sample 07: preload the next scene group in the background, then change to it. Shows the preloaded group, the two
     /// preload messages as they arrive, and how long the change took.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class Sample07Preloader : MonoBehaviour
     {
         private const int PreloadedLine = 1;

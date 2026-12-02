@@ -19,6 +19,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// changes Build Settings. Preferences &gt; Abstract Pixel &gt; Scenes turns each case off.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class OpenGroupWithMainScene
     {
         private const string LogPrefix = "[Scene system] ";

@@ -3,6 +3,9 @@ using UnityEditor;
 namespace AbstractPixel.SceneManagement.Editor
 {
     /// <summary>On/off preferences kept in EditorPrefs: per user, shared by every project on this machine.</summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public sealed class EditorPrefsBoolStore : IBoolPreferenceStore
     {
         public static readonly EditorPrefsBoolStore Instance = new EditorPrefsBoolStore();

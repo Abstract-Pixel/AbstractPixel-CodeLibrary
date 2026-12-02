@@ -7,6 +7,9 @@ using UnityEngine.UIElements;
 
 namespace ScreenshotTool.Editor
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public sealed class ScreenshotToolWindow : EditorWindow
     {
         private const string PREF_KEY_SAVE_PATH = "ScreenshotTool_SavePath";

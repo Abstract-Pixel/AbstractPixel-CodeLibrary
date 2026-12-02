@@ -11,6 +11,9 @@ namespace AbstractPixel.SceneManagement
     /// for the minimum time and the loading progress view's "full" animation, hides the screen and closes it. With no
     /// screen effect registered the same steps make an instant cut, and no frame is left without a camera.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal sealed class LoadingSceneRoute
     {
         private static ILoadingProgressView view;

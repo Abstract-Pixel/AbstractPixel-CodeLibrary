@@ -6,6 +6,9 @@ namespace AbstractPixel.SceneManagement.Samples
     /// Sample 03: per-run state in a shared scene. The score rises by 1 each second (unscaled time). The scene group
     /// has Reset shared scenes on, so Retry closes and opens this scene again and the score starts over at 0.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class Sample03RunState : MonoBehaviour
     {
         private const int ScoreLine = 0;

@@ -5,6 +5,9 @@ using UnityEngine.UI;
 
 namespace AbstractPixel.Tooltip
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class TooltipManager
     {
         private static Dictionary<TooltipConfig, TooltipView> spawnedTooltipViewsDict = new Dictionary<TooltipConfig, TooltipView>();

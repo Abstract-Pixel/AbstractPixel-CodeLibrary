@@ -8,6 +8,9 @@ namespace AbstractPixel.SceneManagement
     /// - A build loads them with Player Settings' Preloaded Assets before the first scene.
     /// - The Editor does not load Preloaded Assets for Play, so the scene system's editor code registers a lookup that finds the asset by type.
     /// </remarks>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneSystemSettingsSource
     {
         /// <summary>Set by the scene system's editor code. Null in a build.</summary>

@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace AbstractPixel.Core
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class GameLogger
     {
         private static Dictionary<string, ScriptDebugInfo> debuggableScriptsDictionary = new();

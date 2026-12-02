@@ -8,6 +8,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// cleared when the spawn point stops being the selected object.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class SpawnPointPositionSelection
     {
         private static readonly List<int> positions = new List<int>();

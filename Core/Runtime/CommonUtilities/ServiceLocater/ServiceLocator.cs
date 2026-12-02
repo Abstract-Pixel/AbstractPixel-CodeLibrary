@@ -11,6 +11,9 @@ namespace AbstractPixel.Core
     /// lifecycle, typically in Awake, and retrieved after all registrations are complete, such as in Start. This class
     /// is static and thread-unsafe; concurrent access may result in race conditions. All registered services are
     /// cleared automatically when the domain reloads (e.g., when entering Play Mode in Unity).</remarks>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class ServiceLocator
     {
         private static readonly Dictionary<Type, object> services = new();

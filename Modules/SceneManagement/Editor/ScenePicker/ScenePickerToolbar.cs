@@ -12,6 +12,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// It refreshes when scenes open or close, when Play starts or stops and when the project changes.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class ScenePickerToolbar
     {
         /// <summary>The element's path on the main toolbar, also the name Unity's toolbar picker lists it under.</summary>

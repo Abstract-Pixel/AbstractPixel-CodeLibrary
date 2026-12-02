@@ -10,6 +10,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// Hierarchy. Kept in SessionState, so it survives the domain reload of entering Play.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class EditModeSceneRecord
     {
         private const string SessionKey = "AbstractPixel.SceneSystem.EditModeLoadedScenes";

@@ -25,6 +25,9 @@ namespace AbstractPixel.SceneManagement
     /// set takes the first free position with that instance; one without takes the next free position. A set instance
     /// always wins, because those are matched first. "No label" only matches "No label".
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class RelocationMatching
     {
         /// <summary>Every spawn point position in a scene, in Hierarchy order of the spawn points, then position order.</summary>

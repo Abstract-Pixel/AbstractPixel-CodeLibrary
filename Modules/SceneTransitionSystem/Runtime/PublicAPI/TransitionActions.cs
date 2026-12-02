@@ -9,6 +9,9 @@ namespace AbstractPixel.SceneTransitions
     /// - Scene changes run their effect inside <see cref="SceneActions.ChangeTo"/> and <see cref="SceneActions.Retry"/>.
     /// - The two button names below forward to them.
     /// </remarks>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class TransitionActions
     {
         private static ScreenState screenState = ScreenState.Visible;

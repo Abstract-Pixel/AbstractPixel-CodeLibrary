@@ -14,6 +14,9 @@ namespace AbstractPixel.SceneManagement
     /// - One rule for builds and Play: a build is the case where only build index 0 is open.
     /// - Plain data in and out: it never calls Unity's scene API.
     /// </remarks>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class StartUpRule
     {
         private const string LogPrefix = "[Scene system] Start-up: ";

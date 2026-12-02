@@ -11,6 +11,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// the same scene listed twice), each with a message naming the group and the scene and its one-click fix.
     /// The scene status comes in as a function, so the check runs in tests without assets.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneGroupCheck
     {
         private const string LogPrefix = "[Scene system]";

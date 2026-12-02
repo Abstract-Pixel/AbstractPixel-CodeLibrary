@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace AbstractPixel.Core
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class AnimationCommandEventBroadcaster
     {
         public static event Action<IAnimationCommand> OnAnimationStartedEvent;

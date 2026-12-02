@@ -11,6 +11,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// tests run. "Don't show this again" is per project; the page's Setup section can turn it back on.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class SceneSystemOnboardingWindow : EditorWindow
     {
         public const string MenuPath = "Tools/External Project Tools/Scene System/Set Up Scene System";

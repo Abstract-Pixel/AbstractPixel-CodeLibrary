@@ -8,6 +8,9 @@ namespace AbstractPixel.SceneManagement.Samples
     /// Sample 02: listens to every scene message and the screen state, and shows the last 12 with their frame numbers.
     /// It lives in each main scene, so it hears nothing while no main scene is open (OnSceneGroupUnloaded comes then).
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class Sample02MessageLog : MonoBehaviour
     {
         private const int LogLine = 2;

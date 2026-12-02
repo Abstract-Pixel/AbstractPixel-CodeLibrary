@@ -5,6 +5,9 @@ using UnityEngine.UI;
 
 namespace UnityEngine.InputSystem.Samples.RebindUI
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class ActionLabel : MonoBehaviour
     {
         [Tooltip("Reference to action that is to be rebound from the UI.")]

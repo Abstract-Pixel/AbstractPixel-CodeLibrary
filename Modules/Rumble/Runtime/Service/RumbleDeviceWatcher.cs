@@ -9,6 +9,9 @@ namespace AbstractPixel.Rumble
     /// Owns every static subscription the rumble system needs (active device, plug/unplug, focus, quit)
     /// and re-raises them as simple events for RumbleService. Subscribes at most once.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class RumbleDeviceWatcher
     {
         /// <summary>Debug: how many watchers hold static subscriptions. Should be 0 or 1.</summary>

@@ -10,6 +10,9 @@ namespace AbstractPixel.Rumble
     /// ("DualSense (PS5)"), how it is connected and how we know. Built once per bind (it allocates a few strings),
     /// never per frame. The family comes from InputDeviceTracker; Steam wins when Steam Input drives the pad.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class RumblePadIdentity
     {
         private const string SteamTypePrefix = "k_ESteamInputType_";

@@ -9,6 +9,9 @@ namespace AbstractPixel.SceneManagement
     /// <see cref="SceneTransitionExecutorSlot"/> runs the screen effect. With none registered every step does nothing.
     /// A broadcaster that throws is logged, so relocation never stops a scene change.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class RelocationBroadcasterSlot
     {
         private static IRelocationBroadcaster broadcaster;

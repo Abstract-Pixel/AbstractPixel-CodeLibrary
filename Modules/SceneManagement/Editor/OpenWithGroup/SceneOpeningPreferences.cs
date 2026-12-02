@@ -13,6 +13,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// The first acts in edit mode only. The second also decides Play: off, a scene in no group plays with no manager or shared scenes.
     /// Shown in Preferences &gt; Abstract Pixel &gt; Scenes, the Tools menu, setup and the scene picker's footer.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneOpeningPreferences
     {
         public const string MainSceneWithGroupLabel = "Open a main scene with its scene group";

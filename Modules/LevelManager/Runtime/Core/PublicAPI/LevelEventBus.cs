@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace AbstractPixel.LevelFramework
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class LevelEventBus<TLevelDefinition> where TLevelDefinition : class
     {
         public static event Action OnLevelManagerInitialized = delegate { };

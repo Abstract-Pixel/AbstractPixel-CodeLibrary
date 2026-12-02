@@ -13,6 +13,9 @@ namespace AbstractPixel.SceneManagement
     /// - A change that is accepted hides the screen through the registered scene transition executor and shows it again at the end; a refused change never touches the screen.
     /// </remarks>
     [DisallowMultipleComponent]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class SceneCoordinator : PersistentSingleton<SceneCoordinator>
     {
         /// <summary>True from the start of a scene change until the screen is shown again (busy).</summary>

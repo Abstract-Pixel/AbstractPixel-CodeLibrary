@@ -16,6 +16,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// status and problems are always visible. It refreshes itself when scene groups, scene sets or the settings change,
     /// and after Undo or Redo.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneSystemSettingsProvider
     {
         public const string PagePath = "Project/Abstract Pixel/Scene System";

@@ -7,6 +7,9 @@ namespace AbstractPixel.SceneManagement.Samples
     /// Sample 02: buttons that change the scene group from code with SceneActions.ChangeTo and show the
     /// SceneChangeResult each change returns (Done, or Refused with the reason).
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class Sample02LevelChanger : MonoBehaviour
     {
         private const int ResultLine = 1;

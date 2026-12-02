@@ -8,6 +8,9 @@ namespace AbstractPixel.Core.Editor
     /// Reads a scene's status from the project (scene asset, Build Settings, Addressables) and applies its fix.
     /// Each fix also removes the scene's entry from the other place, so a scene is never In build and Addressable.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneStatusReader
     {
         /// <summary>

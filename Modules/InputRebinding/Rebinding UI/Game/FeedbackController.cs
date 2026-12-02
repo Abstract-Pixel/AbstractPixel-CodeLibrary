@@ -7,6 +7,9 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
     /// <summary>
     /// Component that integrates Input System actions with feedback effects.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class FeedbackController : MonoBehaviour
     {
         private const float kDefaultOutputFrequency = 10.0f;

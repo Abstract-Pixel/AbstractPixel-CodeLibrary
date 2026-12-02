@@ -9,6 +9,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// The help button ("?") every Scene System surface uses to open the scene documentation at the part about it:
     /// the documentation engine's buttons, wired to the scene documentation and its colours.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneSystemHelp
     {
         public const string ButtonClass = DocsHelpButtons.ButtonClass;

@@ -5,6 +5,9 @@ using UnityEngine.SceneManagement;
 namespace AbstractPixel.SceneManagement.Editor
 {
     /// <summary>"Open group": opens a scene group's manager scenes, shared scenes and main scene, as they are in Play.</summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneGroupOpener
     {
         /// <summary>True while "Open group" opens scenes, so "Open the group with its main scene" does not react.</summary>

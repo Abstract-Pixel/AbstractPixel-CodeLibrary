@@ -13,6 +13,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// outside the main scene). The main scene is the active scene. Rebuilt only after something changed.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal sealed class RelocationEditorModel
     {
         /// <summary>One spawn point position as the Scene view and the inspectors see it.</summary>

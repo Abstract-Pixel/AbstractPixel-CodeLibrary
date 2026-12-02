@@ -7,6 +7,9 @@ namespace AbstractPixel.Core
     /// <remarks>PersistentSingleton is commonly used to implement a simple singleton pattern for MonoBehaviour components,
     /// allowing a single instance to persist across scene loads. The instance is automatically created if it doesn't exist
     /// and destroyed if a duplicate is found. This class is not thread-safe and should be used on the main Unity thread.</remarks> 
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class PersistentSingleton<T> : MonoBehaviour where T : Component
     {
         public bool MarkAsDontdestroyOnLoad = true;

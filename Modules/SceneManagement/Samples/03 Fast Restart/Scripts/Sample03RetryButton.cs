@@ -4,6 +4,9 @@ using UnityEngine;
 namespace AbstractPixel.SceneManagement.Samples
 {
     /// <summary>Sample 03: Retry the open scene group, once or twice in one frame, and show the results.</summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class Sample03RetryButton : MonoBehaviour
     {
         private const int ResultLine = 1;

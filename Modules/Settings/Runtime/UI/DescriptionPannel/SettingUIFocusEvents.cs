@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace AbstractPixel.Settings
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SettingUIFocusEvents
     {
         public static event Action<SettingFocusPayload> OnFocusGained = delegate { };

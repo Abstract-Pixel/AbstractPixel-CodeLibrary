@@ -11,6 +11,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// then win over Unity's own keys. Clicks are Scene view gestures and are listed with them.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class SpawnPointShortcuts
     {
         public const string DuplicateId = "Abstract Pixel/Spawn Point/Duplicate positions";

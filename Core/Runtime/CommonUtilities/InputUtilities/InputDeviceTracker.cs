@@ -11,6 +11,9 @@ using UnityEngine.InputSystem.XInput;
 
 namespace AbstractPixel.Core
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class InputDeviceTracker
     {
         public static InputDevice LastUsedDevice { get; private set; }

@@ -12,6 +12,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// Ctrl+Shift+click adds it only on allowed ground.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class SpawnPointSceneView
     {
         private static readonly int PreviewHash = "SpawnPointPreview".GetHashCode();

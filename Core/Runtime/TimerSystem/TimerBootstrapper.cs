@@ -8,6 +8,9 @@ using UnityEditor;
 
 namespace AbstractPixel.Core
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class TimerBootstrapper
     {
         static PlayerLoopSystem timerSystem;

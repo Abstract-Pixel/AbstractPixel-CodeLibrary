@@ -12,6 +12,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// arrow keys move, Enter opens, Shift+Enter selects, Esc closes (decision 10). A click on a row opens it; its
     /// Select button selects it. Either closes the picker. It reads the project again whenever the project changes.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class ScenePickerPopup : PopupWindowContent
     {
         public const string ScenesTabName = "Scenes";

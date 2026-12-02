@@ -12,6 +12,9 @@ using RebindOperation = UnityEngine.InputSystem.InputActionRebindingExtensions.R
 namespace AbstractPixel.InputRebinding
 {
     [DisallowMultipleComponent]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class RebindAction : MonoBehaviour
     {
         [Header("Action Configuration")]

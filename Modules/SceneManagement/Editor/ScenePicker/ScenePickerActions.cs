@@ -16,6 +16,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// is ignored.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class ScenePickerActions
     {
         private const string LogPrefix = "[Scene system] Scene picker: ";

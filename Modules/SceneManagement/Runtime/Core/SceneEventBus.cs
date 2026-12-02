@@ -9,6 +9,9 @@ namespace AbstractPixel.SceneManagement
     /// - Only the scene system raises them; the Raise methods and ResetStatics are internal.
     /// - Subscribe in OnEnable and unsubscribe in OnDisable.
     /// </remarks>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneEventBus
     {
         /// <summary>Raised once when a change is done: every scene of the new group is open and it is the active group.</summary>

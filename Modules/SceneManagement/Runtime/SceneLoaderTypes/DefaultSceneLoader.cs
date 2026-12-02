@@ -8,6 +8,9 @@ using UnityEngine.SceneManagement;
 namespace AbstractPixel.SceneManagement
 {
     /// <summary>Opens and closes scenes that are in Build Settings, or known only by name, with Unity's SceneManager.</summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class DefaultSceneLoader : ISceneLoader
     {
         /// <summary>True for a scene of a sample scene group, which is never in Build Settings.</summary>

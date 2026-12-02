@@ -12,6 +12,9 @@ namespace AbstractPixel.SceneManagement.Samples
     /// the reveal, and the Timeline runs to its LaunchSceneReleaseMarker; the LaunchSceneReleaseReceiver then releases the
     /// hold and calls OnReleased here, which hands the screen over and closes this scene.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class Sample10Splash : MonoBehaviour
     {
         private const float RevealSeconds = 0.6f;

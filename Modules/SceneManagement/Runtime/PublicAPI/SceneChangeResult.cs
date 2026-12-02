@@ -7,6 +7,9 @@ namespace AbstractPixel.SceneManagement
     /// - Refused carries the reason in Refusal; Failed carries the scene that failed to load in FailedScene.
     /// - ToString gives "Done", "Refused (Busy)" or "Failed (scene name)", ready for a label or a log.
     /// </remarks>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public sealed class SceneChangeResult
     {
         private static readonly SceneChangeResult done = new SceneChangeResult(SceneChangeOutcome.Done, SceneChangeRefusal.None, null);

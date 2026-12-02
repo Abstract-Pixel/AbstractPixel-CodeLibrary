@@ -10,6 +10,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// The Scene System page's Start-up section: the start scene group (required) and the optional launch scene that
     /// start-up reads when the game launches or Play is pressed.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneSystemStartUpSection
     {
         public const string Title = "Start-up";

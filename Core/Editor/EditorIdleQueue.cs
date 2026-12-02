@@ -9,6 +9,9 @@ namespace AbstractPixel.Core.Editor
     /// of EditorApplication.delayCall for work an asset postprocessor or a save hook must do after the import:
     /// delayCall can wait until the Editor window is focused again, update keeps ticking.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class EditorIdleQueue
     {
         private static readonly List<Action> pending = new List<Action>();

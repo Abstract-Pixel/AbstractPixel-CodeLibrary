@@ -12,6 +12,9 @@ namespace AbstractPixel.SceneManagement
     /// once and relocated with the others. One that first wakes after a change ends is relocated and released at once,
     /// one time per scene change. Nothing here runs between scene changes, and nothing allocates per frame.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal sealed class RelocationBroadcaster : IRelocationBroadcaster
     {
         private enum Phase

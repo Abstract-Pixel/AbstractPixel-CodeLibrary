@@ -11,6 +11,9 @@ namespace AbstractPixel.Rumble
     /// Helpers: RumbleDeviceWatcher (static events), RumbleDeviceBinder (which pad), RumbleBackendSelector (which backend + kill switches),
     /// RumblePatternMixer (one-shots), RumbleHardwareWriter (rate limit + change-only writes).
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class RumbleService : MonoBehaviour
     {
         private static readonly ProfilerMarker tickMarker = new ProfilerMarker("Rumble.Service.Tick");

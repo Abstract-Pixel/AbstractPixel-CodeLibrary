@@ -11,6 +11,9 @@ namespace AbstractPixel.Core.Editor
     /// the change (session 4B-2 persistence audit). AssetDatabase.SaveAssets is the only call that writes it.
     /// Scenes that must never reach a build (the scene system's sample scenes) are left out of every write.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneBuildSettingsWriter
     {
         /// <summary>Paths of scenes that never go into Build Settings, such as sample scenes. Set by the scene system's editor code.</summary>

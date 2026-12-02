@@ -11,6 +11,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// The Scene System page's Loading scenes section: the project's loading scenes, the default one and the minimum
     /// time a loading scene stays on screen. Each scene group says when it shows one (Show the loading scene).
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneSystemLoadingScenesSection
     {
         public const string Title = "Loading scenes";

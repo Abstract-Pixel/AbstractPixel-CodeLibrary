@@ -10,6 +10,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// when the hierarchy or a project asset changes.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class PreviewShapes
     {
         private static readonly Dictionary<int, PreviewShape> cache = new Dictionary<int, PreviewShape>();

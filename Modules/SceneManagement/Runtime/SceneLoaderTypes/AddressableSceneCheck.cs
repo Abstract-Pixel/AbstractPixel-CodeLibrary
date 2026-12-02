@@ -16,6 +16,9 @@ namespace AbstractPixel.SceneManagement
     /// Addressable, never both, so this alone decides the loader. A scene known only by name cannot be Addressable.
     /// The answer for a scene cannot change while the game runs, so it is kept.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal sealed class AddressableSceneCheck : IAddressableSceneCheck
     {
         private readonly Dictionary<string, bool> answers = new Dictionary<string, bool>();

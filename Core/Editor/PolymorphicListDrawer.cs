@@ -8,6 +8,9 @@ using UnityEngine;
 namespace AbstractPixel.Core.Editor
 {
     [CustomPropertyDrawer(typeof(PolymorphicList<>))]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class PolymorphicListDrawer : PropertyDrawer
     {
         private static Dictionary<string, float> s_heightCache = new Dictionary<string, float>();

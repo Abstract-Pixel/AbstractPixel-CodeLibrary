@@ -12,6 +12,9 @@ namespace AbstractPixel.SceneManagement
     /// - Scene changes asked for before that are refused.
     /// - State resets through <see cref="StaticsResetter"/>, so it runs on every Play with domain reload off.
     /// </remarks>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneSystemStartUp
     {
         /// <summary>True from before the first scene loads until start-up has handed over to the coordinator.</summary>

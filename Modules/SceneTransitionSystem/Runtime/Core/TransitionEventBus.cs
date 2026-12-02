@@ -9,6 +9,9 @@ namespace AbstractPixel.SceneTransitions
     /// - The state change event carries the new <see cref="ScreenState"/>.
     /// - Every event is cleared when Play starts.
     /// </remarks>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class TransitionEventBus
     {
         /// <summary>The screen state changed; carries the new state.</summary>

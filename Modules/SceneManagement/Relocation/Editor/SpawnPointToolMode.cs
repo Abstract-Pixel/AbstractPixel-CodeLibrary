@@ -16,6 +16,9 @@ namespace AbstractPixel.SceneManagement.Editor
     }
 
     /// <summary>The tool's current mode, kept by the Scene view and read by the inspector and the Overlay.</summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class SpawnPointToolState
     {
         public static SpawnPointToolMode Mode = SpawnPointToolMode.Ready;

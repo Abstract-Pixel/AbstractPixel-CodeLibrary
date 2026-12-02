@@ -57,6 +57,9 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
         private GUIContent m_EventsLabel = new GUIContent("Events");
         private BindingUI m_BindingUI;
 
+        #if UNITY_6000_7_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+        #endif
         private static class Styles
         {
             public static GUIStyle boldLabel = new GUIStyle("MiniBoldLabel");

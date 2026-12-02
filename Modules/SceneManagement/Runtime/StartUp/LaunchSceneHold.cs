@@ -11,6 +11,9 @@ namespace AbstractPixel.SceneManagement
     /// level or the start scene group behaves as if there were no launch scene.
     /// State resets through <see cref="StaticsResetter"/>, so it is correct with domain reload off.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class LaunchSceneHold
     {
         private static bool isHeld;

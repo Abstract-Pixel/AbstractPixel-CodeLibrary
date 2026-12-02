@@ -8,6 +8,9 @@ using RebindOperation = UnityEngine.InputSystem.InputActionRebindingExtensions.R
 
 namespace AbstractPixel.InputRebinding
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class RebindActionUIDEPRECATED : MonoBehaviour
     {
         public static Func<InputActionAsset> RuntimeInputAssetProvider { get; set; }

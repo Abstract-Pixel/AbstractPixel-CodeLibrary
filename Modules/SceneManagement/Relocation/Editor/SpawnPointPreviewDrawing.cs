@@ -10,6 +10,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// instance, dimmer for a predicted match, faded for a position no relocatable reaches), tags such as
     /// "Crate · Instance 5", the link from a selected relocatable to its position, and the Shift+click ghost.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class SpawnPointPreviewDrawing
     {
         public const float SetAlpha = 0.65f;

@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace AbstractPixel.Core
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class CoroutineWorkHorse : MonoBehaviour
     {
         public static CoroutineWorkHorse Instance;

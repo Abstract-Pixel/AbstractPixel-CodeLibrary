@@ -8,6 +8,9 @@ namespace AbstractPixel.Core.Editor
     /// The scene list the next build uses: the active build profile's own list when it overrides the shared one,
     /// otherwise Build Settings. A status read from the shared list alone would call a left-out scene "In build".
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class ActiveSceneList
     {
         /// <summary>The active build profile's own scene list, or null when it uses the shared one.</summary>

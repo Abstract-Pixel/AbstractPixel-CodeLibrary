@@ -16,6 +16,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// back to the set's value ends the override. Every scene is drawn by the scene field drawer, which shows its status.
     /// </summary>
     [CustomEditor(typeof(SceneGroup))]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class SceneGroupEditor : UnityEditor.Editor
     {
         private const string AdvancedOpenKey = "AbstractPixel.SceneSystem.GroupInspectorAdvancedOpen";

@@ -7,6 +7,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// each. A step's "Terminology" lines explain the words it brings in, at most three; a later step that uses a word
     /// again carries its line as a tooltip.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SceneSystemTerms
     {
         public const string Addressables = "Addressables";

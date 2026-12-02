@@ -8,6 +8,9 @@ namespace AbstractPixel.Core
     /// rumble, analytics…) can react without knowing the game's UI or sound components. The game's UI feedback
     /// component calls Raise…; listeners subscribe to the events.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class UIInteractionEvents
     {
         /// <summary>A UI element was hovered by the pointer or selected with a gamepad.</summary>

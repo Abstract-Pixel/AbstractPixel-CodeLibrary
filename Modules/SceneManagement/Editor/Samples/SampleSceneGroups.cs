@@ -11,6 +11,9 @@ namespace AbstractPixel.SceneManagement.Editor
     /// any project change.
     /// </summary>
     [InitializeOnLoad]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public static class SampleSceneGroups
     {
         /// <summary>Every scene group in the project. Tests replace it.</summary>

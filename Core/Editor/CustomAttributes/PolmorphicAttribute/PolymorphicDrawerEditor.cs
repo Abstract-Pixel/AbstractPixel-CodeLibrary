@@ -8,6 +8,9 @@ using UnityEngine;
 namespace AbstractPixel.Core.Editor
 {
     [CustomPropertyDrawer(typeof(PolymorphicAttribute), true)]
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class PolymorphicDrawerEditor : PropertyDrawer
     {
         private static Dictionary<string, Type> s_resolvedTypesCache = new Dictionary<string, Type>();

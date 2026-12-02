@@ -9,6 +9,9 @@ namespace AbstractPixel.SceneManagement
     /// registered both steps finish at once. An executor that throws is logged, so a broken effect never stops a
     /// scene change.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class SceneTransitionExecutorSlot
     {
         private static ISceneTransitionExecutor executor;
