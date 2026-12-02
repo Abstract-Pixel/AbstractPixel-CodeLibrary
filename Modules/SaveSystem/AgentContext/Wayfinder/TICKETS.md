@@ -10,7 +10,7 @@
 | A4 | Config through Preloaded Assets, label switches | medium | done | yes | A | TEST 3, PLAY 1, LOOK 1, BUILD 1 | 3 |
 | B1 | Rally's code on the v2 calls | big | done | yes | B | TEST 5, PLAY 1 | 4 |
 | B2 | Rally's v1 to v2 converter | big | done | yes | B | TEST 5, PLAY 1 | 4 |
-| B3 | Rally development build: everything v1 did, v2 does | big | todo | yes | B | BUILD 4, PLAY 1 | 6 |
+| B3 | Rally development build: everything v1 did, v2 does | big | blocked | yes | B | BUILD 4, PLAY 1 | 6 |
 | B4 | Merge and delete the rework branches | small | todo | yes | B | TEST 4 | 2 |
 | C1 | Look prototypes (owner gate) | medium | open | no | C | LOOK 3, OWNER 2 | 2 |
 | C2 | Shared onboarding framework, Game Management moved onto it | big | open | no | C | TEST 4, LOOK 1 | 5 |

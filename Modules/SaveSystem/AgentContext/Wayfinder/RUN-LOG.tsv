@@ -82,3 +82,8 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-02T04:10Z	B2	builder	opus-5.5 medium	child_end					outcome=BUILT rows 1-6; lib 880cadce, Rally f69e8140d; gate pass
 2026-12-02T04:50Z	B2	checker	opus-5.5 medium	child_end					outcome=TESTED rows 1-6 PASS; fix Rally 1daf52f1b
 2026-12-02T04:55Z	B2	orchestrator		ticket_close					bug_rounds=0 (checker fixed 2 small bugs); B3 NOT started (owner)
+2026-12-02T05:10Z	B3	builder	sonnet-5.5 medium	ticket_open			4		estimate=6
+2026-12-02T07:00Z	B3	builder	sonnet-5.5 medium	child_end					outcome=BUILT; BX3 BX5 PASS; BX4 weak (Steam closed, guard not exercised); BX2 weak (settings/rebind/ghost)
+2026-12-02T10:00Z	B3	checker	opus-5.5 medium	child_end					outcome=STOPPED Steam Cloud incident; BX1 BX5 PASS; BX2 UNVERIFIED; BX4 NOT POSSIBLE
+2026-12-02T10:05Z	B3	orchestrator		blocked					Steam open + Auto-Cloud makes player runs unsafe; Steam close denied
+2026-12-02T10:05Z	B4	orchestrator		blocked					not run: BX2, BX4 not PASS
