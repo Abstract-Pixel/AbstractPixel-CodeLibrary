@@ -10,3 +10,4 @@
 - ctx ~220k
 - Run 4: FOV kept after relaunch PASS; save restored (save-backup-b3chk3-20261202-102312), hashes match. Gamepad eval did not compile. ctx ~245k, WRAP: stopped.
 - Next checker: rebind UI (click.sh), ghost race still, achievements screen, gamepad (fix the eval: Input System types, or use rt.sh raw simulate_key for keyboard only).
+- Second checker (runs 5-6): rebind PASS, gamepad PASS (virtual), achievements PASS, ghost race NOT POSSIBLE UNATTENDED. Save restored, hashes match.

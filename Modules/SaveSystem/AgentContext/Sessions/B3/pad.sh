@@ -1,0 +1,7 @@
+#!/bin/bash
+# usage: pad.sh add | pad.sh <GamepadButton e.g. South,DpadDown,Start> <down|up>   (queues real Input System events on a virtual gamepad)
+if [ "$1" = add ]; then
+./rt.sh eval 'var asm=System.Type.GetType("UnityEngine.InputSystem.InputSystem, Unity.InputSystem").Assembly; var IS=asm.GetType("UnityEngine.InputSystem.InputSystem"); var gpT=asm.GetType("UnityEngine.InputSystem.Gamepad"); if(gpT.GetProperty("current").GetValue(null)!=null) return "already"; System.Reflection.MethodInfo a=null; foreach(var m in IS.GetMethods()) if(m.Name=="AddDevice"&&m.IsGenericMethodDefinition&&m.GetParameters().Length==1) a=m; var d=a.MakeGenericMethod(gpT).Invoke(null,new object[]{null}); return "added "+d;'
+else
+./rt.sh eval 'var asm=System.Type.GetType("UnityEngine.InputSystem.InputSystem, Unity.InputSystem").Assembly; var IS=asm.GetType("UnityEngine.InputSystem.InputSystem"); var gp=asm.GetType("UnityEngine.InputSystem.Gamepad").GetProperty("current").GetValue(null); var stT=asm.GetType("UnityEngine.InputSystem.LowLevel.GamepadState"); var bT=asm.GetType("UnityEngine.InputSystem.LowLevel.GamepadButton"); object st=System.Activator.CreateInstance(stT); if("'"$2"'"=="down"){ st=stT.GetMethod("WithButton").Invoke(st,new object[]{System.Enum.Parse(bT,"'"$1"'"),true}); } System.Reflection.MethodInfo q=null; foreach(var m in IS.GetMethods()) if(m.Name=="QueueStateEvent"&&m.IsGenericMethodDefinition) q=m; q.MakeGenericMethod(stT).Invoke(null,new object[]{gp,st,-1.0}); return "pad '"$1 $2"'";'
+fi

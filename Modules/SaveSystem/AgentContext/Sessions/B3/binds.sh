@@ -1,0 +1,2 @@
+#!/bin/bash
+./rt.sh eval 'var s=""; foreach(var m in UnityEngine.Object.FindObjectsByType<UnityEngine.MonoBehaviour>(UnityEngine.FindObjectsSortMode.None)){ if(m.name!="ActionBindingText"||!m.GetType().Name.StartsWith("TextMesh")) continue; var p=m.transform; while(p!=null && !p.name.StartsWith("RebindActionPrefab")) p=p.parent; s+=(p==null?"?":p.name)+"="+m.GetType().GetProperty("text").GetValue(m)+" | ";} return s;'

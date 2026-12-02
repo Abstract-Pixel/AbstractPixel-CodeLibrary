@@ -1,0 +1,3 @@
+#!/bin/bash
+# usage: pos.sh <object name> <ancestor name> -> "x y" screen centre of the active object under that ancestor
+./rt.sh eval 'foreach(var r in UnityEngine.Object.FindObjectsByType<UnityEngine.RectTransform>(UnityEngine.FindObjectsSortMode.None)){ if(r.name!="'"$1"'"||!r.gameObject.activeInHierarchy) continue; var a=r.parent; while(a!=null&&a.name!="'"$2"'") a=a.parent; if(a==null) continue; var c=r.GetComponentInParent<UnityEngine.Canvas>().rootCanvas; var cam=c.renderMode==UnityEngine.RenderMode.ScreenSpaceOverlay?null:c.worldCamera; var p=UnityEngine.RectTransformUtility.WorldToScreenPoint(cam,r.TransformPoint(r.rect.center)); return ((int)p.x)+" "+((int)p.y);} return "none";' | grep -o '"result": "[^"]*' | cut -d'"' -f4

@@ -21,3 +21,7 @@ Evidence base: player started on a copy of the real v1 save (converted on first 
 | Editor tools (Clear My Local Runs, probes) | NOT CHECKED | Editor only, not part of the player |
 Keyboard: PASS (L, Q keys, shots 05/06). Pointer clicks on Play, Play Level, Main Menu: PASS. Gamepad: only through the Editor scenario f30_level_replay (ProbeGamepad), PASS 53/53. Real pad: owner.
 Result: no FAIL.
+| Input rebinds (second checker, run 5-6) | PASS | keyboard CarRecovery R->T and pad Y->X through the rebind UI, Global/Input.json saved, both kept after relaunch (CHECKS.md "Second checker") |
+| Achievements state | PASS | converted file = v1 (12 unlocks, 4 stats); game loaded "12 unlocked, 4 stats" |
+| Gamepad menu + rebind | PASS (virtual pad) | D-pad/A drive menus, pad rebind saved; real hardware pad not tried |
+| Visible ghost race | NOT POSSIBLE UNATTENDED | v1 ghost is Level 7, not in the one-level dev build; converted ghost data identical to v1 |
