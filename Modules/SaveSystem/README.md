@@ -9,6 +9,7 @@ Saves your game's data to disk and gives it back the next time the game runs. Yo
 `Assets/Settings/SaveSystem/SaveSystemConfig.asset` and keeps it in Player Settings > Preloaded Assets. An old config
 in a `Resources` folder moves with `SaveSystemConfigAssets.MoveOutOfResources()`. The new
 config asset starts with **Startup Policy** on **Auto Set Up**, so the game is ready to save from the first scene.
+Then select the config asset and press **Update save file classes**. Until you do, Play mode is blocked (the "fix before playing" window).
 
 **In your script:** put `[Save]` on each field to keep, and call `SaveActions.SaveAll()` to save.
 
