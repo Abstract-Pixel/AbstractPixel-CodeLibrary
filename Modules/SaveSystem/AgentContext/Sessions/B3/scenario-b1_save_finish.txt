@@ -1,0 +1,17 @@
+FAIL b1_save_finish 13/14 steps 57.5s asserts=1
+step 14: assert noNewErrors (waited 0.0s)
+expected: 0 new console errors
+actual: 1 new console errors
+state: playing scenes=ManagerBootScene,GameBootScene,Level 7* selected=NextLevel Button menu=not in main menu scene timeScale=0
+input: last device=ProbeGamepad editor focused=yes
+console since start: 1 errors, 12 warnings
+  error x1 [Steamworks.NET] SteamAPI_Init() failed. Refer to Valve's documentation or the comment above this line for more information.
+  warn x2 The tree SM_DeadGrass_A couldn't be instanced because one of its LODs contains renderer of type other than MeshRenderer and BillboardRenderer.
+  warn x2 The tree SM_Small_Rock_B2 must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+  warn x2 The tree SM_DeadGrass_A1 couldn't be instanced because one of its LODs contains renderer of type other than MeshRenderer and BillboardRenderer.
+  warn x1 DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+  +5 more kinds in details file
+shots: Recordings/Probes/b1_save_finish_b1_win.png
+not proven: settings, rebind and achievement saves (done separately); Steam | details: Temp/ProbeRuns/b1_save_finish.txt
+save: REAL
+exit 1

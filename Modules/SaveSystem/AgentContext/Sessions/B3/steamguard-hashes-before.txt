@@ -1,0 +1,2 @@
+14b803abe0f3a1a6137c390364b4d2d18f9e24da8904c56a873083e8dfe24718 *Assets/[1]Project/ProjectServices/PlatformServices/Steam/SteamWriteGuard.cs
+8b8ada3b3431e90bfed80ea34a442f8a7ca9f79aa2622c7906e9f899e10209f2 *Assets/[1]Project/ProjectServices/PlatformServices/Steam/Editor/SteamWriteGuardMenu.cs

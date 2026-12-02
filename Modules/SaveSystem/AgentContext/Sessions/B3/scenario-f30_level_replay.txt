@@ -1,0 +1,13 @@
+PASS f30_level_replay 53/53 steps 75.9s asserts=3
+state: playing scenes=ManagerBootScene,GameBootScene,level 10* selected=none menu=not in main menu scene timeScale=1
+input: last device=ProbeGamepad editor focused=yes
+console since start: 1 errors, 26 warnings
+  error x1 [Steamworks.NET] SteamAPI_Init() failed. Refer to Valve's documentation or the comment above this line for more information.
+  warn x6 Light.shadowResolution is compatible only with the Built-In Render Pipeline.
+  warn x3 Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Sourc...
+  warn x3 [Game management] The HUD Toggle on 'Container' uses its own object as the HUD, so hiding the HUD would switch the toggle itself off for good. Put the HUD on...
+  warn x2 ServiceLocator: Attempted to unregister MainMenuTag, but it was not found.
+  +8 more kinds in details file
+not proven: how it looks, audio, Steam | details: Temp/ProbeRuns/f30_level_replay.txt
+save: REAL
+exit 0
