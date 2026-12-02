@@ -17,10 +17,13 @@ namespace AbstractPixel.SaveSystem.Editor
 
         public static void Open(IReadOnlyList<SetupProblem> problemsToShow)
         {
-            SetupProblemsWindow window = CreateInstance<SetupProblemsWindow>();
-            window.titleContent = new GUIContent("Save System: fix before playing");
+            // One window is reused: a second blocked Play refreshes the open one instead of stacking another.
+            SetupProblemsWindow window = GetWindow<SetupProblemsWindow>(true, "Save System: fix before playing");
             window.problems = problemsToShow;
-            window.ShowUtility();
+            if (window.rowsContainer != null)
+            {
+                window.Rebuild();
+            }
             window.Focus();
         }
 
@@ -43,7 +46,10 @@ namespace AbstractPixel.SaveSystem.Editor
             buttonRow.Add(new Button(() => SaveSystemGuide.Open(GuidePage)) { text = "Open guide" });
             rootVisualElement.Add(buttonRow);
 
-            Rebuild();
+            if (problems != null)
+            {
+                Rebuild();
+            }
         }
 
         void Rebuild()
@@ -83,9 +89,25 @@ namespace AbstractPixel.SaveSystem.Editor
             }
             row.Add(header);
 
-            row.Add(new Label(problem.WhatIsWrong));
-            row.Add(new Label(problem.HowToFix));
+            row.Add(BuildHeading("What is wrong"));
+            row.Add(BuildText(problem.WhatIsWrong));
+            row.Add(BuildHeading("How to fix"));
+            row.Add(BuildText(problem.HowToFix));
             return row;
+        }
+
+        static Label BuildHeading(string text)
+        {
+            Label heading = new Label(text);
+            heading.AddToClassList("setup-problems-window__heading");
+            return heading;
+        }
+
+        static Label BuildText(string text)
+        {
+            Label label = new Label(text);
+            label.AddToClassList("setup-problems-window__text");
+            return label;
         }
 
         static VisualElement BuildScriptButton(SetupProblem problem)
