@@ -17,7 +17,9 @@ namespace AbstractPixel.SaveSystem
         public string FileName;
 
         /// <summary>Each saved object's entry, keyed by save ID.</summary>
+#pragma warning disable UAC1015 // Read and written by Newtonsoft JSON, never by Unity serialization; adding Unity attributes could change the save file
         public Dictionary<string, SaveFileEntry> Entries = new Dictionary<string, SaveFileEntry>();
+#pragma warning restore UAC1015
 
         int IVersionedSaveData.FormatVersion => FormatVersion;
 

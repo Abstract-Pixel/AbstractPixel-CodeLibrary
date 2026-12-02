@@ -7,7 +7,9 @@ using UnityEngine.Rendering.Universal;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+#pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
     public class BrightnessSetting : FloatSliderSetting
+#pragma warning restore UAC1002
     {
         [Header("Exposure Bounds")]
         [Tooltip("Minimum Post Exposure EV offset allowed.")]

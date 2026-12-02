@@ -7,7 +7,9 @@ using UnityEngine.Rendering.Universal;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+#pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
     public class MotionBlurSetting : FloatSliderSetting
+#pragma warning restore UAC1002
     {
         [Header("Motion Blur Quality Thresholds")]
         [Tooltip("Values below or equal to this threshold will set Motion Blur to Low Quality.")]

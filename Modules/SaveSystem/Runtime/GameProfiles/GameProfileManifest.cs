@@ -33,7 +33,9 @@ namespace AbstractPixel.SaveSystem
         public string AppVersion;
 
         /// <summary>Game-specific fields for the game profile list screen, such as difficulty or chapter.</summary>
+#pragma warning disable UAC1015 // Read and written by Newtonsoft JSON, never by Unity serialization; adding Unity attributes could change the save file
         public Dictionary<string, string> Custom = new Dictionary<string, string>();
+#pragma warning restore UAC1015
 
         int IVersionedSaveData.FormatVersion => FormatVersion;
 

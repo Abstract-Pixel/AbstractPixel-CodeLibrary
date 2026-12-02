@@ -15,7 +15,9 @@ namespace AbstractPixel.SaveSystem
 
         /// <summary>The captured data, kept as JSON until the saved object's type is known.</summary>
         [JsonProperty("data")]
+#pragma warning disable UAC1001 // Read and written by Newtonsoft JSON, never by Unity serialization; adding Unity attributes could change the save file
         public JToken Data;
+#pragma warning restore UAC1001
 
         /// <summary>
         /// A gone marker: the object placed in a scene was forgotten during play, so it turns itself off the next time

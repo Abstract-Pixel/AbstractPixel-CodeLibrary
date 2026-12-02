@@ -5,7 +5,9 @@ using System.Collections.Generic;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+#pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
     public class GraphicsPresetSetting : BaseOptionsSetting<int, QualityPresetTier>
+#pragma warning restore UAC1002
     {
         [Header("Preset Configuration")]
         [Tooltip("The index in the OptionValues array that represents 'Custom'.")]
