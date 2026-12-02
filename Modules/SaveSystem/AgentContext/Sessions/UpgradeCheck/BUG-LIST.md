@@ -22,3 +22,6 @@ Found in Rally Play mode 2026-12-02 (CHECKS.md). None can hurt a player today: t
 ## Gap 3 check 2026-12-02
 - Gap 3 fixed. The checker found the built fix named the file from the cleaned key ("Player Data" -> "Player_Data");
   moved to `LoadedSaveData.GetOrRead` (`78ee55c0`). See GAP3-CHECKS.md. Gap 1 still open.
+
+## Gap 1 check 2026-12-02
+- Gap 1 fixed and checked (GAP1-CHECKS.md). Found the glossary data not regenerated; fixed in `bd1de6e8`. All three gaps pass end-to-end in Rally Play mode. No open bugs.
