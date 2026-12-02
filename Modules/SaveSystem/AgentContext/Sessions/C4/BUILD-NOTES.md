@@ -52,3 +52,12 @@ Decided: "Development build switch" is "Running in a build" because the build se
 Tests: docs 90/90, Save all pass. Lint script gave no output for these paths; checked by hand (no var, small files, no save words in engine).
 ## Handover
 Next: batch 3b rows 12, 13, 14, 17, 15. Stills helper lives only in the session scratchpad; Editor window must sit on DISPLAY1 (x=1920) or a game covers it. Reset window scale after stills.
+
+# C4 batch 3b (rows 8b, 12 done; 14, 10b, 18 not started)
+Built: DocsTabRow (generic joined tabs) used by try-it lessons and Good way/Common mistake; try-it shows each lesson's C# above Run (lesson takes goodCode/mistakeCode); DocsJsonHighlighter plus DocsCodeBlock.CreateFromText and ```json fences colored on every page; DocsTint colors page header and level-2 headings with the module accent (engine, no save words). Commits: ac27b651 (8b), a7075693 (12).
+Checked: 8b LOOK PASS, stills/b3b-tryit-l0-good, l1-good, l2-mistake read at 2x (others taken, not read); 12 LOOK PASS, stills/b3b-header-760 read. Tests: docs 96/96 (3 new JSON tests), Save 486 passed. Lint by hand: no var, no save words in engine files.
+Surprises: lesson picker for the Scenes status demo and file preview stay as chips (only try-it uses tabs). ISavable sample code uses the real ISavable<TData> CaptureData/RestoreData.
+Decided without you: row 12 tint is code, from Settings.Accent, so a module with no accent keeps the plain look.
+Trap: new stills need the docs window moved to DISPLAY1 (Window.position x=1920 after ScaleUp) or Grab captures the Claude app; after code changes close and reopen the window (cached page); ScrollTo runs before layout, call it twice.
+## Handover
+Done: 8b, 12. Next: row 14 (history row fits as many pages as room allows, white separator drags and is remembered; see Window/DocsHistory.cs, DocsTrail.cs, DocsRailResizer.cs for a drag to copy), row 10b (read SaveDisk write order first and quote lines here; rework SaveSystemSaveSteps.cs: live data stays, a COPY travels, temp file in a separate temp folder, moved and renamed onto the real file, old file kept as backup), row 18 (generic subpart heading plus code caption in the engine, split Rename without losing data, add rule to EDITOR-DOCS-UI-GUIDE.md). Then batch 3c rows 13, 17, 15. Uncommitted: nothing of mine (Wayfinder notes and owner pngs belong to the orchestrator).
