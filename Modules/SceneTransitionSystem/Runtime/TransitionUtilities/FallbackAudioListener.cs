@@ -122,7 +122,7 @@ namespace AbstractPixel.SceneTransitions
         /// <summary>Only searched while no real listener is known, which is the short gap of a scene load.</summary>
         private AudioListener FindOtherRunningListener()
         {
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
             AudioListener[] listeners = FindObjectsByType<AudioListener>();
 #else
             AudioListener[] listeners = FindObjectsByType<AudioListener>(FindObjectsSortMode.None);

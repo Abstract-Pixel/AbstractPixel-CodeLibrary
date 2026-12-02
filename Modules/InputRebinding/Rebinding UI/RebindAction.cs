@@ -1501,7 +1501,7 @@ namespace AbstractPixel.InputRebinding
             }
 
 #if UNITY_2023_1_OR_NEWER
-            return FindFirstObjectByType<EventSystem>();
+            return FindAnyObjectByType<EventSystem>();
 #else
             return FindObjectOfType<EventSystem>();
 #endif
