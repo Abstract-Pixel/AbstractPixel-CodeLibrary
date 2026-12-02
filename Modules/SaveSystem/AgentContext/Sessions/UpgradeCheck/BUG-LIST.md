@@ -18,3 +18,7 @@ Found in Rally Play mode 2026-12-02 (CHECKS.md). None can hurt a player today: t
 - Fix all three. One builder and one checker per gap, run one after another (same files).
 - Gap 2 rule: a file with no `FormatVersion` is format version 1.
 - Order: gap 2, then gap 3, then gap 1 (gap 1 builds on the other two).
+
+## Gap 3 check 2026-12-02
+- Gap 3 fixed. The checker found the built fix named the file from the cleaned key ("Player Data" -> "Player_Data");
+  moved to `LoadedSaveData.GetOrRead` (`78ee55c0`). See GAP3-CHECKS.md. Gap 1 still open.
