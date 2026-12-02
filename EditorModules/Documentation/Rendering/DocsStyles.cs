@@ -16,6 +16,7 @@ namespace AbstractPixel.EditorModules.Documentation
         {
             AddSheet(_root, "Docs.uss");
             AddSheet(_root, "DocsNewLayout.uss");
+            AddSheet(_root, "DocsBlocks.uss");
             string skinSheet = EditorGUIUtility.isProSkin ? "DocsDark.uss" : "DocsLight.uss";
             AddSheet(_root, skinSheet);
         }

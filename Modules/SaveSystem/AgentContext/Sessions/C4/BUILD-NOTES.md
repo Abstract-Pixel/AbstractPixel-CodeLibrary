@@ -41,3 +41,14 @@ Done: row 14b and the SaveDisk move. Next: rows 8, 9, 10, 11 (then 12, 13, 14, 1
 Still taking: `/tmp`-style helper scripts live in the session scratchpad, not saved. Stills recipe: `EditorProbe.ScaleUp <SaveSystemDocsWindow> <w> 500 2`, wait 4 s, `Grab`, `Unscale`; open pages first with a one-off script calling `SaveSystemDocs.Open("guide/<page>")`.
 
 Row 17 (orchestrator, for batch 3): the guide images inside the docs pages (`Modules/*/Editor/Documentation/Images/*.png`, including the 4 Save images copied from the old HTML docs) look blurry. Retake them sharp with `EditorProbe.ScaleUp` (2x; see TRAPS.md), update marks if positions move, and check them in a page still. Not started.
+
+# C4 batch 3a part 2 (rows 8-11)
+Kept the previous builder's uncommitted work. One bug fixed: SaveSystemSaveSteps.cs had real line breaks inside strings (did not compile); now `\n`. Step 2-4 temp file label split over two lines so it is not cut off.
+Row 8 PASS (LOOK/PLAY): stills/b3a2-tryit-l0-v1, l1-v1, l2-v0 read; l0-v0, l1-v0, l2-v1 taken, not read. Real files in Temp/.
+Row 9 PASS: stills/b3a2-scene-status-before-760 and after-760 read, identical.
+Row 10 PASS at 760 (steps 1, 4, 5, 6) and 1200 (steps 4, 6); overlap rule is the 3 engine tests. A mid-move still could not be caught (edit-time repaint), UNVERIFIED.
+Row 11 PASS: b3a2-format-0/1/2 (+ -2-build) 760; two formats and two settings; old Auto reads Compact in a build.
+Decided: "Development build switch" is "Running in a build" because the build setting covers dev and release alike.
+Tests: docs 90/90, Save all pass. Lint script gave no output for these paths; checked by hand (no var, small files, no save words in engine).
+## Handover
+Next: batch 3b rows 12, 13, 14, 17, 15. Stills helper lives only in the session scratchpad; Editor window must sit on DISPLAY1 (x=1920) or a game covers it. Reset window scale after stills.

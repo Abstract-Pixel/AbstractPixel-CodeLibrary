@@ -22,4 +22,10 @@ Game Profile is the default. Pick another with `ISaveIn` (see [Save objects](sav
 
 Backups of every file go in a `Backups/` folder next to them.
 
+## What happens when you press Save <!-- level 1 -->
+
+A save never writes into the real file. Step through it to see why a crash in the middle cannot ruin your data.
+
+<!-- save-steps -->
+
 Next: [Save data](save-data.md).

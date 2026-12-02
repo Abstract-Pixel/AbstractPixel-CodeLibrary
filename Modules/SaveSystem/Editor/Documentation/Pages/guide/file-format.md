@@ -20,7 +20,13 @@ Two settings on the `SaveSystemConfigSO` choose the format:
 - **Editor File Format** applies when the game runs in the Unity Editor. Default: Readable.
 - **Build File Format** applies to every build, development or release. Default: Compact.
 
-A config from an older version that still holds "Auto" reads as the default for that setting.
+A config from an older version that still holds "Auto" is not an error. Each setting reads it as its own default: Readable in the Editor, Compact in a build.
+
+## Try the formats <!-- level 2 -->
+
+Pick a value, and pick which setting you mean. The file text and size below come from the same serializer the game uses.
+
+<!-- format-preview -->
 
 ## Changing it later <!-- level 2 -->
 

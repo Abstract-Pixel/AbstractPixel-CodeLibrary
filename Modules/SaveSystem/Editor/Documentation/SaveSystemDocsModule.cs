@@ -40,6 +40,9 @@ namespace AbstractPixel.SaveSystem.Documentation
             settings.ReporterName = "Save System";
             settings.TypeNamespaces = new[] { "AbstractPixel.SaveSystem." };
             settings.CategoryByPagePrefix.Add("api/", "API");
+            settings.KnownDirectives.Add(SaveSystemDocsHost.TryItDirective);
+            settings.KnownDirectives.Add(SaveSystemDocsHost.SaveStepsDirective);
+            settings.KnownDirectives.Add(SaveSystemDocsHost.FormatPreviewDirective);
             return settings;
         }
     }

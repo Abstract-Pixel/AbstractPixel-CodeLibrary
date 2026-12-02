@@ -1,0 +1,136 @@
+/* Blocks every module may use: chip panel, try-it, step-through and live preview. Neutral overlays, so both skins work. */
+.docs-chip-choice-selected {
+    background-color: rgba(120, 160, 220, 0.30);
+    border-color: rgba(120, 160, 220, 0.80);
+}
+
+.docs-chip-panel-content {
+    margin-top: 2px;
+}
+
+.docs-tryit-versions {
+    flex-direction: row;
+    margin-bottom: 6px;
+}
+
+.docs-tryit-version {
+    margin: 0 6px 0 0;
+}
+
+.docs-tryit-run {
+    align-self: flex-start;
+    margin: 6px 0 8px 0;
+    min-width: 70px;
+}
+
+.docs-tryit-result {
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.docs-tryit-result-ok {
+    color: rgb(110, 180, 125);
+}
+
+.docs-tryit-result-bad {
+    color: rgb(225, 120, 120);
+}
+
+.docs-tryit-log {
+    font-size: 12px;
+    opacity: 0.65;
+    white-space: normal;
+    margin-bottom: 6px;
+}
+
+.docs-tryit-file-name {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 2px;
+}
+
+.docs-tryit-file {
+    background-color: rgba(0, 0, 0, 0.25);
+    border-width: 1px;
+    border-color: rgba(128, 128, 128, 0.35);
+    border-radius: 3px;
+    padding: 6px 8px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    -unity-text-align: upper-left;
+}
+
+.docs-preview-switch {
+    margin: 2px 0 6px 2px;
+}
+
+.docs-preview-size {
+    font-size: 12px;
+    opacity: 0.7;
+    margin: 4px 0 4px 2px;
+}
+
+.docs-stage-block {
+    margin: 10px 14px 12px 14px;
+}
+
+.docs-stage {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+.docs-stage-chip {
+    position: absolute;
+    background-color: rgba(120, 160, 220, 0.25);
+    border-width: 1px;
+    border-color: rgba(120, 160, 220, 0.70);
+    border-radius: 4px;
+    overflow: hidden;
+    justify-content: center;
+    transition-property: left, top, opacity, background-color;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-out;
+}
+
+.docs-stage-chip-label {
+    -unity-text-align: middle-center;
+    font-size: 12px;
+    white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.docs-stage-chip-grey {
+    background-color: rgba(128, 128, 128, 0.20);
+    border-color: rgba(128, 128, 128, 0.50);
+}
+
+.docs-stage-chip-lit {
+    background-color: rgba(230, 190, 90, 0.35);
+    border-color: rgba(230, 190, 90, 0.90);
+}
+
+.docs-stage-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(110, 180, 125, 0.40);
+    transition-property: width;
+    transition-duration: 0.5s;
+}
+
+.docs-stage-title {
+    -unity-font-style: bold;
+    margin-bottom: 2px;
+}
+
+.docs-stage-controls {
+    flex-direction: row;
+    align-items: center;
+}
+
+.docs-stage-counter {
+    opacity: 0.7;
+    margin: 0 8px;
+}

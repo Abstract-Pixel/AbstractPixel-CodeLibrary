@@ -9,3 +9,5 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("AbstractPixel.SaveSystem.Editor")]
 // The sample tests expect the save system's messages without printing them (SaveLog.Expect).
 [assembly: InternalsVisibleTo("AbstractPixel.SaveSystem.Samples.Tests")]
+// The docs try-it lessons run the real disk writer, serializer and upgrade chain.
+[assembly: InternalsVisibleTo("AbstractPixel.SaveSystem.Editor.Documentation")]

@@ -60,6 +60,12 @@ Saved data arrives between Awake and Start. A saved field set in Start loses wha
 
 </details>
 
+## Try it <!-- level 1 -->
+
+Pick a lesson, pick the good way or the common mistake, and press Run. Each run writes a real file in the project's `Temp` folder, never a real save.
+
+<!-- try-it -->
+
 ## Save, reload and autosave <!-- level 1 -->
 
 Game code calls [SaveActions](../api/SaveActions.md). There is no Load call: a script gets its data when it registers.
