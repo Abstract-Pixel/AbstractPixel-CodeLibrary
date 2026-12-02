@@ -13,7 +13,11 @@ namespace AbstractPixel.SaveSystem.Samples.PickASaveFile.Tests
 
         static Chest FirstChest()
         {
+#if UNITY_6000_7_OR_NEWER
+            foreach (Chest chest in Object.FindObjectsByType<Chest>(FindObjectsInactive.Exclude))
+#else
             foreach (Chest chest in Object.FindObjectsByType<Chest>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+#endif
             {
                 if (chest.name == "Chest 1")
                 {

@@ -86,7 +86,11 @@ namespace AbstractPixel.SaveSystem.Samples.ButtonsWithNoCode.Tests
 
         static GameObject FindIncludingInactive(string objectName)
         {
+#if UNITY_6000_7_OR_NEWER
+            foreach (Transform candidate in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
+#else
             foreach (Transform candidate in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+#endif
             {
                 if (candidate.name == objectName)
                 {

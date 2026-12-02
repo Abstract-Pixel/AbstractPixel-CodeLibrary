@@ -104,7 +104,11 @@ namespace AbstractPixel.SceneManagement.Editor.Tests
             finally
             {
                 SceneCoordinator.IsPlaying = isPlaying;
+#if UNITY_6000_7_OR_NEWER
+                foreach (SceneCoordinator made in Object.FindObjectsByType<SceneCoordinator>())
+#else
                 foreach (SceneCoordinator made in Object.FindObjectsByType<SceneCoordinator>(FindObjectsSortMode.None))
+#endif
                 {
                     if (made.gameObject.name == "SceneCoordinator" && made.gameObject.scene.path == string.Empty)
                     {

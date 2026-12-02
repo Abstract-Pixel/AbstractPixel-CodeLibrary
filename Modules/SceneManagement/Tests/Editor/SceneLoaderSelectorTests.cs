@@ -5,6 +5,9 @@ using NUnit.Framework;
 namespace AbstractPixel.SceneManagement.Tests
 {
     /// <summary>Each scene picks its loader from the asset's state, and is closed by the loader that opened it.</summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class SceneLoaderSelectorTests
     {
         private RecordingSceneLoader buildSettingsLoader;

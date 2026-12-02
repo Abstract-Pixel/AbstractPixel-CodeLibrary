@@ -40,7 +40,7 @@ namespace AbstractPixel.SceneTransitions.Tests
         public void DestroyCreatedObjects()
         {
             manager.SetTransitionProfile(null);
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
             FadeTransitionController[] clones = Object.FindObjectsByType<FadeTransitionController>(FindObjectsInactive.Include);
 #else
             FadeTransitionController[] clones = Object.FindObjectsByType<FadeTransitionController>(FindObjectsInactive.Include, FindObjectsSortMode.None);

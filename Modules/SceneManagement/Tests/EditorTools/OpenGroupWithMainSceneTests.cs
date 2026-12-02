@@ -10,6 +10,9 @@ namespace AbstractPixel.SceneManagement.Editor.Tests
     /// own, and which scenes the tool closes when you switch groups. Rally-shaped settings: launch scene SplashScreen,
     /// start scene group MainMenu, a Level scene set with ManagerBootScene and GameBootScene.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class OpenGroupWithMainSceneTests
     {
         private readonly List<Object> createdObjects = new List<Object>();

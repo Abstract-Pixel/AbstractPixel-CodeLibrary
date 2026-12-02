@@ -11,6 +11,9 @@ namespace AbstractPixel.SceneManagement.Editor.Tests
     /// library's own assets and Unity's built-in resources. A terrain asset, a URP material or a component from a game
     /// (such as Rally Shift's "Prefab Indexer", which its play mode saver adds on every save) fails the test by name.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     public class LibrarySamplesReferenceOnlyTheLibraryTests
     {
         private const string PackageRoot = "Packages/com.abstractpixel.library";
