@@ -139,3 +139,8 @@ Exit rows, in plain words:
 - C tickets are not approved (approved: no in TICKETS.md). Do not start them.
 - Half set up: Steam is open. No worktree exists. Real save restored and hashed (backup save-backup-b3chk-20261202-094001 with
   its .hashes file). Owner's catalog reset to HEAD (its backup kept).
+
+## Update 2026-12-02 11:20 (after the format change)
+- Save format: Editor and Build settings replace Auto (library 606d3c00, Rally c4652e33b). Checker 3 review PASS. Compact files in the dev build: PASS (library 855944b0).
+- BX4 with Steam open: the player launch was refused by the permission check, so it needs the owner's OK in checker 3's session. Starting Steam alone already synced the cloud: it set cloud Achievements.json back to the v1 file and downloaded the 13 incident test files into the local save folder (kept aside; the local save is the real v1 save, hashes match).
+- B4: still not run (BX4 not passed).

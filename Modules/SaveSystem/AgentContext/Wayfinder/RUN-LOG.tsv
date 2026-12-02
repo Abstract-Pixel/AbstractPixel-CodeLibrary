@@ -89,3 +89,4 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-02T10:05Z	B4	orchestrator		blocked					not run: BX2, BX4 not PASS
 2026-12-02	B3	child_end	b3-checker-2: BX2 rebind, gamepad, achievements PASS; ghost race NOT POSSIBLE UNATTENDED (data PASS); real save restored, hashes match; lib 10725166
 2026-12-02	B3	owner_decision	Steam open allowed for BX4; format split into build and Editor settings; rerun BX4 and compact in dev build
+2026-12-02	B3	child_end	b3-checker-3: format review PASS, compact PASS, BX4 Steam open NOT POSSIBLE UNATTENDED (launch refused by permission check); lib 855944b0
