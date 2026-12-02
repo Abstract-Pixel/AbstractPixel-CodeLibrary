@@ -1,0 +1,1 @@
+{"FormatVersion":2,"Version":"0.1.0","Timestamp":"2026-12-02T07:04:31.8039527Z","FileName":"Settings","Entries":{"aee16383-482f-4983-8209-9a666d43d4e1/27e1748e-7bd3-4c64-93ea-06cbd81c71e6":{"name":"Assets/[1]Project/ProjectServices/Bootstrapper/BootStrapperAssets/PersistentScenes/ManagerBootScene.un

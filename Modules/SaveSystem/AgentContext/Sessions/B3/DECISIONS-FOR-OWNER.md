@@ -14,3 +14,7 @@
 - Removed `Auto`. Enum is now `Readable = 1`, `Compact = 2` (old AlwaysReadable/AlwaysCompact keep their numbers, so no saved value breaks).
 - Old `FileFormat` field is `FormerlySerializedAs` onto `BuildFileFormat` only. An old Auto (0) reads as the default for each setting (Editor readable, Build compact). Old AlwaysReadable now means Build readable.
 - `config.FileFormat` still exists, read-only: Editor setting if `Application.isEditor`, else Build setting.
+- (third checker) Ran the compact check with Steam CLOSED / with Steam open / no Steam was needed for it, so the cloud could not be touched.
+- (third checker) Planned to restore the folder to "v1 + files Steam just downloaded" before the player quit / restore only the 6 v1 files / deleting the downloaded files locally would make Steam delete them from the cloud, which is your cleanup decision (B3-1). The run did not happen (launch refused).
+- (third checker) Left the converter's indented output alone (B3-5) / change it to the config format / a code change needs a new build and a rerun of the converter checks.
+- (third checker) Left Steam open after stopping / close it / you allowed Steam open; no player is running, so nothing syncs.
