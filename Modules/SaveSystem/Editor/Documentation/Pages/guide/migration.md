@@ -105,6 +105,8 @@ Save, play, and load an old file. You write no other code. Look in the Console: 
 
 ## What happens on load <!-- level 2 -->
 
+<!-- steps "upgrade" -->
+
 1. The library reads the file and sees one object is at data version 1, and the class is at 2.
 2. It copies the file to `Backups/before-PlayerData-v1-to-v2/`.
 3. It runs your step, then any later steps, oldest first. Each step gets the text the step before it returned.

@@ -35,6 +35,10 @@ With no code, add the [SaveDestroyed](../api/SaveDestroyed.md) component and cal
 > [!WARNING]
 > **Always forget before you destroy.** Destroy's own teardown unregisters the object first, so a separate, later Forget call can no longer find its entry.
 
+Step through what the save file and the next load see:
+
+<!-- steps "forget" -->
+
 ## What the save file keeps
 
 Forgetting a scene object doesn't remove its entry.

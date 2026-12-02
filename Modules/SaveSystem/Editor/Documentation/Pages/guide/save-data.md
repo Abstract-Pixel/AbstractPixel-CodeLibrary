@@ -38,7 +38,9 @@ The order matters. The save system restores saved data between two Unity calls:
 2. Restore: the saved value loads into the variable.
 3. `Start` uses the restored value. Don't reset it here.
 
-Saved data arrives between Awake and Start. A [saved field](term:saved-field) set in Start loses what was just restored.
+Saved data arrives between Awake and Start. A [saved field](term:saved-field) set in Start loses what was just restored. Step through it:
+
+<!-- steps "load-order" -->
 
 > [!WARNING]
 > **Don't reset a saved field in Start.** The save system restores saved data after every `Awake` and before any `Start`, so resetting it in `Start` overwrites the value just loaded. Set new-game values in the field's initializer or in `Awake` instead.

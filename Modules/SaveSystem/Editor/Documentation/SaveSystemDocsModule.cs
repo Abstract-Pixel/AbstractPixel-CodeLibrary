@@ -42,6 +42,7 @@ namespace AbstractPixel.SaveSystem.Documentation
             settings.CategoryByPagePrefix.Add("api/", "API");
             settings.KnownDirectives.Add(SaveSystemDocsHost.TryItDirective);
             settings.KnownDirectives.Add(SaveSystemDocsHost.SaveStepsDirective);
+            settings.KnownDirectives.Add(SaveSystemDocsHost.StepsDirective);
             settings.KnownDirectives.Add(SaveSystemDocsHost.FormatPreviewDirective);
             return settings;
         }

@@ -97,3 +97,7 @@ The config with the five built-in save file rows. The ? at the top right opens t
 | Save On Scene Unload, Autosave Interval Minutes | Autosave when a scene unloads, and every this many minutes. Both off by default. |
 | Game Save Files Script Path | Where the editor writes `GameSaveFiles.cs`. |
 | Save file list | One row per save file. See [Save files](#save-files) above. |
+
+The four autosave boxes all end in the same save:
+
+<!-- steps "autosave" -->

@@ -16,6 +16,10 @@ By the end of this page the save system has its config asset, and the game reads
 
 </details>
 
+Here is what the game does with the config before your first scene:
+
+<!-- steps "startup" -->
+
 > [!WARNING]
 > With no config, the save system logs one error naming the menu item. Save calls do nothing, and the game keeps running.
 

@@ -70,3 +70,16 @@ Checked: PLAY (real UI event, Submit on the button; OS mouse not used): all 8 Se
 Tests: Docs 103/103; Save 490/490. Lint by hand: no `var`, no save words in the engine file.
 Surprises: Select opens the sample scene ADDITIVELY next to the open scenes (not saved, not replacing); a Hierarchy click leaves those scenes open. Samples 05 and 08 point at their screen/spawner object, not the prefab or the asset (the Locate block handles scene objects only).
 Not done: no asset ping (Goblin.prefab, Game Progress.asset), no real OS mouse click, other pages that mention a sample only in the api folder were not touched (their text says "example", not a sample).
+
+# C4 batch 4d (row 24)
+Built 6 new step-throughs on Save pages, all content in `Blocks/Steps/` (one file each, plus `SaveSystemStepSets` picks by name; page syntax `<!-- steps "name" -->`, registered in `SaveSystemDocsModule`). No engine change. Places and why (a reader must picture something moving):
+1. save-data, load-order: Awake, restore, Start (why Start must not reset a saved field). Facts: save-data.md order text.
+2. set-up-a-project, startup: Preloaded Assets lookup, then Startup Policy (SaveStartup.cs:128, SaveStartupPolicy.cs:8).
+3. save-slots, switch-profile: Open changes data, live scene keeps old values until reload.
+4. save-files, autosave: four triggers, one save (SaveStartup.cs:61-66).
+5. remove-for-good, forget: Forget writes gone marker, Destroy, next load turns it off.
+6. migration, upgrade: old file, backup, step, class in memory, next save writes v2 (DataUpgrades.cs:59,66; LoadedSaveData.cs:120-131).
+Checked LOOK, read by me (2x, 760): sheets `stills/d4-sheet-load-order.png`, `-upgrade`, `-autosave`, `-switch`, `-forget`. Fixed after reading: autosave fourth chip was outside its zone (zone rows 4 to 5).
+UNVERIFIED: `d4-sheet-startup.png` made but not read. Mid-move frames not taken (stills are the end of each step, motion is the engine's, checked in row 10b). No new try-it or preview (6 step-throughs meet the "at least 6").
+Tests: Docs 103/103, Save 490/490. Compile clean. Lint by hand: no `var`, no save words in the engine.
+Surprises: none beyond new page content. Trap: a stale page needs Refresh before the block shows; the step state survives reopen, so click Back first; at 2x scroll offsets are half the worldBound difference.

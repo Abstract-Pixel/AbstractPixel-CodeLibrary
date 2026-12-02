@@ -31,6 +31,10 @@ slot.Open();
 SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 ```
 
+Watch what a scene shows after Open:
+
+<!-- steps "switch-profile" -->
+
 > [!WARNING]
 > **Reload your scenes after opening another game profile.** An object that stays alive across the switch keeps showing the old game profile's values until its scene reloads.
 
