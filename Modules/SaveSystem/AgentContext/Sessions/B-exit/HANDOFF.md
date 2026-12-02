@@ -149,3 +149,8 @@ Exit rows, in plain words:
 - BX4 Steam guard with Steam open: PASS for forced writes (achievement unlock, stat write, StoreStats each logged "[SteamWriteGuard] blocked"). Startup sync sent 0 (Steam already has all 16), so it never reached the guard: not a leak, not tested. Cloud Achievements.json still v1 (818 bytes, 237ffcb0...); no content upload. Real save restored, hashes match.
 - Exit rows now: BX1, BX3, BX4, BX5 PASS. BX2 PASS except the visible ghost race (needs a build with Level 7). V1-parity PARTLY.
 - B4 NOT run (orchestrator decision): the owner's rule is "B4 only if every B3 exit row is PASS"; the ghost race row is not.
+
+## Final update 2026-12-02: mega B closed
+- B4 done (Sessions/B4/BUILD-NOTES.md has every deleted branch tip). Library and Rally `main` pushed; Lab merged into `main` (no remote). All rework branches deleted, including Rally `backup/pre-5a-sample-cleanup` (owner asked; tip 5b4a76f591eb44accf921c68c4ac4d584eacc764). Archive tags kept.
+- BX6 PASS: only `main` in library and Lab; Rally compiles clean on `main`; owner's 19 Rally files unchanged.
+- Open for the owner: Steam Cloud's 13 incident test files; real v1 save copy in pushed library history; 10 old RunTimeRulesTests; ghost race not watched in a build with Level 7; Assets/_Recovery in the Lab.
