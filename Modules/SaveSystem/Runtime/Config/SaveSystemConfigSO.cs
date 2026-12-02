@@ -9,7 +9,6 @@ namespace AbstractPixel.SaveSystem
     /// It is the source of truth for folders, file type, the save file list and game profile names.
     /// The menu Tools > External Project Tools > Save System > Create Config makes it, in Assets/Settings/SaveSystem.
     /// </summary>
-    [SaveSystemHelp("api/SaveSystemConfigSO.html")]
     public class SaveSystemConfigSO : ScriptableObject
     {
         [field: SerializeField, Tooltip("Save into a folder inside the project instead of the player's save folder, so you can read the files while you work.")]

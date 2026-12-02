@@ -9,7 +9,7 @@ namespace AbstractPixel.SaveSystem.Editor
     /// <summary>Lists every setup problem SetupPlayModeGuard blocked play mode on, each with its own fix.</summary>
     internal sealed class SetupProblemsWindow : EditorWindow
     {
-        const string GuidePage = "Pages/problems.html";
+        const string GuidePage = SaveSystemDocTopics.Problems;
         const string StyleSheetPath = "Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/Setup/SetupProblemsWindow.uss";
 
         IReadOnlyList<SetupProblem> problems;
@@ -43,7 +43,7 @@ namespace AbstractPixel.SaveSystem.Editor
             VisualElement buttonRow = new VisualElement();
             buttonRow.AddToClassList("setup-problems-window__button-row");
             buttonRow.Add(new Button(CheckAgain) { text = "Check again" });
-            buttonRow.Add(new Button(() => SaveSystemGuide.Open(GuidePage)) { text = "Open guide" });
+            buttonRow.Add(new Button(() => SaveSystemDocs.Open(GuidePage)) { text = "Open documentation" });
             rootVisualElement.Add(buttonRow);
 
             if (problems != null)

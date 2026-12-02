@@ -20,6 +20,7 @@ namespace AbstractPixel.SaveSystem.Editor
             RebuildCards(bridge, cards);
 
             VisualElement root = new VisualElement();
+            root.Add(SaveSystemHelp.HelpRow("Saves the fields marked [Save] on this object's scripts.", SaveSystemDocTopics.ApiPage("SavableBridge")));
             root.Add(cards);
             root.TrackPropertyValue(serializedObject.FindProperty("savableTargets"), _ => RebuildCards(bridge, cards));
             return root;

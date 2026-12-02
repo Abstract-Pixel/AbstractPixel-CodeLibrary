@@ -1,0 +1,22 @@
+{
+    "name": "AbstractPixel.SaveSystem.Editor.Documentation",
+    "rootNamespace": "AbstractPixel.SaveSystem.Documentation",
+    "references": [
+        "AbstractPixel.EditorModules.Documentation",
+        "AbstractPixel.Core",
+        "AbstractPixel.Core.Editor",
+        "AbstractPixel.SaveSystem",
+        "AbstractPixel.SaveSystem.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

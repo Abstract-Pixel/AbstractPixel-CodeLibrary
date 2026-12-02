@@ -26,6 +26,7 @@ namespace AbstractPixel.SaveSystem.Editor
 
             VisualElement root = new VisualElement();
             root.styleSheets.Add(LoadStyleSheet());
+            root.Add(SaveSystemHelp.HelpRow("The save system's settings: save file list, autosave, file format and backups.", SaveSystemDocTopics.SetUpAProject));
 
             SerializedProperty property = serializedObject.GetIterator();
             property.NextVisible(true);

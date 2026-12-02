@@ -6,7 +6,6 @@ namespace AbstractPixel.SaveSystem
 {
     /// <summary>Lets designers save, load and manage game profiles from UnityEvents, with no code.</summary>
     [DisallowMultipleComponent]
-    [SaveSystemHelp("api/MonoSaveActions.html")]
     public class MonoSaveActions : MonoBehaviour
     {
         /// <summary>A UnityEvent with the save-failed reason, so a designer can wire it straight to a Text component.</summary>

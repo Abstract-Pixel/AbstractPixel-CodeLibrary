@@ -12,7 +12,7 @@ namespace AbstractPixel.SaveSystem.Editor
     /// </summary>
     internal sealed class SavedObjectsWindow : EditorWindow, IHasCustomMenu
     {
-        const string GuideSection = "Pages/debug.html#saved-objects";
+        const string GuideSection = SaveSystemDocTopics.SavedObjectsWindow;
         const string StyleSheetPath = "Packages/com.abstractpixel.library/Modules/SaveSystem/Editor/SavedObjectsWindow/SavedObjectsWindow.uss";
         internal const string EditModeMessage = "Enter play mode to see every saved object that registered.";
         internal const string NothingRegisteredMessage = "No saved objects have registered yet.";
@@ -31,16 +31,16 @@ namespace AbstractPixel.SaveSystem.Editor
         void ShowButton(Rect position)
         {
             GUIContent help = EditorGUIUtility.IconContent("_Help");
-            help.tooltip = "Open the save system guide";
+            help.tooltip = "Open the save system documentation";
             if (GUI.Button(position, help, GUIStyle.none))
             {
-                SaveSystemGuide.Open(GuideSection);
+                SaveSystemDocs.Open(GuideSection);
             }
         }
 
         public void AddItemsToMenu(GenericMenu menu)
         {
-            menu.AddItem(new GUIContent("Open Guide"), false, () => SaveSystemGuide.Open(GuideSection));
+            menu.AddItem(new GUIContent("Open Documentation"), false, () => SaveSystemDocs.Open(GuideSection));
         }
 
         void CreateGUI()

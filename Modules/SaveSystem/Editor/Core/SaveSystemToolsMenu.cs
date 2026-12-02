@@ -16,10 +16,6 @@ namespace AbstractPixel.SaveSystem.Editor
             return new[] { DiskStorageService.GetRootFolder(false), DiskStorageService.GetRootFolder(true) };
         }
 
-        // Opens the guide from the Editor; double-clicking index.html in the Project window does the same thing.
-        [MenuItem(MenuRoot + "Open Guide", priority = 0)]
-        public static void OpenGuide() => SaveSystemGuide.Open();
-
         [MenuItem(MenuRoot + "Save All")]
         public static void SaveAll()
         {

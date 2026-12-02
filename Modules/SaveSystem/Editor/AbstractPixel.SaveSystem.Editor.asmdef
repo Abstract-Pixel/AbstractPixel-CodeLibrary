@@ -4,7 +4,9 @@
     "references": [
         "AbstractPixel.Core",
         "AbstractPixel.Core.Editor",
-        "AbstractPixel.SaveSystem"
+        "AbstractPixel.Core.Editor.UI",
+        "AbstractPixel.SaveSystem",
+        "AbstractPixel.EditorModules.Documentation"
     ],
     "includePlatforms": [
         "Editor"

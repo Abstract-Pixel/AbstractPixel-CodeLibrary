@@ -6,6 +6,8 @@
         "AbstractPixel.Core.Editor",
         "AbstractPixel.SaveSystem",
         "AbstractPixel.SaveSystem.Editor",
+        "AbstractPixel.SaveSystem.Editor.Documentation",
+        "AbstractPixel.EditorModules.Documentation",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
