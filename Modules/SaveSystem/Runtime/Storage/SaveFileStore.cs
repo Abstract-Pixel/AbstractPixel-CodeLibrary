@@ -301,10 +301,7 @@ namespace AbstractPixel.SaveSystem
             upgradedFile[nameof(IVersionedSaveData.FormatVersion)] = CurrentFormatVersion;
             if (typeof(T) == typeof(SaveFileData))
             {
-                // The file name and game profile ID name the file for save events and reloads. They come from the key we
-                // loaded, not from the steps, so a step can't leave them empty or wrong.
-                upgradedFile[nameof(SaveFileData.FileName)] = SavePathGenerator.GetFileNameFromKey(key);
-                upgradedFile[nameof(SaveFileData.ProfileID)] = SavePathGenerator.GetGameProfileIdFromKey(key);
+                SetFileIdentityFromKey(upgradedFile, key);
             }
             upgradedText = upgradedFile.ToString(Formatting.None);
             if (!serializer.TryDeserialize(upgradedText, out content))
@@ -316,6 +313,14 @@ namespace AbstractPixel.SaveSystem
             text = upgradedText;
             SaveLog.Info($"[SaveSystem] Upgraded the save file '{key}' from format version {storedVersion} to {CurrentFormatVersion}. The file as it was is kept in '{copyKey}'.");
             return true;
+        }
+
+        // The file name and game profile ID name the file for save events and reloads. They come from the key we loaded,
+        // not from the steps, so a step can't leave them empty or wrong.
+        static void SetFileIdentityFromKey(JObject file, string key)
+        {
+            file[nameof(SaveFileData.FileName)] = SavePathGenerator.GetFileNameFromKey(key);
+            file[nameof(SaveFileData.ProfileID)] = SavePathGenerator.GetGameProfileIdFromKey(key);
         }
 
         /// <summary>

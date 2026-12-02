@@ -99,13 +99,17 @@ namespace AbstractPixel.SaveSystem
         public static string GetGameProfileIdFromKey(string key)
         {
             string allProfilesPrefix = GetAllGameProfilesKeyPrefix();
-            if (!key.StartsWith(allProfilesPrefix))
+            if (!key.StartsWith(allProfilesPrefix, StringComparison.Ordinal))
             {
                 return null;
             }
             string afterPrefix = key.Substring(allProfilesPrefix.Length);
-            int end = afterPrefix.IndexOf('/');
-            return end < 0 ? null : afterPrefix.Substring(0, end);
+            int endOfId = afterPrefix.IndexOf('/');
+            if (endOfId < 0)
+            {
+                return null;
+            }
+            return afterPrefix.Substring(0, endOfId);
         }
 
         public static string GetAllGameProfilesKeyPrefix()
