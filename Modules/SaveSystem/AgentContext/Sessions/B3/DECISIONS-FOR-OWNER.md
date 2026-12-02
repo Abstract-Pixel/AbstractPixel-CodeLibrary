@@ -9,3 +9,8 @@
 - (checker) Reverted Rally churn "UniStorm Volumetric Clouds.mat" (HIGH->ULTRA, coverage 0.538->0.53) made by the Editor during my test run / keep / not an owner file, not part of the task.
 - (owner, 2026-12-02, answer to the checker) Agents launch Rally players only with Steam CLOSED. BX4 with Steam open goes to the owner walk sheet. The prompt's 'leave Steam open' is replaced by this.
 - B3 second checker: to drive the unfocused dev player, I set InputSystem.settings.backgroundBehavior = IgnoreFocus at runtime (eval, that process only, nothing saved or built). Without it the Input System disables the keyboard when the window is not focused, and simulated keys never reach the rebind screen. Gamepad was a virtual device added by eval. Real hardware gamepad still worth one hand check.
+
+## Save file format: two settings (BUILD-NOTES-2)
+- Removed `Auto`. Enum is now `Readable = 1`, `Compact = 2` (old AlwaysReadable/AlwaysCompact keep their numbers, so no saved value breaks).
+- Old `FileFormat` field is `FormerlySerializedAs` onto `BuildFileFormat` only. An old Auto (0) reads as the default for each setting (Editor readable, Build compact). Old AlwaysReadable now means Build readable.
+- `config.FileFormat` still exists, read-only: Editor setting if `Application.isEditor`, else Build setting.
