@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>
-    /// Reads a Markdown page into blocks: headings (#, ##, ###), paragraphs, bullet and numbered lists (two levels),
+    /// Reads a Markdown page into blocks: headings (#, ##, ###, ####), paragraphs, bullet and numbered lists (two levels),
     /// tables, quotes and callouts (&gt; [!NOTE], [!WARNING], [!TIP]), fenced code, images with marks,
     /// &lt;details&gt;&lt;summary&gt; foldouts and directives (HTML comments). A directive whose name is not known is
     /// reported in <see cref="DocsPage.Problems"/> with the page and line.
@@ -17,7 +17,7 @@ namespace AbstractPixel.EditorModules.Documentation
     public static class MarkdownParser
     {
         private static readonly Regex DirectivePattern = new Regex(@"<!--\s*(.*?)\s*-->");
-        private static readonly Regex HeadingPattern = new Regex(@"^(#{1,3})\s+(.*)$");
+        private static readonly Regex HeadingPattern = new Regex(@"^(#{1,4})\s+(.*)$");
         private static readonly Regex BulletPattern = new Regex(@"^(\s*)[-*]\s+(.*)$");
         private static readonly Regex NumberedPattern = new Regex(@"^(\s*)\d+\.\s+(.*)$");
         private static readonly Regex ImagePattern = new Regex(@"^!\[(.*?)\]\((.*?)\)\s*$");
@@ -144,7 +144,11 @@ namespace AbstractPixel.EditorModules.Documentation
             block.Text = text;
             block.Pill = pill;
             block.Id = UniqueId(_context, DocsSlug.From(text));
-            _context.Page.Headings.Add(new DocsHeading(block.Id, text, level, pill));
+            // A "####" subpart label is not listed in "On this page": it only splits one section.
+            if (level <= 3)
+            {
+                _context.Page.Headings.Add(new DocsHeading(block.Id, text, level, pill));
+            }
             return block;
         }
 

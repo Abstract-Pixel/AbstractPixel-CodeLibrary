@@ -2,7 +2,7 @@
 
 <!-- layout new -->
 
-`SaveStorage` reads or writes a whole save file as JSON text in one line.
+`SaveStorage` reads or writes a whole [save file](term:save-file) as JSON text in one line.
 Game code should save through `[Save]` fields and `SaveActions` instead.
 This is for editor tools and debug buttons.
 

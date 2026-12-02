@@ -126,7 +126,7 @@ namespace AbstractPixel.EditorModules.Documentation
         // The title of a part this block starts, or null.
         private static string PartTitle(DocsBlock _block)
         {
-            if (_block.Kind == DocsBlockKind.Heading && _block.Level >= 3)
+            if (_block.Kind == DocsBlockKind.Heading && _block.Level == 3)
             {
                 return _block.Text;
             }

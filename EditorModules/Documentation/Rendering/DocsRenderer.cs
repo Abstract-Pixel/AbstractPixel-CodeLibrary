@@ -67,6 +67,10 @@ namespace AbstractPixel.EditorModules.Documentation
 
         private static VisualElement Heading(DocsBlock _block, DocsRenderContext _context)
         {
+            if (_block.Level >= 4)
+            {
+                return DocsSubpart.Create(_block.Text);
+            }
             return HeadingRow(_block.Text, _block.Id, _block.Level, _block.Pill, _context);
         }
 

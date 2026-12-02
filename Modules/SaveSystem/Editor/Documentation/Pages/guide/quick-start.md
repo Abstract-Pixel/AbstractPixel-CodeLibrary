@@ -2,7 +2,7 @@
 
 <!-- layout new -->
 
-By the end of this page one saved field keeps its value after you stop and press Play again.
+By the end of this page one [saved field](term:saved-field) keeps its value after you stop and press Play again.
 
 ## Three steps <!-- level 1 -->
 

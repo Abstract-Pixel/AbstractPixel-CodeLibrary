@@ -38,7 +38,7 @@ The order matters. The save system restores saved data between two Unity calls:
 2. Restore: the saved value loads into the variable.
 3. `Start` uses the restored value. Don't reset it here.
 
-Saved data arrives between Awake and Start. A saved field set in Start loses what was just restored.
+Saved data arrives between Awake and Start. A [saved field](term:saved-field) set in Start loses what was just restored.
 
 > [!WARNING]
 > **Don't reset a saved field in Start.** The save system restores saved data after every `Awake` and before any `Start`, so resetting it in `Start` overwrites the value just loaded. Set new-game values in the field's initializer or in `Awake` instead.
@@ -77,7 +77,7 @@ SaveActions.Reload<SaveFiles.Settings>();
 SaveActions.Forget(coin.gameObject);
 ```
 
-A save file on disk holds data for objects that aren't loaded right now too, such as a boss in another scene: saving one file never touches data for objects outside it.
+A [save file](term:save-file) on disk holds data for objects that aren't loaded right now too, such as a boss in another scene: saving one file never touches data for objects outside it.
 
 Destroying a GameObject (or one of its saved scripts) without calling `Forget` first leaves its last saved values on disk untouched. The next time something tries to capture its data, there's no live object left to read, so the save system logs that and keeps what was already saved instead of overwriting it with nothing. To make the data actually go away, call `Forget` before destroying it, as the samples do.
 
@@ -92,6 +92,10 @@ For buttons and UnityEvents, add [MonoSaveActions](../api/MonoSaveActions.md) in
 
 ## Rename without losing data <!-- level 1 -->
 
+Renaming can lose saved data in three ways. Each has its own fix.
+
+#### Renaming a field
+
 A saved field's name is part of its save data, so renaming a field can lose data. `Formerly` keeps it, on a MonoBehaviour exactly as on any other saved class:
 
 ```cs
@@ -100,6 +104,8 @@ public class Health : MonoBehaviour
     [Save(Formerly = "hp")] int current;
 }
 ```
+
+#### Renaming a class
 
 A class's automatic [save ID](../api/SavableBridge.md#save-id) is its class name, so renaming the class can lose data too, unless it has `[SaveId]`. This only matters for a class registered with `SaveActions.Register`, a plain class or an [ISavable](../api/ISavable.md) one: both kinds work the same way.
 
@@ -113,6 +119,8 @@ public class PlayerBag
 
 > [!NOTE]
 > A MonoBehaviour placed in a scene never needs `[SaveId]`. Its save ID comes from its Savable Bridge, not its class name, so renaming the class changes nothing.
+
+#### Moving from ISavable to [Save]
 
 Moving a class from `ISavable<TData>` to `[Save]` fields keeps its data too, as long as each field's name matches what `ISavable` wrote:
 
@@ -138,7 +146,7 @@ Renaming a save file row in the config keeps its data too; see [Choose where dat
 
 ## React after a restore: IOnRestored <!-- level 1 -->
 
-Implement `IOnRestored` to run code right after your saved object's data comes back. Its `OnRestored()` runs after every restore: after `Awake`, when new-game values apply, and when a different [game profile](../api/GameProfile.md#game-profile) opens.
+Implement `IOnRestored` to run code right after your [saved object](term:saved-object)'s data comes back. Its `OnRestored()` runs after every restore: after `Awake`, when [new-game values](term:new-game-values) apply, and when a different [game profile](../api/GameProfile.md#game-profile) opens.
 
 ```cs
 public class SaveTransform : MonoBehaviour, IOnRestored

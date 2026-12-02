@@ -36,6 +36,8 @@ Every game has five [built-in save files](../api/SaveFiles.md#built-in-save-file
 | `SaveFiles.Input` | Global | Input bindings. |
 | `SaveFiles.Achievements` | Global | Achievements. |
 
+#### Add your own save file
+
 Add rows for your own [game save files](../api/SaveFiles.md#game-save-file), such as Ghosts. The editor writes their classes into `GameSaveFiles.cs`.
 
 ```cs
@@ -44,6 +46,10 @@ public static class GameSaveFiles
     public sealed class Ghosts : ISaveFile { }
 }
 ```
+
+#### Save one file
+
+Name the file when you save:
 
 ```cs
 SaveActions.Save<SaveFiles.Settings>();
@@ -57,12 +63,12 @@ Renaming a row keeps its old data, because each row remembers the name it was sa
 
 ## Save locations
 
-Each save file lives in one of three [save locations](../api/SaveLocation.md#save-location). The row in the config decides which.
+Each [save file](term:save-file) lives in one of three [save locations](../api/SaveLocation.md#save-location). The row in the config decides which.
 
 - **Global** holds files every game profile shares: Settings, Input, Achievements.
 - **Game Profile 1** (one playthrough) holds its [GameProfile](../api/GameProfile.md) file (coins, inventory) and one Scene file per scene, such as Forest: open chests and Cave: open chests.
 
-Opening another game profile keeps Global and swaps the game profile's own files.
+Opening another [game profile](term:game-profile) keeps Global and swaps the game profile's own files.
 
 | [Save location](../api/SaveLocation.md#save-location) | Holds | Example |
 |---|---|---|

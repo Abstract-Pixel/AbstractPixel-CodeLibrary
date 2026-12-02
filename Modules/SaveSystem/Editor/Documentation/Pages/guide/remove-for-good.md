@@ -18,7 +18,7 @@ That note is the [gone marker](../api/SaveDestroyed.md#gone-marker), written by 
 ## Forget it, then destroy it
 
 With a line of code, call `SaveActions.Forget` before `Destroy`.
-Forget needs the [Savable Bridge](../api/SavableBridge.md#savable-bridge) still on the GameObject, so it has to run first.
+[Forget](term:forget) needs the [Savable Bridge](../api/SavableBridge.md#savable-bridge) still on the GameObject, so it has to run first.
 
 **Coin.cs**: forgetting before destroying.
 
@@ -38,7 +38,7 @@ With no code, add the [SaveDestroyed](../api/SaveDestroyed.md) component and cal
 ## What the save file keeps
 
 Forgetting a scene object doesn't remove its entry.
-It replaces it with a gone marker, so the save system remembers the object should stay off.
+It replaces it with a [gone marker](term:gone-marker), so the save system remembers the object should stay off.
 
 <details><summary>Show the result</summary>
 
@@ -53,7 +53,7 @@ Next time the scene loads, the coin's [Savable Bridge](../api/SavableBridge.md#s
 
 </details>
 
-A plain class or a spawned copy works differently.
+A plain class or a [spawned copy](term:spawned-copy) works differently.
 Forget removes its entry outright, since nothing will create that object again on its own.
 A gone marker belongs to one [game profile](../api/GameProfile.md#game-profile), so a new game has the coin again.
 

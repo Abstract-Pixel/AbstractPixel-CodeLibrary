@@ -68,7 +68,24 @@ namespace AbstractPixel.SaveSystem
             {
                 return;
             }
-            Debug.unityLogger.Log(type, (object)message, context);
+            Debug.unityLogger.Log(type, (object)WithHelpLink(type, message), context);
+        }
+
+        // In the Editor a warning or error ends with a link that opens its entry on the Problems docs page.
+        // "docs:save:" is the link form the docs engine's DocsConsoleLinks reads; the Editor side finds the entry
+        // from the message's first words. A built game prints the message alone.
+        static string WithHelpLink(LogType type, string message)
+        {
+#if UNITY_EDITOR
+            bool isProblem = type == LogType.Warning || type == LogType.Error;
+            if (isProblem && message.StartsWith("[SaveSystem]"))
+            {
+                int length = Mathf.Min(message.Length, 80);
+                string start = System.Uri.EscapeDataString(message.Substring(0, length));
+                return message + " <a href=\"docs:save:" + start + "\">Open the fix in the docs</a>";
+            }
+#endif
+            return message;
         }
 
         static bool TryTakeExpected(LogType type, string message)

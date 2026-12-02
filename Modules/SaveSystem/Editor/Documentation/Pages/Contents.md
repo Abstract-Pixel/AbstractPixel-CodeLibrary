@@ -79,3 +79,16 @@
 - upgrade-step: guide/migration.md#a-worked-upgrade-step
 - before-upgrade-backup: guide/migration.md#two-version-numbers
 - save-file-format: guide/file-format.md
+- saved-field: guide/save-data.md#save-a-field-on-a-script
+- save-id: api/SavableBridge.md#save-id
+- spawned-copy: api/SavedScriptExtensions.md#spawned-copy
+- new-game-values: guide/save-data.md
+- gone-marker: guide/remove-for-good.md
+- forget: guide/remove-for-good.md
+- savable-bridge: api/SavableBridge.md
+- typed-load-listener: guide/events.md
+- capture: guide/custom-data.md
+- restore: guide/save-data.md
+- reload: guide/save-data.md
+- game-profile-manifest: guide/save-slots.md
+- save-file-class: guide/save-files.md

@@ -952,3 +952,41 @@
     color: var(--unity-colors-highlight-text);
     opacity: 1;
 }
+
+/* Subpart: a small labeled divider between kinds of thing inside one section. */
+.docs-subpart {
+    margin-top: 16px;
+    margin-bottom: 6px;
+    padding-top: 6px;
+    border-top-width: 1px;
+    border-top-color: var(--unity-colors-default-border);
+}
+
+.docs-subpart-label {
+    -unity-font-style: bold;
+    font-size: var(--unity-metrics-default-font_small_size);
+    opacity: 0.75;
+    white-space: normal;
+}
+
+/* Word card: the floating card over a glossary word. */
+.docs-word-card {
+    position: absolute;
+    width: 300px;
+    padding: 6px 10px;
+    background-color: var(--unity-colors-helpbox-background);
+    border-width: 1px;
+    border-color: var(--unity-colors-helpbox-border);
+    border-left-width: 3px;
+    border-radius: 4px;
+    display: none;
+}
+
+.docs-word-card-title {
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.docs-word-card-body {
+    white-space: normal;
+}

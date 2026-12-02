@@ -38,7 +38,10 @@ namespace AbstractPixel.SaveSystem.Tests
                 Debug.unityLogger.logHandler = unityHandler;
             }
 
-            CollectionAssert.AreEqual(new[] { "Warning: [SaveSystem] A real warning." }, printed.Messages);
+            // In the Editor the printed warning also ends with the "Open the fix in the docs" link.
+            Assert.AreEqual(1, printed.Messages.Count);
+            StringAssert.StartsWith("Warning: [SaveSystem] A real warning.", printed.Messages[0]);
+            StringAssert.Contains("docs:save:", printed.Messages[0]);
             Assert.AreEqual(1, SaveLog.TakeUnmet().Count);
         }
 

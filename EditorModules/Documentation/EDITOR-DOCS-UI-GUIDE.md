@@ -128,6 +128,10 @@ These parts have no Unity equivalent. All of them use the tokens above, square c
 - **Source:** a code block taken from a sample or library script names that `.cs` file. A test checks that every non-comment line of the block still appears in the file, so the block cannot drift from compiled code, and Open in IDE jumps to the block's first line in the file. [Save System data-source test], [Custom Inspector findings]
 - **Text around it:** introduce every block with one sentence. Show left-out code with a `// ...` comment and no Copy button on that block. [Google code samples]
 
+### Labeled subparts
+
+A section that explains several related kinds of thing (fields, classes, a move from one style to another) is split into subparts. Write `#### Name` before each kind: the engine draws a thin separator and a small bold label (`DocsSubpart`). Never put several code blocks in a row with nothing between them but a sentence. A subpart is not collapsible and is not listed in "On this page"; use `###` when each kind needs its own foldout and number.
+
 ## Screenshots
 
 Use a screenshot only where a picture explains a control faster than words: the scene picker, a Project Settings section, a component such as a relocatable or spawn point, the scene group inspector, a setup step. Everywhere else, embed the live control read-only or draw a diagram.

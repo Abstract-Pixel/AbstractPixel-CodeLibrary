@@ -35,6 +35,15 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
         }
 
         [Test]
+        public void ASubpartLabelIsALevelFourHeadingNotListedOnThisPage()
+        {
+            DocsPage page = Parse("# T\n\n## Rename\n\n#### Fields\n\nText.\n");
+            DocsBlock subpart = page.Blocks.Find(_block => _block.Kind == DocsBlockKind.Heading && _block.Level == 4);
+            Assert.AreEqual("Fields", subpart.Text);
+            Assert.IsFalse(page.HasHeading("fields"));
+        }
+
+        [Test]
         public void TwoHeadingsWithOneNameGetDifferentIds()
         {
             DocsPage page = Parse("# T\n\n## Try it\n\n## Try it\n");

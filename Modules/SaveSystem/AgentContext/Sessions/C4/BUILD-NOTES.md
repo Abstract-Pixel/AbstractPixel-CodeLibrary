@@ -36,40 +36,13 @@ Surprises: none.
 Decided without you: fixed 14b with styles only (no code change in the trail).
 Mistake/trap: `script run` hung the Lab Editor after the history opens through `SaveSystemDocs.Open`; it came back only after a close and reopen. A still script should call `--timeout 90`.
 
+# C4 batch 3d (rows 18, 13)
+Built 18: engine `#### Name` subpart (`DocsSubpart`, separator + small bold label, not collapsible, not in "On this page"), rule added to EDITOR-DOCS-UI-GUIDE.md. Applied: save-data "Rename without losing data" (3 subparts), save-files "Save files" (2), save-objects "Save a plain C# class" (2). Parser test added.
+Checked 18: LOOK PASS, read `stills/b3d-rename-after-760.png` (2x) and `b3d-savefiles-after-760.png` (1x). The before/after side-by-side was not made (the before capture showed the wrong place; dropped).
+Built 13 (part): `DocsWordCard` (hover on any glossary "term:" link shows a floating card, generic) and 20 glossary words linked on Save guide pages; 13 missing terms added to Contents.md "Terms". Checked LOOK: `stills/b3d-wordcard-zoom.png` (card shown by calling the engine, not a real hover).
+Built 13 (part): `DocsConsoleLinks` (generic "docs:key:target" Console link) + `SaveProblemLinks` (finds the Problems entry from the message start) + `SaveLog` adds "Open the fix in the docs" to Editor warnings and errors. Tests: DocsConsoleLinksTests, SaveProblemLinksTests, SaveLogTests updated.
+Tests: Docs 103/103, Save 490/490. Compile clean. Lint by hand only.
+Not checked (UNVERIFIED): PLAY proof of row 13. A real save warning was not triggered and no real click in the Console was made. Steps: Lab Editor, cause a save warning (e.g. open a game profile that does not exist), see the link under it in the Console, click it, the Problems entry opens. Real hover on a word was not tried either. Also the exact `href` the Console gives (`EditorGUI.hyperLinkClicked` with key "href") is assumed.
+Surprises: every [SaveSystem] warning and error now ends with a link in the Editor (not in a build). Save guide pages gained 20 word links.
 ## Handover
-Done: row 14b and the SaveDisk move. Next: rows 8, 9, 10, 11 (then 12, 13, 14, 17, 15 for batch 3b). Nothing built yet for them. Start with row 8: a generic try-it block in `EditorModules/Documentation/Rendering` (no save words), fed by the Save module with three lessons. Row 11: the code has only Readable and Compact formats, so show those two (plus Development build switch) and log that "Auto" does not exist.
-Still taking: `/tmp`-style helper scripts live in the session scratchpad, not saved. Stills recipe: `EditorProbe.ScaleUp <SaveSystemDocsWindow> <w> 500 2`, wait 4 s, `Grab`, `Unscale`; open pages first with a one-off script calling `SaveSystemDocs.Open("guide/<page>")`.
-
-Row 17 (orchestrator, for batch 3): the guide images inside the docs pages (`Modules/*/Editor/Documentation/Images/*.png`, including the 4 Save images copied from the old HTML docs) look blurry. Retake them sharp with `EditorProbe.ScaleUp` (2x; see TRAPS.md), update marks if positions move, and check them in a page still. Not started.
-
-# C4 batch 3a part 2 (rows 8-11)
-Kept the previous builder's uncommitted work. One bug fixed: SaveSystemSaveSteps.cs had real line breaks inside strings (did not compile); now `\n`. Step 2-4 temp file label split over two lines so it is not cut off.
-Row 8 PASS (LOOK/PLAY): stills/b3a2-tryit-l0-v1, l1-v1, l2-v0 read; l0-v0, l1-v0, l2-v1 taken, not read. Real files in Temp/.
-Row 9 PASS: stills/b3a2-scene-status-before-760 and after-760 read, identical.
-Row 10 PASS at 760 (steps 1, 4, 5, 6) and 1200 (steps 4, 6); overlap rule is the 3 engine tests. A mid-move still could not be caught (edit-time repaint), UNVERIFIED.
-Row 11 PASS: b3a2-format-0/1/2 (+ -2-build) 760; two formats and two settings; old Auto reads Compact in a build.
-Decided: "Development build switch" is "Running in a build" because the build setting covers dev and release alike.
-Tests: docs 90/90, Save all pass. Lint script gave no output for these paths; checked by hand (no var, small files, no save words in engine).
-## Handover
-Next: batch 3b rows 12, 13, 14, 17, 15. Stills helper lives only in the session scratchpad; Editor window must sit on DISPLAY1 (x=1920) or a game covers it. Reset window scale after stills.
-
-# C4 batch 3b (rows 8b, 12 done; 14, 10b, 18 not started)
-Built: DocsTabRow (generic joined tabs) used by try-it lessons and Good way/Common mistake; try-it shows each lesson's C# above Run (lesson takes goodCode/mistakeCode); DocsJsonHighlighter plus DocsCodeBlock.CreateFromText and ```json fences colored on every page; DocsTint colors page header and level-2 headings with the module accent (engine, no save words). Commits: ac27b651 (8b), a7075693 (12).
-Checked: 8b LOOK PASS, stills/b3b-tryit-l0-good, l1-good, l2-mistake read at 2x (others taken, not read); 12 LOOK PASS, stills/b3b-header-760 read. Tests: docs 96/96 (3 new JSON tests), Save 486 passed. Lint by hand: no var, no save words in engine files.
-Surprises: lesson picker for the Scenes status demo and file preview stay as chips (only try-it uses tabs). ISavable sample code uses the real ISavable<TData> CaptureData/RestoreData.
-Decided without you: row 12 tint is code, from Settings.Accent, so a module with no accent keeps the plain look.
-Trap: new stills need the docs window moved to DISPLAY1 (Window.position x=1920 after ScaleUp) or Grab captures the Claude app; after code changes close and reopen the window (cached page); ScrollTo runs before layout, call it twice.
-## Handover
-Done: 8b, 12. Next: row 14 (history row fits as many pages as room allows, white separator drags and is remembered; see Window/DocsHistory.cs, DocsTrail.cs, DocsRailResizer.cs for a drag to copy), row 10b (read SaveDisk write order first and quote lines here; rework SaveSystemSaveSteps.cs: live data stays, a COPY travels, temp file in a separate temp folder, moved and renamed onto the real file, old file kept as backup), row 18 (generic subpart heading plus code caption in the engine, split Rename without losing data, add rule to EDITOR-DOCS-UI-GUIDE.md). Then batch 3c rows 13, 17, 15. Uncommitted: nothing of mine (Wayfinder notes and owner pngs belong to the orchestrator).
-
-# C4 batch 3c (rows 10b, 14)
-Real write order (`Modules/SaveSystem/Runtime/Storage/DiskStorageService.cs`): line 79 `temporaryPath = path + ".tmp"` (same folder, not a separate one), 90-92 old leftover .tmp deleted, 94 `WriteAndFlush(temporaryPath, text)`, 96 `SwapIn(temporaryPath, path, backupPath)`; SwapIn 211-217: `File.Replace(temporaryPath, path, backupPath)` when the file exists (old file goes to backup), else `File.Move`. The live data is never touched.
-Built 10b (58e9a52d): generic `DocsStageZone` frames (labeled "In memory", "Save folder", "Backups folder") in the step-through engine; 7 steps: live data stays, a copy appears, slides to progress.json.tmp, write finished, old file slides to Backups, temp file rises and is renamed progress.json, Saved event. Tests: 2 new Save tests (no overlap at rest or mid-move; live data present each step).
-Built 14: `DocsTrailFit` (rule: as many newest pages as fit, current always, rest behind "N earlier"), `DocsTrailResizer` (drag handle on the now white line left of the history row, width in EditorPrefs `AbstractPixel.Docs.TrailWidth`), trail re-fits on resize. 4 new engine tests. Docs 97/97, Save 488/488.
-Checked: 10b LOOK PASS, read `stills/b3c-steps-760-sheet.png` (12 frames incl. mid-move, 2x, 760 px) and `-s2-f3.png`. 1200 px not shot. 14 LOOK PASS, read `stills/b3c-history-compare.png` (480, 760, 1200 stacked): no overlap, long names cut with "...".
-Not checked: the real mouse drag and that the width survives a reload (code copies DocsRailResizer; UNVERIFIED, steps: drag the white line, close and reopen the window). History default width 560 px, so a wide window shows the same 2 pages until dragged. Lint by hand: no var, files small, no save words in engine.
-Surprises: temp file is shown beside the real file in the SAME folder, not a separate temp folder: that is what the code does (owner asked for a separate one). The history separator line is now white and draggable.
-Decided without you: shown truth over the owner's picture (see above); page-width estimate 6 px per character.
-Trap: the Editor does not recompile package edits while unfocused; run a script calling `AssetDatabase.Refresh` + `CompilationPipeline.RequestScriptCompilation`. A stale `EditorApplication.update` from an old script run keeps spamming until a domain reload.
-## Handover
-Done: 10b, 14. Left: 18, 13, 17, 15 (not started). Context at end about 240k.
+Done: 10b, 14, 18, 13 (code and tests). Left: row 13 PLAY proof, 17, 15. Context at end about 245k.

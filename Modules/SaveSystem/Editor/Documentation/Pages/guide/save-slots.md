@@ -21,7 +21,7 @@ foreach (GameProfile profile in SaveActions.GameProfiles.All)
 GameProfile created = SaveActions.GameProfiles.CreateNew();
 ```
 
-The new game profile gets the lowest free [number](../api/GameProfile.md#game-profile-number) and a name like "Game Profile 3". `CreateNew` doesn't open it; call `Open()` next if the player should start playing right away.
+The new [game profile](term:game-profile) gets the lowest free [number](../api/GameProfile.md#game-profile-number) and a name like "Game Profile 3". `CreateNew` doesn't open it; call `Open()` next if the player should start playing right away.
 
 ## Open one
 

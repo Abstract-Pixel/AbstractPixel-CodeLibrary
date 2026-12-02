@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.UIElements.Experimental;
 
@@ -6,7 +7,7 @@ namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>The one place that uses UI Toolkit's rich-text link events, so a later API change touches one file.</summary>
     /// <remarks>
-    /// - Click calls the click handler with the link id; hover sets the label's tooltip.
+    /// - Click calls the click handler with the link id; hover sets the label's tooltip, or shows a word card for a glossary word.
     /// - Hover also brightens the link under the pointer: the label's text is redrawn with that link's colours raised,
     ///   and put back when the pointer leaves.
     /// - A link whose id starts with HoverOnlyPrefix (plain inline code) only changes colour; a click does nothing.
@@ -14,11 +15,12 @@ namespace AbstractPixel.EditorModules.Documentation
     public static class DocsLinkEvents
     {
         public const string HoverOnlyPrefix = "hover:";
+        private const string WordPrefix = "term:";
 
         public static void Register(TextElement _label, Action<string> _clicked, Func<string, string> _tooltipFor)
         {
             _label.RegisterCallback<PointerUpLinkTagEvent>(_event => OnClicked(_event.linkID, _clicked));
-            _label.RegisterCallback<PointerOverLinkTagEvent>(_event => OnOver(_label, _event.linkID, _tooltipFor));
+            _label.RegisterCallback<PointerOverLinkTagEvent>(_event => OnOver(_label, _event.linkID, _tooltipFor, _event.position));
             _label.RegisterCallback<PointerOutLinkTagEvent>(_event => OnOut(_label));
         }
 
@@ -32,10 +34,17 @@ namespace AbstractPixel.EditorModules.Documentation
             _clicked(_linkId);
         }
 
-        private static void OnOver(TextElement _label, string _linkId, Func<string, string> _tooltipFor)
+        private static void OnOver(TextElement _label, string _linkId, Func<string, string> _tooltipFor, Vector2 _pointer)
         {
             bool isHoverOnly = _linkId.StartsWith(HoverOnlyPrefix, StringComparison.Ordinal);
-            _label.tooltip = isHoverOnly ? "" : TooltipOrEmpty(_tooltipFor, _linkId);
+            string tooltip = isHoverOnly ? "" : TooltipOrEmpty(_tooltipFor, _linkId);
+            // A glossary word gets a word card; every other link keeps the plain tooltip.
+            bool isWord = _linkId.StartsWith(WordPrefix, StringComparison.Ordinal) && tooltip.Length > 0;
+            _label.tooltip = isWord ? "" : tooltip;
+            if (isWord)
+            {
+                DocsWordCard.Show(_label, tooltip, _pointer);
+            }
             string original = OriginalText(_label);
             // Unity's text selection breaks if the text changes under it, so selection pauses while a link is lit.
             if (_label is Label selectable)
@@ -48,6 +57,7 @@ namespace AbstractPixel.EditorModules.Documentation
         private static void OnOut(TextElement _label)
         {
             _label.tooltip = "";
+            DocsWordCard.Hide(_label);
             if (_label.userData is HoverText saved)
             {
                 _label.text = saved.Original;
