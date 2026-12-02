@@ -9,6 +9,10 @@ namespace AbstractPixel.EditorModules.Documentation
     /// </summary>
     public static class DocsImage
     {
+        // A picture whose file name ends in "@2x" was taken at twice the size so it stays sharp. It is drawn at half
+        // its pixel size, so it takes the same room on the page as a 1x picture would.
+        private const string DoubleSizeMarker = "@2x";
+
         public static VisualElement Create(DocsBlock _block, DocsRenderContext _context)
         {
             VisualElement box = new VisualElement();
@@ -38,8 +42,9 @@ namespace AbstractPixel.EditorModules.Documentation
                 frame.Add(MarkCircle(mark));
             }
             // Width and height follow the texture; positions are shares of the frame. USS cannot express either.
-            frame.style.maxWidth = texture.width;
-            frame.style.flexBasis = texture.width;
+            float drawWidth = DrawWidth(_block.ImagePath, texture);
+            frame.style.maxWidth = drawWidth;
+            frame.style.flexBasis = drawWidth;
             frame.RegisterCallback<GeometryChangedEvent>(_event => KeepAspect(frame, texture));
             box.AddToClassList("docs-figure-row");
             box.Add(frame);
@@ -56,6 +61,12 @@ namespace AbstractPixel.EditorModules.Documentation
             side.Add(caption);
             box.Add(side);
             return box;
+        }
+
+        private static float DrawWidth(string _imagePath, Texture2D _texture)
+        {
+            string name = System.IO.Path.GetFileNameWithoutExtension(_imagePath);
+            return name.EndsWith(DoubleSizeMarker, System.StringComparison.Ordinal) ? _texture.width / 2f : _texture.width;
         }
 
         private static void KeepAspect(VisualElement _frame, Texture2D _texture)
