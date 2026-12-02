@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.EditorModules.Documentation
@@ -14,11 +15,16 @@ namespace AbstractPixel.EditorModules.Documentation
     public class DocsTrail
     {
         public const int MaxPages = 11;
-        private const int ShownInline = 3;
+        private const float CharacterWidth = 6f;
+        private const float PagePadding = 24f;
+        private const float OverflowWidth = 84f;
+        private const float LeadWidth = 70f;
         public readonly VisualElement Root = new VisualElement();
         private readonly Action<string> navigate;
 
         private readonly Func<string, string> titleOf;
+        private List<string> lastTopics = new List<string>();
+        private string lastPlace = "";
 
         /// <summary>_titleOf names a topic's page, or returns null for a topic with no page.</summary>
         public DocsTrail(Action<string> _navigate, Func<string, string> _titleOf)
@@ -26,17 +32,32 @@ namespace AbstractPixel.EditorModules.Documentation
             navigate = _navigate;
             titleOf = _titleOf;
             Root.AddToClassList("docs-trail");
+            new DocsTrailResizer(Root);
+            Root.RegisterCallback<GeometryChangedEvent>(_event =>
+            {
+                if (Mathf.Abs(_event.newRect.width - _event.oldRect.width) > 1f)
+                {
+                    Refresh(lastTopics, lastPlace);
+                }
+            });
         }
 
         /// <summary>Redraws the trail from the recent topics (oldest first) and the current page's place in the contents.</summary>
         public void Refresh(List<string> _recentTopics, string _whereCurrentSits)
         {
+            lastTopics = _recentTopics;
+            lastPlace = _whereCurrentSits;
+            VisualElement handle = Root.Q(className: "docs-trail-handle");
             Root.Clear();
+            Root.Add(handle);
             Label lead = new Label("History");
             lead.AddToClassList("docs-trail-lead");
             Root.Add(lead);
             List<string> pages = _recentTopics.FindAll(_topic => titleOf(_topic) != null);
-            int firstInline = Math.Max(0, pages.Count - ShownInline);
+            List<float> widths = pages.ConvertAll(_topic => titleOf(_topic).Length * CharacterWidth + PagePadding);
+            float room = Root.layout.width - LeadWidth;
+            int shownInline = float.IsNaN(room) || room <= 0f ? 3 : DocsTrailFit.InlineCount(room, widths, OverflowWidth);
+            int firstInline = Math.Max(0, pages.Count - shownInline);
             if (firstInline > 0)
             {
                 Root.Add(Overflow(pages.GetRange(0, firstInline)));

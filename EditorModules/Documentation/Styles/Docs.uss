@@ -73,11 +73,31 @@
     justify-content: flex-end;
     flex-grow: 0;
     flex-shrink: 0;
-    max-width: 55%;
     overflow: hidden;
     padding: 0 8px;
     border-left-width: 1px;
-    border-left-color: var(--unity-colors-toolbar-border);
+    border-left-color: rgba(255, 255, 255, 0.55);
+}
+
+.docs-trail {
+    max-width: 60%;
+}
+
+.docs-toolbar-collapsed .docs-trail {
+    max-width: 150px;
+}
+
+.docs-trail-handle {
+    position: absolute;
+    left: -3px;
+    top: 0;
+    bottom: 0;
+    width: 7px;
+    cursor: resize-horizontal;
+}
+
+.docs-trail-handle:hover {
+    background-color: rgba(255, 255, 255, 0.25);
 }
 
 .docs-trail-lead {
