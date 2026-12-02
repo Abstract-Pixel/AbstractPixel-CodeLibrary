@@ -132,3 +132,32 @@ Written during the /feature-plan grilling for the save system hardening run. One
 ## Docs ideas (2026-12-01)
 
 - Planner ideas 1, 3, 4, 5, 6 go into C4. Idea 2 (Common problems page) dropped: the existing Problems page does it; it must cover every message in MESSAGES.md.
+
+## Docs and onboarding look (owner, 2026-12-02)
+
+Approved on the throwaway prototype `Lab Assets/SaveDocsLookPrototype/` (menu Tools/Prototype/Save Docs Look). It is the
+look reference for C3 and C4; the real work adds these to the shared docs engine and uses its real formatting, not the
+prototype's hand-copied styles. Delete the prototype after C4.
+
+- Try-it block (shared engine block, all modules may use it): lesson chips, "Good way" / "Common mistake", Run, a
+  result line (green or red), a small grey log, then the save file the run wrote. No highlighted line. Runs the real
+  save code on a throwaway folder in `Temp/`. Lessons: `[Save]` field, `ISavable`, `UpgradeStep`. Must stay simple:
+  three controls, no free typing.
+- The Scenes `scene-status-demo` moves into the engine as a try-it-style block; its look stays the same.
+- Animated step-through block (UI Toolkit, USS transitions) for "What happens when you press Save", true to
+  `DiskStorageService.SwapIn`: live chip goes into `progress.tmp` with a fill bar and turns grey; the grey chip goes;
+  the one temp file moves into the old file's spot and is renamed `progress.sav`; the old file slides aside to backup;
+  never two copies; Saved event shows rings and listeners lighting up. Back restores each step.
+- File format preview: format chips plus a Development build switch; the panel shows the file as it would be written,
+  its size and why Auto chose it.
+- "Find it in": keep the Scenes look (icon + bold name buttons, select button on the right), more contrast: lighter bar,
+  1 px border, brighter text. Use it on Save how-to steps; Game Management if budget allows.
+- Page header: accent strip, icon, title, "Guide · N min · Module", translucent accent background; section headings a
+  lighter tint. No "On this page" chips (the right panel does that). Save first, Game Management if budget allows.
+- Word cards on glossary words: Save docs only for now.
+- Every save warning in the Console gets a "Read why" link to its Problems entry.
+- History row: shows as many pages as fit, rest behind "N earlier"; its separator turns white on hover and drag and
+  resizes, like the side panels. Engine-wide.
+- Onboarding: steps rail on the left with ticks, live preview of what the step changes; Save onboarding only, all
+  pages, an experiment. Game Management onboarding unchanged.
+- Docs speed: measure page open time first, fix the slowest part; done when a page opens in under 0.2 s (assumed).

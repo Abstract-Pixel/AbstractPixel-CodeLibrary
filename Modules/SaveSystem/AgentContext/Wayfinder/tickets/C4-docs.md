@@ -49,3 +49,22 @@ links to its type page. Code samples have a copy button. On a narrow window the 
 
 ## Stale if
 `EditorModules/Documentation/**`, `Modules/SaveSystem/Editor/Documentation/**`
+
+## Added 2026-12-02 (owner-approved look, see DECISIONS.md "Docs and onboarding look")
+
+Look reference: `Lab Assets/SaveDocsLookPrototype/` (open Tools/Prototype/Save Docs Look). Build these into the shared
+docs engine with its real formatting; never copy the prototype's styles. Engine logic (try-it runner, history fit rule,
+link from a Console message to a Problems entry) gets EditMode tests; looks are LOOK rows.
+
+| Id | Row | Verify by | Evidence expected |
+|---|---|---|---|
+| 8 | Try-it engine block: three save lessons, good and mistake versions, real run on a `Temp/` folder, result, log, file | PLAY | stills of each lesson after Run at 760 px |
+| 9 | Scenes status demo runs on the engine block and looks the same | LOOK | paired stills |
+| 10 | Animated step-through on the "press Save" page matches the approved order; nothing overlaps mid-move at 760 and 1200 px | LOOK | stills per step plus a position check |
+| 11 | File format page with the live preview (four formats, Development build switch, size, Auto's reason) | LOOK | stills per format |
+| 12 | "Find it in" with more contrast on Save how-to steps; page header with tinted background; tinted section headings | LOOK | stills at 760 px |
+| 13 | Word cards on Save glossary words; Console save warnings link to their Problems entry | PLAY | stills, a real warning clicked |
+| 14 | History row fits as many pages as there is room for; white separator drags and is remembered | LOOK | stills at 480 and 1200 px |
+| 15 | Page open time measured before and after; under 0.2 s | TEST | the timings |
+
+Game Management header and "Find it in" only if the forecast leaves room (extras).

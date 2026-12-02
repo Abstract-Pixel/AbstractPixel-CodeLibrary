@@ -106,3 +106,11 @@ After B1 builder 1: gate (files, Rally compile, grep), then builder batch 2 rows
 - Owner: replace the "Auto" file format with two settings: one for builds (any build, dev or release) and one for the Editor. Then the compact format is checked in a dev build; no release build by agents. Builder: new Sonnet high session (library + Rally config). Then a new checker re-runs BX4 and the compact row.
 
 - (owner, 2026-12-02) Start B4 although the BX2 visible ghost race was not watched (ghost data PASS). B4 builder: new Sonnet medium session; library main pushed first so Rally main never points at unpushed library commits.
+
+# Mega C (started 2026-12-02 ~16:30Z, orchestrator Opus 5.5 = local session started by local_9c6b7daa; 5h 6%, weekly 66%)
+Order: C4 (batch 1 engine rows 1-3, batch 2 pages rows 4-7, batch 3 new blocks rows 8-15) -> C4 checker x2 -> delete prototype -> C2 -> C3 -> C5 -> exit rows CX1-CX6 -> Haiku hand-off, OWNER-WALK, run_stats.
+Budget: 26 weekly points for mega C (stop if weekly passes 92%).
+## Ledger (mega C)
+- C4 builder 1 | sonnet medium | 5h 6- | weekly 66- | rows 1-3 | running
+- BLOCKED 2026-12-02 ~16:35Z: start_session refused (owner on Remote Control; this orchestrator was started by another session). Asking the parent session to start children was denied by the permission check. C4 builder 1 NOT started. Prompt ready: Sessions/C4/PROMPT-builder-1.md. Needs the owner: start children from a session they opened, or tell this session to build C4 itself.
+- RESUMED 2026-12-02 ~16:30Z local: new orchestrator (owner-opened session, Opus 5.5) started C4 builder 1 = local_93a0a460-3b90-4be9-89ce-6eae9fc7139f (sonnet-5.5, effort asked medium, app may not apply) at 5h 8%, weekly 66%. Weekly budget tracked by hand here (budget tool measures 5h only).

@@ -12,11 +12,11 @@
 | B2 | Rally's v1 to v2 converter | big | done | yes | B | TEST 5, PLAY 1 | 4 |
 | B3 | Rally development build: everything v1 did, v2 does | big | done | yes | B | BUILD 4, PLAY 1 | 6 |
 | B4 | Merge and delete the rework branches | small | done | yes | B | TEST 4 | 2 |
-| C1 | Look prototypes (owner gate) | medium | open | no | C | LOOK 3, OWNER 2 | 2 |
-| C2 | Shared onboarding framework, Game Management moved onto it | big | open | no | C | TEST 4, LOOK 1 | 5 |
-| C3 | Save settings page and save onboarding | big | open | no | C | LOOK 4, PLAY 2 | 4 |
-| C4 | Save docs in the in-Editor docs engine | big | open | no | C | LOOK 4, TEST 2, PLAY 1 | 6 |
-| C5 | Haiku stranger run and one fix round | big | open | no | C | LOOK 1, OWNER 1, PLAY 1, TEST 2 | 4 |
+| C1 | Look prototypes (owner gate) | medium | done | yes | C | LOOK 3, OWNER 2 | 2 |
+| C2 | Shared onboarding framework, Game Management moved onto it | big | open | yes | C | TEST 4, LOOK 1 | 5 |
+| C3 | Save settings page and save onboarding | big | open | yes | C | LOOK 5, PLAY 2 | 5 |
+| C4 | Save docs in the in-Editor docs engine | big | open | yes | C | LOOK 9, TEST 3, PLAY 3 | 10 |
+| C5 | Haiku stranger run and one fix round | big | open | yes | C | LOOK 1, OWNER 1, PLAY 1, TEST 2 | 4 |
 | X1 | Extra: public storage seam and web saving | medium | open | no | | TEST 2, BUILD 1 | 4 |
 | X2 | Extra: one name for a save file inside the session | medium | open | no | | TEST 2 | 3 |
 | X3 | Extra: docs ideas rated "later" | small | open | no | | LOOK (from ratings) | 2 |

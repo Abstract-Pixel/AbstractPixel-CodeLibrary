@@ -94,3 +94,7 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-02	B4	owner_decision	owner: 'technically it works, start B4' - overrides the BX2 ghost-race row (data PASS, visible race not watched)
 2026-12-02	B4	ticket_close	orchestrator gate: BX6 PASS except Rally backup/pre-5a-sample-cleanup kept (not merged into main); Lab has no remote; owner file hashes 19/19 equal; Rally compiles clean
 2026-12-02	mega-B	mega_close	B1-B4 done; hand-off final
+2026-12-02	mega-C	planner	opus	plan_done					tickets=4 needs_yes_questions=7 assumed_questions=4 (look round: C1 done by owner on prototype)
+2026-12-02	C4	orchestrator	opus	ticket_open			6		estimate=10
+2026-12-02	C4	orchestrator	opus	start_refused			6		Remote Control + session-started orchestrator; parent relay denied
+2026-12-02	C4	builder	sonnet-5.5 medium	child_start			8		local_93a0a460 batch 1 rows 1-3; weekly 66

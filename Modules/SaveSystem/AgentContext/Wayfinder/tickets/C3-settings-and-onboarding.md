@@ -46,3 +46,9 @@ save file type, which creates the save file class through the existing code gene
 
 ## Stale if
 `Modules/SaveSystem/Editor/**`
+
+## Added 2026-12-02 (owner-approved look, see DECISIONS.md)
+
+| Id | Row | Verify by | Evidence expected |
+|---|---|---|---|
+| 7 | Save onboarding: steps rail on the left with ticks and a live preview of what the step changes, on every page; Game Management onboarding unchanged | LOOK | stills per step, Game Management before and after |

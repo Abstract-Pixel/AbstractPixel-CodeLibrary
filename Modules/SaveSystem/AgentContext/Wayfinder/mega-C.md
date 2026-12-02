@@ -4,7 +4,7 @@
 reads the save docs inside the Editor, and a cold-start Haiku developer can save and load in a fresh project with few
 difficulties. Game Management's onboarding runs on the same shared onboarding framework and looks the same as before.
 
-Estimate: 21 weekly points (stages 2 + 5 + 4 + 6 + 4). Run rules: [BRIEF.md](BRIEF.md) "Run rules".
+Estimate: 26 weekly points (stages 2 + 5 + 5 + 10 + 4). C1 done 2026-12-02: look approved on the prototype, see AC/DECISIONS.md "Docs and onboarding look". Run rules: [BRIEF.md](BRIEF.md) "Run rules".
 
 ## Stages
 
@@ -12,8 +12,8 @@ Estimate: 21 weekly points (stages 2 + 5 + 4 + 6 + 4). Run rules: [BRIEF.md](BRI
 |---|---|---|---|---|
 | C1 | [Look prototypes (owner gate)](tickets/C1-look-prototypes.md) | Sonnet medium | the owner | 2 |
 | C2 | [Shared onboarding framework, Game Management moved onto it](tickets/C2-onboarding-framework.md) | Opus medium | Sonnet high, 1 session | 5 |
-| C3 | [Save settings page and save onboarding](tickets/C3-settings-and-onboarding.md) | Sonnet medium, 2 batches | Sonnet high, 1 session | 4 |
-| C4 | [Save docs in the in-Editor docs engine](tickets/C4-docs.md) | Sonnet medium (text conversion by a Haiku helper) | Sonnet high, 1 session | 6 |
+| C3 | [Save settings page and save onboarding](tickets/C3-settings-and-onboarding.md) | Sonnet medium, 2 batches | Sonnet high, 1 session | 5 |
+| C4 | [Save docs in the in-Editor docs engine](tickets/C4-docs.md) | Sonnet medium (text conversion by a Haiku helper), 3 batches: engine, pages, new blocks | Sonnet high, 2 sessions | 10 |
 | C5 | [Haiku stranger run and one fix round](tickets/C5-stranger.md) | Sonnet medium (setup and fixes), Haiku medium (stranger) | Sonnet high, 1 session | 4 |
 
 **Order with the owner gate:** C1 sends the owner its stills and stops C2 and C3 until the owner answers. While
