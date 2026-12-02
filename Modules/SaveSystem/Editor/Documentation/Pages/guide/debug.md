@@ -14,7 +14,7 @@ A script that appears twice reads "Chest (1)" and "Chest (2)".
 
 ![A Player with Health and a Savable Bridge. The bridge card reads Health, GameProfile, 1 field, and lists current (int) = 90.](../../Images/save-system-bridge-inspector.png)
 
-Sample 01 in play mode: the bridge card lists Health's [saved field](term:saved-field) and its current value.
+[Sample 01](../samples/save-a-field.md) in play mode: the bridge card lists Health's [saved field](term:saved-field) and its current value.
 
 Open a card to see each saved field with its type.
 A field renamed with `[Save(Formerly = "hp")]` shows "was: hp" under it.
@@ -30,7 +30,7 @@ In play mode it lists every registered [saved object](term:saved-object), groupe
 
 ![The Saved Objects window: a GameProfile group with two cards, Backpack with items = Wooden Sword, and Health on Player with current = 90.](../../Images/save-system-saved-objects-window.png)
 
-Sample 01 in play mode. Backpack is a plain C# class, so it shows here but on no GameObject.
+[Sample 01](../samples/save-a-field.md) in play mode. Backpack is a plain C# class, so it shows here but on no GameObject.
 
 Each object is the same card as on the GameObject, named "Chest on Chest 2" for a script on a GameObject or by class name for a plain class.
 Objects that are Unity objects get a *Ping* button.

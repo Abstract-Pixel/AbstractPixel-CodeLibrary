@@ -20,6 +20,17 @@
 - [Save file format](guide/file-format.md)
 - [Platforms](guide/platforms.md)
 
+## Samples
+
+- [Sample 01: Save a field](samples/save-a-field.md)
+- [Sample 02: Buttons with no code](samples/buttons-with-no-code.md)
+- [Sample 03: Save slots and Continue](samples/save-slots-and-continue.md)
+- [Sample 04: Pick a save file](samples/pick-a-save-file.md)
+- [Sample 05: Spawned copies](samples/spawned-copies.md)
+- [Sample 06: Custom data with ISavable](samples/custom-data-with-isavable.md)
+- [Sample 07: Whole files with SaveStorage](samples/whole-files-with-savestorage.md)
+- [Sample 08: ScriptableObject](samples/scriptableobject.md)
+
 ## Reference
 
 - [Problems](reference/problems.md)

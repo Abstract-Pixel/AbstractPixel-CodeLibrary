@@ -14,10 +14,14 @@ namespace AbstractPixel.EditorModules.Documentation
     /// </summary>
     public static class DocsLocate
     {
-        public static VisualElement Render(string _scenePath, string _objectPath, string _component, Action _showScene, Action _selectObject, Action<Action> _runFromDocs)
+        public static VisualElement Render(string _scenePath, string _objectPath, string _component, Action _showScene, Action<string> _selectObject, Action<Action> _runFromDocs)
         {
             Toolbar bar = new Toolbar();
             bar.AddToClassList("docs-locate");
+            // Unity's toolbar has a fixed height; a long path must be able to wrap to a second line.
+            bar.style.height = StyleKeyword.Auto;
+            bar.style.minHeight = 21;
+            bar.style.flexWrap = Wrap.Wrap;
             Label lead = new Label("Find it in");
             lead.AddToClassList("docs-locate-lead");
             bar.Add(lead);
@@ -26,9 +30,15 @@ namespace AbstractPixel.EditorModules.Documentation
             // in the Hierarchy and Inspector, with the same select and ping the Select in Hierarchy button uses.
             bar.Add(Item("SceneAsset Icon", sceneName, "Shows the scene " + sceneName + " in the Project window", _showScene, _runFromDocs));
             bar.Add(Separator());
-            bar.Add(Item("GameObject Icon", _objectPath, "Opens " + sceneName + " if it is closed and selects " + _objectPath + " in the Hierarchy", _selectObject, _runFromDocs));
-            bar.Add(Separator());
-            bar.Add(Item("cs Script Icon", _component, "Selects " + _objectPath + ", so the Inspector shows its " + _component, _selectObject, _runFromDocs));
+            // A nested object shows one button per level: the first selects the top object, the next its child, and so on.
+            string[] levels = _objectPath.Split('/');
+            for (int index = 0; index < levels.Length; index++)
+            {
+                string pathSoFar = string.Join("/", levels, 0, index + 1);
+                bar.Add(Item("GameObject Icon", levels[index], "Opens " + sceneName + " if it is closed and selects " + pathSoFar + " in the Hierarchy", () => _selectObject(pathSoFar), _runFromDocs));
+                bar.Add(Separator());
+            }
+            bar.Add(Item("cs Script Icon", _component, "Selects " + _objectPath + ", so the Inspector shows its " + _component, () => _selectObject(_objectPath), _runFromDocs));
             VisualElement space = new VisualElement();
             space.style.flexGrow = 1;
             bar.Add(space);
@@ -36,7 +46,7 @@ namespace AbstractPixel.EditorModules.Documentation
             VisualElement divider = new VisualElement();
             divider.AddToClassList("docs-locate-divider");
             bar.Add(divider);
-            ToolbarButton select = new ToolbarButton(_selectObject);
+            ToolbarButton select = new ToolbarButton(() => _runFromDocs(() => _selectObject(_objectPath)));
             select.text = "Select in Hierarchy";
             select.tooltip = "Opens " + Path.GetFileNameWithoutExtension(_scenePath) + " if it is closed and selects " + _objectPath + ", so the Inspector shows its " + _component;
             select.AddToClassList("docs-locate-select");

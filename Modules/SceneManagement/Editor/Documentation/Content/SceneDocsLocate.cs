@@ -16,7 +16,7 @@ namespace AbstractPixel.SceneManagement.Documentation
                 _objectPath,
                 _component,
                 () => DocsActions.SelectAsset(_scenePath, true),
-                () => RunFromDocs(() => SceneDocsActions.SelectInScene(_scenePath, _objectPath)),
+                _path => SceneDocsActions.SelectInScene(_scenePath, _path),
                 RunFromDocs);
         }
 

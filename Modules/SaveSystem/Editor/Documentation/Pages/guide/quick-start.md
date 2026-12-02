@@ -47,7 +47,7 @@ public class Health : MonoBehaviour
 
 </details>
 
-Next, read [The ladder](#the-ladder) for what to learn after this. Play Sample 01 Save A Field to see it working in a scene.
+Next, read [The ladder](#the-ladder) for what to learn after this. Play [Sample 01 Save A Field](../samples/save-a-field.md) to see it working in a scene.
 
 ## The ladder <!-- level 0 -->
 
@@ -66,11 +66,11 @@ Every how-to page carries its level, so you can skip what you don't need yet.
 
 Eight small scenes that follow the ladder. Each has a one-page README, a scene, and a PlayMode test. Start with the samples overview.
 
-- Sample 01 Save A Field (level 1): `[Save]` on a MonoBehaviour, and on a plain class with `Register(this)`.
-- Sample 02 Buttons With No Code (level 0): Save Transform, Save Active State, Save Destroyed, and buttons wired to MonoSaveActions.
-- Sample 03 Save Slots And Continue (level 2): A save slot screen with a Continue button.
-- Sample 04 Pick A Save File (level 2): `ISaveIn<TFile>` for Global, GameProfile and Scene files.
-- Sample 05 Spawned Copies (level 2): Goblins from one prefab with `SetSaveId`; defeated ones stay defeated.
-- Sample 06 Custom Data With ISavable (level 3): An inventory that moves its own data with `ISavable<T>`.
-- Sample 07 Whole Files With SaveStorage (level 3): A debug screen that reads, copies, pastes and deletes a save file.
-- Sample 08 ScriptableObject (level 1): A saved progress asset with `[Save]` fields.
+- [Sample 01 Save A Field](../samples/save-a-field.md) (level 1): `[Save]` on a MonoBehaviour, and on a plain class with `Register(this)`.
+- [Sample 02 Buttons With No Code](../samples/buttons-with-no-code.md) (level 0): Save Transform, Save Active State, Save Destroyed, and buttons wired to MonoSaveActions.
+- [Sample 03 Save Slots And Continue](../samples/save-slots-and-continue.md) (level 2): A save slot screen with a Continue button.
+- [Sample 04 Pick A Save File](../samples/pick-a-save-file.md) (level 2): `ISaveIn<TFile>` for Global, GameProfile and Scene files.
+- [Sample 05 Spawned Copies](../samples/spawned-copies.md) (level 2): Goblins from one prefab with `SetSaveId`; defeated ones stay defeated.
+- [Sample 06 Custom Data With ISavable](../samples/custom-data-with-isavable.md) (level 3): An inventory that moves its own data with `ISavable<T>`.
+- [Sample 07 Whole Files With SaveStorage](../samples/whole-files-with-savestorage.md) (level 3): A debug screen that reads, copies, pastes and deletes a save file.
+- [Sample 08 ScriptableObject](../samples/scriptableobject.md) (level 1): A saved progress asset with `[Save]` fields.

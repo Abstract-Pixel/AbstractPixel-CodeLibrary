@@ -874,6 +874,10 @@
 
 /* Where a component lives: a Unity toolbar across the box. */
 .docs-locate {
+    /* A long path wraps to a second line instead of drawing buttons over each other. */
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 21px;
     border-top-width: 1px;
     border-bottom-width: 1px;
     margin-bottom: 12px;
@@ -888,6 +892,7 @@
 }
 
 .docs-locate-item {
+    flex-shrink: 0;
     flex-direction: row;
     align-items: center;
 }
