@@ -32,6 +32,7 @@ namespace AbstractPixel.EditorModules.Documentation
             }
             card.Q<Label>("docs-word-card-title").text = word;
             card.Q<Label>("docs-word-card-body").text = meaning;
+            ApplyAccent(card, root);
             card.style.display = DisplayStyle.Flex;
             Place(card, root, _pointer);
         }
@@ -58,9 +59,27 @@ namespace AbstractPixel.EditorModules.Documentation
             Label body = new Label();
             body.name = "docs-word-card-body";
             body.AddToClassList("docs-word-card-body");
+            // The word itself is the link to its glossary entry, so the card only says so. The card never takes the pointer.
+            Label readMore = new Label("Click the word to read more in the Glossary");
+            readMore.AddToClassList("docs-word-card-more");
             card.Add(title);
             card.Add(body);
+            card.Add(readMore);
             return card;
+        }
+
+        // The module's accent colour is the toolbar's bottom line. The title and the card's left bar take it.
+        private static void ApplyAccent(VisualElement _card, VisualElement _root)
+        {
+            VisualElement toolbar = _root.Q<VisualElement>(className: "docs-toolbar");
+            if (toolbar == null || toolbar.resolvedStyle.borderBottomWidth < 1f)
+            {
+                return;
+            }
+            Color accent = toolbar.resolvedStyle.borderBottomColor;
+            _card.style.borderLeftColor = accent;
+            _card.Q<Label>("docs-word-card-title").style.color = accent;
+            _card.Q<Label>(className: "docs-word-card-more").style.color = accent;
         }
 
         // Under the pointer, kept inside the window: moved left near the right edge, above the pointer near the bottom.
@@ -75,7 +94,7 @@ namespace AbstractPixel.EditorModules.Documentation
             bool lowOnScreen = local.y > rootHeight * 0.6f;
             if (lowOnScreen)
             {
-                top = local.y - 110f;
+                top = local.y - 130f;
             }
             _card.style.left = left;
             _card.style.top = top;

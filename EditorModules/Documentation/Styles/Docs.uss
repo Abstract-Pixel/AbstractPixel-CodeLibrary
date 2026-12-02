@@ -77,12 +77,20 @@
     padding: 0 8px 0 10px;
 }
 
-.docs-trail {
+.docs-trail-group {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 1;
     max-width: 60%;
 }
 
-.docs-toolbar-collapsed .docs-trail {
-    max-width: 150px;
+.docs-toolbar-collapsed .docs-trail-group {
+    max-width: 240px;
+}
+
+.docs-trail {
+    flex-grow: 1;
+    flex-shrink: 1;
 }
 
 .docs-trail-handle {
@@ -988,7 +996,16 @@
 
 .docs-word-card-title {
     -unity-font-style: bold;
+    font-size: 13px;
     white-space: normal;
+    margin-bottom: 2px;
+}
+
+.docs-word-card-more {
+    font-size: var(--unity-metrics-default-font_small_size);
+    margin-top: 4px;
+    white-space: normal;
+    opacity: 0.85;
 }
 
 .docs-word-card-body {

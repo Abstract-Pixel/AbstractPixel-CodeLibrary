@@ -1,39 +1,41 @@
-using UnityEditor;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.EditorModules.Documentation
 {
-    /// <summary>A drag handle on the left edge of the "On this page" rail that sets its width.</summary>
+    /// <summary>A drag handle on the left edge of a right-hand element that sets the shared width of the "On this page" rail and the history row.</summary>
     /// <remarks>
-    /// - The width is kept in EditorPrefs, so it survives reloads and new windows.
-    /// - The width stays between MinWidth and MaxWidth, so the page column never disappears.
+    /// - Both elements use <see cref="DocsSharedWidth"/>, so dragging either one moves both and their edges line up.
+    /// - The width stays between the shared minimum and maximum, so the page column never disappears.
     /// </remarks>
     public class DocsRailResizer
     {
-        public const float MinWidth = 180f;
-        public const float MaxWidth = 520f;
-        public const float DefaultWidth = 280f;
-
-        private readonly string widthKey;
-        private readonly VisualElement rail;
+        private readonly VisualElement element;
         private readonly VisualElement handle = new VisualElement();
         private bool isDragging;
         private float dragStartMouseX;
         private float dragStartWidth;
 
-        public DocsRailResizer(VisualElement _rail, string _widthKey)
+        public DocsRailResizer(VisualElement _element, string _handleClass, string _draggingClass)
         {
-            rail = _rail;
-            widthKey = _widthKey;
-            handle.AddToClassList("docs-rail-handle");
+            element = _element;
+            draggingClass = _draggingClass;
+            handle.AddToClassList(_handleClass);
             handle.tooltip = "Drag to resize";
-            rail.Add(handle);
-            ApplyWidth(EditorPrefs.GetFloat(widthKey, DefaultWidth));
+            element.Add(handle);
+            element.style.width = DocsSharedWidth.Current;
 
+            element.RegisterCallback<AttachToPanelEvent>(_event => DocsSharedWidth.Changed += ApplyWidth);
+            element.RegisterCallback<DetachFromPanelEvent>(_event => DocsSharedWidth.Changed -= ApplyWidth);
             handle.RegisterCallback<PointerDownEvent>(OnPointerDown);
             handle.RegisterCallback<PointerMoveEvent>(OnPointerMove);
             handle.RegisterCallback<PointerUpEvent>(OnPointerUp);
+        }
+
+        private readonly string draggingClass;
+
+        private void ApplyWidth()
+        {
+            element.style.width = DocsSharedWidth.Current;
         }
 
         private void OnPointerDown(PointerDownEvent _event)
@@ -43,22 +45,21 @@ namespace AbstractPixel.EditorModules.Documentation
                 return;
             }
             isDragging = true;
+            handle.AddToClassList(draggingClass);
             dragStartMouseX = _event.position.x;
-            dragStartWidth = rail.resolvedStyle.width;
+            dragStartWidth = element.resolvedStyle.width;
             handle.CapturePointer(_event.pointerId);
             _event.StopPropagation();
         }
 
-        // The rail sits on the right, so dragging left makes it wider.
+        // The element sits on the right, so dragging left makes it wider.
         private void OnPointerMove(PointerMoveEvent _event)
         {
             if (!isDragging)
             {
                 return;
             }
-            float movedBy = _event.position.x - dragStartMouseX;
-            float newWidth = dragStartWidth - movedBy;
-            ApplyWidth(newWidth);
+            DocsSharedWidth.Preview(dragStartWidth - (_event.position.x - dragStartMouseX));
         }
 
         private void OnPointerUp(PointerUpEvent _event)
@@ -68,14 +69,9 @@ namespace AbstractPixel.EditorModules.Documentation
                 return;
             }
             isDragging = false;
+            handle.RemoveFromClassList(draggingClass);
             handle.ReleasePointer(_event.pointerId);
-            EditorPrefs.SetFloat(widthKey, rail.resolvedStyle.width);
-        }
-
-        private void ApplyWidth(float _width)
-        {
-            float clampedWidth = Mathf.Clamp(_width, MinWidth, MaxWidth);
-            rail.style.width = clampedWidth;
+            DocsSharedWidth.Commit();
         }
     }
 }

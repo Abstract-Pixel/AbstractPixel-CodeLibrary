@@ -2,60 +2,187 @@
 
 <!-- layout new -->
 
-Players keep their save files for years. When you change a saved class, old files must still load. By the end of this page you can rename or reshape a saved class and write one small step that upgrades old files.
+Players keep their save files for years. When you change a saved class, old files must still load. By the end of this page you can change a saved class and write one small step that upgrades old files.
+
+## Why you need a step <!-- level 2 -->
+
+A save file is text. It stores your data with the **names** your class had on the day it was written.
+
+1. You ship version 1 of the game. The file says `"health": 100`.
+2. You change the class. The field is now called `healthFraction`.
+3. A player loads their old file. The class has no `health` field, and the file has no `healthFraction`. The save system cannot know that the two are the same thing, because a name is all it has.
+
+So you tell it once, in code: "an old file at data version 1 has `health`. Turn it into the new shape." That small piece of code is an **upgrade step**. The steps are not about your running game. They only change the old text, before it is turned into your class.
+
+Two things you may expect, and what really happens:
+- The step does not write the old name "to replace it" in the file. It only edits a copy of the text in memory, and the file on disk is saved in the new shape at the next save.
+- You write no code to call it. The save system finds every step by itself, and calls it when it meets an old file.
 
 ## Two version numbers <!-- level 2 -->
 
 - **Format version** is the layout of the save file itself. The library owns it. It upgrades older layouts by itself, and a game never writes steps for it.
 - **Data version** is the shape of one saved class that you wrote. You own it. A class without a number is at data version 1.
 
-Before any upgrade, the library copies the file into `Backups/` (a **before-upgrade backup**). It never deletes that copy and never replaces one that is already there.
+Each saved object is stored with the data version it was written at. The file shows it as `"dataVersion": 1`, and leaves it out when it is 1.
 
-## When to raise the data version <!-- level 2 -->
+Before any upgrade, the library copies the file into `Backups/` (a **before-upgrade backup**). It never replaces a copy that is already there.
 
-Raise the number when the old saved text would no longer fit the class: a field changes type, a field splits in two, or a unit changes. Do not raise it for a plain rename: use `FormerlySerializedAs`-style former names instead (see [Save data](save-data.md#rename-without-losing-data)).
+## When you need a step <!-- level 2 -->
+
+Ask one question: **can the new class still read the old text as it is?**
+
+- **Yes.** You only renamed a field that has `[Save]`. Use `[Save(Formerly = "hp")]` and write no step (see [Save data](save-data.md#rename-without-losing-data)).
+- **No.** A field was renamed on an `ISavable` data class, split in two, or changed its type, unit or meaning. Raise the data version and write a step.
 
 ## A worked upgrade step <!-- level 2 -->
 
-Version 1 of the player data stores health as a whole number. Version 2 stores it as a fraction between 0 and 1.
+Version 1 of the player data stores health as a whole number. Version 2 stores it as a fraction between 0 and 1. These are the old and the new JSON of one saved object:
 
-1. Put `[DataVersion(2)]` on the class.
-2. Add one `UpgradeStep` for version 1. It gets the old JSON text and returns the new JSON text.
+**Old file** (data version 1)
+
+```json
+{
+  "name": "Player",
+  "data": { "health": 100 }
+}
+```
+
+**New file** (data version 2, written at the next save)
+
+```json
+{
+  "name": "Player",
+  "data": { "healthFraction": 1.0 },
+  "dataVersion": 2
+}
+```
+
+Follow the four steps below.
+
+#### Step 1: raise the data version
+
+Put the new number on the class. Old files stay at 1, so the save system knows they are old.
 
 ```cs
-using AbstractPixel.SaveSystem;
-
 [DataVersion(2)]
 public class PlayerData
 {
     public float healthFraction;
 }
+```
 
+#### Step 2: add the step class
+
+Extend `UpgradeStep<PlayerData>` and say which version it upgrades **from**.
+
+```cs
 public class PlayerDataUpgradeStepFrom1To2 : UpgradeStep<PlayerData>
 {
     public override int FromDataVersion => 1;
-
-    public override string Upgrade(string json)
-    {
-        return json.Replace("\"health\":100", "\"healthFraction\":1.0");
-    }
 }
 ```
 
-The save system finds the step by itself. You call nothing.
+#### Step 3: write Upgrade
+
+It gets the old data of one object as JSON text and returns the new text. It never sees the whole file, only the `data` part.
+
+```cs
+public override string Upgrade(string json)
+{
+    JObject data = JObject.Parse(json);
+    float oldHealth = (float)data["health"];
+    data["healthFraction"] = oldHealth / 100f;
+    data.Remove("health");
+    return data.ToString(Formatting.None);
+}
+```
+
+`JObject` is from the Newtonsoft JSON package, which the save system already uses. A plain `json.Replace("\"health\":", "\"healthFraction\":")` also works for a pure rename, but it cannot change the value, so use `JObject` when anything more than the name changes.
+
+#### Step 4: run it
+
+Save, play, and load an old file. You write no other code. Look in the Console: the save system tells you it upgraded the object and where the backup is.
 
 ## What happens on load <!-- level 2 -->
 
-1. The library reads the file and sees it is at data version 1.
+1. The library reads the file and sees one object is at data version 1, and the class is at 2.
 2. It copies the file to `Backups/before-PlayerData-v1-to-v2/`.
-3. It runs your step, then any later steps, oldest first.
-4. The text becomes `PlayerData`. The file is marked changed, so the next save writes version 2 and the steps do not run again.
+3. It runs your step, then any later steps, oldest first. Each step gets the text the step before it returned.
+4. The text becomes `PlayerData`. Nothing is written to disk yet.
+5. At the next save, the object is stored at data version 2, so the steps do not run again.
 
 > [!NOTE]
 > A file that is newer than the game is never overwritten. An older build of the game leaves it alone and says so in the Console.
 
 > [!WARNING]
-> A step that throws leaves the file untouched and logs which file, which class and which version. Fix the step and load again: the backup is still there.
+> A step that throws, or returns text that is not JSON, leaves the file untouched. The Console names the file, the class and the version. Fix the step and load again: the backup is still there.
+
+## Try it <!-- level 2 -->
+
+Run the same upgrade for real. It writes an old file in the project's `Temp` folder, upgrades it and shows the result. Pick the `UpgradeStep` lesson, then the good way or the common mistake.
+
+<!-- try-it -->
+
+## Other kinds of change <!-- level 2 -->
+
+Every kind of change has the same four steps. Only `Upgrade` differs.
+
+#### Rename a field
+
+Version 2 renames `name` to `playerName`.
+
+```cs
+public override string Upgrade(string json)
+{
+    JObject data = JObject.Parse(json);
+    data["playerName"] = data["name"];
+    data.Remove("name");
+    return data.ToString(Formatting.None);
+}
+```
+
+#### Split a field
+
+Version 2 splits `fullName` into `first` and `last`.
+
+```cs
+public override string Upgrade(string json)
+{
+    JObject data = JObject.Parse(json);
+    string[] parts = ((string)data["fullName"]).Split(' ', 2);
+    data["first"] = parts[0];
+    data["last"] = parts.Length > 1 ? parts[1] : "";
+    data.Remove("fullName");
+    return data.ToString(Formatting.None);
+}
+```
+
+#### Change a type
+
+Version 2 stores `volume` as a number from 0 to 1. Version 1 stored it as the text "80%".
+
+```cs
+public override string Upgrade(string json)
+{
+    JObject data = JObject.Parse(json);
+    string oldText = (string)data["volume"];
+    data["volume"] = float.Parse(oldText.TrimEnd('%')) / 100f;
+    return data.ToString(Formatting.None);
+}
+```
+
+#### Remove a field
+
+Version 2 removes `oldScore`. The class would ignore the extra field anyway, so a step is optional. Add one only if you want it gone from the file.
+
+```cs
+public override string Upgrade(string json)
+{
+    JObject data = JObject.Parse(json);
+    data.Remove("oldScore");
+    return data.ToString(Formatting.None);
+}
+```
 
 ## Old v1 save files <!-- level 3 -->
 

@@ -177,7 +177,7 @@ namespace AbstractPixel.EditorModules.Documentation
             VisualElement pageArea = new VisualElement();
             pageArea.AddToClassList("docs-page-area");
             pageArea.Add(pageScroll);
-            rail = new DocsPageRail(pageScroll, Module.Settings.PrefsKeyPrefix + "RailWidth");
+            rail = new DocsPageRail(pageScroll);
             pageArea.Add(rail.Root);
             split.Add(pageArea);
             return split;

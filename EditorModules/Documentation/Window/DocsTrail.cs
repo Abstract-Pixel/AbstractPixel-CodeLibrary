@@ -32,7 +32,6 @@ namespace AbstractPixel.EditorModules.Documentation
             navigate = _navigate;
             titleOf = _titleOf;
             Root.AddToClassList("docs-trail");
-            new DocsTrailResizer(Root);
             Root.RegisterCallback<GeometryChangedEvent>(_event =>
             {
                 if (Mathf.Abs(_event.newRect.width - _event.oldRect.width) > 1f)

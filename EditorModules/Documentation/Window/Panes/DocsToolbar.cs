@@ -47,8 +47,14 @@ namespace AbstractPixel.EditorModules.Documentation
             Crumbs = new Label();
             Crumbs.AddToClassList("docs-crumbs");
             Root.Add(Crumbs);
+            // The trail and the search box share one group. The group has the same width as the "On this page" rail
+            // below, so the drag handle on its left edge lines up with the rail's edge.
+            VisualElement trailGroup = new VisualElement();
+            trailGroup.AddToClassList("docs-trail-group");
             Trail = new DocsTrail(_navigate, _titleOf);
-            Root.Add(Trail.Root);
+            trailGroup.Add(Trail.Root);
+            Root.Add(trailGroup);
+            new DocsRailResizer(trailGroup, "docs-trail-handle", "docs-trail-handle-dragging");
 
             OnThisPage = new ToolbarMenu();
             OnThisPage.text = "On this page";
@@ -61,7 +67,7 @@ namespace AbstractPixel.EditorModules.Documentation
             SearchField.AddToClassList("docs-search");
             SearchField.RegisterValueChangedCallback(_change => _searchChanged(_change.newValue));
             SearchField.RegisterCallback<KeyDownEvent>(_event => _searchKey(_event), TrickleDown.TrickleDown);
-            Root.Add(SearchField);
+            trailGroup.Add(SearchField);
         }
 
         /// <summary>Swaps the words on the Home and "On this page" buttons for icons, or back.</summary>
