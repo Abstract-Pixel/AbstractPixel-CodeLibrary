@@ -15,7 +15,7 @@ First setup: you need a Unity project and the Input System package. You do not n
 
 It opens by itself once per Editor session while the project has no settings of its own. 
 
-![The setup window at its Welcome page](../../Images/game-management-setup-window.png)
+![The setup window at its Welcome page](../../Images/game-management-setup-window@2x.png)
 <!-- marks 1@0.73,0.27 "Page title: what this page is about, here the welcome page"; 2@0.3,0.365 "Terminology: opens the words this tool uses"; 3@0.4,0.415 "Don't show again: turns the window off for this project"; 4@0.62,0.955 "Progress: which of the seven steps you are on"; 5@0.96,0.955 "Next: goes to the following page, on Ready it reads Set up" -->
 
 - **Pages:** Welcome, Settings folder, Which menus, Input, Setup paths, Ready, All set. **Back** and **Next** move between them.

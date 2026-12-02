@@ -12,7 +12,7 @@ Select a [scene group](term:scene-group) to see its [main scene](term:main-scene
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SceneManagement/Samples/01 Button Changes Level/Scene Groups/Sample 01 Room AGroup.asset" "Select a scene group" -->
 
-![The scene group inspector](../../Images/scene-system-scene-group.png)
+![The scene group inspector](../../Images/scene-system-scene-group@2x.png)
 <!-- marks 1@0.03,0.212 "Main scene: the one scene that makes this place. It becomes Unity's active scene"; 2@0.03,0.307 "Scene status: whether that scene can load in a build, with a button that fixes it when it can't"; 3@0.03,0.402 "Scene set: the set that fills this group's manager scenes, shared scenes and Reset shared scenes"; 4@0.03,0.445 "Show the loading scene: when a loading scene covers the change into this group"; 5@0.03,0.568 "Advanced: the manager scenes, shared scenes and Reset shared scenes, each following the set or overridden"; 6@0.9,0.698 "Open group: opens the main scene with its manager and shared scenes, as Play would" -->
 
 **Or do it yourself**
