@@ -16,7 +16,7 @@ Evidence base: player started on a copy of the real v1 save (converted on first 
 | Input rebinds | NOT POSSIBLE UNATTENDED | the real save has no Input.json; changing a rebind needs the rebind UI with a real pad (owner walk sheet) |
 | Achievements (local record) | PASS (weak) | Achievements.json converted; log "[Achievements] Steam is not running. Using the local save". Unlock not triggered |
 | Achievements: no overwrite before load | PASS | converted file kept v1 timestamp 2026-11-23 after 3 runs |
-| Settings | PASS (relaunch not checked) | checker run 3, Steam closed: menu shows v1 values (FOV 64% = v1 FOVSetting 70, brightness 0, vsync off) shots/c21-settings.png; mouse click FOV -> 96%, Esc wrote Settings.json FOVSetting 99.1 (shots/c22-crop.png). Relaunch refused by the session permission check, waiting on the owner |
+| Settings | PASS | checker run 3, Steam closed: menu shows v1 values (FOV 64% = v1 FOVSetting 70, brightness 0, vsync off) shots/c21-settings.png; mouse click FOV -> 96%, Esc wrote Settings.json FOVSetting 99.1 (shots/c22-crop.png). Relaunch (run 4): still 96% shots/c23-crop.png |
 | Boot scenes ignored, AutoSetUp, repeated leaderboard repair | see lines above | |
 | Editor tools (Clear My Local Runs, probes) | NOT CHECKED | Editor only, not part of the player |
 Keyboard: PASS (L, Q keys, shots 05/06). Pointer clicks on Play, Play Level, Main Menu: PASS. Gamepad: only through the Editor scenario f30_level_replay (ProbeGamepad), PASS 53/53. Real pad: owner.
