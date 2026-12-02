@@ -83,3 +83,16 @@ Checked LOOK, read by me (2x, 760): sheets `stills/d4-sheet-load-order.png`, `-u
 UNVERIFIED: `d4-sheet-startup.png` made but not read. Mid-move frames not taken (stills are the end of each step, motion is the engine's, checked in row 10b). No new try-it or preview (6 step-throughs meet the "at least 6").
 Tests: Docs 103/103, Save 490/490. Compile clean. Lint by hand: no `var`, no save words in the engine.
 Surprises: none beyond new page content. Trap: a stale page needs Refresh before the block shows; the step state survives reopen, so click Back first; at 2x scroll offsets are half the worldBound difference.
+
+# C4 batch 4e (rows 17 part, 13 and 15 not done)
+Built 17 (engine part): `DocsImageImporter` (every `*/Documentation/Images/*.png` except Icons: GUI type, uncompressed, no mipmaps, sRGB, no NPOT scaling); `DocsImage` draws a picture whose name ends in `@2x` at half its pixel size (aspect kept by the existing KeepAspect). All 16 images reimported (metas committed, commit b785539b). Config inspector stays 1x, not retaken (per ticket).
+Checked: import settings read in the .meta (mipmaps 0, GUI type, uncompressed). Pipeline test still: Saved Objects window at 2x is sharp (1462x356, scratchpad only, not saved here).
+## Handover
+NOT DONE: retaking the 14 guide images (new files named `<name>@2x.png`: `git mv` png and meta, then sed the page refs), row 13 PLAY proof, row 15 timings. Context about 200k.
+Why images are not retaken: each picture needs staged content, and marks in the page comments are fractions of the OLD layout, so each retake must have the same logical size and content as the original.
+- Need Play mode with objects: Saved Objects window (GameProfile group, Backpack items = Wooden Sword, Health on Player current = 90), Hierarchy badge, bridge inspector (Player + Health + Savable Bridge), GM debugger (13 entries).
+- Fit at 2x on the 1920x1080 screen (logical height up to about 500): debugger 760x460, saved-objects 731x178, hierarchy 285x212, bridge 784x336, picker-scenes 400x192, picker-groups 400x330.
+- Too tall for one grab (8): scene setup 600x720, GM setup 520x640, GM state inspector 829x955, scene-group x3 (440x560/600), relocatable 440x760, spawn-point, relocation-label 440x420. Plan: keep root height H, set window height H/2, grab, shift root up by H/2, grab again, ffmpeg vstack (marks stay valid).
+- Opener names: `EditorProbe.Open` types `SavedObjectsWindow` (menu Tools/External Project Tools/Save System/Saved Objects), `DebuggerWindow`; inspectors via `EditorUtility.OpenPropertyEditor`.
+- Row 13 PLAY: real warning + Console click + hover remains OWNER steps as in batch 3d. Row 15: time `SaveSystemDocs.Open` before/after, target 0.2 s.
+Surprises: none for the player; reimport rewrote 16 .meta files.
