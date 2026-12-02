@@ -1,0 +1,283 @@
+[2026-12-02 09:40:32] Client version: 1794536281
+[2026-12-02 09:40:32] [AppID 7] Starting sync (init,)
+[2026-12-02 09:40:32] [AppID 7] AutoCloud checking local state for user 803114726
+[2026-12-02 09:40:32] [U:1:803114726] [AppID 7] Init cache request complete
+[2026-12-02 09:40:32] [AppID 7] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/7/remotecache.vdf'
+[2026-12-02 09:40:33] [Roaming Config] PerformSyncCloud - evaluating sync state
+[2026-12-02 09:40:33] [AppID 7] Starting sync (eval,)
+[2026-12-02 09:40:33] [AppID 7] AutoCloud checking local state for user 803114726
+[2026-12-02 09:40:33] [AppID 7] Currently already synced to global change number '4', should be nothing to download
+[2026-12-02 09:40:33] [AppID 7] File is in sync sharedconfig.vdf
+[2026-12-02 09:40:33] [AppID 7] Eval complete
+[2026-12-02 09:40:33] [Roaming Config] OnRemoteStorageStateEvaluated - result OK
+[2026-12-02 09:40:33] [AppID 7] Starting sync (down,)
+[2026-12-02 09:40:33] [AppID 7] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/7/remotecache.vdf'
+[2026-12-02 09:40:34] [AppID 7] Currently already synced to global change number '4', should be nothing to download
+[2026-12-02 09:40:34] [AppID 7] Download complete in build list
+[2026-12-02 09:40:34] [AppID 7] Successfully synced to ChangeNumber 0
+[2026-12-02 09:40:34] [Roaming Config] OnRemoteStorageSyncedClient() - result OK
+[2026-12-02 09:40:34] [AppID 2371090] Starting sync (eval,)
+[2026-12-02 09:40:34] [AppID 2371090] AutoCloud checking local state for user 803114726
+[2026-12-02 09:40:34] [AppID 7] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/7/remotecache.vdf'
+[2026-12-02 09:40:34] [AppID 2371090] Need to sync from local change number '0' to global change number '0' (full), but not attempting now
+[2026-12-02 09:40:34] [AppID 2371090] Eval complete
+[2026-12-02 09:40:34] [AppID 760] Starting sync (Get App Quota Usage,)
+[2026-12-02 09:40:34] [AppID 2371090] YldWriteCacheDirectoryToFile - empty vector, deleting 'C:\apps\gameapps\steam/userdata/803114726/2371090/remotecache.vdf'
+[2026-12-02 09:40:34] [AppID 760] GetAppQuotaUsage - Success
+[2026-12-02 09:40:34] [AppID 4270780] Starting sync (eval,)
+[2026-12-02 09:40:34] [AppID 4270780] AutoCloud checking local state for user 803114726
+[2026-12-02 09:40:35] [AppID 4270780] Need to sync from local change number '0' to global change number '21' (full), but not attempting now
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/Global/SettingsProfile.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/Global/SystemMetaData.json
+[2026-12-02 09:40:35] [AppID 4270780] Eval complete
+[2026-12-02 09:40:35] [AppID 4270780] Starting sync (down,)
+[2026-12-02 09:40:35] [AppID 4270780] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/4270780/remotecache.vdf'
+[2026-12-02 09:40:35] [AppID 4270780] Attempting to sync from local change number '0' to global change number '21' (full)
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/Global/SettingsProfile.json
+[2026-12-02 09:40:35] [AppID 4270780] Need to download file Abstract Pixel Studios/RallyShift/SaveFiles/Global/SystemMetaData.json
+[2026-12-02 09:40:35] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/SystemMetaData.json' from host 'steamcloudlondon.blob.core.windows.net', path /cloud/E6/8E/DE/2F/4270780/224_5_384AAB4C_187BE_6.dat, beginning. . .
+[2026-12-02 09:40:35] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json' from host 'steamcloud-eu-ams.storage.googleapis.com', path /E6/8E/DE/2F/4270780/2AB_F_15606FE8_54040_1.dat, beginning. . .
+[2026-12-02 09:40:35] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json' from host 'steamcloudams2.blob.core.windows.net', path /cloud/E6/8E/DE/2F/4270780/340_C_3FA60CA9_4F0B0_13.dat, beginning. . .
+[2026-12-02 09:40:35] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/SettingsProfile.json' from host 'steamcloud-eu-ams.storage.googleapis.com', path /E6/8E/DE/2F/4270780/363_6_0A54A974_A755A_4.dat, beginning. . .
+[2026-12-02 09:40:35] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json' from host 'steamcloud-eu-ams.storage.googleapis.com', path /E6/8E/DE/2F/4270780/209_7_027F8960_C3BDE_1.dat, beginning. . .
+[2026-12-02 09:40:35] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json' from host 'steamcloudlondon.blob.core.windows.net', path /cloud/E6/8E/DE/2F/4270780/370_C_2154137E_D4FD5_1.dat, beginning. . .
+[2026-12-02 09:40:36] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json' from host 'steamcloudams2.blob.core.windows.net' - Success.
+[2026-12-02 09:40:36] [AppID 4270780] Download OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json
+[2026-12-02 09:40:36] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/SystemMetaData.json' from host 'steamcloudlondon.blob.core.windows.net' - Success.
+[2026-12-02 09:40:36] [AppID 4270780] Download OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Global/SystemMetaData.json
+[2026-12-02 09:40:36] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json' from host 'steamcloudlondon.blob.core.windows.net' - Success.
+[2026-12-02 09:40:36] [AppID 4270780] Download OK for file Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json
+[2026-12-02 09:40:36] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json' from host 'steamcloud-eu-ams.storage.googleapis.com' - Success.
+[2026-12-02 09:40:36] [AppID 4270780] Download OK for file Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json
+[2026-12-02 09:40:37] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/SettingsProfile.json' from host 'steamcloud-eu-ams.storage.googleapis.com' - Success.
+[2026-12-02 09:40:37] [AppID 4270780] Download OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Global/SettingsProfile.json
+[2026-12-02 09:40:37] [AppID 4270780] HTTP download for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json' from host 'steamcloud-eu-ams.storage.googleapis.com' - Success.
+[2026-12-02 09:40:37] [AppID 4270780] Download OK for file Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json
+[2026-12-02 09:40:37] [AppID 4270780] Download complete, result OK
+[2026-12-02 09:40:37] [AppID 4270780] Successfully synced to ChangeNumber 21
+[2026-12-02 09:40:37] [AppID 4270780] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/4270780/remotecache.vdf'
+[2026-12-02 09:40:56] [AppID 4270780] Starting sync (AC Launch,down,)
+[2026-12-02 09:40:56] [AppID 4270780] AutoCloud checking local state for user 803114726
+[2026-12-02 09:40:56] [AppID 4270780] (ValidateCache) File 'C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\Achievements.json' SHA mismatch with cache - setting local changes
+[2026-12-02 09:40:56] [AppID 4270780] Attempting to sync from local change number '0' to global change number '21' (full)
+[2026-12-02 09:40:56] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json
+[2026-12-02 09:40:56] [AppID 4270780] Download complete in build list
+[2026-12-02 09:40:56] [AppID 4270780] Successfully synced to ChangeNumber 21
+[2026-12-02 09:40:56] [AppID 4270780] Running AutoCloud on launch. Looking for existing files to watch:
+[2026-12-02 09:40:56] [AppID 4270780]     Watching file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\SystemMetaData.json
+[2026-12-02 09:40:56] [AppID 4270780]     Watching file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\SettingsProfile.json
+[2026-12-02 09:40:56] [AppID 4270780]     Watching file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\Achievements.json
+[2026-12-02 09:40:56] [AppID 4270780]     Watching file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameSaves\SaveProfiles\GameProfileaf2f83\Profile.json
+[2026-12-02 09:40:56] [AppID 4270780]     Watching file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameSaves\SaveProfiles\GameProfileaf2f83\Ghosts.json
+[2026-12-02 09:40:56] [AppID 4270780]     Watching file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameSaves\SaveProfiles\GameProfileaf2f83\GameProfileManifest.json
+[2026-12-02 09:40:56] [AppID 4270780] AutoCloud done. Watching 6 files
+[2026-12-02 09:40:56] [AppID 4270780] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/4270780/remotecache.vdf'
+[2026-12-02 09:40:57] [AppID 241100] Starting sync (init,)
+[2026-12-02 09:40:57] [AppID 241100] AutoCloud checking local state for user 803114726
+[2026-12-02 09:40:57] [U:1:803114726] [AppID 241100] Init cache request complete
+[2026-12-02 09:40:57] [AppID 241100] Starting sync (AC Launch,down,)
+[2026-12-02 09:40:57] [AppID 241100] AutoCloud checking local state for user 803114726
+[2026-12-02 09:40:57] [AppID 241100] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/241100/remotecache.vdf'
+[2026-12-02 09:40:57] [AppID 241100] Currently already synced to global change number '2', should be nothing to download
+[2026-12-02 09:40:57] [AppID 241100] Download complete in build list
+[2026-12-02 09:40:57] [AppID 241100] Successfully synced to ChangeNumber 0
+[2026-12-02 09:40:57] [AppID 241100] Running AutoCloud on launch. Looking for existing files to watch:
+[2026-12-02 09:40:57] [AppID 241100]     Watching file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\configset_146b-603-2fde8ee6.vdf
+[2026-12-02 09:40:57] [AppID 241100]     Watching file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\configset_controller_ps4.vdf
+[2026-12-02 09:40:57] [AppID 241100]     Watching file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\preferences_146b-603-2fde8ee6.vdf
+[2026-12-02 09:40:57] [AppID 241100]     Watching file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\configset_controller_ps5.vdf
+[2026-12-02 09:40:57] [AppID 241100]     Watching file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\configset_DS4446480c6316.vdf
+[2026-12-02 09:40:57] [AppID 241100]     Watching file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\preferences_DS4446480c6316.vdf
+[2026-12-02 09:40:57] [AppID 241100] AutoCloud done. Watching 6 files
+[2026-12-02 09:40:57] [AppID 241100] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/241100/remotecache.vdf'
+[2026-12-02 09:41:33] [Roaming Config] PerformSyncCloud - all sync'd up
+[2026-12-02 09:43:47] Client version: 1794536281
+[2026-12-02 09:43:47] [AppID 7] Starting sync (init,)
+[2026-12-02 09:43:47] [AppID 7] AutoCloud checking local state for user 803114726
+[2026-12-02 09:43:47] [U:1:803114726] [AppID 7] Init cache request complete
+[2026-12-02 09:43:47] [AppID 7] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/7/remotecache.vdf'
+[2026-12-02 09:43:48] [Roaming Config] PerformSyncCloud - evaluating sync state
+[2026-12-02 09:43:48] [AppID 7] Starting sync (eval,)
+[2026-12-02 09:43:48] [AppID 7] AutoCloud checking local state for user 803114726
+[2026-12-02 09:43:48] [AppID 7] Currently already synced to global change number '4', should be nothing to download
+[2026-12-02 09:43:48] [AppID 7] File is in sync sharedconfig.vdf
+[2026-12-02 09:43:48] [AppID 7] Eval complete
+[2026-12-02 09:43:48] [Roaming Config] OnRemoteStorageStateEvaluated - result OK
+[2026-12-02 09:43:48] [AppID 7] Starting sync (down,)
+[2026-12-02 09:43:48] [AppID 7] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/7/remotecache.vdf'
+[2026-12-02 09:43:48] [AppID 7] Currently already synced to global change number '4', should be nothing to download
+[2026-12-02 09:43:48] [AppID 7] Download complete in build list
+[2026-12-02 09:43:48] [AppID 7] Successfully synced to ChangeNumber 0
+[2026-12-02 09:43:48] [Roaming Config] OnRemoteStorageSyncedClient() - result OK
+[2026-12-02 09:43:48] [AppID 241100] Starting sync (eval,)
+[2026-12-02 09:43:48] [AppID 241100] AutoCloud checking local state for user 803114726
+[2026-12-02 09:43:48] [AppID 241100] AutoCloud detected incomplete sync after previous run
+[2026-12-02 09:43:48] [AppID 241100] Running AutoCloud on exit. Looking for new and updated files
+[2026-12-02 09:43:48] [AppID 241100]     Evaluating rule 0 with root="GameInstall" path="803114726/config" pattern="*.vdf" (recursive)
+[2026-12-02 09:43:48] [AppID 241100]         Found 6 files that match C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\*.vdf
+[2026-12-02 09:43:48] [AppID 241100]     No launch record found. Skipping looking for files added/removed while the game was running
+[2026-12-02 09:43:48] [AppID 241100]     Persisting file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\preferences_DS4446480c6316.vdf to the cloud
+[2026-12-02 09:43:48] [AppID 241100]	Skipping un-modified file 803114726/config/preferences_DS4446480c6316.vdf
+[2026-12-02 09:43:48] [AppID 241100]     Persisting file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\configset_DS4446480c6316.vdf to the cloud
+[2026-12-02 09:43:48] [AppID 241100]	Skipping un-modified file 803114726/config/configset_DS4446480c6316.vdf
+[2026-12-02 09:43:48] [AppID 241100]     Persisting file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\configset_controller_ps5.vdf to the cloud
+[2026-12-02 09:43:48] [AppID 241100]	Skipping un-modified file 803114726/config/configset_controller_ps5.vdf
+[2026-12-02 09:43:48] [AppID 241100]     Persisting file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\preferences_146b-603-2fde8ee6.vdf to the cloud
+[2026-12-02 09:43:48] [AppID 241100]	Skipping un-modified file 803114726/config/preferences_146b-603-2fde8ee6.vdf
+[2026-12-02 09:43:48] [AppID 241100]     Persisting file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\configset_controller_ps4.vdf to the cloud
+[2026-12-02 09:43:48] [AppID 241100]	Skipping un-modified file 803114726/config/configset_controller_ps4.vdf
+[2026-12-02 09:43:48] [AppID 241100]     Persisting file C:\apps\gameapps\steam\steamapps\common\Steam Controller Configs\803114726\config\configset_146b-603-2fde8ee6.vdf to the cloud
+[2026-12-02 09:43:48] [AppID 241100]	Skipping un-modified file 803114726/config/configset_146b-603-2fde8ee6.vdf
+[2026-12-02 09:43:48] [AppID 241100] AutoCloud complete
+[2026-12-02 09:43:49] [AppID 7] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/7/remotecache.vdf'
+[2026-12-02 09:43:49] [AppID 241100] Currently already synced to global change number '2', should be nothing to download
+[2026-12-02 09:43:49] [AppID 241100] File is in sync 803114726/config/preferences_DS4446480c6316.vdf
+[2026-12-02 09:43:49] [AppID 241100] File is in sync 803114726/config/configset_DS4446480c6316.vdf
+[2026-12-02 09:43:49] [AppID 241100] File is in sync 803114726/config/configset_controller_ps5.vdf
+[2026-12-02 09:43:49] [AppID 241100] File is in sync 803114726/config/preferences_146b-603-2fde8ee6.vdf
+[2026-12-02 09:43:49] [AppID 241100] File is in sync 803114726/config/configset_controller_ps4.vdf
+[2026-12-02 09:43:49] [AppID 241100] File is in sync 803114726/config/configset_146b-603-2fde8ee6.vdf
+[2026-12-02 09:43:49] [AppID 241100] Eval complete
+[2026-12-02 09:43:49] [AppID 760] Starting sync (Get App Quota Usage,)
+[2026-12-02 09:43:49] [AppID 241100] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/241100/remotecache.vdf'
+[2026-12-02 09:43:49] [AppID 760] GetAppQuotaUsage - Success
+[2026-12-02 09:43:49] [AppID 2371090] Starting sync (eval,)
+[2026-12-02 09:43:49] [AppID 2371090] AutoCloud checking local state for user 803114726
+[2026-12-02 09:43:50] [AppID 2371090] Need to sync from local change number '0' to global change number '0' (full), but not attempting now
+[2026-12-02 09:43:50] [AppID 2371090] Eval complete
+[2026-12-02 09:43:50] [AppID 4270780] Starting sync (eval,)
+[2026-12-02 09:43:50] [AppID 4270780] AutoCloud checking local state for user 803114726
+[2026-12-02 09:43:50] [AppID 4270780] AutoCloud detected incomplete sync after previous run
+[2026-12-02 09:43:50] [AppID 4270780] Running AutoCloud on exit. Looking for new and updated files
+[2026-12-02 09:43:50] [AppID 4270780]     Evaluating rule 0 with root="WinAppDataLocalLow" path="Abstract Pixel Studios/RallyShift/SaveFiles" pattern="*.json" (recursive)
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\GameProfiles\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\GameProfiles\a64bf6\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\GameProfiles\f75afa\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 2 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\Global\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\GameSaves\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\GameSaves\SaveProfiles\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 3 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\GameSaves\SaveProfiles\GameProfileaf2f83\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 3 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\Global\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameProfiles\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 3 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameProfiles\f75afa\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameSaves\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 0 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameSaves\SaveProfiles\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 3 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameSaves\SaveProfiles\GameProfileaf2f83\*.json
+[2026-12-02 09:43:50] [AppID 4270780]         Found 5 files that match C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\*.json
+[2026-12-02 09:43:50] [AppID 4270780]     No launch record found. Skipping looking for files added/removed while the game was running
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\SystemMetaData.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\SettingsProfile.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameSaves\SaveProfiles\GameProfileaf2f83\Profile.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameSaves\SaveProfiles\GameProfileaf2f83\Ghosts.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameSaves\SaveProfiles\GameProfileaf2f83\GameProfileManifest.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\Global\SystemMetaData.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\Global\SettingsProfile.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\Global\Achievements.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\GameSaves\SaveProfiles\GameProfileaf2f83\Profile.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\GameSaves\SaveProfiles\GameProfileaf2f83\Ghosts.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\v1-original\GameSaves\SaveProfiles\GameProfileaf2f83\GameProfileManifest.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\Global\Achievements.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\Settings.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\SaveSystemMetaData.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Global\Achievements.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameProfiles\f75afa\Ghosts.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameProfiles\f75afa\GameProfileManifest.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\GameProfiles\f75afa\GameProfile.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780]     Persisting file C:\Users\avig7\AppData\LocalLow\Abstract Pixel Studios\RallyShift\SaveFiles\Backups\Global\SaveSystemMetaData.json to the cloud
+[2026-12-02 09:43:50] [AppID 4270780] AutoCloud complete
+[2026-12-02 09:43:50] [AppID 2371090] YldWriteCacheDirectoryToFile - empty vector, deleting 'C:\apps\gameapps\steam/userdata/803114726/2371090/remotecache.vdf'
+[2026-12-02 09:43:50] [AppID 4270780] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/4270780/remotecache.vdf'
+[2026-12-02 09:43:50] [AppID 4270780] Currently already synced to global change number '21', should be nothing to download
+[2026-12-02 09:43:50] [AppID 4270780] File is in sync Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json
+[2026-12-02 09:43:50] [AppID 4270780] File is in sync Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json
+[2026-12-02 09:43:50] [AppID 4270780] File is in sync Abstract Pixel Studios/RallyShift/SaveFiles/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json
+[2026-12-02 09:43:50] [AppID 4270780] File is in sync Abstract Pixel Studios/RallyShift/SaveFiles/Global/SettingsProfile.json
+[2026-12-02 09:43:50] [AppID 4270780] File is in sync Abstract Pixel Studios/RallyShift/SaveFiles/Global/SystemMetaData.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SystemMetaData.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SettingsProfile.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/Achievements.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/Achievements.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Settings.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Global/SaveSystemMetaData.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/Ghosts.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfileManifest.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfile.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/SaveSystemMetaData.json
+[2026-12-02 09:43:50] [AppID 4270780] Eval complete
+[2026-12-02 09:43:50] [AppID 4270780] Starting sync (up,)
+[2026-12-02 09:43:50] [AppID 4270780] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/4270780/remotecache.vdf'
+[2026-12-02 09:43:50] [AppID 4270780] Currently already synced to global change number '21', should be nothing to download
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SystemMetaData.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SettingsProfile.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/Achievements.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/Achievements.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Settings.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Global/SaveSystemMetaData.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/Ghosts.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfileManifest.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfile.json
+[2026-12-02 09:43:50] [AppID 4270780] Need to upload file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/SaveSystemMetaData.json
+[2026-12-02 09:43:51] [AppID 4270780] Upload batch initiated, ID: 7751059360967057884, ChangeNumber: 22, App Build ID: 26795086
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json' beginning . . .
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/SaveSystemMetaData.json' beginning . . .
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/SaveSystemMetaData.json' beginning . . .
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SystemMetaData.json' beginning . . .
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfileManifest.json' beginning . . .
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/Achievements.json' beginning . . .
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/Achievements.json' beginning . . .
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json' beginning . . .
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/Settings.json' beginning . . .
+[2026-12-02 09:43:51] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SettingsProfile.json' beginning . . .
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json' (offset=0, length=182) to (20.60.17.164 / 20.60.17.164, host: steamcloudlondon.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/390_1_00EB5D4D_FA46C_1.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfileManifest.json' (offset=0, length=231) to (20.60.251.225 / 20.60.251.225, host: steamcloudams2.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/313_0_25E8342E_C0DFB_1.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/SaveSystemMetaData.json' (offset=0, length=66) to (20.60.17.164 / 20.60.17.164, host: steamcloudlondon.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/23B_B_007C50EA_79B9A_1.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SettingsProfile.json' (offset=0, length=1653) to (20.209.160.193 / 20.209.160.193, host: steamclouddub.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/32C_2_2377A019_1553F_1.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SystemMetaData.json' (offset=0, length=101) to (20.60.17.164 / 20.60.17.164, host: steamcloudlondon.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/227_3_11B23812_95C46_1.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/GameProfileManifest.json
+[2026-12-02 09:43:52] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfileManifest.json
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/Achievements.json' (offset=0, length=818) to (20.60.17.164 / 20.60.17.164, host: steamcloudlondon.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/2C2_B_2385E0CB_3702D_1.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/SaveSystemMetaData.json
+[2026-12-02 09:43:52] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SettingsProfile.json
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/Achievements.json' (offset=0, length=818) to (20.60.17.164 / 20.60.17.164, host: steamcloudlondon.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/2BE_D_28B03A76_01B0B_1.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/SaveSystemMetaData.json' (offset=0, length=66) to (2600:1901:4022:1b00:: / 2600:1901:4022:1b00::, host: steamcloud-eu-ams.storage.googleapis.com), path /E6/8E/DE/2F/4270780/2B0_7_2CAFDFF2_FAA38_1.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/SystemMetaData.json
+[2026-12-02 09:43:52] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/Global/Achievements.json
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json' beginning . . .
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfile.json' beginning . . .
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json' (offset=0, length=870) to (2600:1901:4022:1b00:: / 2600:1901:4022:1b00::, host: steamcloud-eu-ams.storage.googleapis.com), path /E6/8E/DE/2F/4270780/340_C_3FA60CA9_4F0B0_14.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json' beginning . . .
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json' (offset=0, length=8172) to (20.60.17.164 / 20.60.17.164, host: steamcloudlondon.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/269_9_0B334FDD_0EABB_1.dat - success.
+[2026-12-02 09:43:52] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/Global/Achievements.json
+[2026-12-02 09:43:52] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/Ghosts.json' beginning . . .
+[2026-12-02 09:43:52] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Global/SaveSystemMetaData.json
+[2026-12-02 09:43:53] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/Ghosts.json' (offset=0, length=17266) to (20.60.17.164 / 20.60.17.164, host: steamcloudlondon.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/2BF_5_1A54717F_0DA9E_1.dat - success.
+[2026-12-02 09:43:53] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Profile.json
+[2026-12-02 09:43:53] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Achievements.json
+[2026-12-02 09:43:53] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/Ghosts.json
+[2026-12-02 09:43:53] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Global/Settings.json' (offset=0, length=1701) to (2600:1901:4022:1b00:: / 2600:1901:4022:1b00::, host: steamcloud-eu-ams.storage.googleapis.com), path /E6/8E/DE/2F/4270780/372_3_3B805ADD_6B11F_1.dat - success.
+[2026-12-02 09:43:53] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json' (offset=0, length=17227) to (20.60.17.164 / 20.60.17.164, host: steamcloudlondon.blob.core.windows.net), path /cloud/E6/8E/DE/2F/4270780/295_E_139D97DA_A762E_1.dat - success.
+[2026-12-02 09:43:53] [AppID 4270780] HTTP upload for file 'Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfile.json' (offset=0, length=8221) to (2600:1901:4022:1b00:: / 2600:1901:4022:1b00::, host: steamcloud-eu-ams.storage.googleapis.com), path /E6/8E/DE/2F/4270780/26F_7_0135F66A_D9E74_1.dat - success.
+[2026-12-02 09:43:53] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Global/Settings.json
+[2026-12-02 09:43:53] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/Backups/v1-original/GameSaves/SaveProfiles/GameProfileaf2f83/Ghosts.json
+[2026-12-02 09:43:53] [AppID 4270780] Upload OK for file Abstract Pixel Studios/RallyShift/SaveFiles/GameProfiles/f75afa/GameProfile.json
+[2026-12-02 09:43:54] [AppID 4270780] Upload complete, result OK
+[2026-12-02 09:43:54] [AppID 4270780] YldWriteCacheDirectoryToFile - saved to 'C:\apps\gameapps\steam/userdata/803114726/4270780/remotecache.vdf'
