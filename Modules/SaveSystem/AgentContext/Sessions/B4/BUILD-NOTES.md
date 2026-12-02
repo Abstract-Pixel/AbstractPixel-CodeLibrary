@@ -86,3 +86,6 @@ Rally owner file hashes before: rally-owner-hashes-before.txt
 0 compile errors. 97 UDR0005 warnings (old). 1 error: 'Failed to handle /api/exec request: Main thread operation timed out after 30000ms' (pipeline timeout, not compile).
 
 ## Owner hashes after: 19/19 files identical to rally-owner-hashes-before.txt (sha256sum -c all OK)
+
+## Later delete (2026-12-02, owner asked)
+- Rally `splashscreen` (local and GitHub), tip 6a5cff282b41d8e55ac4e776c29965efc1e731fc, was in `git branch --merged main`. Restore: `git branch splashscreen 6a5cff282b41d8e55ac4e776c29965efc1e731fc`
