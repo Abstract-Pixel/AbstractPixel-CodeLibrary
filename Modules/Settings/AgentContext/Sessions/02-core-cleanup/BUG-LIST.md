@@ -12,3 +12,7 @@
   interactable the same way). The walk's press count was off by one.
 - Side note, not fixed: the unavailable Software AA dropdown does not look greyed out, so a player can't see why it is
   skipped. Worth a UI ticket.
+- Checker B recheck (2026-12-03): CLOSED, not a bug. Code agrees: an unavailable Setting's UI sets
+  `interactable = false` (`AbstractSettingUI.UpdateUIInteractableState` -> `DropdownSettingUI`), and Unity's
+  navigation skips non-interactable Selectables. `stills/bug01_nine_downs.png` shows the highlight never on Software AA.
+  The "not greyed out" side note stays a UI follow-up (ticket 17 controller navigation / Settings Page style).

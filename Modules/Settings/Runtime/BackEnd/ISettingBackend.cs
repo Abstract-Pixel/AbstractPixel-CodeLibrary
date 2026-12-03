@@ -10,7 +10,7 @@ namespace AbstractPixel.Settings
     {
         SettingMetadata Metadata { get; }
 
-        /// <summary>The name the value is saved under: the class name, unless the class has [SettingSaveKey].</summary>
+        /// <summary>The name the value is saved under: always the class name. [SettingSaveKey] only adds an old name to read from.</summary>
         string SaveKey { get; }
 
         /// <summary>The Category of the Registry group this Setting is in.</summary>

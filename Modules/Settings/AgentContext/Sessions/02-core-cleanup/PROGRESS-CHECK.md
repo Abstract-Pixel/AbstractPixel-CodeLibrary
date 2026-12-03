@@ -12,3 +12,8 @@ Add the ticket's own row: the owner's shipped save (backup `scratchpad/save-back
 `LocalLow/.../RallyShift/save-backup-s02chk-20261203-154914` with `.hashes`) loads in the player with every value kept;
 `Player.log` has no missing Setting type. Then recheck BUG-01 once. Passes A-C need no repeat (stale-check).
 Scenario files used here: `scenarios/` (copy into Rally `AgentScripts/Probes/Scenarios/` to rerun, remove after).
+
+# Checker part B
+- [x] BUG-01 recheck: closed, not a bug (code + still agree)
+- [x] Review (section 5): one wrong doc comment on ISettingBackend.SaveKey fixed; tests would fail without the code; catalog OK
+- [ ] D Rally build walk: dev build running (Builds/SettingsDogfood/Dev), owner save == backup s02chk-20261203-154914
