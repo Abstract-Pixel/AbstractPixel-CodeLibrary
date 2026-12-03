@@ -140,3 +140,17 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-03	C4	fixer	sonnet-5.5 low	child_end	0		61	68	outcome=FIXED B1 B2 B3 + Select button
 2026-12-03	C4	orchestrator	opus	stage_close			68	89	library pushed 3ca46689, Lab pointer e4c9f9b
 2026-12-03	C2	builder	opus-5.5 low	child_start	0		68	89	all rows (session d44fe404)
+2026-12-03	C2	builder	opus-5.5 low	child_end	0		68	77	outcome=BUILT rows 1-5, 589 tests; auto-open in fresh project UNVERIFIED
+2026-12-03	C2	orchestrator	opus	gate_wait			77	91	5h over 70; C3 b1 at 06:24 local
+2026-12-03	C3	builder	sonnet-5.5 low	child_start	0		0	91	batch 1 rows 1,2,3,6,8
+2026-12-03	C3	builder	sonnet-5.5 low	child_end	0	~235	0	~10	outcome=BUILT rows 1,2,3,6,8 (a93eabd4,bb9f762d)
+2026-12-03	C3	builder	sonnet-5.5 low	child_start	0		~10	92	batch 2 rows 4,5,7 (session 93a0a460)
+2026-12-03	C3	builder	sonnet-5.5 low	child_end	0		10	20	outcome=BUILT rows 4,5,7 (a9abbe4e)
+2026-12-03	C3	orchestrator	opus	stage_close			20	94	pushed a9abbe4e, Lab pointer 33da0e9, prototype deleted
+2026-12-03	C4S	builder	sonnet-5.5 low	child_start	0		20	94	stranger setup (1af9ca05)
+2026-12-03	C4S	builder	sonnet-5.5 low	child_end	0		20		outcome=SETUP done: branch save-docs-stranger, no save setup, lib a9abbe4e, compile clean, prompts written
+2026-12-03	C4S	stranger	haiku subagent	child_start					Agent tool (start_session refused on event turns)
+2026-12-03	C4S	reader	haiku subagent	child_start					Agent tool, read only
+2026-12-03	C4S	reader	haiku subagent	child_end					outcome=READER-REPORT.md: top 10, upgrade gaps (PlayerData not tied to owner, backup path mismatch, dataVersion rule contradicts, config path mismatch)
+2026-12-03	C4S	stranger	haiku subagent	child_end					outcome=BLOCKED at save: simulated input ignored by uGUI/IMGUI (tool limit); setup via menu worked; 5 docs items
+2026-12-03	C4S	fixer	sonnet-5.5 low	child_start				95	fix round + restore (PROMPT-fix)

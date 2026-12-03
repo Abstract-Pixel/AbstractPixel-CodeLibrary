@@ -1,0 +1,29 @@
+{
+  "FormatVersion": 2,
+  "Version": "0.1.0",
+  "Timestamp": "2026-12-02T12:49:59.0440343Z",
+  "ProfileID": "634a53",
+  "FileName": "GameProfile",
+  "Entries": {
+    "350672df-5bd0-46d2-945b-ab97e9e99af5/672c37b1-0353-48db-922d-770d4e550135": {
+      "name": "Assets/Scenes/RollABall.unity/Game/LevelController",
+      "data": {
+        "collectedCoins": []
+      }
+    },
+    "Backpack": {
+      "name": "Backpack",
+      "data": {
+        "items": [
+          "Wooden Sword"
+        ]
+      }
+    },
+    "5eecb91f-dd23-56ec-bae7-e2a92363af39/27062df3-1951-5d7b-b27d-b0209e587853": {
+      "name": "Packages/com.abstractpixel.library/Modules/SaveSystem/Samples/01 Save A Field/Save A Field.unity/Player/Health",
+      "data": {
+        "current": 100
+      }
+    }
+  }
+}

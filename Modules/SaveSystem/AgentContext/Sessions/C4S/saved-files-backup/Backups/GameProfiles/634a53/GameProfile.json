@@ -1,0 +1,15 @@
+{
+  "FormatVersion": 2,
+  "Version": "0.1.0",
+  "Timestamp": "2026-12-02T11:56:40.5290821Z",
+  "ProfileID": "634a53",
+  "FileName": "GameProfile",
+  "Entries": {
+    "350672df-5bd0-46d2-945b-ab97e9e99af5/672c37b1-0353-48db-922d-770d4e550135": {
+      "name": "Assets/Scenes/RollABall.unity/Game/LevelController",
+      "data": {
+        "collectedCoins": []
+      }
+    }
+  }
+}

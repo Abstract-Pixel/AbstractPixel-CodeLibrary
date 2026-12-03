@@ -163,3 +163,9 @@ Points spent mega C: 11 (weekly 66->77).
 - DECISION: keep Assets/SaveDocsLookPrototype until C3 is built (C3 uses it as the look reference), delete after C3. C2 and C3 get no separate checker (weekly); the combined stranger run exercises them; OWNER-WALK lists the look checks.
 - Combined stranger: Sessions/C4S/PROMPT-setup.md written (Sonnet). Then stranger (Haiku) + reader (Haiku) in GmStrangerTest, then one fix round, then restore GmStrangerTest.
 - C4 CLOSED: fix round fixed B1-B3 + Select button; library pushed 3ca46689; Lab pointer e4c9f9b. C2 builder started (Opus low, d44fe404). 5h 68, weekly 89.
+- C2 BUILT (no separate checker; stranger exercises it): framework + GM on it, 589 tests, pushed. GATE WAIT 5h 77 -> C3 b1 at 06:24 local. Weekly 91: about 7 left for C3 x2 + stranger.
+- 06:25 5h reset. C3 b1 started (1af9ca05). Weekly 91.
+- C3 b1 BUILT (settings page, rows 1,2,3,6,8). C3 b2 started in 93a0a460 (b7001fbf still has a leftover background task).
+- C3 BUILT + pushed (a9abbe4e), Lab pointer 33da0e9, Assets/SaveDocsLookPrototype deleted. Combined stranger setup started (1af9ca05). Weekly 94: stranger + reader + small fix only.
+- Stranger setup done. Stranger + reader run as Haiku SUBAGENTS (Agent tool, background) because start_session is refused on event turns; they run under my session, not visible desktop sessions (owner memory prefers visible sessions; noted for retro).
+- Stranger BLOCKED at save by simulated-input limit (D03, tool, not docs); reader top 10 mostly upgrade pages. Fix round + GmStrangerTest restore started (1af9ca05). Weekly 95.

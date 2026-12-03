@@ -1,0 +1,17 @@
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ m LocalPackages/AbstractPixelLibrary
+ M ProjectSettings/GraphicsSettings.asset
+ M ProjectSettings/MultiplayerManager.asset
+ M ProjectSettings/ProjectSettings.asset
+?? ProjectSettings/Packages/
+?? SAMPLES-CHECKS.md
+a828ec68a75852902bc9847c50978831f989ddce
+ 679833ad054c097feb0b28896196a2e9ebe27188 LocalPackages/AbstractPixelLibrary (v1.0.3-996-g679833ad)
+b8371667942f64fdbf906d42dd7288e3633c505e
+0776d585aefc93bae982c8c8b26ee8604006a7dd
+66da2caf92c47665fc54bb8975b483a51f8beb75
+f1d03dfbacd3556e78285901c431670f852e1e48
+b7e795a39eda91a01e83541852b8a93bef9d887a
+ffd418e40d5af498c24c5c27da34108ba09a8449
+f2ab0f48c52e8443416e620aa22cf6aba8dacd44
