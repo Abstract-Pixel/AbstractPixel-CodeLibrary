@@ -17,3 +17,5 @@ Scenario files used here: `scenarios/` (copy into Rally `AgentScripts/Probes/Sce
 - [x] BUG-01 recheck: closed, not a bug (code + still agree)
 - [x] Review (section 5): one wrong doc comment on ISettingBackend.SaveKey fixed; tests would fail without the code; catalog OK
 - [ ] D Rally build walk: dev build running (Builds/SettingsDogfood/Dev), owner save == backup s02chk-20261203-154914
+- [x] D Rally build walk: PASS (BUILD-WALK.md). Build stuck 50 min on "Opening file failed" (crash handler lock): Try Again fixed it.
+- [x] Close: CHECKS all PASS, VERDICT PASS

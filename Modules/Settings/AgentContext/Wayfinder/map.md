@@ -67,7 +67,7 @@ Rules that keep the switch safe:
 | # | Ticket | Type | Blocked by | Mega | Status |
 |---|---|---|---|---|---|
 | 01 | [Look of the Settings Page, Preset table and Create Settings](tickets/01-settings-page-look.md) | prototype, owner | none | none | done |
-| 02 | [Core cleanup: one face, defaults in constructors, Save Keys, Rally's Registry moves out](tickets/02-core-cleanup.md) | implement | none | M1 | open |
+| 02 | [Core cleanup: one face, defaults in constructors, Save Keys, Rally's Registry moves out](tickets/02-core-cleanup.md) | implement | none | M1 | done |
 | 03 | [The manager starts itself; one way to change a Setting; saving; WhenLoaded; save v1 and v2](tickets/03-one-change-path.md) | implement | 02 | M1 | open |
 | 04 | [Settings Volume: brightness, motion blur and anti-aliasing with no per-level setup](tickets/04-settings-volume.md) | implement | 03 | M2 | open |
 | 05 | [Appliers know their Setting; Camera Shake and UI Scale with zero setup](tickets/05-appliers-shake-ui-scale.md) | implement | 04 | M2 | open |

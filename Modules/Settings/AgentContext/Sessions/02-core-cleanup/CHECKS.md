@@ -14,7 +14,7 @@
 | R11 Rally settings walk | PLAY | PASS (see BUG-01) | 045ea3011 | steps 1-5, stills/; levels 2 and 9 Volume read-back below | ProjectRallyShift/Assets/[1]Project/ProjectServices/Settings |
 | PlayMode save test | TEST | PASS | a37d21ce | SettingsSaveTests 1/1 (async: results come from `test status`) | LIB/Modules/Settings/Tests |
 | Lint | TEST | PASS (1 old error) | a37d21ce | only CameraSensitivity folder 9 scripts (pre-existing) + 2 type-per-file warnings | LIB/Modules/Settings |
-| Rally build walk | BUILD | UNVERIFIED | - | not started: next checker | LIB/Modules/Settings/Runtime |
+| Rally build walk | BUILD | PASS | 045ea3011 / lib ad74ddce | BUILD-WALK.md, build-walk/ | LIB/Modules/Settings/Runtime |
 
 ## Shipped save, per Setting (before = owner's file, after = shown in Rally Play menu)
 All 31 values in the owner's SettingsProfile.json were converted to Settings.json unchanged (same numbers, same keys),
