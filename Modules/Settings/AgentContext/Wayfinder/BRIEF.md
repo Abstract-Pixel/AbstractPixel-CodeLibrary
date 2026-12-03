@@ -39,7 +39,7 @@ budgets are in each ticket header and stay under the LIMITS.md caps.
 |---|---|---|---|---|---|---|
 | 01 | Settings Page look | none | small | done in planning (2026-12-03) | owner approved | 0% |
 | 02 | Core cleanup | M1 | big | Sonnet high | **Opus medium** (owner starts it) | 33% |
-| 03 | Manager starts itself, one change path, saving, save v1 and v2 | M1 | big | Sonnet high | Sonnet high | 31% |
+| 03 | Manager starts itself, one change path, saving (save v2 only) | M1 | big | Sonnet high | Sonnet high | 31% |
 | 04 | Settings Volume | M2 | big | Sonnet high | Sonnet high, 2 sessions | 32% |
 | 05 | Appliers, Camera Shake, UI Scale | M2 | medium | Sonnet medium | Sonnet high | 20% |
 | 06 | Upscaler, FPS counter, Reset | M3 | medium | Sonnet high | Sonnet high | 25% |

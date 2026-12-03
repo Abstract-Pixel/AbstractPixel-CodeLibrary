@@ -10,10 +10,9 @@ normal per-ticket loop with its own header, checks and close, exactly as in sing
 | # | Ticket | Guide |
 |---|---|---|
 | 02 | [Core cleanup](../tickets/02-core-cleanup.md) | ~30% |
-| 03 | [One change path, saving, WhenLoaded, save v1 and v2](../tickets/03-one-change-path.md) | ~20% |
+| 03 | [One change path, saving, WhenLoaded (save v2 only)](../tickets/03-one-change-path.md) | ~20% |
 
-Ticket 02's checker is Opus medium: the orchestrator cannot start it (model ceiling). It prints the one-line prompt
-and stops; the owner starts that session and says "continue" when it reports.
+Ticket 02's checker is Opus medium. The orchestrator starts it itself (owner, 2026-12-03).
 
 ## How the orchestrator runs it
 

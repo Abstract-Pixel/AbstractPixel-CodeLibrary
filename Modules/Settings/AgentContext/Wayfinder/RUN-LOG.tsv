@@ -1,2 +1,11 @@
 when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-03		planner	claude-opus-5-5	plan_done					tickets=20 needs_yes_questions=14 assumed_questions=9
+2026-12-03T10:25	02	orchestrator	claude-opus-5-5 high	ticket_open			26		estimate=33
+2026-12-03T10:50	02	builder	claude-sonnet-5-5 high	child_end		229	26	34	outcome=CONTINUE rows 1-9
+2026-12-03T11:05	03	orchestrator		owner_decision					ticket trimmed to save v2 only
+2026-12-03T11:15	02	builder	claude-sonnet-5-5 high	gate_fail					ended turn to wait on slow Rally Play mode; nudged to continue
+2026-12-03T11:40	02	builder	claude-sonnet-5-5 high	child_end		200	34	44	outcome=DONE rows 10-11
+2026-12-03T11:45	02	orchestrator		owner_decision			44		orchestrator starts Opus children itself
+2026-12-03T12:00	02	checker A	claude-opus-5-5 medium	child_end		188	44	53	outcome=CONTINUE bugs=1 build walk left
+2026-12-03T12:20	02	fix builder	claude-sonnet-5-5	child_end			53		outcome=DONE BUG-01 not a bug, no code (edc8a1ff)
+2026-12-03T12:35	02	checker B	claude-sonnet-5-5	gate_fail					ended turn to wait on dev build; nudged with background-wait method
