@@ -1,0 +1,80 @@
+using UnityEngine;
+using UnityEngine.UI;
+using AbstractPixel.GameManagement;
+
+namespace RollABall
+{
+    /// <summary>Counts coins, detects win and lose, resets the level. States come from Game Management.</summary>
+    public class LevelController : MonoBehaviour
+    {
+        [SerializeField] private BallController ball;
+        [SerializeField] private Coin[] coins;
+        [SerializeField] private Text counterText;
+        [SerializeField] private StateSO mainMenuState;
+        [SerializeField] private StateSO playState;
+        [SerializeField] private StateSO winState;
+        [SerializeField] private StateSO gameOverState;
+        [SerializeField] private float fallHeight = -3f;
+        private Vector3 startPosition;
+        private int collected;
+        private StateSO lastTop;
+        private GameProgress progress;
+
+        private void Awake()
+        {
+            progress = GetComponent<GameProgress>();
+        }
+
+        private void Start()
+        {
+            startPosition = ball.transform.position;
+            UpdateText();
+        }
+
+        private void Update()
+        {
+            StateSO top = GameStates.Top;
+            if (top != lastTop)
+            {
+                bool leftEndScreen = lastTop == winState || lastTop == gameOverState;
+                if (top == mainMenuState || leftEndScreen)
+                {
+                    ResetLevel();
+                }
+                lastTop = top;
+            }
+            if (top == playState && ball.transform.position.y < fallHeight)
+            {
+                GameStates.Request(gameOverState, "Ball fell off", this);
+            }
+        }
+
+        public void CoinCollected()
+        {
+            collected++;
+            progress.AddCoin();
+            UpdateText();
+            if (collected >= coins.Length)
+            {
+                progress.CompleteLevel();
+                GameStates.Request(winState, "All coins collected", this);
+            }
+        }
+
+        private void ResetLevel()
+        {
+            collected = 0;
+            foreach (Coin coin in coins)
+            {
+                coin.gameObject.SetActive(true);
+            }
+            ball.ResetBall(startPosition);
+            UpdateText();
+        }
+
+        private void UpdateText()
+        {
+            counterText.text = "Coins: " + collected + " / " + coins.Length;
+        }
+    }
+}
