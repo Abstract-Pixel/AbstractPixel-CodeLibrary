@@ -9,3 +9,4 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-03T12:00	02	checker A	claude-opus-5-5 medium	child_end		188	44	53	outcome=CONTINUE bugs=1 build walk left
 2026-12-03T12:20	02	fix builder	claude-sonnet-5-5	child_end			53		outcome=DONE BUG-01 not a bug, no code (edc8a1ff)
 2026-12-03T12:35	02	checker B	claude-sonnet-5-5	gate_fail					ended turn to wait on dev build; nudged with background-wait method
+2026-12-04T00:47:08+04:00	05	orchestrator		owner_decision					B1 option 1 throttled: FindObjectsByType<CanvasScaler> allowed in CanvasScalerSizes only, at most 4 searches/s; option 3 breaks zero-components, option 2 slower for same result

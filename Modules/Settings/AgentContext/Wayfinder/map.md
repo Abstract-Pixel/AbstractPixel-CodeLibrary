@@ -70,7 +70,7 @@ Rules that keep the switch safe:
 | 02 | [Core cleanup: one face, defaults in constructors, Save Keys, Rally's Registry moves out](tickets/02-core-cleanup.md) | implement | none | M1 | done |
 | 03 | [The manager starts itself; one way to change a Setting; saving; WhenLoaded; save v1 and v2](tickets/03-one-change-path.md) | implement | 02 | M1 | done |
 | 04 | [Settings Volume: brightness, motion blur and anti-aliasing with no per-level setup](tickets/04-settings-volume.md) | implement | 03 | M2 | done |
-| 05 | [Appliers know their Setting; Camera Shake and UI Scale with zero setup](tickets/05-appliers-shake-ui-scale.md) | implement | 04 | M2 | open |
+| 05 | [Appliers know their Setting; Camera Shake and UI Scale with zero setup](tickets/05-appliers-shake-ui-scale.md) | implement | 04 | M2 | done |
 | 06 | [Upscaler, FPS counter and Reset to Defaults](tickets/06-upscaler-fps-reset.md) | implement | 05 | M3 | open |
 | 07 | [Optional packages and Unity 6.7](tickets/07-optional-packages.md) | implement | 06 | M3 | open |
 | 08a | [Settings Page: setup card and the Settings list](tickets/08a-settings-page-list.md) | implement | 07 | M4 | open |
