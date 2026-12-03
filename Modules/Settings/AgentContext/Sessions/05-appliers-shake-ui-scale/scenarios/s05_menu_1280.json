@@ -1,0 +1,176 @@
+{
+ "name": "s05_menu_1280",
+ "start": "mainMenu",
+ "timeoutSeconds": 180,
+ "useThrowawaySave": true,
+ "notProven": "Exact pixel sizes; checked by eye.",
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 1280,
+   "y": 800
+  },
+  {
+   "do": "wait",
+   "seconds": 8
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_SETTINGS"
+   },
+   "timeout": 3
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.5
+  },
+  {
+   "do": "repeat",
+   "count": 5,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "repeat",
+   "count": 15,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadLeft"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.12
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "screenshot",
+   "name": "settings_80"
+  },
+  {
+   "do": "press",
+   "button": "East"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.0
+  },
+  {
+   "do": "screenshot",
+   "name": "main_80"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_SETTINGS"
+   },
+   "timeout": 3
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.5
+  },
+  {
+   "do": "repeat",
+   "count": 5,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "repeat",
+   "count": 15,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadRight"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.12
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "screenshot",
+   "name": "settings_130"
+  },
+  {
+   "do": "press",
+   "button": "East"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.0
+  },
+  {
+   "do": "screenshot",
+   "name": "main_130"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "noNewErrors"
+   }
+  }
+ ]
+}

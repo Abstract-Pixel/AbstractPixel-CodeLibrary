@@ -1,0 +1,26 @@
+{
+ "name": "s05_rows",
+ "start": "mainMenu",
+ "timeoutSeconds": 120,
+ "useThrowawaySave": true,
+ "notProven": "Only that the Camera Shake and UI Scale Rows show; values are changed in s05 eval checks.",
+ "steps": [
+  { "do": "setResolution", "x": 1280, "y": 800 },
+  { "do": "wait", "seconds": 8 },
+  { "do": "press", "button": "DpadUp" },
+  { "do": "waitUntil", "condition": { "type": "selected", "equals": "Button_PLAY" }, "timeout": 5 },
+  { "do": "wait", "seconds": 0.6 },
+  { "do": "press", "button": "DpadDown" },
+  { "do": "waitUntil", "condition": { "type": "selected", "equals": "Button_SETTINGS" }, "timeout": 3 },
+  { "do": "press", "button": "South" },
+  { "do": "wait", "seconds": 2.5 },
+  { "do": "repeat", "count": 12, "steps": [ { "do": "press", "button": "DpadDown" }, { "do": "wait", "seconds": 0.3 } ] },
+  { "do": "screenshot", "name": "display_bottom" },
+  { "do": "press", "button": "RightShoulder" }, { "do": "wait", "seconds": 1.2 }, { "do": "screenshot", "name": "tab2" },
+  { "do": "press", "button": "RightShoulder" }, { "do": "wait", "seconds": 1.2 }, { "do": "screenshot", "name": "tab3" },
+  { "do": "press", "button": "RightShoulder" }, { "do": "wait", "seconds": 1.2 },
+  { "do": "repeat", "count": 12, "steps": [ { "do": "press", "button": "DpadDown" }, { "do": "wait", "seconds": 0.3 } ] },
+  { "do": "screenshot", "name": "tab4_bottom" },
+  { "do": "assert", "condition": { "type": "noNewErrors" } }
+ ]
+}
