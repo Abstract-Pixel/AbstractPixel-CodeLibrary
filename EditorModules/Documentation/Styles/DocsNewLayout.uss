@@ -914,8 +914,26 @@
     -unity-text-align: middle-left;
 }
 
-.docs-locate-select {
+.docs-locate-actions {
+    flex-grow: 1;
+    flex-shrink: 0;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.docs-locate .docs-locate-select {
     -unity-font-style: bold;
+    flex-shrink: 0;
+    margin: 2px 6px 2px 0;
+    padding: 0 8px;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: var(--unity-colors-inspector_titlebar-border);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.docs-locate .docs-locate-select:hover {
+    background-color: rgba(255, 255, 255, 0.14);
 }
 
 /* Code meets the box's edges; its title and lines start where the text does. */
@@ -1509,7 +1527,7 @@
     padding: 6px 10px 6px 6px;
 }
 
-/* "Find it in": each step is a flat toolbar button; a divider sets Select in Hierarchy apart. */
+/* "Find it in": each step is a flat toolbar button; Select in Hierarchy is a bordered button at the right. */
 .docs-locate .docs-locate-item {
     flex-direction: row;
     align-items: center;
@@ -1522,13 +1540,6 @@
 
 .docs-locate .docs-locate-item:hover {
     background-color: rgba(255, 255, 255, 0.08);
-}
-
-.docs-locate-divider {
-    width: 1px;
-    align-self: stretch;
-    margin: 3px 6px;
-    background-color: var(--unity-colors-inspector_titlebar-border);
 }
 
 /* Code map script boxes: a muted left edge per kind of script, and a legend for it. */

@@ -39,18 +39,15 @@ namespace AbstractPixel.EditorModules.Documentation
                 bar.Add(Separator());
             }
             bar.Add(Item("cs Script Icon", _component, "Selects " + _objectPath + ", so the Inspector shows its " + _component, () => _selectObject(_objectPath), _runFromDocs));
-            VisualElement space = new VisualElement();
-            space.style.flexGrow = 1;
-            bar.Add(space);
-            // A divider, so the last item reads as a button of its own.
-            VisualElement divider = new VisualElement();
-            divider.AddToClassList("docs-locate-divider");
-            bar.Add(divider);
+            // The button sits in its own group at the right. When the path leaves no room, the whole group wraps to its own line.
+            VisualElement actions = new VisualElement();
+            actions.AddToClassList("docs-locate-actions");
             ToolbarButton select = new ToolbarButton(() => _runFromDocs(() => _selectObject(_objectPath)));
             select.text = "Select in Hierarchy";
             select.tooltip = "Opens " + Path.GetFileNameWithoutExtension(_scenePath) + " if it is closed and selects " + _objectPath + ", so the Inspector shows its " + _component;
             select.AddToClassList("docs-locate-select");
-            bar.Add(select);
+            actions.Add(select);
+            bar.Add(actions);
             return bar;
         }
 
