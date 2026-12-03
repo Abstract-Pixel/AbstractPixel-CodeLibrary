@@ -1,6 +1,6 @@
 # Pipeline: what /feature-run needs from the Settings plan
 
-Rules version: 3 (2026-11-29, written by `/feature-plan`; v2 adds the hardening tickets, v3 the Rally build walk). Rules change only at a ticket close, and each change raises
+Rules version: 4 (2026-12-03; v2 adds the hardening tickets, v3 the Rally build walk, v4 drops save v1 and adds the Settings Page style and editor stills on Rally). Rules change only at a ticket close, and each change raises
 this number. Numbers (token caps, models, usage limits) live in `~/.claude/skills/feature-run/LIMITS.md` and are never
 copied here.
 
@@ -26,7 +26,7 @@ All paths are from the Lab root (`C:\Users\avig7\Desktop\AllUnity\ActiveProjects
 | Research | `AC/Research/settings-research.md` |
 | Stranger brief (tickets 12 and 13) | `AC/Wayfinder/STRANGER-PROMPT.md`; projects `ActiveProjects/SettingsStrangerTest` and `SettingsStrangerTest2`, outside every repo |
 | Traps | `T/TRAPS.md` (read before touching a repo or an Editor) |
-| Rally | `C:\Users\avig7\Desktop\AllUnity\ActiveProjects\ProjectRallyShift` (Unity 6.3, save system v1) |
+| Rally | `C:\Users\avig7\Desktop\AllUnity\ActiveProjects\ProjectRallyShift` (Unity 6.3, save system v2) |
 | Rally recipes | `GMAC/Wayfinder/mega-07-09/RALLY-DOGFOOD.md` (dev player build, save backup, safety) |
 
 ## Rules every role follows
@@ -43,13 +43,11 @@ Read these; do not restate them in a ticket:
 A builder or checker never asks the owner anything. An unwritten choice goes to "Decisions made without you" in the
 hand-off and follows DESIGN.md.
 
-## Branches (important: Rally is on save system v1)
+## Branches (changed 2026-12-03)
 
-- Settings **code** goes on library branch `game-management-rework` (Rally's branch, save system v1), then is merged into
-  `main` (save system v2). Never merge `main` into `game-management-rework`.
-- After ticket 03, the only code that differs between the two branches is the one save call in the Settings Manager.
-  A merge conflict anywhere else in Settings means something went wrong: stop and report it.
-- Settings **docs, map, tickets and hand-offs** go on `main` only.
+- The owner says the save system migration is done: Rally and the Lab both run save system v2.
+- Settings code, docs, map, tickets and hand-offs all go on library `main`. The old rule (code first on
+  `game-management-rework`, save v1) no longer applies to Settings.
 - Check `git branch --show-current` before every library commit.
 
 ## Never at the same time as another run
@@ -144,6 +142,8 @@ have. These go to the owner walk (ticket 16).
 | Input | mouse, keyboard, virtual gamepad on every row type |
 | Versions | Unity 6.3 (Rally), 6.7 compile, 7 (Lab) |
 | Editor widths | 480, 760 and 1200 px for every editor UI still |
+| Editor stills on Rally | Rally's Pipeline has no editor-window capture and the Lab crashes on it: open the window floating and read it with `InternalEditorUtility.ReadScreenPixel` via `unity command eval` (see `Sessions/01-settings-page-look/LOOK.md`) |
+| Settings Page look | `AC/SETTINGS-PAGE-STYLE.md` and the approved stills; checkers compare every page still with them |
 
 ## Check record, hand-off and map
 

@@ -1,6 +1,6 @@
 # 09 Create Settings, Game Copy, Fill Rows and the game management hook
 
-Type: implement      Blocked by: 08
+Type: implement      Blocked by: 08b
 Risk: big (touches game management's onboarding; makes assets in a game's project)
 Models: builder claude-sonnet-5-5, high · checker claude-sonnet-5-5, high · hand-off claude-haiku-5-5, high
 Budgets (tokens): builder 260000 ≤ BUILDER_CAP · checker 250000 ≤ CHECKER_CAP (1 session) · orchestrator 50000 ≤ ORCHESTRATOR_CAP · fix reserve 100000
@@ -54,3 +54,12 @@ Usage guide: about 24% of a 5-hour window.
 LIB/Modules/Settings/Editor LIB/Modules/Settings/Runtime/Prefabs LIB/Modules/Settings/Runtime/UI LIB/Modules/GameManagement/Editor/Onboarding LIB/Core/Editor
 
 ## From ticket NN
+
+## From planning 2026-12-03 (owner's settings ease-of-use plan)
+
+- Create Settings is the button on card 1 of the approved page (`AC/SETTINGS-PAGE-STYLE.md`); Fill Rows on every tab
+  is also a button on card 5. Wire both; their look is in the style file.
+- The menu copy carries `AutoSpatialNavigation` on `Content` (already row 2b), so a new menu works with keyboard and
+  controller from the start. Fill Rows rebuilds navigation after adding Rows. Ticket 17 then fixes and proves it.
+- Save system v2 only: the old v1 branch rule is gone (DECISIONS round 6). Code goes on library `main`.
+- Owner's three priorities in every review: beginner-readable names; easy to use; stable.

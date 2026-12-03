@@ -64,3 +64,10 @@ Tests first (EditMode where possible; PlayMode for the save timing and the start
 LIB/Modules/Settings/Runtime LIB/Modules/Settings/Editor LIB/package.json ProjectRallyShift/Assets/[1]Project/ProjectServices/Settings ProjectRallyShift/ProjectSettings/ProjectSettings.asset
 
 ## From ticket NN
+
+## From planning 2026-12-03
+
+The owner says the save system migration is done: Rally now runs save system v2, like the Lab. Build only the v2 path.
+Drop the save v1 adapter and the `game-management-rework` branch step for Settings; code goes on library `main`. Before
+starting, the builder confirms Rally's save version in Rally's code and writes the result in BUILD-NOTES; if Rally is
+still on v1, stop and report it instead of building v1 support.

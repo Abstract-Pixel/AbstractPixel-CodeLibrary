@@ -1,0 +1,2 @@
+when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
+2026-12-03		planner	claude-opus-5-5	plan_done					tickets=20 needs_yes_questions=14 assumed_questions=9

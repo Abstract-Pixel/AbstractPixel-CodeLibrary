@@ -1,0 +1,375 @@
+// THROWAWAY PROTOTYPE of the Settings page in Project Settings. Every name and value is sample data.
+// Delete this folder once the look is approved.
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.UIElements;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace SettingsPagePrototype
+{
+    public static class SettingsPagePrototypeProvider
+    {
+        const string GameManagementSheet = "Packages/com.abstractpixel.library/Modules/GameManagement/Editor/Settings/GameManagementSettingsPage.uss";
+        const string AccentSheet = "Assets/_SettingsPagePrototype/Editor/SettingsPagePrototype.uss";
+
+        [SettingsProvider]
+        public static SettingsProvider Create()
+        {
+            SettingsProvider provider = new SettingsProvider("Project/Abstract Pixel/Settings (prototype)", SettingsScope.Project);
+            provider.label = "Settings (prototype)";
+            provider.activateHandler = (search, root) => root.Add(BuildPage());
+            return provider;
+        }
+
+        [MenuItem("Tools/Prototype/Settings Page window (sample data)")]
+        static void OpenAsWindow()
+        {
+            EditorWindow window = EditorWindow.GetWindow<SettingsPagePrototypeWindow>("Settings page prototype");
+            window.minSize = new Vector2(760, 900);
+        }
+
+        public static VisualElement BuildPage()
+        {
+            ScrollView page = new ScrollView(ScrollViewMode.Vertical);
+            page.name = "settings-prototype-page";
+            page.AddToClassList("gm-page");
+            page.AddToClassList("sp-page");
+            page.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>(GameManagementSheet));
+            page.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>(AccentSheet));
+
+            VisualElement title = Row("gm-page-title");
+            title.Add(new Label("Settings"));
+            title.Add(SmallButton("?", "gm-help-button"));
+            page.Add(title);
+            page.Add(Hint("Prototype. Every name and value on this page is sample data."));
+
+            page.Add(SetupCard());
+            page.Add(FindCard());
+            page.Add(ControllerCard());
+            page.Add(ScenesCard());
+            page.Add(CopyCard());
+            return page;
+        }
+
+        static VisualElement SetupCard()
+        {
+            VisualElement section = Section("1. Setup", out VisualElement card);
+            ObjectField registry = new ObjectField("Game Registry");
+            registry.objectType = typeof(ScriptableObject);
+            card.Add(registry);
+            card.Add(StatusLine(true, "Settings start by themselves (the Registry is in Preloaded Assets)."));
+            card.Add(StatusLine(true, "Saved with the save system (v2)."));
+            card.Add(Hint("No Registry yet? Create Settings copies the starting Registry, the menu and its Rows into a folder you pick."));
+            VisualElement buttons = Buttons();
+            buttons.Add(LeftButton("Create Settings"));
+            buttons.Add(LeftButton("Select the Registry"));
+            card.Add(buttons);
+            return section;
+        }
+
+        static VisualElement FindCard()
+        {
+            VisualElement section = Section("2. Settings in this game", out VisualElement card);
+            ToolbarSearchField search = new ToolbarSearchField();
+            search.value = "fov";
+            search.AddToClassList("sp-search");
+            card.Add(search);
+
+            VisualElement tabs = Row("sp-segmented");
+            string[] categories = { "All (1)", "Display (6)", "Graphics (9)", "Audio (6)", "Gameplay (7)", "Controls (2)" };
+            foreach (string category in categories)
+            {
+                Button tab = new Button { text = category };
+                tab.AddToClassList("sp-segment");
+                if (category.StartsWith("Display"))
+                {
+                    tab.AddToClassList("sp-segment-open");
+                }
+                tabs.Add(tab);
+            }
+            card.Add(tabs);
+            card.Add(Hint("1 match for \"fov\". Counts show how many Settings each Category has."));
+
+            card.Add(SettingRow(true, "", "#", "Setting", "Kind", "Default", "Needs in a scene", false));
+            card.Add(SettingRow(false, "on", "1", "Field of View", "Slider", "70", "FOV Applier on the camera (added for you)", true));
+            card.Add(OpenedSetting());
+            card.Add(SettingRow(false, "on", "2", "Brightness", "Slider", "0", "No scene setup needed", false));
+            card.Add(SettingRow(false, "on", "3", "Resolution", "List", "Native", "No scene setup needed", false));
+            card.Add(SettingRow(false, "on", "4", "Screen Mode", "List", "Fullscreen", "No scene setup needed", false));
+            card.Add(SettingRow(false, "off", "5", "Monitor", "List", "Main", "No scene setup needed", false));
+
+            VisualElement footer = Row("gm-list-footer");
+            Label dropHint = new Label("\"Needs in a scene\" says what a scene must have for the Setting to work. Untick a Setting to leave it out of this game. ⋯ copies it or resets it.");
+            dropHint.AddToClassList("gm-drop-hint");
+            footer.Add(dropHint);
+            footer.Add(SmallButton("+", "gm-small-button"));
+            card.Add(footer);
+            return section;
+        }
+
+        static VisualElement ControllerCard()
+        {
+            VisualElement section = Section("3. Menus with keyboard and controller", out VisualElement card);
+            card.Add(StatusLine(true, "Settings Menu: moves with arrows, D-pad and stick."));
+            HelpBox problem = new HelpBox("Pause Settings Menu has no navigation, so a controller can't reach its Rows.", HelpBoxMessageType.Warning);
+            problem.AddToClassList("gm-problem");
+            VisualElement actions = Row("gm-help-actions");
+            Button fix = new Button { text = "Fix navigation" };
+            fix.AddToClassList("gm-fix-button");
+            actions.Add(fix);
+            Button show = new Button { text = "Show" };
+            show.AddToClassList("gm-link");
+            actions.Add(show);
+            problem.Add(actions);
+            card.Add(problem);
+            card.Add(Hint("Create Settings and Fill Rows add navigation for you. This only catches menus made by hand."));
+            return section;
+        }
+
+        static VisualElement ScenesCard()
+        {
+            VisualElement section = Section("4. Scenes", out VisualElement card);
+            card.Add(new Toggle("Set up scenes on save") { value = false });
+            card.Add(Hint("When on, saving a scene adds what Settings need there (for example the FOV Applier on the camera) and says what it added in the Console. Also in the toolbar, next to Play."));
+            VisualElement buttons = Buttons();
+            buttons.Add(LeftButton("Set up this scene now"));
+            card.Add(buttons);
+            card.Add(StatusLine(true, "Open scene: nothing missing."));
+            return section;
+        }
+
+        static VisualElement CopyCard()
+        {
+            VisualElement section = Section("5. Your own look", out VisualElement card);
+            card.Add(new ObjectField("Settings Menu") { objectType = typeof(GameObject) });
+            card.Add(Hint("Your copy of the menu and its Rows. Restyle them freely: the library never changes your copies."));
+            VisualElement buttons = Buttons();
+            buttons.Add(LeftButton("Copy the menu"));
+            buttons.Add(LeftButton("Copy a Row type"));
+            buttons.Add(LeftButton("Fill Rows on every tab"));
+            card.Add(buttons);
+            return section;
+        }
+
+        static VisualElement OpenedSetting()
+        {
+            VisualElement opened = new VisualElement();
+            opened.AddToClassList("sp-opened");
+
+            Foldout seen = Fold("What the player sees", true);
+            seen.Add(new TextField("Name") { value = "Field of View" });
+            seen.Add(new TextField("Description") { value = "How wide the camera sees. Higher shows more around the car." });
+            opened.Add(seen);
+
+            Foldout value = Fold("Value", true);
+            value.Add(RangeWithDefault());
+            value.Add(Hint("Type the lowest and highest value at the ends. Drag the violet marker on the bar to choose the Default."));
+            value.Add(new FloatField("Step") { value = 1 });
+            opened.Add(value);
+
+            Foldout saving = Fold("Saving", false);
+            saving.Add(new TextField("Save Key") { value = "display.fov" });
+            opened.Add(saving);
+
+            Foldout rules = Fold("When it can be changed", false);
+            rules.Add(Hint("Always available."));
+            opened.Add(rules);
+
+            Foldout scenes = Fold("In scenes", false);
+            scenes.Add(StatusLine(true, "FOV Applier: on Main Camera in the open scene."));
+            opened.Add(scenes);
+
+            VisualElement buttons = Buttons();
+            buttons.Add(LeftButton("Reset to Default"));
+            buttons.Add(LeftButton("Copy…"));
+            buttons.Add(LeftButton("Open the script"));
+            opened.Add(buttons);
+            return opened;
+        }
+
+        // Sample control: min box, one bar with the chosen range and a Default marker on it, max box.
+        static VisualElement RangeWithDefault()
+        {
+            VisualElement line = Row("sp-range-line");
+            Label label = new Label("Range and Default");
+            label.AddToClassList("sp-range-label");
+            line.Add(label);
+
+            FloatField lowest = new FloatField { value = 60 };
+            lowest.AddToClassList("sp-range-box");
+            line.Add(lowest);
+
+            VisualElement track = new VisualElement();
+            track.AddToClassList("sp-track");
+            VisualElement fill = new VisualElement();
+            fill.AddToClassList("sp-track-fill");
+            track.Add(fill);
+            VisualElement marker = new VisualElement();
+            marker.AddToClassList("sp-default-marker");
+            marker.style.left = Length.Percent(20);
+            track.Add(marker);
+            Label markerLabel = new Label("Default 70");
+            markerLabel.AddToClassList("sp-default-label");
+            markerLabel.style.left = Length.Percent(20);
+            track.Add(markerLabel);
+            line.Add(track);
+
+            FloatField highest = new FloatField { value = 110 };
+            highest.AddToClassList("sp-range-box");
+            line.Add(highest);
+            return line;
+        }
+
+        static Foldout Fold(string title, bool isOpen)
+        {
+            Foldout foldout = new Foldout { text = title, value = isOpen };
+            foldout.AddToClassList("sp-fold");
+            return foldout;
+        }
+
+        static Label GroupHeader(string text)
+        {
+            Label header = new Label(text);
+            header.AddToClassList("gm-group-header");
+            header.AddToClassList("sp-group");
+            return header;
+        }
+
+        static Label Sub(string text)
+        {
+            Label label = new Label(text);
+            label.AddToClassList("sp-subhead");
+            return label;
+        }
+
+        static VisualElement SettingRow(bool isHeader, string inGame, string index, string name, string kind, string defaultValue, string needs, bool isMatch)
+        {
+            VisualElement row = Row("sp-row");
+            if (isHeader)
+            {
+                row.AddToClassList("sp-table-head");
+                row.Add(Column(new Label(""), "sp-col-toggle"));
+            }
+            else
+            {
+                row.Add(Column(new Toggle { value = inGame == "on" }, "sp-col-toggle"));
+            }
+            if (inGame == "off")
+            {
+                row.AddToClassList("sp-off");
+            }
+            if (isMatch)
+            {
+                row.AddToClassList("sp-match");
+            }
+            Label arrow = new Label(isHeader ? "" : (isMatch ? "▼" : "▶"));
+            arrow.AddToClassList("sp-arrow");
+            row.Add(arrow);
+            Label handle = new Label(isHeader ? "" : "≡");
+            handle.AddToClassList("gm-handle");
+            row.Add(handle);
+            Label rank = new Label(index);
+            rank.AddToClassList(isHeader ? "sp-rank-head" : "gm-rank");
+            row.Add(rank);
+            // Like game management's state rows: the badge joins a field-like box, so each row reads as its own block.
+            VisualElement body = Row(isHeader ? "sp-row-body-head" : "sp-row-body");
+            body.Add(Column(new Label(name), "sp-col-name"));
+            body.Add(Column(new Label(kind), "sp-col-kind", "sp-separated"));
+            body.Add(Column(new Label(defaultValue), "sp-col-default", "sp-separated"));
+            body.Add(Column(new Label(needs), "sp-col-needs", "sp-separated"));
+            if (isHeader)
+            {
+                body.Add(Column(new Label(""), "sp-col-menu"));
+            }
+            else
+            {
+                body.Add(Column(new Button { text = "⋯" }, "sp-col-menu"));
+            }
+            row.Add(body);
+            return row;
+        }
+
+        static VisualElement Section(string title, out VisualElement card)
+        {
+            VisualElement section = new VisualElement();
+            VisualElement header = Row("gm-section-header");
+            Label label = new Label(title);
+            label.AddToClassList("gm-section-title");
+            label.AddToClassList("sp-accent-title");
+            header.Add(label);
+            header.Add(SmallButton("?", "gm-help-button"));
+            section.Add(header);
+            card = new VisualElement();
+            card.AddToClassList("gm-card");
+            section.Add(card);
+            return section;
+        }
+
+        static VisualElement StatusLine(bool isFine, string text)
+        {
+            VisualElement line = Row("sp-status-line");
+            VisualElement dot = new VisualElement();
+            dot.AddToClassList("sp-dot");
+            dot.AddToClassList(isFine ? "sp-dot-ok" : "sp-dot-warn");
+            line.Add(dot);
+            line.Add(new Label(text));
+            return line;
+        }
+
+        static VisualElement Column(VisualElement element, string className, string secondClassName = null)
+        {
+            element.AddToClassList(className);
+            if (secondClassName != null)
+            {
+                element.AddToClassList(secondClassName);
+            }
+            return element;
+        }
+
+        static VisualElement Row(string className)
+        {
+            VisualElement row = new VisualElement();
+            row.style.flexDirection = FlexDirection.Row;
+            row.style.alignItems = Align.Center;
+            row.AddToClassList(className);
+            return row;
+        }
+
+        static VisualElement Buttons()
+        {
+            VisualElement buttons = new VisualElement();
+            buttons.AddToClassList("sp-buttons");
+            return buttons;
+        }
+
+        static Button LeftButton(string text)
+        {
+            Button button = new Button { text = text };
+            button.AddToClassList("gm-left-button");
+            return button;
+        }
+
+        static Button SmallButton(string text, string className)
+        {
+            Button button = new Button { text = text };
+            button.AddToClassList(className);
+            return button;
+        }
+
+        static Label Hint(string text)
+        {
+            Label hint = new Label(text);
+            hint.AddToClassList("gm-hint");
+            return hint;
+        }
+    }
+
+    public class SettingsPagePrototypeWindow : EditorWindow
+    {
+        void CreateGUI()
+        {
+            rootVisualElement.Add(SettingsPagePrototypeProvider.BuildPage());
+        }
+    }
+}

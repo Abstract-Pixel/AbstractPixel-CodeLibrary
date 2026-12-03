@@ -1,6 +1,6 @@
 # 10 README: the front door the stranger reads
 
-Type: docs      Blocked by: 09
+Type: docs      Blocked by: 18
 Risk: small
 Models: builder claude-sonnet-5-5, medium (the stranger and the owner read it, so not Haiku) · checker claude-haiku-5-5, high (every code block compiles, every step names a real menu or button) · hand-off claude-haiku-5-5, high
 Budgets (tokens): builder 120000 ≤ BUILDER_CAP · checker 80000 ≤ CHECKER_CAP · orchestrator 20000 ≤ ORCHESTRATOR_CAP · fix reserve 40000
@@ -45,3 +45,8 @@ fixes (Q38). So everything a new developer needs to get from nothing to a workin
 LIB/Modules/Settings/README.md LIB/Modules/Settings/Runtime/Public\ API
 
 ## From ticket NN
+
+## From planning 2026-12-03
+
+The README also covers, in the same plain steps: the Settings Page (search, tabs, opening a Setting, the range control),
+"Set up scenes on save" and the toolbar button, Fix navigation, and the "Make a copy" window with its two choices.

@@ -1,6 +1,6 @@
 # 15 Docs window hookup
 
-Type: implement      Blocked by: 14, GM-12b (game management's map, ticket 12b: the shared docs window and services)
+Type: implement      Blocked by: 14
 Risk: small
 Models: builder claude-sonnet-5-5, medium · checker none (the orchestrator runs the lint and tests) · hand-off claude-haiku-5-5, high
 Budgets (tokens): builder 120000 ≤ BUILDER_CAP · checker 0 · orchestrator 20000 ≤ ORCHESTRATOR_CAP · fix reserve 40000
@@ -30,3 +30,8 @@ finished without it.
 LIB/Modules/Settings/Editor/Documentation LIB/EditorModules/Documentation
 
 ## From ticket NN
+
+## From planning 2026-12-03
+
+No longer waits for game management's 12b: the Documentation editor module exists now (owner). Hook the Settings
+pages into it, and make each `?` button on the Settings Page open its page.

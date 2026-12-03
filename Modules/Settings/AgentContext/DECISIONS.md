@@ -74,3 +74,20 @@ before hardening make the tool production ready; hardening checks the whole syst
 | # | Question | Decision |
 |---|---|---|
 | Q41 | Rally development builds | Whenever a checker dogfoods in Rally (every ticket that changed runtime code: 02 to 07 and 13), it makes a Rally development build and runs the Rally build walk (PIPELINE.md), because many Settings do not work in the Editor. This replaces Q21's "once per mega group". Never a release build; Steam closed; the owner's save backed up and restored. |
+
+## Round 6 (2026-12-03): ease of use, setup, finding, scenes, navigation, copies
+
+| # | Question | Decision |
+|---|---|---|
+| Q42 | New plan or fold in | Fold into the existing map (one route). 08 splits into 08a and 08b; new tickets 17, 19, 18. |
+| Q43 | "Scene-specific settings" | Scene objects that react to a Setting (Appliers). Setup should add them automatically. Keep ticket 05's zero-setup aim too ("have both"). |
+| Q44 | Finding settings | A search box on the Settings Page in the Editor only (not in the player's menu). |
+| Q45 | Navigation | Create Settings and Fill Rows add `AutoSpatialNavigation`; a Fix navigation button for older menus. Fix `AutoSpatialNavigation` until it works, then it replaces `AutoVerticalNavigation`, which moves to a new `Deprecated` folder. Test with keyboard and a virtual gamepad (no pad connected). |
+| Q46 | Copies | Real copies, not prefab variants. Menu, Row type, Setting and Registry. The copy window has two choices only: "Change how it looks" and "Make a new Setting from this one" (no "another game" choice: hard to understand and not needed). |
+| Q47 | Polymorphic drawer | Use or change it only where it helps. |
+| Q48 | Scene setup | Fully automatic when the developer turns it on: "Set up scenes on save", off by default, in a Settings dropdown next to Play / Pause in the toolbar, and on the page. |
+| Q49 | Rally and strangers | Rally dogfoods the new architecture; the stranger projects test onboarding. |
+| Q50 | Docs | Documentation editor module, its default styling, no extra styling. Ticket 15 no longer waits for game management. |
+| Q51 | Page look | Approved after nine drafts: game management's page style plus a subtle violet accent. Full rules in `SETTINGS-PAGE-STYLE.md`. |
+| Q52 | Save system | Migration done: Rally and the Lab both on save v2. Drop v1 support and the `game-management-rework` step for Settings. |
+| Q53 | Code quality | The owner's three priorities, in every ticket and checker: names a beginner understands from the names alone; easy to use; stable. |

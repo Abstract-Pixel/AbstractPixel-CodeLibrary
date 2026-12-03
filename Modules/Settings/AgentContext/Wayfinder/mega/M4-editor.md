@@ -1,4 +1,4 @@
-# Mega ticket M4: Settings Page, Create Settings and the README
+# Mega ticket M4: the Settings Page
 
 Run: `/feature-run run <path to this file>`. Brief: [../BRIEF.md](../BRIEF.md). Route and status: [../map.md](../map.md).
 
@@ -9,11 +9,11 @@ normal per-ticket loop with its own header, checks and close, exactly as in sing
 
 | # | Ticket | Guide |
 |---|---|---|
-| 08 | [Settings Page and Preset table](../tickets/08-settings-page.md) | ~28% |
-| 09 | [Create Settings, Game Copy, Fill Rows, game management hook](../tickets/09-create-settings.md) | ~24% |
-| 10 | [README: the front door the stranger reads](../tickets/10-readme.md) | ~6% |
+| 08a | [Settings Page: setup card and the Settings list](../tickets/08a-settings-page-list.md) | ~24% |
+| 08b | [The opened Setting, Add Setting and the Preset table](../tickets/08b-opened-setting-and-presets.md) | ~26% |
 
-Ticket 08 is blocked by ticket 01 (the owner's look). If 01 is not done, this group skips 08, 09 and 10 and reports it.
+Milestone: the approved Settings Page works on Rally's real Registry. Ticket 01 (the look) is done; the style is `AC/SETTINGS-PAGE-STYLE.md`.
+Exit rows: 08a and 08b closed; stills at three widths match the approved stills.
 
 ## How the orchestrator runs it
 
@@ -25,6 +25,6 @@ Ticket 08 is blocked by ticket 01 (the owner's look). If 01 is not done, this gr
 4. Stop at a ticket boundary when the 5-hour window reaches `USAGE_WAIT_5H` or the week reaches `USAGE_STOP_WEEKLY`
    (LIMITS.md), or a bug list fails twice. Write the ledger line and stop; any mode resumes from the map.
 5. **End of group:** no development build (editor-only group). Rally compiles clean and the Rally settings walk passes once.
-   Then the orchestrator stops: ticket 11, the code read, runs on Opus, which the owner starts.
+   Then show the owner the Preset table stills (never prototyped) and continue with M7.
 
-Usage guide: about 58% of a 5-hour window. If the window resets mid-group, carry on after the reset.
+Usage guide: about 50% of a 5-hour window. If the window resets mid-group, carry on after the reset.

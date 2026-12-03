@@ -40,3 +40,10 @@ Usage guide: about 12% of a 5-hour window.
 LIB/Modules/Settings/Editor/Documentation LIB/Modules/Settings/Samples
 
 ## From ticket NN
+
+## From planning 2026-12-03
+
+- Pages are written for the library's Documentation editor module (`LIB/EditorModules/Documentation`), with its
+  **default styling and no extra styling** (owner). The violet accent belongs to the Settings Page only.
+- Add pages for the new tools: the Settings Page, scene setup and the toolbar button, keyboard and controller
+  navigation, and making copies. Guide images: taken at 2x, imported uncompressed with no mipmaps, drawn at half size.

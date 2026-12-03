@@ -9,14 +9,15 @@ and update this map.
 The Settings module keeps its shape (Registry, Settings, Settings Manager, uGUI Rows), but:
 
 - the code is small and plain enough that the owner can read any script and know what it does without asking an agent;
-- a new game sets up settings in about 9 steps from the Settings Page, with no per-level components and no Settings
+- a new game sets up settings in about 9 steps from the Settings Page (approved look), with navigation and scene
+  setup added for it, and copies of the menu, Rows or a Setting made from one window, with no per-level components and no Settings
   Manager in any scene (it starts itself, so no race conditions);
 - a game without game management can show the menu by itself, and hand it to game management later;
 - one small public API reads, changes, resets and listens to any Setting, and says when Settings are Loaded;
 - only the Settings players use are added (Upscaler, Reset to Defaults, Camera Shake, UI Scale, FPS counter);
-- it works in Rally Shift (Unity 6.3, save v1) and the Lab (Unity 7, save v2), and compiles on Unity 6.7;
+- it works in Rally Shift (Unity 6.3) and the Lab (Unity 7), both on save system v2, and compiles on Unity 6.7;
 - a stranger with only the README and the public API sets it up (hardening), and the whole module was read for bugs;
-- in-Editor docs pages exist (their window waits for game management's shared docs engine).
+- in-Editor docs pages exist in the library's Documentation module.
 
 Finished within 1.5 weekly usage windows at most. Why: [../ANALYSIS.md](../ANALYSIS.md). What:
 [../DESIGN.md](../DESIGN.md). Owner's answers: [../DECISIONS.md](../DECISIONS.md).
@@ -65,34 +66,43 @@ Rules that keep the switch safe:
 
 | # | Ticket | Type | Blocked by | Mega | Status |
 |---|---|---|---|---|---|
-| 01 | [Look of the Settings Page, Preset table and Create Settings](tickets/01-settings-page-look.md) | prototype, owner | none | none | open |
+| 01 | [Look of the Settings Page, Preset table and Create Settings](tickets/01-settings-page-look.md) | prototype, owner | none | none | done |
 | 02 | [Core cleanup: one face, defaults in constructors, Save Keys, Rally's Registry moves out](tickets/02-core-cleanup.md) | implement | none | M1 | open |
 | 03 | [The manager starts itself; one way to change a Setting; saving; WhenLoaded; save v1 and v2](tickets/03-one-change-path.md) | implement | 02 | M1 | open |
 | 04 | [Settings Volume: brightness, motion blur and anti-aliasing with no per-level setup](tickets/04-settings-volume.md) | implement | 03 | M2 | open |
 | 05 | [Appliers know their Setting; Camera Shake and UI Scale with zero setup](tickets/05-appliers-shake-ui-scale.md) | implement | 04 | M2 | open |
 | 06 | [Upscaler, FPS counter and Reset to Defaults](tickets/06-upscaler-fps-reset.md) | implement | 05 | M3 | open |
 | 07 | [Optional packages and Unity 6.7](tickets/07-optional-packages.md) | implement | 06 | M3 | open |
-| 08 | [Settings Page and Preset table](tickets/08-settings-page.md) | implement | 01, 07 | M4 | open |
-| 09 | [Create Settings, Game Copy, Fill Rows and the game management hook](tickets/09-create-settings.md) | implement | 08 | M4 | open |
-| 10 | [README: the front door the stranger reads](tickets/10-readme.md) | docs | 09 | M4 | open |
+| 08a | [Settings Page: setup card and the Settings list](tickets/08a-settings-page-list.md) | implement | 07 | M4 | open |
+| 08b | [The opened Setting, Add Setting and the Preset table](tickets/08b-opened-setting-and-presets.md) | implement | 08a | M4 | open |
+| 09 | [Create Settings, Game Copy, Fill Rows and the game management hook](tickets/09-create-settings.md) | implement | 08b | M7 | open |
+| 17 | [Keyboard and controller navigation that sets itself up](tickets/17-controller-navigation.md) | implement | 09 | M7 | open |
+| 19 | [Scene setup: a toolbar button and "set up scenes on save"](tickets/19-scene-setup.md) | implement | 17 | M7 | open |
+| 18 | [Make a copy: menu, Row types, Settings and the Registry](tickets/18-copy-window.md) | implement | 19 | M8 | open |
+| 10 | [README: the front door the stranger reads](tickets/10-readme.md) | docs | 18 | M8 | open |
 | 11 | [Code read: bugs, simpler code, slower code (no fixes)](tickets/11-code-read.md) | task | 10 | none | open |
 | 12 | [Stranger test: a new developer sets up Settings without game management](tickets/12-stranger-test.md) | implement | 10 | M5 | open |
 | 13 | [Hardening fixes: the code read and the stranger report](tickets/13-hardening-fixes.md) | implement | 11, 12 | M5 | open |
 | 14 | [Docs pages and the sample](tickets/14-docs-pages-and-sample.md) | docs | 13 | M6 | open |
-| 15 | [Docs window hookup](tickets/15-docs-window.md) | implement | 14, GM-12b | M6 | open |
+| 15 | [Docs window hookup](tickets/15-docs-window.md) | implement | 14 | M6 | open |
 | 16 | [Owner walk: what only a person can check](tickets/16-owner-walk.md) | task, owner | 14 | none | open |
 
 Mega groups: [M1 core](mega/M1-core.md) (02, 03) · [M2 scenes](mega/M2-scenes.md) (04, 05) ·
-[M3 features](mega/M3-features.md) (06, 07) · [M4 editor](mega/M4-editor.md) (08, 09, 10) ·
+[M3 features](mega/M3-features.md) (06, 07) · [M4 page](mega/M4-editor.md) (08a, 08b) · [M7 setup](mega/M7-setup.md) (09, 17, 19) ·
+[M8 copies and README](mega/M8-copies-readme.md) (18, 10) ·
 [M5 hardening](mega/M5-hardening.md) (12, 13) · [M6 docs](mega/M6-docs.md) (14, 15). Ticket 11 runs alone (Opus).
 
-Ticket 01 needs the owner but no Editor run, so it may happen any time before 08, even between mega groups.
-The plan is finished when 16 is done. Ticket 15 may close later, whenever game management's 12b is done.
+The plan is finished when 16 is done.
 
 When a ticket closes: Status `done`, one line under "Decisions so far", hand-off in `../Sessions/<ticket file name>/HANDOFF.md`.
 Anything a later ticket needs goes into that ticket's file under `## From ticket NN` (adds checks only).
 
 ## Decisions so far
+
+- [Planning grill, round 6 (2026-12-03)](../DECISIONS.md): ease-of-use plan folded in. Ticket 01 approved (style in
+  [../SETTINGS-PAGE-STYLE.md](../SETTINGS-PAGE-STYLE.md)); 08 split into 08a and 08b; new tickets 17 (navigation sets
+  itself up), 19 (scene setup, toolbar button) and 18 (copy window); save system v2 only, code on library `main`;
+  docs in the Documentation module, so 15 no longer waits for game management.
 
 - [Planning grill, rounds 1 and 2 (2026-11-29)](../DECISIONS.md): keep the architecture; Settings Volume; one Applier
   per kind; Settings Page with a Preset table; save v1 and v2 through one adapter; Rally's save v2 move is a separate

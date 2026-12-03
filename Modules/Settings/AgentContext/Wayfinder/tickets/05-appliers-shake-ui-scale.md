@@ -47,3 +47,8 @@ Tests first where logic allows (the gain and reference-resolution maths, bind an
 LIB/Modules/Settings/Runtime ProjectRallyShift/Assets/[1]Project/GameplaySystems/Car/CarCore/CarPrefabs ProjectRallyShift/Assets/[1]Project/ProjectServices/Settings
 
 ## From ticket NN
+
+## From planning 2026-12-03
+
+Keep the zero-setup aim (owner: "have both"). For each Applier that still needs a scene part, record what it needs in
+one place on the Setting or the Applier, so ticket 19's scene setup and the Settings Page can read it.

@@ -1,0 +1,70 @@
+/* THROWAWAY PROTOTYPE: the Settings page uses game management's page sheet, plus a soft violet accent. */
+.sp-accent-title { border-left-width: 3px; border-left-color: rgba(167, 139, 250, 0.6); padding-left: 6px; }
+.sp-page .gm-tab-open { border-bottom-color: rgb(167, 139, 250); }
+.sp-page .gm-card { border-color: rgba(167, 139, 250, 0.18); }
+.sp-sample { font-size: 10px; color: rgb(196, 181, 253); margin-left: 6px; -unity-font-style: italic; }
+.sp-table-head { opacity: 0.65; font-size: 11px; }
+.sp-row { flex-direction: row; align-items: center; min-height: 20px; border-radius: 3px; }
+.sp-row:hover { background-color: rgba(167, 139, 250, 0.07); }
+.sp-match { background-color: rgba(167, 139, 250, 0.10); }
+.sp-off { opacity: 0.5; }
+.sp-col-toggle { width: 22px; flex-shrink: 0; }
+.sp-col-name { width: 150px; flex-shrink: 0; }
+.sp-col-kind { width: 80px; flex-shrink: 0; }
+.sp-col-default { width: 70px; flex-shrink: 0; }
+.sp-col-needs { flex-grow: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sp-col-menu { width: 26px; flex-shrink: 0; margin: 0; padding: 0; }
+.sp-search { margin: 0 0 4px 0; }
+.sp-dot { width: 8px; height: 8px; border-radius: 4px; margin-right: 6px; flex-shrink: 0; }
+.sp-dot-ok { background-color: rgb(95, 191, 122); }
+.sp-dot-warn { background-color: rgb(224, 168, 74); }
+.sp-status-line { flex-direction: row; align-items: center; margin: 2px 0; }
+.sp-buttons { flex-direction: row; flex-wrap: wrap; margin-top: 6px; }
+.gm-page .sp-col-toggle { flex-grow: 0; width: 22px; min-width: 22px; margin: 0; }
+.gm-page .sp-col-toggle .unity-base-field__label { display: none; }
+.gm-page .sp-col-menu { flex-grow: 0; height: 16px; }
+/* one joined bar of tabs */
+.sp-segmented { flex-direction: row; margin: 6px 0 4px 0; border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 4px; overflow: hidden; }
+.sp-segment { flex-grow: 1; flex-basis: 0; margin: 0; border-width: 0 1px 0 0; border-radius: 0; border-color: var(--unity-colors-default-border); padding: 3px 4px; }
+.sp-segment:last-child { border-right-width: 0; }
+.sp-segment-open { background-color: rgba(167, 139, 250, 0.16); -unity-font-style: bold; }
+/* index badge and the opened Setting */
+.sp-index { width: 24px; height: 16px; margin: 0 4px 0 0; -unity-text-align: middle-center; font-size: 10px; background-color: rgba(255, 255, 255, 0.08); border-radius: 3px; flex-shrink: 0; }
+.sp-arrow { width: 14px; flex-shrink: 0; -unity-text-align: middle-center; opacity: 0.7; }
+.sp-opened { margin: 0 0 4px 40px; padding: 6px 8px; border-left-width: 2px; border-left-color: rgba(167, 139, 250, 0.45); background-color: rgba(167, 139, 250, 0.03); border-radius: 0 3px 3px 0; }
+.sp-subhead { -unity-font-style: bold; font-size: 11px; opacity: 0.75; margin: 6px 0 2px 0; }
+.sp-rank-head { min-width: 22px; -unity-text-align: middle-center; }
+.sp-row .gm-rank { margin-right: 6px; }
+.sp-row .sp-rank-head { margin-right: 6px; }
+.gm-page .sp-search { width: auto; flex-grow: 1; align-self: stretch; }
+.sp-group { margin: 6px 0 0 18px; }
+.sp-fold { margin: 2px 0; }
+.sp-fold > Toggle { -unity-font-style: bold; margin: 0; }
+.sp-range-line { margin: 18px 0 4px 0; }
+.sp-range-label { width: 40%; min-width: 110px; max-width: 180px; flex-shrink: 0; padding-left: 3px; }
+.gm-page .sp-range-box { flex-grow: 0; width: 48px; min-width: 48px; margin: 0; }
+.sp-track { flex-grow: 1; height: 4px; margin: 0 10px; border-radius: 2px; background-color: rgba(255, 255, 255, 0.15); }
+.sp-track-fill { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: 2px; background-color: rgba(255, 255, 255, 0.35); }
+.sp-default-marker { position: absolute; top: -5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background-color: rgb(167, 139, 250); border-width: 2px; border-color: rgb(40, 40, 40); }
+.sp-default-label { position: absolute; top: -21px; margin-left: -28px; width: 56px; -unity-text-align: middle-center; font-size: 10px; color: rgb(196, 181, 253); }
+.sp-row { margin: 2px 0; }
+.sp-row .gm-rank { margin-right: 0; }
+.sp-row-body { flex-grow: 1; min-width: 0; height: 18px; padding: 0 4px; background-color: var(--unity-colors-input_field-background); border-width: 1px; border-color: var(--unity-colors-input_field-border); border-radius: 0 3px 3px 0; }
+.sp-row-body-head { flex-grow: 1; min-width: 0; padding: 0 5px; }
+.sp-match .sp-row-body { border-color: rgba(167, 139, 250, 0.55); }
+.sp-row .sp-col-menu { margin-left: 4px; }
+.sp-row-body { background-color: rgba(255, 255, 255, 0.05); border-color: rgba(167, 139, 250, 0.22); padding-right: 0; }
+.sp-separated { border-left-width: 1px; border-left-color: rgba(255, 255, 255, 0.12); padding-left: 6px; }
+.sp-row-body-head .sp-separated { border-left-color: rgba(0, 0, 0, 0); }
+.gm-page .sp-row-body .sp-col-menu { margin: 0; height: 16px; width: 24px; border-width: 0 0 0 1px; border-radius: 0 2px 2px 0; border-color: rgba(167, 139, 250, 0.22); background-color: rgba(255, 255, 255, 0.04); }
+.sp-col-needs { width: 190px; flex-grow: 1; }
+/* opened Setting: full width under its row, joined to it, one soft outline */
+.sp-match { margin-bottom: 0; }
+.sp-match .sp-row-body { border-bottom-right-radius: 0; }
+.sp-opened { margin: 0 0 4px 0; padding: 6px 8px 8px 8px; border-width: 0 1px 1px 1px; border-left-width: 1px; border-color: rgba(167, 139, 250, 0.22); border-left-color: rgba(167, 139, 250, 0.22); border-radius: 0 0 3px 3px; background-color: rgba(255, 255, 255, 0.03); }
+/* each foldout is its own box, header drawn like game management's state inspector */
+.sp-fold { margin: 0 0 6px 0; border-width: 1px; border-color: var(--unity-colors-inspector_titlebar-border); border-radius: 3px; overflow: hidden; }
+.sp-fold > .unity-foldout__toggle { margin: 0; min-height: 22px; padding: 0 4px; background-color: var(--unity-colors-inspector_titlebar-background); }
+.sp-fold > .unity-foldout__toggle:hover { background-color: var(--unity-colors-inspector_titlebar-background-hover); }
+.sp-fold > .unity-foldout__toggle .unity-foldout__text { -unity-font-style: bold; }
+.sp-fold > .unity-foldout__content { margin: 0; padding: 6px 8px; }

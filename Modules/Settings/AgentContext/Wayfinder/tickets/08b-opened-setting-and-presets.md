@@ -1,0 +1,72 @@
+# 08b Settings Page: the opened Setting, Add Setting and the Preset table
+
+Type: implement      Blocked by: 08a
+Tier: big. Models: builder claude-sonnet-5-5, high; checker claude-sonnet-5-5, high (2 sessions: A tests and stills, B code review and close); hand-off claude-haiku-5-5, high
+Budgets (tokens): builder 280000 ≤ BUILDER_CAP · checker 2 × 200000 ≤ CHECKER_CAP · orchestrator 50000 · fix reserve 100000
+Estimate: about 26% of a 5-hour window (a custom range control, per-kind fields, a table editor, a picker).
+Batches: rows 1-5, then 6-10.
+
+## Why
+Each Setting has metadata (what the player sees, its value, its Save Key, its rules, its scene needs) that today sits
+in one flat list. The owner wants each group in its own box, and one slider that holds min, max and the Default.
+
+## What you will see
+Clicking a row's arrow opens the Setting right under it, full width from the tick box to the ⋯ button and joined to the
+row by one outline. Inside are boxed foldouts like game management's state inspector: What the player sees and Value
+open, Saving, When it can be changed and In scenes closed. For a slider Setting, Value shows a number box for the
+lowest value, a bar, and a number box for the highest value; a violet marker on the bar, labelled "Default 70", is
+dragged to set the Default and cannot leave the range. A list Setting shows its options and picks its Default from
+them; an on/off Setting shows a toggle. Reset to Default, Copy… (opens the copy window from ticket 18; greyed until
+then) and Open the script sit under the foldouts. The `+` button lists only Setting types the game does not have yet,
+with a search box. The Graphics Preset row opens a Preset table: one row per controlled Setting, one column per tier.
+
+## Defaults and side effects
+- Only one Setting is open at a time; opening another closes the first. `assumed`
+- The foldout open/closed state is remembered per foldout name for the session (EditorPrefs off). `assumed`
+- Changing the range moves the Default inside it if it fell outside (and says so in the hint line). `assumed`
+- The debug toolbar's actions (apply, save, reset, wipe saved value) move into the opened Setting's ⋯ menu;
+  `SettingDebugToolbarDrawer` is deleted. `confirmed by owner` (old plan Q14)
+- The shared polymorphic drawer is changed only if a change clearly helps Settings and every other user of it
+  (owner: "use it only if it helps"). Any change keeps every current user working.
+
+## Preconditions
+- 08a `done`. Library `main`, clean in `Modules/Settings` and `Core/Editor`.
+
+## Reuse (do not write again)
+- 08a's page, rows and sheet. Game management's `StateInspector.uss` (`.si-panel-foldout` look).
+- `Core/Editor/CustomAttributes/PolmorphicAttribute/PolymorphicTypeUtility.cs` (finds types), `PolymorphicDrawerEditor.cs`
+  (has a copy/paste clipboard), `Core/Editor/PolymorphicListDrawer.cs`, Core's search dropdown.
+- `Runtime/BackEnd/DataTypes/*` (Float, Int, Bool, options Settings), `GraphicsPresetSetting/` and `SettingOverrideMapping.cs`.
+
+## Read first (the builder reads only these)
+- `AC/SETTINGS-PAGE-STYLE.md` sections "The opened Setting" and "Not prototyped"; the approved stills.
+- The Reuse files. `AC/DESIGN.md` section 9. Call the Skill tool with `ui-uitk` and `codebase-design`.
+
+## Rules that bite
+- Owner's three priorities: beginner-readable names; easy to use; stable.
+- The range control is one reusable editor element in its own file (for example `RangeWithDefaultField`), with a
+  plain public face: lowest, highest, default, step, whole numbers or not. Tests first for its clamping rules.
+- A shared Core drawer change must not break game management, the scene system or any other user: run their EditMode
+  tests too.
+- One type per file; about 400 lines at most; Undo and dirty on every asset change; version guards; no `var`.
+
+## Must-have rows
+| Id | Row | Verify by | Evidence expected |
+|---|---|---|---|
+| 1 | Opened Setting: full width, no indent, joined to its row, one outline | LOOK | stills 480/760/1200 vs approved still |
+| 2 | Five boxed foldouts in order, with the state-inspector header look; two open, three closed | LOOK | still |
+| 3 | Range control: min box, bar, max box, Default marker on the bar; Default can't leave the range; int snaps | TEST + PLAY | tests; Rally: drag marker on FOV, value saved, Undo works |
+| 4 | Value foldout changes with the kind: slider, list, on/off | LOOK | three stills |
+| 5 | Saving foldout edits the Save Key with the keep-it hint; changing it warns that players lose their value | TEST | test name |
+| 6 | `+` picker lists only types not already in the game, searchable, filtered to the open Category | TEST + PLAY | test; still |
+| 7 | Preset table: rows = controlled Settings, columns = tiers, header = Unity quality level, each cell its own control; values round-trip | TEST + PLAY | tests; Rally: edit one cell, Play, choose tier, value applies |
+| 8 | Debug actions in the ⋯ menu; `SettingDebugToolbarDrawer` deleted | PLAY | still of the menu |
+| 9 | Polymorphic drawer: either untouched, or changed with every module's tests passing; the reason written in BUILD-NOTES | TEST | test run of all EditMode assemblies |
+| 10 | Code quality: beginner-readable names, zero new warnings, no file over 400 lines | REVIEW | checker B's table |
+
+Angles: Rally's real Registry; a long description; 480 px width.
+
+## Stale if
+LIB/Modules/Settings/Editor LIB/Core/Editor LIB/Modules/Settings/Runtime/Implementations/GraphicsSetting/GraphicsPresetSetting
+
+## From ticket NN

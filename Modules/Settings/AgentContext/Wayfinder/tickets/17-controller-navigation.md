@@ -1,0 +1,67 @@
+# 17 Keyboard and controller navigation that sets itself up
+
+Type: implement      Blocked by: 09
+Tier: medium. Models: builder claude-sonnet-5-5, high; checker claude-sonnet-5-5, high; hand-off claude-haiku-5-5, high
+Budgets (tokens): builder 220000 ≤ BUILDER_CAP · checker 220000 ≤ CHECKER_CAP · orchestrator 40000 · fix reserve 80000
+Estimate: about 20% of a 5-hour window (Play-mode input on two projects, one Rally build walk).
+Why not Haiku for the checker: real input on menus in a shipped game.
+
+## Why
+The menu uses `AutoVerticalNavigation`; `AutoSpatialNavigation` does the job better but nothing adds it, so a menu made
+by hand can't be used with a controller. The owner wants it added during setup, a Fix button for older menus, and the
+vertical script retired once spatial works.
+
+## What you will see
+A menu made by Create Settings or filled by Fill Rows moves with arrow keys, D-pad and stick in every direction,
+including into and out of the tab bar, sliders and dropdowns, with the first Row selected when the menu opens with a
+controller. On the Settings Page, card 3 lists every Settings menu in the open scenes and prefabs: working ones get a
+green line; a menu without navigation gets a warning with Fix navigation (adds `AutoSpatialNavigation` with Undo) and
+Show (selects it). Rally's Settings menu now uses `AutoSpatialNavigation` and behaves at least as well as before.
+`AutoVerticalNavigation` lives in a `Deprecated` folder, marked obsolete with a message naming its replacement.
+
+## Defaults and side effects
+- `AutoSpatialNavigation` replaces `AutoVerticalNavigation` in the library's menu prefabs and in Rally's menu.
+  `confirmed by owner` (only once spatial works; fix spatial until it does)
+- `AutoVerticalNavigation` moves to `Core/Runtime/CommonUtilities/UiUtilities/Deprecated/` with its `.meta` (GUID kept),
+  gets `[Obsolete("Use AutoSpatialNavigation. ...")]`. Scenes and prefabs still using it keep working. `confirmed by owner`
+- Fix navigation never removes a component the developer added; it only adds. `assumed`
+- Testing uses the keyboard and a **virtual gamepad** (the owner has no pad connected). `confirmed by owner`
+
+## Preconditions
+- 09 `done` (the menu copy and Fill Rows exist). Rally Editor closed or idle; Steam closed for the build walk.
+
+## Reuse (do not write again)
+- `Core/Runtime/CommonUtilities/UiUtilities/AutoSpatialNavigation.cs` (1179 lines: split it while fixing, by part),
+  `SpatialUIRow.cs`, `SpatialNavigationAxis.cs`, `AutoSelectUIOnEnable.cs`, `SelectOnKeyboardNavigation.cs`.
+- Settings problem finding from 08a (card 3 shell). Rally's virtual gamepad recipes in `GMAC/Wayfinder/mega-07-09/RALLY-DOGFOOD.md`.
+
+## Read first (the builder reads only these)
+- The Reuse files; `Runtime/Prefabs/BaseSettingsMenu.prefab` (uses `AutoVerticalNavigation` three times).
+- `AC/SETTINGS-PAGE-STYLE.md` card 3. `AC/PIPELINE.md` "Rally settings walk" and "Rally build walk".
+
+## Rules that bite
+- Owner's three priorities: beginner-readable names; easy to use; stable.
+- `AutoSpatialNavigation` is over 1000 lines: split by responsibility into files under about 400 lines each, keeping
+  its GUID and serialized fields (`FormerlySerializedAs` on any rename).
+- Moving a script: `git mv` with its `.meta`. Never break a saved reference in Rally.
+- Test as a player: real keys and a virtual gamepad in Play mode, in the real menu flow. Invoke-only tests don't count.
+- Rally: never launch a player with Steam open; never a release build.
+
+## Must-have rows
+| Id | Row | Verify by | Evidence expected |
+|---|---|---|---|
+| 1 | Library menu: every Row, tab and the Back/Reset buttons reachable by keyboard arrows | PLAY | Lab Play-mode walk log + stills |
+| 2 | Same with a virtual gamepad (D-pad and stick), first Row selected on open | PLAY | walk log + stills |
+| 3 | Sliders change with left/right; dropdowns open and close with submit/cancel; focus never gets lost | PLAY | walk log |
+| 4 | Rally's Settings menu on `AutoSpatialNavigation`: Rally settings walk passes with keyboard and virtual gamepad | PLAY | walk table |
+| 5 | Rally build walk: the menu works with a virtual gamepad in a development build | BUILD | BUILD-WALK.md |
+| 6 | Card 3 lists menus; Fix navigation adds the component with Undo; Show selects the menu | TEST + PLAY | tests; still |
+| 7 | `AutoVerticalNavigation` in `Deprecated/`, GUID unchanged, obsolete message names the replacement | TEST | git diff of .meta; compile warning text |
+| 8 | Code quality: beginner-readable names, the split files each under about 400 lines, zero new warnings | REVIEW | checker table |
+
+Angles: keyboard, virtual gamepad, mouse after gamepad (switching devices mid-menu).
+
+## Stale if
+LIB/Core/Runtime/CommonUtilities/UiUtilities LIB/Modules/Settings/Runtime/Prefabs LIB/Modules/Settings/Editor
+
+## From ticket NN
