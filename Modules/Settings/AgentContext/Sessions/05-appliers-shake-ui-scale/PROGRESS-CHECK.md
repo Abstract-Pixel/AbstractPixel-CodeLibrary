@@ -35,3 +35,12 @@ Next checker, in this order:
 2. Rally settings walk (see the Handover above, step 1), with UI Scale and Camera Shake in steps 2 and 3. Also rerun the UI Scale rows (B1 touched them): 80% and 130% still at 1280x800, menu and HUD.
 3. Rally build walk (Handover above, step 3) with the ticket rows. Back up fonts, materials and the owner save first; Steam closed.
 4. Section 5 review, then close: CHECK-REPORT.md verdict, push, map.
+
+## Checker C (2026-12-04)
+- Rally library clone fast-forwarded to 62395b93 (code = 828e11dd). Rally compile FRESH, 0 console errors.
+- UI Scale rerun (after B1): PASS. 80% and 130% at 1280x800, main menu, Settings, in-level Settings (stills/checker-c). 130% runs off the left edge (OWNER, known). The builder's s05_menu_1280 fails its 130% half on navigation only (focus stays on Settings after Back); c05_menu_1280_130 covers it.
+- Rally settings walk: PASS (scenarios/checker-c). Real gamepad: every tab opens; FOV, brightness, UI Scale, master volume, Camera Shake changed and saved (save file read back). New Play session in level 2 and level 9: values back, Impulse Listener Gain 0.8 = Camera Shake 80% in both. Settings save deleted: defaults (FOV 70, UI 100%, shake 100%), no Settings error. Only console error everywhere: Steamworks init (Steam closed on purpose). Resolution and graphics preset left to the build walk (they do nothing real in the Editor).
+- Seen, not this ticket: Render Scale row shows "1%" for a saved 1.1.
+- ctx 165k
+- Rally build walk: PASS (BUILD-WALK.md). Camera Shake camera movement in the build left to the owner (Gain proven). Owner files and save restored, hashes match.
+- Review (section 5): done, CHECK-REPORT.md. Lint 0/0 on 31 files. ctx ~235k

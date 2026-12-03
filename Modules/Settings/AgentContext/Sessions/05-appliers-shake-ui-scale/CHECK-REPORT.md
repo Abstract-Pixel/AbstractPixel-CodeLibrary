@@ -1,4 +1,4 @@
-# 05 check report (part A, unfinished)
+# 05 check report
 
 ## Passes
 - State: tests 49/49 + 6/6, lint clean, Lab and Rally compile clean, code in Rally = tested commit.
@@ -13,8 +13,31 @@
 6. Camera Shake and UI Scale need Cinemachine and uGUI through the module's hard asmdef constraint (old, not this ticket).
 
 ## Found and fixed
-None.
+- B1 (checker B, 828e11dd): UI Scale now sizes canvases spawned under an existing object (search at most 4 times a second).
+
+## Checker C passes
+- Rally clone on 62395b93 (code 828e11dd), Rally compile clean.
+- UI Scale rerun after B1: PASS in Play and in the build.
+- Rally settings walk: PASS (every tab, gamepad changes saved, values back in level 2 and 9, Impulse Gain 0.8 at 80%, defaults after deleting the save).
+- Rally build walk: PASS (BUILD-WALK.md). Camera Shake movement at the gate in a build: OWNER.
+- Lint: 31 files, 0 errors, 0 warnings.
+
+## Review (section 5)
+- Names match the glossary (Setting, Applier, Registry). No duplicate of existing code found.
+- `SettingBinding` unbinds on disable and ignores a late Loaded callback after unbind: no leaked event.
+- `ImpulseListenerGains` and `CanvasScalerSizes` drop destroyed objects before re-applying; `ApplyToSpawned` keeps destroyed
+  keys until the next full apply (harmless, cleared on scene load or value change).
+- Nit: a kind that overrides `OnEnable` without calling base would throw in `OnDisable` (binding null). Not hit today.
+- Tests: `SpawnedChildCanvasScales` failed before the B1 fix, so it tests the code.
+
+## Owner items (not blockers)
+- 130% UI Scale runs Rally's menus off the left edge at 1280x800 (lower the max or fix Rally layouts).
+- Rally's driving HUD is World Space, so UI Scale never changes it.
+- Camera inversion is now player switch XOR device default.
+- Camera Shake movement at the finish gate in a build (BUILD-WALK.md steps).
+- Seen, older code: Render Scale row shows "1%" for 1.1; changing VSync moves the preset to Custom and the quality level Low -> Medium.
 
 ## Still open
-- B1 (above).
-- Rally settings walk, Unity 6.7 compile, Rally build walk with the ticket's rows: not done (see PROGRESS-CHECK.md Handover).
+None.
+
+VERDICT: PASS
