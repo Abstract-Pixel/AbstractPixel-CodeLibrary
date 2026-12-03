@@ -1,0 +1,96 @@
+using System.Collections.Generic;
+
+namespace AbstractPixel.EditorModules.Onboarding
+{
+    /// <summary>
+    /// Which page is showing and where Back and Next go. A run again leaves out the pages finished the first time; they
+    /// stay in <see cref="All"/>, ticked and locked, for a steps list that shows every step.
+    /// </summary>
+    public class OnboardingSteps
+    {
+        private readonly List<OnboardingPage> all;
+        private readonly List<OnboardingPage> shown;
+        private readonly bool runAgain;
+        private int currentIndex;
+
+        public OnboardingSteps(List<OnboardingPage> _pages, bool _runAgain)
+        {
+            all = _pages;
+            runAgain = _runAgain;
+            shown = new List<OnboardingPage>();
+            foreach (OnboardingPage page in _pages)
+            {
+                if (!IsLocked(page))
+                {
+                    shown.Add(page);
+                }
+            }
+        }
+
+        /// <summary>Every page, including those a run again skips.</summary>
+        public IReadOnlyList<OnboardingPage> All
+        {
+            get { return all; }
+        }
+
+        /// <summary>How many pages this run shows.</summary>
+        public int Count
+        {
+            get { return shown.Count; }
+        }
+
+        public OnboardingPage Current
+        {
+            get { return shown[currentIndex]; }
+        }
+
+        public bool IsLast
+        {
+            get { return currentIndex == shown.Count - 1; }
+        }
+
+        public string ProgressText
+        {
+            get { return "Step " + (currentIndex + 1) + " of " + shown.Count; }
+        }
+
+        public bool CanGoBack
+        {
+            get { return currentIndex > 0 && Current.BackAllowed; }
+        }
+
+        /// <summary>Moves to the next page. False on the last page: the run is finished.</summary>
+        public bool GoNext()
+        {
+            if (IsLast)
+            {
+                return false;
+            }
+            currentIndex++;
+            return true;
+        }
+
+        public bool GoBack()
+        {
+            if (!CanGoBack)
+            {
+                return false;
+            }
+            currentIndex--;
+            return true;
+        }
+
+        /// <summary>A page finished in an earlier run: shown ticked, and it cannot be opened again.</summary>
+        public bool IsLocked(OnboardingPage _page)
+        {
+            return runAgain && !_page.ShownOnRunAgain;
+        }
+
+        /// <summary>A page that is finished: locked from an earlier run, or behind the current page.</summary>
+        public bool IsTicked(OnboardingPage _page)
+        {
+            int index = shown.IndexOf(_page);
+            return IsLocked(_page) || (index >= 0 && index < currentIndex);
+        }
+    }
+}

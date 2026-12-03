@@ -1,0 +1,40 @@
+using System.Collections;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+
+// C2 before stills: shows page <index> of the Game Management setup window, full run or run-again (sample settings).
+public static class OnboardingStillBefore
+{
+    const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+    const string Asm = ", AbstractPixel.GameManagement.Editor";
+    const string Ns = "AbstractPixel.GameManagement.Editor.";
+
+    static System.Type T(string name) { return System.Type.GetType(Ns + name + Asm); }
+
+    public static string Show(int index, bool runAgain)
+    {
+        System.Type windowType = T("OnboardingWindow");
+        windowType.GetMethod("Open").Invoke(null, null);
+        EditorWindow window = null;
+        foreach (EditorWindow found in Resources.FindObjectsOfTypeAll<EditorWindow>()) if (found.GetType() == windowType) window = found;
+        object context = windowType.GetField("context", All).GetValue(window);
+        IList pages = (IList)windowType.GetField("pages", All).GetValue(window);
+        if (runAgain)
+        {
+            Object settings = AssetDatabase.LoadMainAssetAtPath("Packages/com.abstractpixel.library/Modules/GameManagement/Samples/01 Minimal Game/States/Minimal Game Settings.asset");
+            object choices = T("OnboardingChoices").GetMethod("ForExistingSettings").Invoke(null, new object[] { settings });
+            context.GetType().GetField("Choices", All).SetValue(context, choices);
+            context.GetType().GetField("PlayExists", All).SetValue(context, true);
+            context.GetType().GetField("Folder", All).SetValue(context, "Assets/Settings/GameManagement");
+            pages.RemoveAt(4); pages.RemoveAt(1); pages.RemoveAt(0);
+        }
+        if (index == pages.Count - 1)
+        {
+            context.GetType().GetField("Result", All).SetValue(context, System.Activator.CreateInstance(T("OnboardingResult"), true));
+        }
+        windowType.GetField("pageIndex", All).SetValue(window, index);
+        windowType.GetMethod("ShowPage", All).Invoke(window, null);
+        return "page " + index + " of " + pages.Count;
+    }
+}

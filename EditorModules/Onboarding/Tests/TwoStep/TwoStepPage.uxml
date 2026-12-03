@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
+    <ui:VisualElement name="pillHost" />
+    <ui:Button text="Back" name="backButton" />
+    <ui:Label text="" name="stepLabel" />
+    <ui:Button text="Next" name="nextButton" />
+</ui:UXML>
