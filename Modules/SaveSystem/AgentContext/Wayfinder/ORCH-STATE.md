@@ -162,3 +162,4 @@ Points spent mega C: 11 (weekly 66->77).
 - Fix round C4: PROMPT-fix-1.md (B3, B2, Select wrap at 760, B1 Scenes step-through) in session b7001fbf.
 - DECISION: keep Assets/SaveDocsLookPrototype until C3 is built (C3 uses it as the look reference), delete after C3. C2 and C3 get no separate checker (weekly); the combined stranger run exercises them; OWNER-WALK lists the look checks.
 - Combined stranger: Sessions/C4S/PROMPT-setup.md written (Sonnet). Then stranger (Haiku) + reader (Haiku) in GmStrangerTest, then one fix round, then restore GmStrangerTest.
+- C4 CLOSED: fix round fixed B1-B3 + Select button; library pushed 3ca46689; Lab pointer e4c9f9b. C2 builder started (Opus low, d44fe404). 5h 68, weekly 89.

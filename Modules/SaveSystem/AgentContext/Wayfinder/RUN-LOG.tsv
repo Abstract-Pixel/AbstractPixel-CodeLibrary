@@ -137,3 +137,6 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-03	C4	checker	opus-5.5 low	child_start	0		50	86	checker 2 (trimmed) - actually opus MEDIUM per get_session
 2026-12-03	C4	checker	opus-5.5 medium	child_end	0	~250	50	61	outcome=PASS most areas; fixed 4 small (406cdc0f); B2 sample links, B3 window opens last page
 2026-12-03	C4	fixer	sonnet-5.5 low	child_start	0		61	88	fix round (PROMPT-fix-1), session 1af9ca05 (b7001fbf has a leftover background task)
+2026-12-03	C4	fixer	sonnet-5.5 low	child_end	0		61	68	outcome=FIXED B1 B2 B3 + Select button
+2026-12-03	C4	orchestrator	opus	stage_close			68	89	library pushed 3ca46689, Lab pointer e4c9f9b
+2026-12-03	C2	builder	opus-5.5 low	child_start	0		68	89	all rows (session d44fe404)
