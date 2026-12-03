@@ -1,0 +1,101 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace AbstractPixel.EditorModules.Onboarding
+{
+    /// <summary>
+    /// The panel on the left of an onboarding window: every step with a tick once it is finished (or was finished in an earlier
+    /// run), the current step in bold, and under them a live preview of what the current step changes. It is darker than the
+    /// page, like the side panels of the docs window.
+    /// </summary>
+    internal sealed class OnboardingStepsRail : VisualElement
+    {
+        private const float RailWidth = 168;
+        private static readonly Color PanelColor = new Color(0f, 0f, 0f, 0.22f);
+        private static readonly Color TickColor = new Color(0.30f, 0.75f, 0.40f);
+        private static readonly Color MutedText = new Color(0.82f, 0.82f, 0.82f, 0.62f);
+
+        /// <summary>The box the page fills with its preview.</summary>
+        internal VisualElement PreviewHost { get; private set; }
+
+        internal OnboardingStepsRail(OnboardingSteps _steps)
+        {
+            name = "stepsRail";
+            style.width = RailWidth;
+            style.flexShrink = 0;
+            style.backgroundColor = PanelColor;
+            style.paddingTop = 12;
+            style.paddingBottom = 10;
+            style.paddingLeft = 10;
+            style.paddingRight = 10;
+
+            ScrollView scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            // Without a fixed width the labels inside a scroll view never wrap and long text is cut off.
+            scroll.contentContainer.style.width = RailWidth - 20;
+            Add(scroll);
+
+            Label heading = new Label("STEPS");
+            heading.style.fontSize = 10;
+            heading.style.color = MutedText;
+            heading.style.marginBottom = 6;
+            scroll.Add(heading);
+
+            int number = 1;
+            foreach (OnboardingPage page in _steps.All)
+            {
+                scroll.Add(StepRow(page, number, _steps));
+                number++;
+            }
+
+            Label previewHeading = new Label("WHAT THIS STEP CHANGES");
+            previewHeading.style.fontSize = 10;
+            previewHeading.style.color = MutedText;
+            previewHeading.style.marginTop = 16;
+            previewHeading.style.marginBottom = 4;
+            previewHeading.style.whiteSpace = WhiteSpace.Normal;
+            scroll.Add(previewHeading);
+
+            PreviewHost = new VisualElement();
+            PreviewHost.name = "stepsPreview";
+            scroll.Add(PreviewHost);
+        }
+
+        private static VisualElement StepRow(OnboardingPage _page, int _number, OnboardingSteps _steps)
+        {
+            bool isCurrent = _steps.Current == _page;
+            bool isTicked = _steps.IsTicked(_page);
+
+            VisualElement row = new VisualElement();
+            row.style.flexDirection = FlexDirection.Row;
+            row.style.alignItems = Align.FlexStart;
+            row.style.marginBottom = 5;
+
+            Label marker = new Label(isTicked ? "\u2713" : _number.ToString());
+            marker.style.width = 18;
+            marker.style.height = 18;
+            marker.style.flexShrink = 0;
+            marker.style.marginRight = 6;
+            marker.style.fontSize = 10;
+            marker.style.unityFontStyleAndWeight = FontStyle.Bold;
+            marker.style.unityTextAlign = TextAnchor.MiddleCenter;
+            marker.style.borderTopLeftRadius = 9;
+            marker.style.borderTopRightRadius = 9;
+            marker.style.borderBottomLeftRadius = 9;
+            marker.style.borderBottomRightRadius = 9;
+            marker.style.backgroundColor = isTicked ? TickColor : new Color(1f, 1f, 1f, 0.10f);
+            marker.style.color = isTicked ? Color.black : MutedText;
+            row.Add(marker);
+
+            Label title = new Label(_page.Title);
+            title.style.flexGrow = 1;
+            title.style.flexShrink = 1;
+            title.style.minWidth = 0;
+            title.style.whiteSpace = WhiteSpace.Normal;
+            title.style.unityFontStyleAndWeight = isCurrent ? FontStyle.Bold : FontStyle.Normal;
+            title.style.color = isCurrent || isTicked ? Color.white : MutedText;
+            row.Add(title);
+            return row;
+        }
+    }
+}

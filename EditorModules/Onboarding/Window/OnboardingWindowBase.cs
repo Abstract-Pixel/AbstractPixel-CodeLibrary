@@ -14,6 +14,7 @@ namespace AbstractPixel.EditorModules.Onboarding
     {
         private OnboardingSteps steps;
         private TContext context;
+        private OnboardingStepsRail rail;
 
         /// <summary>The name in the pill under the logo, for example "Game Management".</summary>
         protected abstract string ModuleName { get; }
@@ -27,11 +28,17 @@ namespace AbstractPixel.EditorModules.Onboarding
         /// <summary>Every page in order, including those a run again skips.</summary>
         protected abstract List<OnboardingPage<TContext>> CreatePages();
 
+        /// <summary>True for a window with a steps list on the left (ticks for finished steps) and a live preview of what the page changes.</summary>
+        protected virtual bool UseStepsRail
+        {
+            get { return false; }
+        }
+
         /// <summary>Opens the window as a utility window, at a size that fits a page, starting over from the project as it is now.</summary>
         protected static void ShowWindow<TWindow>(string _title) where TWindow : OnboardingWindowBase<TContext>
         {
             TWindow window = GetWindow<TWindow>(true, _title, true);
-            window.minSize = new Vector2(300, 360);
+            window.minSize = new Vector2(window.UseStepsRail ? 460 : 300, 360);
             Rect position = window.position;
             if (position.width < 440 || position.height < 460)
             {
@@ -66,7 +73,19 @@ namespace AbstractPixel.EditorModules.Onboarding
             rootVisualElement.Clear();
             OnboardingPage<TContext> page = CurrentPage;
             context.CanContinue = true;
-            OnboardingPageLoader.Load(rootVisualElement, PageFolder, page.Template, ModuleName, page.LargeHeader);
+            VisualElement pageHost = rootVisualElement;
+            if (UseStepsRail)
+            {
+                rail = new OnboardingStepsRail(steps);
+                rootVisualElement.style.flexDirection = FlexDirection.Row;
+                rootVisualElement.Add(rail);
+                pageHost = new VisualElement();
+                pageHost.style.flexGrow = 1;
+                pageHost.style.flexShrink = 1;
+                pageHost.style.minWidth = 0;
+                rootVisualElement.Add(pageHost);
+            }
+            OnboardingPageLoader.Load(pageHost, PageFolder, page.Template, ModuleName, page.LargeHeader);
             page.Wire(rootVisualElement, context);
 
             Label step = rootVisualElement.Q<Label>("stepLabel");
@@ -84,6 +103,11 @@ namespace AbstractPixel.EditorModules.Onboarding
 
         private void RefreshFooter()
         {
+            if (rail != null)
+            {
+                rail.PreviewHost.Clear();
+                CurrentPage.BuildPreview(rail.PreviewHost, context);
+            }
             Button back = rootVisualElement.Q<Button>("backButton");
             Button next = rootVisualElement.Q<Button>("nextButton");
             if (back == null || next == null)

@@ -1,0 +1,23 @@
+/* Look of the Save System setup window. Same cards and footer as the Game Management setup; the steps list is added by the window. */
+.save-ob-root { flex-grow: 1; background-color: var(--unity-colors-window-background); color: var(--unity-colors-default-text); padding: 6px 0 10px 0; }
+.save-ob-scroll { flex-grow: 1; padding: 6px 5% 0 5%; }
+.save-ob-inner { max-width: 560px; width: 100%; align-self: center; }
+.save-ob-logo-row { align-items: center; }
+.save-ob-logo { width: 140px; max-width: 100%; height: 32px; -unity-background-scale-mode: scale-to-fit; }
+.save-ob-pill-row { margin-top: 4px; }
+.save-ob-separator { height: 1px; align-self: stretch; margin: 10px 0; background-color: rgba(255, 255, 255, 0.18); }
+.save-ob-title { font-size: 18px; -unity-font-style: bold; margin-top: 10px; white-space: normal; }
+.save-ob-line { font-size: 11px; opacity: 0.7; margin-top: 2px; margin-bottom: 10px; white-space: normal; }
+.save-ob-note { font-size: 11px; opacity: 0.65; margin: 6px 0; white-space: normal; }
+.save-ob-subheading { -unity-font-style: bold; margin-top: 12px; margin-bottom: 4px; }
+.save-ob-card { background-color: rgba(0, 0, 0, 0.14); border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 5px; padding: 6px 10px; }
+.save-ob-row { margin: 2px 0; white-space: normal; }
+.save-ob-root .unity-base-field__label { width: 40%; min-width: 100px; max-width: 170px; flex-shrink: 0; white-space: normal; }
+.save-ob-root .unity-base-field { flex-grow: 1; min-width: 0; }
+.save-ob-root Button { align-self: flex-start; }
+.save-ob-footer { flex-direction: row; align-items: center; padding: 8px 5% 0 5%; }
+.save-ob-footer .save-ob-footer-button { align-self: auto; min-width: 80px; }
+.save-ob-step { flex-grow: 1; -unity-text-align: middle-center; font-size: 11px; opacity: 0.65; }
+.save-ob-primary { background-color: rgb(69, 89, 115); border-color: rgb(49, 70, 94); -unity-font-style: bold; }
+.save-ob-preview-line { font-size: 11px; opacity: 0.85; white-space: normal; margin-bottom: 3px; }
+.save-ob-preview-code { font-size: 11px; white-space: normal; margin-bottom: 3px; color: rgb(165, 205, 245); }

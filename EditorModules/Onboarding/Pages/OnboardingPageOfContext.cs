@@ -10,6 +10,11 @@ namespace AbstractPixel.EditorModules.Onboarding
         {
         }
 
+        /// <summary>Fills the live preview beside the steps list with what this step changes. Runs when the page shows and after every change.</summary>
+        public virtual void BuildPreview(VisualElement _preview, TContext _context)
+        {
+        }
+
         /// <summary>Runs when Next is pressed. Return false to stay on the page (the page says why).</summary>
         public virtual bool Leave(VisualElement _root, TContext _context)
         {

@@ -9,6 +9,12 @@ namespace AbstractPixel.EditorModules.Onboarding
         /// <summary>The page's UXML file name, without the extension, inside the window's page folder.</summary>
         public abstract string Template { get; }
 
+        /// <summary>The name in the steps list on the left, for a window that shows one. Defaults to the template name.</summary>
+        public virtual string Title
+        {
+            get { return Template; }
+        }
+
         public virtual string NextText
         {
             get { return "Next"; }

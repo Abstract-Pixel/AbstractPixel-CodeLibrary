@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="SaveOnboarding.uss" />
+    <ui:VisualElement class="save-ob-root">
+        <ui:ScrollView horizontal-scroller-visibility="Hidden" class="save-ob-scroll">
+            <ui:VisualElement class="save-ob-logo-row"><ui:Image name="logo" class="save-ob-logo" /></ui:VisualElement>
+            <ui:VisualElement class="save-ob-pill-row" name="pillHost" />
+            <ui:VisualElement class="save-ob-separator" />
+            <ui:VisualElement class="save-ob-inner">
+                <ui:VisualElement name="headerHost" />
+                <ui:Label name="pageTitle" class="save-ob-title" />
+                <ui:Label name="pageLine" class="save-ob-line" />
+                <ui:VisualElement name="pageBody" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+        <ui:VisualElement class="save-ob-footer">
+            <ui:Button text="Back" name="backButton" class="save-ob-footer-button" />
+            <ui:Label name="stepLabel" class="save-ob-step" />
+            <ui:Button text="Next" name="nextButton" class="save-ob-footer-button save-ob-primary" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

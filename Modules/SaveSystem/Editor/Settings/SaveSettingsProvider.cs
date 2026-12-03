@@ -123,6 +123,10 @@ namespace AbstractPixel.SaveSystem.Editor
             }
 
             VisualElement card = Card("Problems", out VisualElement header);
+            if (config == null)
+            {
+                header.Add(EditorUI.Button("Set up Save System", "Opens the save setup window", SaveOnboardingWindow.Open));
+            }
             header.Add(EditorUI.Button("Check again", "Checks the setup again", () =>
             {
                 SetupCheck.Forget();
@@ -186,6 +190,7 @@ namespace AbstractPixel.SaveSystem.Editor
             Label path = new Label(AssetDatabase.GetAssetPath(config));
             path.AddToClassList("save-hint");
             card.Add(path);
+            card.Add(EditorUI.Button("Run setup again", "Opens the save setup window to go through the steps again", SaveOnboardingWindow.Open));
         }
 
         static void BuildSaveFilesCard(SaveSystemConfigSO config)
@@ -227,11 +232,7 @@ namespace AbstractPixel.SaveSystem.Editor
 
         static void AddProperty(VisualElement card, string propertyName, string label)
         {
-            SerializedProperty property = configData.FindProperty("<" + propertyName + ">k__BackingField");
-            PropertyField field = new PropertyField(property, label);
-            field.tooltip = property.tooltip;
-            field.Bind(configData);
-            card.Add(field);
+            card.Add(ConfigFieldFactory.Create(configData, propertyName, label));
         }
 
         static void BuildFieldCard(string title, System.Action<VisualElement> addFields)

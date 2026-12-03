@@ -6,7 +6,8 @@
         "AbstractPixel.Core.Editor",
         "AbstractPixel.Core.Editor.UI",
         "AbstractPixel.SaveSystem",
-        "AbstractPixel.EditorModules.Documentation"
+        "AbstractPixel.EditorModules.Documentation",
+        "AbstractPixel.EditorModules.Onboarding"
     ],
     "includePlatforms": [
         "Editor"
