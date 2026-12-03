@@ -89,6 +89,24 @@ namespace AbstractPixel.EditorModules.Documentation
             minSize = new Vector2(MinWidth, MinHeight);
             Show();
             Navigate(_topicId);
+            KeepTopicUntilStateIsRestored(_topicId);
+        }
+
+        // Unity gives a reopened window its saved history a moment after Show, which would put the old page back.
+        // For one second the asked topic is checked again; it is put back once if it was replaced.
+        private void KeepTopicUntilStateIsRestored(string _topicId)
+        {
+            int checksLeft = 10;
+            bool restored = false;
+            rootVisualElement.schedule.Execute(() =>
+            {
+                checksLeft--;
+                if (history.Current != _topicId)
+                {
+                    restored = true;
+                    Navigate(_topicId);
+                }
+            }).Every(100).Until(() => checksLeft <= 0 || restored);
         }
 
         private void ApplyTitle()
