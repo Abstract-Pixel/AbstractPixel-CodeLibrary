@@ -9,8 +9,8 @@ Start ctx 97k (above START_MAX 80k: system prompt, tools, skills ~65k before any
 - [x] 7 IsActive -> IsAvailable ; ctx 205k
 - [x] 8 OptionsSetting<TOption> ; ctx 205k
 - [x] 9 Folder/file typos (git mv with .meta) ; ctx 205k
-- [ ] 10 Registry moves to Rally, template registry
-- [ ] 11 Rally compiles, RunTimerSetting ~4 lines
+- [x] 10 Registry moves to Rally (same GUID), library template, Lab copy (part 2) ; ctx ~190k
+- [x] 11 Rally compiles, RunTimerSetting is a 4-line constructor, shipped save loads in Rally Play (part 2) ; ctx ~205k
 ctx 225k at wrap (WRAP_AT 250k reached before rows 10-11 could fit).
 
 ## Handover
@@ -27,3 +27,6 @@ Next row: 10, then 11.
   DevBuildGpuProbePreset (all use GetSetting/CurrentValue: should still compile). Then Rally compile + settings walk.
 Open findings: PlayMode test run printed nothing twice (UNVERIFIED). Lint: 1 error left, pre-existing (CameraSensitivity folder has 9 scripts).
 Uncommitted: none of mine. `AgentContext/Wayfinder/RUN-LOG.tsv` was already modified at start (orchestrator's).
+
+## Part 2 (builder 2)
+Rows 10-11 done. Found and fixed two load bugs from part 1 in Rally Play mode (see BUILD-NOTES). No handover needed.
