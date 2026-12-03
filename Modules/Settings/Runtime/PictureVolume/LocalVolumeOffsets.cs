@@ -17,6 +17,7 @@ namespace AbstractPixel.Settings
     internal static class LocalVolumeOffsets
     {
         private static readonly List<Volume> twins = new List<Volume>();
+        private static readonly List<Volume> localVolumes = new List<Volume>();
         private static readonly List<VolumeProfile> twinProfiles = new List<VolumeProfile>();
         private static readonly List<float> designedExposures = new List<float>();
 
@@ -24,6 +25,7 @@ namespace AbstractPixel.Settings
         private static void ResetStatics()
         {
             twins.Clear();
+            localVolumes.Clear();
             twinProfiles.Clear();
             designedExposures.Clear();
         }
@@ -56,6 +58,22 @@ namespace AbstractPixel.Settings
             }
         }
 
+        // A game may switch a local Volume off or fade it while playing; its twin must do the same.
+        internal static void FollowLocalVolumes()
+        {
+            for (int index = 0; index < twins.Count; index++)
+            {
+                Volume twin = twins[index];
+                Volume localVolume = localVolumes[index];
+                if (twin == null || localVolume == null)
+                {
+                    continue;
+                }
+                twin.enabled = localVolume.isActiveAndEnabled;
+                twin.weight = localVolume.weight;
+            }
+        }
+
         internal static void RemoveAll()
         {
             foreach (Volume twin in twins)
@@ -73,6 +91,7 @@ namespace AbstractPixel.Settings
                 }
             }
             twins.Clear();
+            localVolumes.Clear();
             twinProfiles.Clear();
             designedExposures.Clear();
         }
@@ -93,6 +112,7 @@ namespace AbstractPixel.Settings
             twin.sharedProfile = twinProfile;
 
             twins.Add(twin);
+            localVolumes.Add(localVolume);
             twinProfiles.Add(twinProfile);
             designedExposures.Add(designedExposure);
         }

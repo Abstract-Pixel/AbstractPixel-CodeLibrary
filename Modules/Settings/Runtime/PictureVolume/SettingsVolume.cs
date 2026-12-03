@@ -128,6 +128,7 @@ namespace AbstractPixel.Settings
             Volume[] activeVolumes = SceneVolumes.FindAll();
             float levelExposure = LevelExposure.Resolve(SceneVolumes.GlobalExposureSources(activeVolumes));
             exposure.postExposure.value = LevelExposure.WithOffset(levelExposure, brightnessOffset);
+            LocalVolumeOffsets.FollowLocalVolumes();
         }
     }
 }

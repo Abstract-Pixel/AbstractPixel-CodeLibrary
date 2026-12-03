@@ -1,6 +1,6 @@
 namespace AbstractPixel.Settings
 {
-    /// <summary>What one global Volume of a level says about Post Exposure, read once per scene load.</summary>
+    /// <summary>What one global Volume of a level says about Post Exposure, read every frame before rendering.</summary>
     internal readonly struct ExposureSource
     {
         internal ExposureSource(float priority, float weight, bool overridesExposure, float exposure)
