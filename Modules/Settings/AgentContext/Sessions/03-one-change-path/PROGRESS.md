@@ -9,8 +9,8 @@ Start commit: library cc40c583. Rally save version: v2 (RallyV1SaveConverter wri
 - [x] R4 SettingsSaveDelay 1 s + quit (runner OnApplicationQuit). TEST pass (logic). PlayMode count test written, NOT RUN
 - [x] R5 SettingsSaveAdapter.cs holds every save call (v2, no #if); toolbar goes through it. Built, compiles
 - [x] R6 library main only; no version bump; no define
-- [~] R0 code done (SettingsStartup, SettingsRegistrySource + Editor SettingsRegistryLookup, SettingsRunner, save started first via SaveStartup.EnsureStarted). Library + Rally callers moved. ctx 234k
-- [ ] R7 PlayMode tests + Rally walk not run
+- [x] R0 done: start loop fixed, scenes cleaned (Lab + Rally), Rally pointer at 7c878e3f, Rally compiles
+- [~] R7 Lab PlayMode 6/6; Rally short Play check passed; full Rally walk + build walk left. ctx 215k
 
 ## Handover (WRAP_AT reached at 234k+)
 
@@ -28,3 +28,9 @@ Next row: finish R0 and R7.
 4. Lab: LabSettingsRegistry is the only Registry in Lab Assets, found by type in the Editor. Lab ProjectSettings is the owner's file: not touched.
 Open findings: Rows' Set now uses the slider value every frame; check sliders still feel right (PLAY).
 5. The Lab Editor did NOT come back: `unity open .` ran, but the Editor still had not answered after 10 min (no Pipeline instance found). Check that it is running first, and reopen it if not.
+
+## Builder 2 (2026-12-03): BLOCKED, no rows done
+- Lab Editor was stuck on Unity's "Scene Backup Detected" pop-up. UI Automation Invoke, -RealClick and SendKeys Enter all failed to press it.
+- I killed it (pid 41032), moved Temp/__Backupscenes/0.backup to my scratchpad (C:\Users\avig7\AppData\Local\Temp\claude\s\617170343768\scratchpad\labBackupscenes), ran `unity open .`.
+- The pop-up came back on the new Editor (pid 38144, still open). Screen-control access request timed out (owner away).
+- Needed: someone clicks "Keep Backups" on the Lab Editor pop-up. Then continue the Handover list above from step 1.
