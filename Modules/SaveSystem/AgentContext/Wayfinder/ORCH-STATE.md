@@ -169,3 +169,6 @@ Points spent mega C: 11 (weekly 66->77).
 - C3 BUILT + pushed (a9abbe4e), Lab pointer 33da0e9, Assets/SaveDocsLookPrototype deleted. Combined stranger setup started (1af9ca05). Weekly 94: stranger + reader + small fix only.
 - Stranger setup done. Stranger + reader run as Haiku SUBAGENTS (Agent tool, background) because start_session is refused on event turns; they run under my session, not visible desktop sessions (owner memory prefers visible sessions; noted for retro).
 - Stranger BLOCKED at save by simulated-input limit (D03, tool, not docs); reader top 10 mostly upgrade pages. Fix round + GmStrangerTest restore started (1af9ca05). Weekly 95.
+- Owner 2026-12-03 morning: mostly satisfied. Polish: onboarding welcome screen + save icon + default size (+ step count bug), numbered settings sections, save file list index + header with count and +/-. No GmStrangerTest rollback (owner doesn't care). Builder local_2201e428.
+- Owner last 2 docs fixes queued (PROMPT-owner-last.md): separate history vs On this page widths (my 4b shared-width instruction was wrong), drag reliability; sections and subparts collapsed by default. Start after c3-polish ends.
+- Owner polish done (5be613d4) and owner last docs fixes done (74debcdc), both pushed. Mega C closed.

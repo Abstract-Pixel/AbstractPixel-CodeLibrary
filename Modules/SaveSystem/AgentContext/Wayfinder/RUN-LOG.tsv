@@ -154,3 +154,6 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-03	C4S	reader	haiku subagent	child_end					outcome=READER-REPORT.md: top 10, upgrade gaps (PlayerData not tied to owner, backup path mismatch, dataVersion rule contradicts, config path mismatch)
 2026-12-03	C4S	stranger	haiku subagent	child_end					outcome=BLOCKED at save: simulated input ignored by uGUI/IMGUI (tool limit); setup via menu worked; 5 docs items
 2026-12-03	C4S	fixer	sonnet-5.5 low	child_start				95	fix round + restore (PROMPT-fix)
+2026-12-03	C3	builder	sonnet-5.5	child_start			32	96	owner polish: welcome screen, numbered sections, list header (local_2201e428)
+2026-12-03	C4	orchestrator	opus	owner_decision					owner last: history and On this page widths separate + drag sometimes fails; all sections/subparts collapsible, collapsed by default. Queued after polish (one Lab Editor)
+2026-12-03	C4	builder	sonnet-5.5	child_start					owner last docs fixes (local_73d1b236), waits for polish commit before Unity
