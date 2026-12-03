@@ -22,3 +22,11 @@ Acceptable for now, not a duplicate in the strict sense: GameLogger (Core) only 
 - B1 gamepad stuck on the Graphics tab top row from the pause menu (likely older than this ticket).
 - B2 local Volume twins do not follow later enable/disable/weight changes (by reading; Rally does not do this today).
 - UNVERIFIED: Rally settings walk, software AA on every camera, Rally build walk, Unity 6.7 compile, source of 3 runtime missing-script warnings.
+
+## Part B (2026-12-03)
+- Passes: AA on every camera, Rally settings walk 1-5, B1/B2, review, Unity 6.7 compile, dev build made. Build walk left (context).
+- Fixed: B2 (10e807ff, 22 lines): tunnel twins follow their Volume's on/off and weight. Stale comment in ExposureSource fixed.
+- B1 closed: not a bug (row wrap, see BUG-LIST).
+- SettingsLog decision: keep. SaveLog is not a copy (it also has warnings, info and test expectations); a shared Core error call would add public Core API for one line of saving.
+- Review (no change needed): names match the glossary (Settings Volume, Brightness Offset); events unsubscribed in Destroy/Deconstruct; nulls checked. Note for later: the per-frame exposure read allocates a Volume array and a list each frame (small GC on Steam Deck); worth pooling in the hardening ticket.
+- Still open: none. Unchecked: rally-build-walk.

@@ -14,8 +14,10 @@ Library 389d1a57. Rally library clone moved 59b9d4f6 -> 389d1a57 (Rally pointer 
 | blur-level9-at-speed | PLAY | PASS | 389d1a57 | check-a/stills/level9_driving_blur_off.png (128 km/h, sharp), level9_driving_blur_on.png (162 km/h, blurred, set 83% in pause menu by mouse) | LIB/Modules/Settings/Runtime |
 | owner-video-blur | OWNER | done | 389d1a57 | videos/level9_motion_blur_pause_menu.mp4 (150 KB, 640 wide, 12 fps) | - |
 | no-missing-scripts | PLAY | PASS for touched scenes | 389d1a57 | check-a/probes/S04Missing.cs: no level/menu scene has a missing script; only Car scene + CarTest (not touched). 3 "missing script" warnings at runtime from an unknown object | Rally Assets |
-| aa-every-camera | PLAY | UNVERIFIED | - | builder probe-log shows AA=None even in the "fxaa" row; needs a re-read | LIB/Modules/Settings/Runtime |
+| aa-every-camera | PLAY | PASS | 389d1a57 | checker B, level 2 Play: FXAA, SMAA Medium, None reached all 6 cameras a few frames after Set; with MSAA on software AA turns unavailable (old rule). Builder's AA=None was read before any frame rendered. check-b/S04Checks.cs.txt | LIB/Modules/Settings/Runtime |
 | urp-assets-unchanged | PLAY | PASS (builder) | 59b9d4f6 | BUILD-NOTES | LIB/Modules/Settings/Runtime/UrpAssetGuard |
-| rally-settings-walk | PLAY | UNVERIFIED | - | not run (context) | - |
-| rally-build-walk (levels 3, 5, 10) | BUILD | UNVERIFIED | - | not run (context) | - |
-| unity-6-7-compile | BUILD | UNVERIFIED | - | not run (context) | - |
+| rally-settings-walk | PLAY | PASS | 10e807ff | 1-2: virtual gamepad from main menu changed resolution 1680x1050, FOV 94, brightness 2, master 0.925, preset (Low/Medium), software AA FXAA, motion blur 0.3 (Settings.json diff, check-b/stills). 3: values back on next Play. 4: level 2 and level 9 stack exposure 2.00, blur 0.30. 5: Settings.json moved aside: Defaults, no Settings line in console. Owner save restored, hashes match | LIB/Modules/Settings/Runtime |
+| twin-follows-local-volume (B2) | PLAY | PASS | 10e807ff | level 10: TunnelVolume off -> twin off; weight 0.5 -> twin 0.5 | LIB/Modules/Settings/Runtime/PictureVolume |
+| tests-after-fix | TEST | PASS | 10e807ff | EditMode 37/37, PlayMode 6/6, lint 0/0, Lab and Rally compile FRESH | LIB/Modules/Settings |
+| rally-build-walk (levels 3, 5, 10) | BUILD | UNVERIFIED | 10e807ff | dev player BUILT (Builds/SettingsDogfood/Dev, 0 errors, 21 min); walk not run (context) | - |
+| unity-6-7-compile | BUILD | PASS | 10e807ff | 6000.7.0b4 batch compile of a throwaway project: AbstractPixel.Settings, .Editor, .Tests, .PlayModeTests built, 0 errors, 0 Settings warnings. Addressables 2.7.6 left out (does not compile on 6.7); SceneManagement errors only from the AI module missing in the throwaway project | LIB/Modules/Settings/Runtime |

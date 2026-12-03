@@ -1,0 +1,72 @@
+using AbstractPixel.Settings;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+public static class S04AaCheck
+{
+    public static string Enter(string scenePath)
+    {
+        EditorSceneManager.OpenScene(scenePath);
+        EditorApplication.isPlaying = true;
+        return "entering " + scenePath;
+    }
+
+    public static string Set(int hardware, int software)
+    {
+        SettingsActions.Set<HardwareAntiAliasingSetting>(hardware);
+        SettingsActions.Set<SoftwareAntiAliasingSetting>(software);
+        return "set hw " + hardware + " sw " + software + " avail " + SettingsActions.Get<SoftwareAntiAliasingSetting>().IsAvailable;
+    }
+
+    public static string Read()
+    {
+        string text = "frame " + Time.frameCount + " cams:";
+        foreach (Camera cam in Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))
+        {
+            string aa = cam.TryGetComponent(out UniversalAdditionalCameraData data) ? data.antialiasing + "/" + data.antialiasingQuality : "no URP data";
+            text += " [" + cam.name + " enabled=" + cam.isActiveAndEnabled + " " + aa + "]";
+        }
+        return text + " msaa=" + QualitySettings.antiAliasing;
+    }
+
+    public static string Stop()
+    {
+        EditorApplication.isPlaying = false;
+        return "stopped";
+    }
+}
+public static class S04StackRead
+{
+    public static string Read()
+    {
+        UnityEngine.Rendering.VolumeStack stack = UnityEngine.Rendering.VolumeManager.instance.stack;
+        UnityEngine.Rendering.Universal.ColorAdjustments color = stack.GetComponent<UnityEngine.Rendering.Universal.ColorAdjustments>();
+        UnityEngine.Rendering.Universal.MotionBlur blur = stack.GetComponent<UnityEngine.Rendering.Universal.MotionBlur>();
+        return UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + " exposure " + color.postExposure.value.ToString("F2") + " blur " + blur.intensity.value.ToString("F2") + " active " + blur.IsActive()
+            + " | brightness " + AbstractPixel.Settings.SettingsActions.Get<AbstractPixel.Settings.BrightnessSetting>().CurrentValue
+            + " blurSetting " + AbstractPixel.Settings.SettingsActions.Get<AbstractPixel.Settings.MotionBlurSetting>().CurrentValue;
+    }
+}
+public static class S04TwinCheck
+{
+    public static string Change(bool enabled, float weight)
+    {
+        foreach (UnityEngine.Rendering.Volume v in Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (v.name == "TunnelVolume" && v.priority < 10000f) { v.enabled = enabled; v.weight = weight; }
+        }
+        return "changed";
+    }
+
+    public static string Read()
+    {
+        string text = "";
+        foreach (UnityEngine.Rendering.Volume v in Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (v.name == "TunnelVolume") text += " [prio " + v.priority.ToString("F0") + " enabled " + v.enabled + " weight " + v.weight + "]";
+        }
+        return text;
+    }
+}
