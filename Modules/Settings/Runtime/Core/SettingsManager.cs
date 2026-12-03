@@ -45,14 +45,14 @@ namespace AbstractPixel.Settings
             IChangeableSetting changeable = setting as IChangeableSetting;
             if (changeable == null)
             {
-                Debug.LogError($"[Settings] {setting.GetType().Name} cannot be changed by Set: it does not inherit BaseSetting. Make it inherit BaseSetting<TValue>.");
+                SettingsLog.Error($"[Settings] {setting.GetType().Name} cannot be changed by Set: it does not inherit BaseSetting. Make it inherit BaseSetting<TValue>.");
                 return;
             }
 
             if (changeable.TryStoreWithoutEvents(newValue) == false)
             {
                 string givenType = newValue == null ? "null" : newValue.GetType().Name;
-                Debug.LogError($"[Settings] Set<{setting.GetType().Name}> got a {givenType}, but this Setting holds a {changeable.ValueType.Name}. Pass a {changeable.ValueType.Name}.");
+                SettingsLog.Error($"[Settings] Set<{setting.GetType().Name}> got a {givenType}, but this Setting holds a {changeable.ValueType.Name}. Pass a {changeable.ValueType.Name}.");
                 return;
             }
 
