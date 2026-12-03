@@ -1,0 +1,131 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace AbstractPixel.Settings
+{
+    /// <summary>
+    /// Picks the URP upscaler: Off, FSR 1 and STP everywhere, plus DLSS 4 and FSR 2 to 4 on Unity 6.7 and later when
+    /// their packages are installed. Saved by id, so a list that differs per machine still reads back right.
+    /// </summary>
+    [Serializable]
+#pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
+    public class UpscalerSetting : OptionsSetting<string>
+#pragma warning restore UAC1002
+    {
+        private UpscalerChoices choices;
+        private bool listIsFinal;
+        private string savedIdWaiting;
+
+        public UpscalerSetting()
+        {
+            SetChoices(UpscalerChoices.ForOldUnity());
+            DefaultValue = 0;
+        }
+
+        /// <summary>True while STP, FSR 2 to 4 or DLSS runs. These need MSAA off.</summary>
+        public bool IsTemporalSelected
+        {
+            get
+            {
+                return HasSelectedOption && UpscalerChoices.IsTemporal(SelectedOption);
+            }
+        }
+
+        protected override void OnInitialize()
+        {
+            if (TryBuildFinalList())
+            {
+                return;
+            }
+            // Unity 6.7: URP lists its upscalers only once it renders, so the list is finished at the first frame.
+            RenderPipelineManager.beginContextRendering += FinishListAtFirstFrame;
+        }
+
+        protected override void Apply()
+        {
+            if (HasSelectedOption)
+            {
+                UrpUpscaler.Use(SelectedOption);
+            }
+        }
+
+        protected override object ValueForSave()
+        {
+            if (savedIdWaiting != null)
+            {
+                return savedIdWaiting;
+            }
+            return HasSelectedOption ? SelectedOption : UpscalerChoices.OFF_ID;
+        }
+
+        protected override bool TryReadSavedValue(object savedValue, out int loadedValue)
+        {
+            loadedValue = 0;
+            string savedId = savedValue as string;
+            if (savedId == null)
+            {
+                return false;
+            }
+
+            if (listIsFinal == false)
+            {
+                savedIdWaiting = savedId;
+                return true;
+            }
+            loadedValue = PositionOrOff(savedId);
+            return true;
+        }
+
+        public override void Deconstruct()
+        {
+            RenderPipelineManager.beginContextRendering -= FinishListAtFirstFrame;
+            base.Deconstruct();
+        }
+
+        private void FinishListAtFirstFrame(ScriptableRenderContext context, List<Camera> cameras)
+        {
+            if (TryBuildFinalList() == false)
+            {
+                return;
+            }
+            RenderPipelineManager.beginContextRendering -= FinishListAtFirstFrame;
+
+            if (savedIdWaiting != null)
+            {
+                string savedId = savedIdWaiting;
+                savedIdWaiting = null;
+                SettingsActions.Set<UpscalerSetting>(PositionOrOff(savedId));
+            }
+        }
+
+        private bool TryBuildFinalList()
+        {
+            if (UrpUpscaler.TryReadRegistered(out IReadOnlyList<string> registeredIds) == false)
+            {
+                return false;
+            }
+            SetChoices(UpscalerChoices.FromRegistered(registeredIds));
+            listIsFinal = true;
+            return true;
+        }
+
+        private int PositionOrOff(string savedId)
+        {
+            int position = choices.PositionOf(savedId);
+            if (position >= 0)
+            {
+                return position;
+            }
+            SettingsLog.Info($"[Settings] The saved Upscaler '{savedId}' cannot run on this machine, so the Upscaler is Off.");
+            return 0;
+        }
+
+        private void SetChoices(UpscalerChoices newChoices)
+        {
+            choices = newChoices;
+            SetOptions(newChoices.Ids, newChoices.DisplayNames);
+        }
+    }
+}

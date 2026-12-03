@@ -1,0 +1,69 @@
+using System.Collections.Generic;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace AbstractPixel.Settings
+{
+    /// <summary>
+    /// Talks to URP for the Upscaler Setting. Unity 6.7 added a list of registered upscalers that packages (DLSS,
+    /// FSR 2 to 4) add to, and made the URP asset's Upscaling Filter obsolete; older versions only have that filter.
+    /// </summary>
+    internal static class UrpUpscaler
+    {
+#if UNITY_6000_7_OR_NEWER
+        private const string UNITY_AUTO_ID = "unity.auto";
+
+        /// <summary>The running URP pipeline, or null before the first frame renders (URP makes it then).</summary>
+        internal static bool TryReadRegistered(out IReadOnlyList<string> registeredIds)
+        {
+            UniversalRenderPipeline pipeline = RenderPipelineManager.currentPipeline as UniversalRenderPipeline;
+            registeredIds = pipeline == null ? null : pipeline.availableUpscalerIds;
+            return registeredIds != null;
+        }
+
+        internal static void Use(string upscalerId)
+        {
+            UniversalRenderPipeline pipeline = RenderPipelineManager.currentPipeline as UniversalRenderPipeline;
+            if (pipeline == null)
+            {
+                return;
+            }
+
+            string urpId = upscalerId == UpscalerChoices.OFF_ID ? UNITY_AUTO_ID : upscalerId;
+            if (pipeline.SetUpscaler(urpId) == false)
+            {
+                SettingsLog.Error($"[Settings] URP has no upscaler '{urpId}' registered. Install its package, or pick another Upscaler.");
+            }
+        }
+#else
+        internal static bool TryReadRegistered(out IReadOnlyList<string> registeredIds)
+        {
+            registeredIds = UpscalerChoices.ForOldUnity().Ids;
+            return true;
+        }
+
+        internal static void Use(string upscalerId)
+        {
+            UniversalRenderPipelineAsset urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            if (urpAsset == null)
+            {
+                return;
+            }
+            urpAsset.upscalingFilter = FilterFor(upscalerId);
+        }
+
+        private static UpscalingFilterSelection FilterFor(string upscalerId)
+        {
+            switch (upscalerId)
+            {
+                case "amd.fsr1":
+                    return UpscalingFilterSelection.FSR;
+                case "unity.stp":
+                    return UpscalingFilterSelection.STP;
+                default:
+                    return UpscalingFilterSelection.Auto;
+            }
+        }
+#endif
+    }
+}

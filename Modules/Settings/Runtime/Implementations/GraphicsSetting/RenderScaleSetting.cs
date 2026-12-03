@@ -7,6 +7,8 @@ namespace AbstractPixel.Settings
     [Serializable]
     public class RenderScaleSetting : FloatSliderSetting
     {
+        private const float FULL_SIZE = 1.0f;
+
         public RenderScaleSetting()
         {
             ConfigureSliderLimits();
@@ -23,12 +25,21 @@ namespace AbstractPixel.Settings
 
         protected override void Apply()
         {
-            UniversalRenderPipelineAsset urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            WriteRenderScale(CurrentValue);
+        }
 
+        // Unavailable (for example while the Upscaler is Off): render at full size, but keep the player's value for later.
+        protected override void OnAvailabilityChanged(bool isNowAvailable)
+        {
+            WriteRenderScale(isNowAvailable ? CurrentValue : FULL_SIZE);
+        }
+
+        private static void WriteRenderScale(float renderScale)
+        {
+            UniversalRenderPipelineAsset urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             if (urpAsset != null)
             {
-                // Directly applies the float slider value to URP's Render Scale
-                urpAsset.renderScale = CurrentValue;
+                urpAsset.renderScale = renderScale;
             }
         }
 
