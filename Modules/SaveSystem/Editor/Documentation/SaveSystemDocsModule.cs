@@ -1,4 +1,5 @@
 using AbstractPixel.EditorModules.Documentation;
+using AbstractPixel.SaveSystem.Editor;
 
 namespace AbstractPixel.SaveSystem.Documentation
 {
@@ -34,7 +35,7 @@ namespace AbstractPixel.SaveSystem.Documentation
             settings.LogPrefix = LogPrefix;
             settings.Title = WindowTitle;
             settings.IconName = SaveDiskIconName;
-            settings.Accent = new UnityEngine.Color(0.30f, 0.72f, 0.78f);
+            settings.Accent = SaveSystemBranding.Accent;
             settings.PrefsKeyPrefix = "AbstractPixel.SaveSystemDocs.";
             settings.ViewKeyPrefix = "save-docs";
             settings.ReporterName = "Save System";

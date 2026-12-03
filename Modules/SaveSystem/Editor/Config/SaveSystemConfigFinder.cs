@@ -25,13 +25,7 @@ namespace AbstractPixel.SaveSystem.Editor
                 }
             }
 
-            List<string> paths = new List<string>();
-            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(SaveSystemConfigSO), new[] { "Assets" }))
-            {
-                paths.Add(AssetDatabase.GUIDToAssetPath(guid));
-            }
-            paths.Sort(StringComparer.Ordinal);
-            foreach (string path in paths)
+            foreach (string path in FindAllPaths())
             {
                 SaveSystemConfigSO config = AssetDatabase.LoadAssetAtPath<SaveSystemConfigSO>(path);
                 if (config != null)
@@ -40,6 +34,18 @@ namespace AbstractPixel.SaveSystem.Editor
                 }
             }
             return null;
+        }
+
+        /// <summary>The asset path of every save system config under Assets, sorted so the order never changes between runs.</summary>
+        public static List<string> FindAllPaths()
+        {
+            List<string> paths = new List<string>();
+            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(SaveSystemConfigSO), new[] { "Assets" }))
+            {
+                paths.Add(AssetDatabase.GUIDToAssetPath(guid));
+            }
+            paths.Sort(StringComparer.Ordinal);
+            return paths;
         }
     }
 }

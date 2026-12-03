@@ -80,11 +80,11 @@ Switching game profiles keeps Global data and swaps the rest. An object in an ad
 
 ## Config fields
 
-On [SaveSystemConfigSO](../api/SaveSystemConfigSO.md), in the folder the config was made in (`Assets/Settings/SaveSystem` by default), made by [Create Config](set-up-a-project.md).
+Open **Project Settings > Abstract Pixel > Save System**. The page edits [SaveSystemConfigSO](../api/SaveSystemConfigSO.md), which lives in the folder it was made in (`Assets/Settings/SaveSystem` by default). If the project has no config, the page's Problems list has a Create config button; [Set up a project](set-up-a-project.md) shows the other way.
 
-![The config inspector: the fields below, then the save file list with the five built-in rows, each with a Backup box and its SaveFiles class.](../../Images/save-system-config-inspector.png)
+![The Save System page in Project Settings: the config, then the save file list with the five built-in rows, each with a Backup box and its SaveFiles class.](../../Images/save-system-settings-page@2x.png)
 
-The config with the five built-in save file rows. The ? at the top right opens this section.
+The Save System page with the five built-in save file rows. Autosave, file format and game profile fields follow below the list; the table lists them.
 
 | Config field | What it does |
 |---|---|
