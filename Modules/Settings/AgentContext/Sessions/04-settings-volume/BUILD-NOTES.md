@@ -37,3 +37,8 @@
 
 ## Repo state
 - Library: session notes only uncommitted before this commit. Rally: MainMenu.unity (older mesh churn, not mine), fonts/materials/GameManagment (not mine).
+
+## Owner videos (OWNER-VIDEO.md)
+- Done: `videos/level5_brightness_pause_menu.mp4` (188 KB, 640x400, 10 fps): pause menu > Settings > Display, Game Brightness slider clicked low > high > middle; level visibly darker/brighter behind the menu.
+- Left for the checker: motion blur clip while driving. Notes: keys reach the game (`simulate_key`), menus need `simulate_pointer` clicks (arrow keys do not move the selection). Escape from the pause menu does not resume: click Resume (x 200, y 450 from bottom-left at 1280x800). Driving straight from level 5's start hits a rock; use level 9 or steer. Blur slider row is under the "R to reset" hint at the bottom of the Graphics tab. Recorder: `probes/S04Recorder.cs` (Run(folder) / Run("")), then ffmpeg.
+- Player settings restored after recording: brightness 0, motion blur 0.
