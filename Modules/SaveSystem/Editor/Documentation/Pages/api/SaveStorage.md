@@ -8,7 +8,7 @@ A static class. Reads and writes whole save files as JSON text, for editor tools
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Files/SaveStorage.cs" "Select the script" -->
 
-Used in sample 07 Whole Files With SaveStorage.
+Used in [Sample 07: Whole files with SaveStorage](../samples/whole-files-with-savestorage.md).
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Samples/07 Whole Files With SaveStorage/Whole Files With SaveStorage.unity" "Select the sample scene" -->
 

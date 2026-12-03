@@ -8,7 +8,7 @@ An interface (generic). It picks the save file a class's data goes in.
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISaveIn.cs" "Select the script" -->
 
-Used in sample 04 Pick A Save File.
+Used in [Sample 04: Pick a save file](../samples/pick-a-save-file.md).
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Samples/04 Pick A Save File/Pick A Save File Forest.unity" "Select the sample scene" -->
 

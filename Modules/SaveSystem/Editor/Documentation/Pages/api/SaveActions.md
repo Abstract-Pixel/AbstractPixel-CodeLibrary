@@ -8,7 +8,7 @@ A static class. The one class game code calls to save and load.
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SaveActions.cs" "Select the script" -->
 
-Used in sample 01 Save A Field.
+Used in [Sample 01: Save a field](../samples/save-a-field.md).
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Samples/01 Save A Field/Save A Field.unity" "Select the sample scene" -->
 

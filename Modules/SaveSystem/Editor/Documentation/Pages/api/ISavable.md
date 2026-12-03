@@ -8,7 +8,7 @@ An interface (generic). A saved object that hands its data to the save system an
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Interfaces/ISavable.cs" "Select the script" -->
 
-Used in sample 06 Custom Data With ISavable.
+Used in [Sample 06: Custom data with ISavable](../samples/custom-data-with-isavable.md).
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Samples/06 Custom Data With ISavable/Custom Data With ISavable.unity" "Select the sample scene" -->
 

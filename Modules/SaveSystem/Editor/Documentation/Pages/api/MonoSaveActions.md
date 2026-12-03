@@ -8,7 +8,7 @@ A component. Lets designers save, load and manage [game profiles](GameProfile.md
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/MonoSaveActions.cs" "Select the script" -->
 
-Used in sample 02 Buttons With No Code.
+Used in [Sample 02: Buttons with no code](../samples/buttons-with-no-code.md).
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Samples/02 Buttons With No Code/Buttons With No Code.unity" "Select the sample scene" -->
 

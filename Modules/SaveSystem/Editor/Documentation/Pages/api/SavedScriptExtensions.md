@@ -8,7 +8,7 @@ A static class. Lets any saved script on a spawned copy's GameObject give it its
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/SavedScriptExtensions.cs" "Select the script" -->
 
-Used in sample 05 Spawned Copies.
+Used in [Sample 05: Spawned copies](../samples/spawned-copies.md).
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Samples/05 Spawned Copies/Spawned Copies.unity" "Select the sample scene" -->
 

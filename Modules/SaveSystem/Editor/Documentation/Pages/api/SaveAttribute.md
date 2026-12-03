@@ -8,7 +8,7 @@ An attribute. It saves and restores a field with no other code.
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/PublicAPI/Attributes/SaveAttribute.cs" "Select the script" -->
 
-Used in sample 01 Save A Field.
+Used in [Sample 01: Save a field](../samples/save-a-field.md).
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Samples/01 Save A Field/Save A Field.unity" "Select the sample scene" -->
 

@@ -8,7 +8,7 @@ A sealed class. One game profile is one playthrough of the game.
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Runtime/GameProfiles/GameProfile.cs" "Select the script" -->
 
-Used in sample 03 Save Slots And Continue.
+Used in [Sample 03: Save slots and Continue](../samples/save-slots-and-continue.md).
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/SaveSystem/Samples/03 Save Slots And Continue/Save Slots And Continue.unity" "Select the sample scene" -->
 
