@@ -10,9 +10,9 @@ namespace AbstractPixel.SaveSystem.Documentation
         {
             return new List<DocsStageZone>
             {
-                new DocsStageZone("Your script", 0, 0, 1, 3),
-                new DocsStageZone("Save system", 1, 0, 1, 3),
-                new DocsStageZone("Health field", 2, 0, 1, 3)
+                new DocsStageZone("Your script", 0, 0, 1, 4),
+                new DocsStageZone("Save system", 1, 0, 1, 4),
+                new DocsStageZone("Health field", 2, 0, 1, 4)
             };
         }
 

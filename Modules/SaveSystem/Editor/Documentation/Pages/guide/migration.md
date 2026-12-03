@@ -15,7 +15,8 @@ A save file is text. It stores your data with the **names** your class had on th
 So you tell it once, in code: "an old file at data version 1 has `health`. Turn it into the new shape." That small piece of code is an **upgrade step**. The steps are not about your running game. They only change the old text, before it is turned into your class.
 
 Two things you may expect, and what really happens:
-- The step does not write the old name "to replace it" in the file. It only edits a copy of the text in memory, and the file on disk is saved in the new shape at the next save.
+- The step never changes the file on disk. It only edits a copy of the text in memory. The file is written in the new shape at the next save.
+- Old names are written as text, such as `"health"` or `Formerly = "hp"`, because the old field no longer exists in your code. Text is the only way left to name it.
 - You write no code to call it. The save system finds every step by itself, and calls it when it meets an old file.
 
 ## Two version numbers <!-- level 2 -->

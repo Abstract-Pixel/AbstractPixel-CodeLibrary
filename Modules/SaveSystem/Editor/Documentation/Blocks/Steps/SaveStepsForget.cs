@@ -37,7 +37,8 @@ namespace AbstractPixel.SaveSystem.Documentation
                 new DocsStepThroughStep("The scene loads again", "Unity makes the coin from the scene file. The bridge reads the marker and turns the coin off before any Start runs.", new[]
                 {
                     new DocsStagePlace("marker", "gone: true", 1, 1) { IsGrey = true },
-                    new DocsStagePlace("coin", "Coin (off)", 2, 1) { IsGrey = true }
+                    // A new coin, made from the scene file: it fades in where it loads instead of the destroyed one sliding over the marker.
+                    new DocsStagePlace("coin-from-scene", "Coin (off)", 2, 1) { IsGrey = true }
                 })
             };
         }
