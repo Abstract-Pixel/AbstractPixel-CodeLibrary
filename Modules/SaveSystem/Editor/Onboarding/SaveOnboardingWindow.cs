@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using AbstractPixel.EditorModules.Onboarding;
 using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace AbstractPixel.SaveSystem.Editor
 {
@@ -35,6 +37,21 @@ namespace AbstractPixel.SaveSystem.Editor
         protected override bool UseStepsRail
         {
             get { return true; }
+        }
+
+        protected override OnboardingWelcome CreateWelcome()
+        {
+            return new OnboardingWelcome("Save your players' progress in a few clicks. This takes about a minute.");
+        }
+
+        protected override VisualElement CreatePillIcon()
+        {
+            return new FloppyDiskIcon(SaveSystemBranding.Accent, 14);
+        }
+
+        protected override Color? CreatePillAccent()
+        {
+            return SaveSystemBranding.Accent;
         }
 
         protected override SaveOnboardingContext CreateContext()

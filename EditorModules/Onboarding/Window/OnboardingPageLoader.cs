@@ -8,7 +8,7 @@ namespace AbstractPixel.EditorModules.Onboarding
     /// <summary>Loads a page's UXML and fills in the Abstract Pixel logo and the module's pill.</summary>
     public static class OnboardingPageLoader
     {
-        internal static void Load(VisualElement _root, string _pageFolder, string _template, string _moduleName, bool _largeHeader)
+        internal static void Load(VisualElement _root, string _pageFolder, string _template, string _moduleName, bool _largeHeader, VisualElement _pillIcon, Color? _pillAccent)
         {
             VisualTreeAsset tree = LoadTemplate(_pageFolder, _template);
             if (tree == null)
@@ -25,7 +25,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             VisualElement pillHost = _root.Q<VisualElement>("pillHost");
             if (pillHost != null)
             {
-                pillHost.Add(SystemPill.Create(_moduleName, _largeHeader));
+                pillHost.Add(SystemPill.Create(_moduleName, _largeHeader, _pillIcon, _pillAccent));
             }
         }
 

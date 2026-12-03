@@ -1,3 +1,4 @@
+using AbstractPixel.Core.Editor.UI;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -44,9 +45,7 @@ namespace AbstractPixel.SaveSystem.Editor
             SerializedProperty listProperty = serializedObject.FindProperty("saveFileList");
             // The list is what people come here for, so it starts open.
             listProperty.isExpanded = true;
-            PropertyField listField = new PropertyField(listProperty, "Save File List");
-            root.Add(listField);
-            SaveFileListControls.HookNewRowReset(serializedObject, listField);
+            root.Add(HeaderListView.Create(serializedObject, listProperty, "Save File List", rows => SaveFileListControls.ResetNewRows(serializedObject, rows)));
 
             VisualElement updateArea = SaveFileListControls.BuildUpdateArea(serializedObject, config);
             root.Add(updateArea);

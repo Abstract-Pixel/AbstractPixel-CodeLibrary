@@ -11,26 +11,8 @@ namespace AbstractPixel.SaveSystem.Editor
     /// </summary>
     internal static class SaveFileListControls
     {
-        // The list's array insert (the same one its own "+" button uses) duplicates the previous element's
-        // values, including BuiltIn/ClassFullName/StorageName - so a new row silently clashes with, and is
-        // mistaken for, whatever row it was inserted after, and never counts as a game save file needing a
-        // class. the ListView isn't ready the instant this method runs, so this polls briefly for it.
-        internal static void HookNewRowReset(SerializedObject serializedObject, VisualElement listField)
-        {
-            IVisualElementScheduledItem findListView = null;
-            findListView = listField.schedule.Execute(() =>
-            {
-                ListView listView = listField.Q<ListView>();
-                if (listView == null)
-                {
-                    return;
-                }
-                listView.itemsAdded += indices => ResetNewRows(serializedObject, indices);
-                findListView.Pause();
-            }).Every(50);
-        }
-
-        static void ResetNewRows(SerializedObject serializedObject, IEnumerable<int> indices)
+        // The list's array insert duplicates the previous row's values, so a new row is reset to a clean one here.
+        internal static void ResetNewRows(SerializedObject serializedObject, IEnumerable<int> indices)
         {
             SerializedProperty list = serializedObject.FindProperty("saveFileList");
             foreach (int index in indices)

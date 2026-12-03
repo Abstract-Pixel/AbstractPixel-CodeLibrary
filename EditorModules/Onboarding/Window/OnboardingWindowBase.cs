@@ -15,6 +15,7 @@ namespace AbstractPixel.EditorModules.Onboarding
         private OnboardingSteps steps;
         private TContext context;
         private OnboardingStepsRail rail;
+        private bool showingWelcome;
 
         /// <summary>The name in the pill under the logo, for example "Game Management".</summary>
         protected abstract string ModuleName { get; }
@@ -28,6 +29,24 @@ namespace AbstractPixel.EditorModules.Onboarding
         /// <summary>Every page in order, including those a run again skips.</summary>
         protected abstract List<OnboardingPage<TContext>> CreatePages();
 
+        /// <summary>A welcome screen shown before step 1. The default is none, so a window only gets one when its module asks.</summary>
+        protected virtual OnboardingWelcome CreateWelcome()
+        {
+            return null;
+        }
+
+        /// <summary>The small icon in the module pill. The default is the shared gear.</summary>
+        protected virtual VisualElement CreatePillIcon()
+        {
+            return null;
+        }
+
+        /// <summary>The colour of the module pill. The default is the shared blue.</summary>
+        protected virtual Color? CreatePillAccent()
+        {
+            return null;
+        }
+
         /// <summary>True for a window with a steps list on the left (ticks for finished steps) and a live preview of what the page changes.</summary>
         protected virtual bool UseStepsRail
         {
@@ -40,7 +59,16 @@ namespace AbstractPixel.EditorModules.Onboarding
             TWindow window = GetWindow<TWindow>(true, _title, true);
             window.minSize = new Vector2(window.UseStepsRail ? 460 : 300, 360);
             Rect position = window.position;
-            if (position.width < 440 || position.height < 460)
+            if (window.UseStepsRail)
+            {
+                // A window with a steps list opens at a sensible size, never full screen.
+                bool badSize = position.width < 700 || position.width > 950 || position.height < 520 || position.height > 760;
+                if (badSize)
+                {
+                    window.position = new Rect(position.x, position.y, 820, 640);
+                }
+            }
+            else if (position.width < 440 || position.height < 460)
             {
                 window.position = new Rect(position.x, position.y, 620, 640);
             }
@@ -60,6 +88,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             context.Changed = RefreshFooter;
             List<OnboardingPage> pages = new List<OnboardingPage>(CreatePages());
             steps = new OnboardingSteps(pages, context.RunAgain);
+            showingWelcome = CreateWelcome() != null;
             ShowPage();
         }
 
@@ -71,6 +100,13 @@ namespace AbstractPixel.EditorModules.Onboarding
         private void ShowPage()
         {
             rootVisualElement.Clear();
+            rootVisualElement.style.flexDirection = FlexDirection.Column;
+            if (showingWelcome)
+            {
+                rail = null;
+                rootVisualElement.Add(OnboardingWelcomeScreen.Build(CreateWelcome(), ModuleName, CreatePillIcon(), CreatePillAccent(), StartSteps));
+                return;
+            }
             OnboardingPage<TContext> page = CurrentPage;
             context.CanContinue = true;
             VisualElement pageHost = rootVisualElement;
@@ -85,13 +121,14 @@ namespace AbstractPixel.EditorModules.Onboarding
                 pageHost.style.minWidth = 0;
                 rootVisualElement.Add(pageHost);
             }
-            OnboardingPageLoader.Load(pageHost, PageFolder, page.Template, ModuleName, page.LargeHeader);
+            OnboardingPageLoader.Load(pageHost, PageFolder, page.Template, ModuleName, page.LargeHeader, CreatePillIcon(), CreatePillAccent());
             page.Wire(rootVisualElement, context);
 
             Label step = rootVisualElement.Q<Label>("stepLabel");
             if (step != null)
             {
-                step.text = steps.ProgressText;
+                // With a steps list the count matches the list, which also counts the steps a run again skips.
+                step.text = UseStepsRail ? steps.ListProgressText : steps.ProgressText;
             }
             Button back = rootVisualElement.Q<Button>("backButton");
             Button next = rootVisualElement.Q<Button>("nextButton");
@@ -116,6 +153,12 @@ namespace AbstractPixel.EditorModules.Onboarding
             }
             back.SetEnabled(steps.CanGoBack);
             next.SetEnabled(context.CanContinue);
+        }
+
+        private void StartSteps()
+        {
+            showingWelcome = false;
+            ShowPage();
         }
 
         internal void GoBack()

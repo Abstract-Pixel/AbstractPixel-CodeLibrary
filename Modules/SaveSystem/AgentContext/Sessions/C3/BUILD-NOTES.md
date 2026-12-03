@@ -35,3 +35,9 @@ START-READ: 98k (above START_MAX 80k: the session started with the memory files 
 ## Repo state
 - Committed on library main by path. Not mine and untouched: C4 stills, ORCH-STATE.md, RUN-LOG.tsv, DocsWindowTests.cs, C2 .meta files.
 - Lab churn reverted: ProjectSettings.asset (Preloaded list restored), SaveSystemConfig.asset.
+
+# Owner polish (2026-12-03)
+Built: welcome screen in the shared Onboarding framework (opt-in `CreateWelcome`; Save uses it, Game Management does not); pill takes a module icon and colour (Save: floppy, Save green); window opens 820 x 640; footer count matches the rail ("Step 2 of 5", read from the window); numbered sections 1-5 on the settings page; generic `Core/Editor/UI/HeaderListView` (header with arrow, count, + and -; row numbers) used by the settings page and the config inspector.
+Checked: LOOK stills/polish/welcome-v2.png and settings.png (read both). TEST: SaveSystem 503, Onboarding 8, Docs 106 pass. Footer text read as "Step 2 of 5" by script (no still: the footer fell off screen at 2x).
+Not checked: Undo/dirty on the new list by real input (no still); Game Management onboarding has no EditMode tests, it only compiles unchanged; lint script found no files (ran `--since HEAD`); Unity 6.7 compile. Row number sits mid-row, not top-aligned.
+Owner changes during the run: no big floppy on the welcome, pill green, narrower window.

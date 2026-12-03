@@ -23,6 +23,7 @@ namespace AbstractPixel.SaveSystem.Editor
         static ScrollView page;
         static bool rebuildQueued;
         static SerializedObject configData;
+        static int sectionNumber;
 
         [SettingsProvider]
         internal static SettingsProvider Create()
@@ -90,6 +91,7 @@ namespace AbstractPixel.SaveSystem.Editor
 
             page.Add(ModuleHeader.Build("Save System", SaveSystemBranding.Accent, new FloppyDiskIcon(SaveSystemBranding.Accent, 22)));
             SaveSystemConfigSO config = SaveSystemConfigFinder.FindInProject();
+            sectionNumber = 0;
             BuildProblems(config);
             if (config != null)
             {
@@ -179,7 +181,7 @@ namespace AbstractPixel.SaveSystem.Editor
 
         static void BuildConfigCard(SaveSystemConfigSO config)
         {
-            VisualElement card = Card("Config", out VisualElement header);
+            VisualElement card = NumberedCard("Config", out VisualElement header);
             ObjectField field = new ObjectField("Save System config");
             field.objectType = typeof(SaveSystemConfigSO);
             field.allowSceneObjects = false;
@@ -195,13 +197,10 @@ namespace AbstractPixel.SaveSystem.Editor
 
         static void BuildSaveFilesCard(SaveSystemConfigSO config)
         {
-            VisualElement card = Card("Save files", out VisualElement header);
+            VisualElement card = NumberedCard("Save files", out VisualElement header);
             SerializedProperty list = configData.FindProperty("saveFileList");
             list.isExpanded = true;
-            PropertyField listField = new PropertyField(list, "Save File List");
-            listField.Bind(configData);
-            card.Add(listField);
-            SaveFileListControls.HookNewRowReset(configData, listField);
+            card.Add(HeaderListView.Create(configData, list, "Save File List", rows => SaveFileListControls.ResetNewRows(configData, rows)));
             VisualElement updateArea = SaveFileListControls.BuildUpdateArea(configData, config);
             card.Add(updateArea);
             card.Add(SaveFileListControls.BuildRemovedArea(configData, config, updateArea));
@@ -237,8 +236,15 @@ namespace AbstractPixel.SaveSystem.Editor
 
         static void BuildFieldCard(string title, System.Action<VisualElement> addFields)
         {
-            VisualElement card = Card(title, out VisualElement header);
+            VisualElement card = NumberedCard(title, out VisualElement header);
             addFields(card);
+        }
+
+        // Sections are numbered in the order they are built, so the numbers never need editing when one is added.
+        static VisualElement NumberedCard(string title, out VisualElement header)
+        {
+            sectionNumber++;
+            return Card(sectionNumber + "  " + title, out header);
         }
 
         static VisualElement Card(string title, out VisualElement header)

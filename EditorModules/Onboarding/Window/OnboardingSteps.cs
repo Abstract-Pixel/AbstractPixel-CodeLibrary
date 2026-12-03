@@ -54,6 +54,12 @@ namespace AbstractPixel.EditorModules.Onboarding
             get { return "Step " + (currentIndex + 1) + " of " + shown.Count; }
         }
 
+        /// <summary>"Step N of M" counted over every page, as a steps list shows them.</summary>
+        public string ListProgressText
+        {
+            get { return "Step " + (all.IndexOf(Current) + 1) + " of " + all.Count; }
+        }
+
         public bool CanGoBack
         {
             get { return currentIndex > 0 && Current.BackAllowed; }
