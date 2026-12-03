@@ -1,223 +1,66 @@
 using UnityEngine;
 using Unity.Cinemachine;
 using AbstractPixel.Core;
-using System;
 
 namespace AbstractPixel.Settings
 {
+    /// <summary>
+    /// Sets the look gain of the Cinemachine input axes on this object from the camera sensitivity and inversion
+    /// Settings of the device the player last used.
+    /// </summary>
     [RequireComponent(typeof(CinemachineInputAxisController))]
     public class CinemachineCameraAxisApplier : MonoBehaviour
     {
-        private CinemachineInputAxisController axisController;
-
-        // Cached X-Axis Settings
-        private BaseCameraSensitivitySetting mouseXSensitivitySetting;
-        private BaseCameraSensitivitySetting gamepadXSensitivitySetting;
-        private BaseCameraInversionSetting horizontalInversionSetting;
-
-        // Cached Y-Axis Settings
-        private BaseCameraSensitivitySetting mouseYSensitivitySetting;
-        private BaseCameraSensitivitySetting gamepadYSensitivitySetting;
-        private BaseCameraInversionSetting verticalInversionSetting;
-
-        private void Awake()
-        {
-            TryGetComponent(out axisController);
-        }
-
         private void OnEnable()
         {
-            BindToSettingsBackend();
+            SettingsActions.AnySettingChanged += HandleSettingChanged;
             InputDeviceTracker.OnDeviceFamilyChanged += HandleDeviceFamilyChanged;
+            SettingsActions.WhenLoaded(ApplyBothAxes);
         }
 
         private void OnDisable()
         {
-            UnbindFromSettingsBackend();
+            SettingsActions.AnySettingChanged -= HandleSettingChanged;
             InputDeviceTracker.OnDeviceFamilyChanged -= HandleDeviceFamilyChanged;
         }
 
-        private void BindToSettingsBackend()
+        private void HandleSettingChanged(ISettingBackend setting)
         {
-            mouseXSensitivitySetting = SettingsActions.Get(typeof(MouseXSensitivitySetting)) as BaseCameraSensitivitySetting;
-            mouseYSensitivitySetting = SettingsActions.Get(typeof(MouseYSensitivitySetting)) as BaseCameraSensitivitySetting;
-            gamepadXSensitivitySetting = SettingsActions.Get(typeof(GamepadXSensitivitySetting)) as BaseCameraSensitivitySetting;
-            gamepadYSensitivitySetting = SettingsActions.Get(typeof(GamepadYSensitivitySetting)) as BaseCameraSensitivitySetting;
-            horizontalInversionSetting = SettingsActions.Get(typeof(HorizontalCameraInversionSetting)) as BaseCameraInversionSetting;
-            verticalInversionSetting = SettingsActions.Get(typeof(VerticalCameraInversionSetting)) as BaseCameraInversionSetting;
-
-            if (mouseXSensitivitySetting != null)
+            if (setting is BaseCameraSensitivitySetting || setting is BaseCameraInversionSetting)
             {
-                mouseXSensitivitySetting.RegisterApplier(this);
-                mouseXSensitivitySetting.OnValueChanged += HandleHorizontalFloatValueChanged;
-            }
-
-            if (gamepadXSensitivitySetting != null)
-            {
-                gamepadXSensitivitySetting.RegisterApplier(this);
-                gamepadXSensitivitySetting.OnValueChanged += HandleHorizontalFloatValueChanged;
-            }
-
-            if (horizontalInversionSetting != null)
-            {
-                horizontalInversionSetting.RegisterApplier(this);
-                horizontalInversionSetting.OnValueChanged += HandleHorizontalBoolValueChanged;
-            }
-
-            if (mouseYSensitivitySetting != null)
-            {
-                mouseYSensitivitySetting.RegisterApplier(this);
-                mouseYSensitivitySetting.OnValueChanged += HandleVerticalFloatValueChanged;
-            }
-
-            if (gamepadYSensitivitySetting != null)
-            {
-                gamepadYSensitivitySetting.RegisterApplier(this);
-                gamepadYSensitivitySetting.OnValueChanged += HandleVerticalFloatValueChanged;
-            }
-
-            if (verticalInversionSetting != null)
-            {
-                verticalInversionSetting.RegisterApplier(this);
-                verticalInversionSetting.OnValueChanged += HandleVerticalBoolValueChanged;
-            }
-
-            // Initial calculation for both axes upon enabling
-            RecalculateGain(CameraAxisTarget.HorizontalX);
-            RecalculateGain(CameraAxisTarget.VerticalY);
-        }
-
-        private void UnbindFromSettingsBackend()
-        {
-            if (mouseXSensitivitySetting != null)
-            {
-                mouseXSensitivitySetting.UnregisterApplier(this);
-                mouseXSensitivitySetting.OnValueChanged -= HandleHorizontalFloatValueChanged;
-            }
-
-            if (gamepadXSensitivitySetting != null)
-            {
-                gamepadXSensitivitySetting.UnregisterApplier(this);
-                gamepadXSensitivitySetting.OnValueChanged -= HandleHorizontalFloatValueChanged;
-            }
-
-            if (horizontalInversionSetting != null)
-            {
-                horizontalInversionSetting.UnregisterApplier(this);
-                horizontalInversionSetting.OnValueChanged -= HandleHorizontalBoolValueChanged;
-            }
-
-            if (mouseYSensitivitySetting != null)
-            {
-                mouseYSensitivitySetting.UnregisterApplier(this);
-                mouseYSensitivitySetting.OnValueChanged -= HandleVerticalFloatValueChanged;
-            }
-
-            if (gamepadYSensitivitySetting != null)
-            {
-                gamepadYSensitivitySetting.UnregisterApplier(this);
-                gamepadYSensitivitySetting.OnValueChanged -= HandleVerticalFloatValueChanged;
-            }
-
-            if (verticalInversionSetting != null)
-            {
-                verticalInversionSetting.UnregisterApplier(this);
-                verticalInversionSetting.OnValueChanged -= HandleVerticalBoolValueChanged;
+                ApplyBothAxes();
             }
         }
 
-        private void HandleHorizontalFloatValueChanged(float _newValue) => RecalculateGain(CameraAxisTarget.HorizontalX);
-        private void HandleHorizontalBoolValueChanged(bool _newValue) => RecalculateGain(CameraAxisTarget.HorizontalX);
-        private void HandleVerticalFloatValueChanged(float _newValue) => RecalculateGain(CameraAxisTarget.VerticalY);
-        private void HandleVerticalBoolValueChanged(bool _newValue) => RecalculateGain(CameraAxisTarget.VerticalY);
-
-        private void HandleDeviceFamilyChanged(DeviceFamily currentDeviceFamily)
+        private void HandleDeviceFamilyChanged(DeviceFamily deviceFamily)
         {
-            RecalculateGain(CameraAxisTarget.HorizontalX);
-            RecalculateGain(CameraAxisTarget.VerticalY);
+            ApplyBothAxes();
         }
 
-        public void RecalculateGain(CameraAxisTarget targetAxis)
+        private void ApplyBothAxes()
         {
-            int axisIndex = (int)targetAxis;
-
-            if (axisController == null)
+            // WhenLoaded may run after this object was disabled or destroyed.
+            if (this == null || isActiveAndEnabled == false)
             {
                 return;
             }
+            bool isGamepad = InputDeviceTracker.IsLastUsedDeviceOnlyGamepad();
+            CinemachineInputAxisController axisController = GetComponent<CinemachineInputAxisController>();
+            axisController.Controllers[(int)CameraAxisTarget.HorizontalX].Input.Gain = GainFor(CameraAxisTarget.HorizontalX, isGamepad);
+            axisController.Controllers[(int)CameraAxisTarget.VerticalY].Input.Gain = GainFor(CameraAxisTarget.VerticalY, isGamepad);
+        }
 
-            bool isGamepadActive = InputDeviceTracker.IsLastUsedDeviceOnlyGamepad();
-
-            float calculatedSensitivity = 1.0f;
-            bool isUserInverting = false;
-            bool baseHardwareInverted = false;
-
-            if (targetAxis == CameraAxisTarget.HorizontalX)
+        private static float GainFor(CameraAxisTarget axis, bool isGamepad)
+        {
+            BaseCameraSensitivitySetting sensitivity = CameraAxisSettings.Sensitivity(axis, isGamepad);
+            BaseCameraInversionSetting inversion = CameraAxisSettings.Inversion(axis);
+            float sensitivityValue = sensitivity == null ? 1f : sensitivity.CurrentValue;
+            if (inversion == null)
             {
-                if (isGamepadActive == true)
-                {
-                    if (gamepadXSensitivitySetting != null)
-                    {
-                        calculatedSensitivity = gamepadXSensitivitySetting.CurrentValue;
-                    }
-                    if (horizontalInversionSetting != null)
-                    {
-                        isUserInverting = horizontalInversionSetting.CurrentValue;
-                        baseHardwareInverted = horizontalInversionSetting.InvertGamepadByDefault;
-                    }
-                }
-                else
-                {
-                    if (mouseXSensitivitySetting != null)
-                    {
-                        calculatedSensitivity = mouseXSensitivitySetting.CurrentValue;
-                    }
-                    if (horizontalInversionSetting != null)
-                    {
-                        isUserInverting = horizontalInversionSetting.CurrentValue;
-                        baseHardwareInverted = horizontalInversionSetting.InvertMouseByDefault;
-                    }
-                }
+                return CameraAxisGain.Calculate(sensitivityValue, false, false);
             }
-            else // VerticalY
-            {
-                if (isGamepadActive == true)
-                {
-                    if (gamepadYSensitivitySetting != null)
-                    {
-                        calculatedSensitivity = gamepadYSensitivitySetting.CurrentValue;
-                    }
-                    if (verticalInversionSetting != null)
-                    {
-                        isUserInverting = verticalInversionSetting.CurrentValue;
-                        baseHardwareInverted = verticalInversionSetting.InvertGamepadByDefault;
-                    }
-                }
-                else
-                {
-                    if (mouseYSensitivitySetting != null)
-                    {
-                        calculatedSensitivity = mouseYSensitivitySetting.CurrentValue;
-                    }
-                    if (verticalInversionSetting != null)
-                    {
-                        isUserInverting = verticalInversionSetting.CurrentValue;
-                        baseHardwareInverted = verticalInversionSetting.InvertMouseByDefault;
-                    }
-                }
-            }
-
-            // 1. Start with normal orientation (1.0 = standard, -1.0 = inverted)
-            float inversionMultiplier = 1.0f;
-
-            if (baseHardwareInverted == true || isUserInverting == true)
-            {
-                inversionMultiplier *= -1.0f;
-            }
-            float finalGainMultiplier = calculatedSensitivity * inversionMultiplier;
-
-            InputAxisControllerBase<CinemachineInputAxisController.Reader>.Controller controllerData = axisController.Controllers[axisIndex];
-            controllerData.Input.Gain = finalGainMultiplier;
+            bool deviceInverts = isGamepad ? inversion.InvertGamepadByDefault : inversion.InvertMouseByDefault;
+            return CameraAxisGain.Calculate(sensitivityValue, deviceInverts, inversion.CurrentValue);
         }
     }
 }

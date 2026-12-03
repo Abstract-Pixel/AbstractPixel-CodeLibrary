@@ -2,34 +2,13 @@ using UnityEngine;
 
 namespace AbstractPixel.Settings
 {
+    /// <summary>Applies Terrain Quality to the Terrain on this object, also when it turns on after a change.</summary>
     [RequireComponent(typeof(Terrain))]
-    public class TerrainSettingApplier : AbstractSettingApplier<int>
+    public class TerrainSettingApplier : SettingApplier<TerrainQualitySetting>
     {
-        private Terrain targetTerrain;
-
-        private void Awake()
+        protected override void Apply(TerrainQualitySetting setting)
         {
-            TryGetComponent(out targetTerrain);
-        }
-
-        protected override void OnLiveSettingBinded(BaseSetting<int> _bindedSetting)
-        {
-            TerrainQualitySetting terrainSetting = _bindedSetting as TerrainQualitySetting;
-
-            if (terrainSetting != null && targetTerrain != null)
-            {
-                terrainSetting.RegisterTerrain(targetTerrain);
-            }
-        }
-
-        protected override void OnLiveSettingUnbinded(BaseSetting<int> _unbindedSetting)
-        {
-            TerrainQualitySetting terrainSetting = _unbindedSetting as TerrainQualitySetting;
-
-            if (terrainSetting != null && targetTerrain != null)
-            {
-                terrainSetting.UnregisterTerrain(targetTerrain);
-            }
+            setting.ApplyTo(GetComponent<Terrain>());
         }
     }
 }

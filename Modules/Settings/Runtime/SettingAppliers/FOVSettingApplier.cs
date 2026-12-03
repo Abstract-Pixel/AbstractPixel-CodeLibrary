@@ -3,59 +3,23 @@ using Unity.Cinemachine;
 
 namespace AbstractPixel.Settings.Gameplay
 {
-    public class FOVSettingApplier : AbstractSettingApplier<float>
+    /// <summary>Sets the field of view of the Cinemachine Camera or Camera on this object.</summary>
+    public class FOVSettingApplier : SettingApplier<FOVSetting>
     {
-        private Camera targetCamera;
-        private CinemachineCamera targetVirtualCamera;
-
-        private void Awake()
+        protected override void Apply(FOVSetting setting)
         {
-            TryGetComponent(out  targetCamera);
-            TryGetComponent(out targetVirtualCamera);
-        }
-
-        protected override void OnLiveSettingBinded(BaseSetting<float> setting)
-        {
-            FOVSetting fovSetting = setting as FOVSetting;
-
-            if (fovSetting == null)
+            // A Cinemachine Camera drives its Unity Camera, so it wins when an object has both.
+            if (TryGetComponent(out CinemachineCamera cinemachineCamera))
             {
+                cinemachineCamera.Lens.FieldOfView = setting.CurrentValue;
                 return;
             }
-
-            // Register standard camera if present
-            if (targetCamera != null)
+            if (TryGetComponent(out Camera unityCamera))
             {
-                fovSetting.RegisterCamera(targetCamera);
-            }
-
-            // Register Cinemachine virtual camera if present
-            if (targetVirtualCamera != null)
-            {
-                fovSetting.RegisterVirtualCamera(targetVirtualCamera);
-            }
-        }
-
-        protected override void OnLiveSettingUnbinded(BaseSetting<float> setting)
-        {
-            FOVSetting fovSetting = setting as FOVSetting;
-
-            if (fovSetting == null)
-            {
+                unityCamera.fieldOfView = setting.CurrentValue;
                 return;
             }
-
-            // Unregister standard camera
-            if (targetCamera != null)
-            {
-                fovSetting.UnregisterCamera(targetCamera);
-            }
-
-            // Unregister Cinemachine virtual camera
-            if (targetVirtualCamera != null)
-            {
-                fovSetting.UnregisterVirtualCamera(targetVirtualCamera);
-            }
+            SettingsLog.Error($"[Settings] FOV Setting Applier on '{name}' found no Camera or Cinemachine Camera. Add one to this object, or remove the Applier.");
         }
     }
 }

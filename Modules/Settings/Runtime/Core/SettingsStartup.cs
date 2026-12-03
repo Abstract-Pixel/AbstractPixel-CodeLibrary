@@ -12,13 +12,26 @@ namespace AbstractPixel.Settings
 #endif
     internal static class SettingsStartup
     {
-        static bool hasStarted;
-        static SettingsSaveDelay saveDelay;
-        static SettingsSaveAdapter saveAdapter;
-        static SettingsRunner runner;
+        private static bool hasStarted;
+        private static SettingsSaveDelay saveDelay;
+        private static SettingsSaveAdapter saveAdapter;
+        private static SettingsRunner runner;
 
         /// <summary>The running Settings Manager, or null when there is no Registry or Settings have not started.</summary>
         internal static SettingsManager Current { get; set; }
+
+        /// <summary>The Don't Destroy On Load scene, reached through the runner. Not valid before Settings start.</summary>
+        internal static UnityEngine.SceneManagement.Scene PersistentScene
+        {
+            get
+            {
+                if (runner == null)
+                {
+                    return default;
+                }
+                return runner.gameObject.scene;
+            }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         internal static void ResetWhenPlayModeStarts()
@@ -29,7 +42,7 @@ namespace AbstractPixel.Settings
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void StartBeforeTheFirstScene()
+        private static void StartBeforeTheFirstScene()
         {
             EnsureStarted();
         }
@@ -82,7 +95,7 @@ namespace AbstractPixel.Settings
             Current = manager;
             if (manager == null)
             {
-                Debug.LogError(SettingsRegistrySource.MissingRegistryMessage);
+                SettingsLog.Error(SettingsRegistrySource.MissingRegistryMessage);
             }
         }
 
@@ -125,7 +138,7 @@ namespace AbstractPixel.Settings
             }
         }
 
-        static void RecordChange()
+        private static void RecordChange()
         {
             if (saveDelay != null)
             {
@@ -133,7 +146,7 @@ namespace AbstractPixel.Settings
             }
         }
 
-        static void DestroyRunner()
+        private static void DestroyRunner()
         {
             // Tests stop Settings from edit mode, where only DestroyImmediate is allowed.
             if (Application.isPlaying)

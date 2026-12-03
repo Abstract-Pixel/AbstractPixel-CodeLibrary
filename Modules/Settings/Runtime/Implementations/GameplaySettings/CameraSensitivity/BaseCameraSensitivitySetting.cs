@@ -1,33 +1,14 @@
 using System;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace AbstractPixel.Settings
 {
     [Serializable]
+    [NeedsApplier(typeof(CinemachineCameraAxisApplier), "each Cinemachine Input Axis Controller the player looks around with")]
     public abstract class BaseCameraSensitivitySetting : FloatSliderSetting
     {
         // EDGE CASE FIX: TargetAxis is now abstract. Designers cannot accidentally mismatch 
         // a "Mouse X" setting to a "Y Axis" in the inspector. The concrete class enforces it.
         public abstract CameraAxisTarget TargetAxis { get; }
-
-        private List<CinemachineCameraAxisApplier> registeredAppliersList = new List<CinemachineCameraAxisApplier>();
-
-        public void RegisterApplier(CinemachineCameraAxisApplier applierToRegister)
-        {
-            if (applierToRegister != null && registeredAppliersList.Contains(applierToRegister) == false)
-            {
-                registeredAppliersList.Add(applierToRegister);
-            }
-        }
-
-        public void UnregisterApplier(CinemachineCameraAxisApplier applierToRemove)
-        {
-            if (applierToRemove != null && registeredAppliersList.Contains(applierToRemove) == true)
-            {
-                registeredAppliersList.Remove(applierToRemove);
-            }
-        }
 
         protected BaseCameraSensitivitySetting()
         {
@@ -42,24 +23,5 @@ namespace AbstractPixel.Settings
             DisplayMaxValue = 10.0f;
             DefaultValue = 1.0f;
         }
-
-        protected override void Apply()
-        {
-            // EDGE CASE FIX: If an applier was destroyed abruptly without unregistering, 
-            // purge it from the list backwards to prevent NullReferenceExceptions.
-            for (int i = registeredAppliersList.Count - 1; i >= 0; i--)
-            {
-                if (registeredAppliersList[i] == null)
-                {
-                    registeredAppliersList.RemoveAt(i);
-                }
-            }
-
-            foreach (CinemachineCameraAxisApplier applier in registeredAppliersList)
-            {
-                applier.RecalculateGain(TargetAxis);
-            }
-        }
-
     }
 }

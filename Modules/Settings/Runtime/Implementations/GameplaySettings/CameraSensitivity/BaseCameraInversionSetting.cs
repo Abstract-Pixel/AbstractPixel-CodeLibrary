@@ -1,10 +1,10 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace AbstractPixel.Settings
 {
     [Serializable]
+    [NeedsApplier(typeof(CinemachineCameraAxisApplier), "each Cinemachine Input Axis Controller the player looks around with")]
 #pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
     public abstract class BaseCameraInversionSetting : BoolSetting
 #pragma warning restore UAC1002
@@ -18,42 +18,5 @@ namespace AbstractPixel.Settings
         
         [field: Tooltip("True if the input system natively reports this axis inverted for Gamepad.")]
         [field: SerializeField] public bool InvertGamepadByDefault { get; private set; } = true;
-
-        private List<CinemachineCameraAxisApplier> registeredAppliersList = new List<CinemachineCameraAxisApplier>();
-
-        public void RegisterApplier(CinemachineCameraAxisApplier applierToRegister)
-        {
-            if (applierToRegister != null && registeredAppliersList.Contains(applierToRegister) == false)
-            {
-                registeredAppliersList.Add(applierToRegister);
-            }
-        }
-
-        public void UnregisterApplier(CinemachineCameraAxisApplier applierToRemove)
-        {
-            if (applierToRemove != null && registeredAppliersList.Contains(applierToRemove) == true)
-            {
-                registeredAppliersList.Remove(applierToRemove);
-            }
-        }
-
-
-        protected override void Apply()
-        {
-            // EDGE CASE FIX: Stale reference cleanup for inversion list.
-            for (int i = registeredAppliersList.Count - 1; i >= 0; i--)
-            {
-                if (registeredAppliersList[i] == null)
-                {
-                    registeredAppliersList.RemoveAt(i);
-                }
-            }
-
-            foreach (CinemachineCameraAxisApplier applier in registeredAppliersList)
-            {
-                applier.RecalculateGain(TargetAxis);
-            }
-        }
-
     }
 }
