@@ -15,5 +15,10 @@ namespace Samples
         public int Value8;
         public int Value9;
         public int Value10;
+        public int Value11;
+        public int Value12;
+        public int Value13;
+        public int Value14;
+        public int Value15;
     }
 }

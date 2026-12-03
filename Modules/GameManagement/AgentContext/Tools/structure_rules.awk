@@ -139,8 +139,8 @@ function closeBlock(    kind, length_, i) {
   }
   if (kind == "catch" && !sawCode[depth])
     print "ERROR\t" openLine[depth] "\tempty catch block: handle the error or log it with SuperLogger"
-  if (kind == "class" && publicCount[depth] > 10)
-    print "WARN\t" openLine[depth] "\tclass " typeName[depth] " has " publicCount[depth] " public members (limit 10): make helpers internal or split the class"
+  if (kind == "class" && publicCount[depth] > 15)
+    print "WARN\t" openLine[depth] "\tclass " typeName[depth] " has " publicCount[depth] " public members (limit 15): make helpers internal or split the class"
   if (depth > 0) depth--
   if (isTypeKind(kind)) {
     typeTop = 0

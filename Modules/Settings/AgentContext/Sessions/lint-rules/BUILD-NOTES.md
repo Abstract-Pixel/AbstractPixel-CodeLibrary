@@ -26,11 +26,11 @@
 | 9 empty catch | 0 | 0 |
 | 9 Debug.Log in Runtime | 8 | 25 |
 | 10 asmdef reference not allowed | 0 | 0 |
-| 11 WARN over 10 public members | 1 | 31 |
+| 11 WARN over 15 public members | 1 | 13 |
 
-Totals with old rules: Settings 209 errors, 2 warnings (114 files). GameManagement 816 errors, 31 warnings (300 files).
+Totals with old rules: Settings 209 errors, 2 warnings (114 files). GameManagement 816 errors, 13 warnings (300 files).
 
-Most of the noise is in Tests: 637 of GameManagement's 847 findings are in `Tests/` (498 of the 502 long method names are test names like `Given_When_Then`; NUnit fixtures are public classes with no base, so rule 3 flags them; test classes with many `[Test]` methods trip rule 11).
+Most of the noise is in Tests: most of GameManagement's 829 findings are in `Tests/` (498 of the 502 long method names are test names like `Given_When_Then`; NUnit fixtures are public classes with no base, so rule 3 flags them; test classes with many `[Test]` methods trip rule 11).
 
 ## Known limits
 - A finding on a member with attributes on the lines above points at the first attribute line, not the name line.
@@ -38,3 +38,4 @@ Most of the noise is in Tests: 637 of GameManagement's 847 findings are in `Test
 - Rule 6 counts only braced `if/for/foreach/while/switch` blocks; a one-line `if` with no braces doesn't add depth.
 - `--all --module` takes about 40 seconds on Settings (awk per file on Windows).
 - Old bug, not touched: the main file loop splits paths on spaces, so `.cs` files under "01 Minimal Game" are skipped by every rule.
+- 2026-12-03 owner change: rule 11 warns above 15 public members (was 10). Counts above are for 15.

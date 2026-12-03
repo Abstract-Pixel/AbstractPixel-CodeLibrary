@@ -14,7 +14,7 @@
 # class with no base and no [Serializable], a method name over 6 words or 25 characters, a method body over 40 lines,
 # nesting over 3, more than 4 parameters, Find calls or Debug.Log in Runtime folders, an empty catch, an asmdef
 # reference not in asmdef-allowlist.txt. WARN: 2 types in one file, a static field with no reset or no-cleanup
-# attribute, a class with more than 10 public members.
+# attribute, a class with more than 15 public members.
 # The structure rules live in structure_rules.awk. Tests: Modules/Settings/AgentContext/Sessions/lint-rules/test_lint.sh
 # LINT_ALLOWLIST=<file> uses another allowlist (the tests do this).
 TOOLS="$(cd "$(dirname "$0")" && pwd)"

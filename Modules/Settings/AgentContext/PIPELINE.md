@@ -87,7 +87,7 @@ Lint checks only the files a ticket changed (`--since`), so old code doesn't blo
   - in Runtime folders: no `FindObjectOfType`-style calls or `GameObject.Find`, no `Debug.Log` (use `SuperLogger`);
   - no empty `catch`;
   - an asmdef may only reference what `$T/asmdef-allowlist.txt` lists for it.
-- WARN: 2 types in a file, a static with no reset, a class with more than 10 public members.
+- WARN: 2 types in a file, a static with no reset, a class with more than 15 public members.
 - Rule tests: `bash Modules/Settings/AgentContext/Sessions/lint-rules/test_lint.sh` (from the library root).
 
 ## Close checks (at every ticket close)
