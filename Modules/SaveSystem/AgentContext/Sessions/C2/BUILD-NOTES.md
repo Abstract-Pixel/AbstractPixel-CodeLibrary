@@ -7,7 +7,7 @@ START-READ: 100k (above START_MAX 80k; the session began at 100k before my own r
 - New asmdef reference: GameManagement.Editor -> EditorModules.Onboarding (reason: the shared shell).
 
 ## Commits
-- 76e9a13c framework + tests; next commit: Game Management moved.
+- 76e9a13c framework + tests; 28215107 Game Management moved.
 
 ## Checked
 - Row 1 TEST: asmdef has only Core editor refs (EditorModules/Onboarding/AbstractPixel.EditorModules.Onboarding.asmdef). PASS
