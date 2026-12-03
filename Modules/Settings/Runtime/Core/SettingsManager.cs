@@ -20,6 +20,8 @@ namespace AbstractPixel.Settings
             catalog = SettingsCatalog.Build(registry);
             // Stored before InitializeAll: a Setting may look up another Setting while it starts.
             SettingsStartup.Current = this;
+            // Made before any Setting applies: Picture Settings write into it.
+            SettingsVolume.Create();
             catalog.InitializeAll();
 
             foreach (ISettingBackend setting in catalog.All)
@@ -136,6 +138,7 @@ namespace AbstractPixel.Settings
                 setting.BoxedValueChanged -= HandleSettingChanged;
                 setting.Deconstruct();
             }
+            SettingsVolume.Destroy();
         }
 
         void MarkLoaded()

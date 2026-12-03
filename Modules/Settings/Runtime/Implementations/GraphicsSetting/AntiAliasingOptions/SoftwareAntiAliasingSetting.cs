@@ -1,6 +1,6 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 namespace AbstractPixel.Settings
@@ -8,32 +8,8 @@ namespace AbstractPixel.Settings
     [Serializable]
     public class SoftwareAntiAliasingSetting : OptionsSetting<SoftwareAntiAliasingOptionData>
     {
-        private List<Camera> registeredCameras = new List<Camera>();
-
-        public void RegisterCamera(Camera cameraToRegister)
-        {
-            if (cameraToRegister == null)
-            {
-                return;
-            }
-            if (registeredCameras.Contains(cameraToRegister) == false)
-            {
-                registeredCameras.Add(cameraToRegister);
-
-                if (OptionValues != null && CurrentValue >= 0 && CurrentValue < OptionValues.Length)
-                {
-                    ApplyAntiAliasingToCamera(cameraToRegister, OptionValues[CurrentValue]);
-                }
-            }
-        }
-
-        public void UnregisterCamera(Camera cameraToRemove)
-        {
-            if (cameraToRemove != null && registeredCameras.Contains(cameraToRemove) == true)
-            {
-                registeredCameras.Remove(cameraToRemove);
-            }
-        }
+        // Null until the Setting first applies, so cameras are left alone before Settings are Loaded.
+        private SoftwareAntiAliasingOptionData? appliedOption;
 
         public SoftwareAntiAliasingSetting()
         {
@@ -117,33 +93,35 @@ namespace AbstractPixel.Settings
             };
         }
 
+        protected override void OnInitialize()
+        {
+            // Every camera gets the choice as it renders, so scenes and camera prefabs need no setup.
+            RenderPipelineManager.beginCameraRendering += HandleCameraRendering;
+        }
+
+        public override void Deconstruct()
+        {
+            RenderPipelineManager.beginCameraRendering -= HandleCameraRendering;
+            base.Deconstruct();
+        }
+
         protected override void Apply()
         {
             if (OptionValues == null || CurrentValue < 0 || CurrentValue >= OptionValues.Length)
             {
                 return;
             }
+            appliedOption = OptionValues[CurrentValue];
+        }
 
-            SoftwareAntiAliasingOptionData selectedOption = OptionValues[CurrentValue];
-
-            // If no cameras are explicitly registered, default to Main Camera
-            if (registeredCameras.Count == 0)
+        private void HandleCameraRendering(ScriptableRenderContext context, Camera renderingCamera)
+        {
+            // Scene view and preview cameras, and cameras outside Play mode, are the developer's: never change them.
+            if (appliedOption.HasValue == false || Application.isPlaying == false || renderingCamera.cameraType != CameraType.Game)
             {
-                if (Camera.main != null)
-                {
-                    ApplyAntiAliasingToCamera(Camera.main, selectedOption);
-                }
+                return;
             }
-            else
-            {
-                foreach (Camera cameraInstance in registeredCameras)
-                {
-                    if (cameraInstance != null)
-                    {
-                        ApplyAntiAliasingToCamera(cameraInstance, selectedOption);
-                    }
-                }
-            }
+            ApplyAntiAliasingToCamera(renderingCamera, appliedOption.Value);
         }
 
         private void ApplyAntiAliasingToCamera(Camera cameraInstance, SoftwareAntiAliasingOptionData option)

@@ -136,7 +136,6 @@ GameObject:
   - component: {fileID: 38327444}
   - component: {fileID: 38327443}
   - component: {fileID: 38327446}
-  - component: {fileID: 38327447}
   - component: {fileID: 38327448}
   m_Layer: 0
   m_Name: Main Camera
@@ -263,47 +262,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &38327447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 38327442}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7ec9021520c55f4284cef03f3bb3713, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AbstractPixel.Settings::AbstractPixel.Settings.SoftwareAntiAliasingApplier
-  targetSetting:
-    selectedClassName: SoftwareAntiAliasingSetting
-    selectedClassAssemblyQualifiedName: AbstractPixel.Settings.SoftwareAntiAliasingSetting,
-      AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    compatibleClassAssemblyQualifiedNames:
-    - AbstractPixel.Settings.DisplayOutputSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.FrameRateLimitSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.GraphicsPresetSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.HardwareAntiAliasingSetting, AbstractPixel.Settings,
-      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.LightingQualitySetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.ResolutionSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.ScreenModeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.ShadowQualitySetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.SoftwareAntiAliasingSetting, AbstractPixel.Settings,
-      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.TerrainQualitySetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.TextureQualitySetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.VSyncSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
 --- !u!114 &38327448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -842,7 +800,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2116320675}
   - component: {fileID: 2116320674}
-  - component: {fileID: 2116320676}
   m_Layer: 0
   m_Name: Global Volume
   m_TagString: Untagged
@@ -882,41 +839,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2116320676
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2116320673}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd3b779454592204e9f5c48a294860dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AbstractPixel.Settings::AbstractPixel.Settings.BrightnessSettingApplier
-  targetSetting:
-    selectedClassName: BrightnessSetting
-    selectedClassAssemblyQualifiedName: AbstractPixel.Settings.BrightnessSetting,
-      AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    compatibleClassAssemblyQualifiedNames:
-    - AbstractPixel.Settings.AmbienceVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.BrightnessSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.FOVSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.MasterVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.MotionBlurSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.MusicVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.RenderScaleSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.SFXVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.UIVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
 --- !u!1 &2128740247435582916 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 710135018344747732, guid: c304cbd521e34414d966556548d894e5, type: 3}

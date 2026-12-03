@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 namespace AbstractPixel.Settings
@@ -33,50 +31,11 @@ namespace AbstractPixel.Settings
         [SerializeField]
         private float highQualityClampValue = DEFAULT_HIGH_CLAMP_VALUE;
 
-        private List<VolumeProfile> registeredProfiles = new List<VolumeProfile>();
-        private List<MotionBlur> motionBlurComponentsList = new List<MotionBlur>();
-
         private const float DISABLE_EPSILON_THRESHOLD = 0.001f;
         private const float DEFAULT_MOTION_BLUR_INTENSITY = 0.0f;
         private const float DEFAULT_LOW_CLAMP_VALUE = 0.02f;
         private const float DEFAULT_MEDIUM_CLAMP_VALUE = 0.05f;
         private const float DEFAULT_HIGH_CLAMP_VALUE = 0.10f;
-
-        public void RegisterProfile(VolumeProfile _profile)
-        {
-            if (_profile == null || registeredProfiles.Contains(_profile) == true)
-            {
-                return;
-            }
-
-            if (_profile.TryGet(out MotionBlur _motionBlurComponent) == true)
-            {
-                registeredProfiles.Add(_profile);
-                motionBlurComponentsList.Add(_motionBlurComponent);
-
-                ApplyLogicToMotionBlurComponent(_motionBlurComponent);
-            }
-        }
-
-        public void UnRegisterProfile(VolumeProfile _profile)
-        {
-            if (_profile == null || registeredProfiles.Contains(_profile) == false)
-            {
-                return;
-            }
-
-            int profileIndex = registeredProfiles.IndexOf(_profile);
-
-            if (profileIndex >= 0)
-            {
-                registeredProfiles.RemoveAt(profileIndex);
-
-                if (profileIndex < motionBlurComponentsList.Count)
-                {
-                    motionBlurComponentsList.RemoveAt(profileIndex);
-                }
-            }
-        }
 
         public MotionBlurSetting()
         {
@@ -94,24 +53,7 @@ namespace AbstractPixel.Settings
 
         protected override void Apply()
         {
-            for (int i = motionBlurComponentsList.Count - 1; i >= 0; i--)
-            {
-                MotionBlur motionBlurComponent = motionBlurComponentsList[i];
-
-                if (motionBlurComponent == null)
-                {
-                    motionBlurComponentsList.RemoveAt(i);
-
-                    if (i < registeredProfiles.Count)
-                    {
-                        registeredProfiles.RemoveAt(i);
-                    }
-
-                    continue;
-                }
-
-                ApplyLogicToMotionBlurComponent(motionBlurComponent);
-            }
+            ApplyLogicToMotionBlurComponent(SettingsVolume.MotionBlur);
         }
 
         private void ApplyLogicToMotionBlurComponent(MotionBlur _motionBlurComponent)
@@ -121,9 +63,9 @@ namespace AbstractPixel.Settings
                 return;
             }
 
+            // Off is an explicit intensity of 0 in the always-active Settings Volume, so it also hides a level's own blur.
             if (CurrentValue <= DISABLE_EPSILON_THRESHOLD)
             {
-                _motionBlurComponent.active = false;
                 _motionBlurComponent.intensity.overrideState = true;
                 _motionBlurComponent.intensity.value = 0.0f;
                 _motionBlurComponent.clamp.overrideState = true;
@@ -131,7 +73,6 @@ namespace AbstractPixel.Settings
                 return;
             }
 
-            _motionBlurComponent.active = true;
             _motionBlurComponent.intensity.overrideState = true;
             _motionBlurComponent.intensity.value = CurrentValue;
 
