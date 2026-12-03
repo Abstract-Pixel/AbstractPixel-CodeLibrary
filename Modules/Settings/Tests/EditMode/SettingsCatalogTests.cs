@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
@@ -56,6 +57,22 @@ namespace AbstractPixel.Settings.Tests
             SettingsCatalog catalog = SettingsCatalog.Build(registry);
 
             Assert.AreEqual(SettingCategory.Audio, catalog.Find(typeof(TestToggleSetting)).Category);
+        }
+
+        [Test]
+        public void ManagerFindsASettingBeforeItsAwakeRuns()
+        {
+            AddGroup(SettingCategory.Gameplay).Settings.Add(new TestToggleSetting());
+            GameObject holder = new GameObject("Settings");
+            holder.SetActive(false);
+            SettingsManager manager = holder.AddComponent<SettingsManager>();
+            FieldInfo registryField = typeof(SettingsManager).GetField("activeRegistry", BindingFlags.NonPublic | BindingFlags.Instance);
+            registryField.SetValue(manager, registry);
+
+            ISettingBackend found = manager.GetSetting(typeof(TestToggleSetting));
+
+            Object.DestroyImmediate(holder);
+            Assert.IsNotNull(found);
         }
 
         SettingsCategoryGroup AddGroup(SettingCategory category)

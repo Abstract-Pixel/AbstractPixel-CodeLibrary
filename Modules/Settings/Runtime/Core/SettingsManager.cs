@@ -25,10 +25,18 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void Awake()
+        // Built on first use, not in Awake: the Savable Bridge, the Graphics Preset and game scripts can ask for a
+        // Setting before this Awake runs.
+        private SettingsCatalog Catalog
         {
-            base.Awake();
-            catalog = SettingsCatalog.Build(activeRegistry);
+            get
+            {
+                if (catalog == null)
+                {
+                    catalog = SettingsCatalog.Build(activeRegistry);
+                }
+                return catalog;
+            }
         }
 
         // The Savable Bridge's Start runs first (execution order -10000) and restores the save if one can be read.
@@ -44,7 +52,7 @@ namespace AbstractPixel.Settings
 
         private void ApplyDefaultsBecauseNothingWasRestored()
         {
-            foreach (ISettingBackend setting in catalog.All)
+            foreach (ISettingBackend setting in Catalog.All)
             {
                 setting.ApplyDefaultWithoutSave();
             }
@@ -55,12 +63,12 @@ namespace AbstractPixel.Settings
 
         public ISettingBackend GetSetting(Type requestedType)
         {
-            return catalog.Find(requestedType);
+            return Catalog.Find(requestedType);
         }
 
         public void ApplyAllSettings()
         {
-            foreach (ISettingBackend setting in catalog.All)
+            foreach (ISettingBackend setting in Catalog.All)
             {
                 setting.ApplySettingLogic();
             }
@@ -68,7 +76,7 @@ namespace AbstractPixel.Settings
 
         public void ReevaluateAllDependencies()
         {
-            foreach (ISettingBackend setting in catalog.All)
+            foreach (ISettingBackend setting in Catalog.All)
             {
                 setting.EvaluateDependencies();
             }
@@ -80,7 +88,7 @@ namespace AbstractPixel.Settings
         {
             SettingsDTO dataTransferObject = new SettingsDTO();
 
-            foreach (ISettingBackend setting in catalog.All)
+            foreach (ISettingBackend setting in Catalog.All)
             {
                 setting.SaveToDataTransferObject(dataTransferObject);
             }
@@ -97,7 +105,7 @@ namespace AbstractPixel.Settings
 
             hasRestoredFromSave = true;
 
-            foreach (ISettingBackend setting in catalog.All)
+            foreach (ISettingBackend setting in Catalog.All)
             {
                 setting.LoadFromDataTransferObject(_loadedData);
                 setting.ApplySettingLogicInstantly();
