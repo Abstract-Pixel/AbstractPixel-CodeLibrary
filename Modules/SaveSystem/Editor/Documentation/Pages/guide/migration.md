@@ -24,16 +24,16 @@ Two things you may expect, and what really happens:
 - **Format version** is the layout of the save file itself. The library owns it. It upgrades older layouts by itself, and a game never writes steps for it.
 - **Data version** is the shape of one saved class that you wrote. You own it. A class without a number is at data version 1.
 
-Each saved object is stored with the data version it was written at. The file shows it as `"dataVersion": 1`, and leaves it out when it is 1.
+Each saved object is stored with the data version it was written at. Each saved object in the file has a `dataVersion` key. An object written at data version 1 has no such key.
 
-Before any upgrade, the library copies the file into `Backups/` (a **before-upgrade backup**). It never replaces a copy that is already there.
+Before any upgrade, the library copies the file into its own folder under `Backups/`, named `before-<Class>-v<old>-to-v<new>` (a **before-upgrade backup**), next to the normal backup copies. It never replaces a copy that is already there.
 
 ## When you need a step <!-- level 2 -->
 
 Ask one question: **can the new class still read the old text as it is?**
 
 - **Yes.** You only renamed a field that has `[Save]`. Use `[Save(Formerly = "hp")]` and write no step (see [Save data](save-data.md#rename-without-losing-data)).
-- **No.** A field was renamed on an `ISavable` data class, split in two, or changed its type, unit or meaning. Raise the data version and write a step.
+- **No.** A field was split in two, or changed its type, unit or meaning, or a field was renamed on an `ISavable` data class. Raise the data version and write a step. This holds for both kinds of saved class: the data class of an `ISavable<TData>`, and a script with `[Save]` fields (put `[DataVersion(2)]` on the script).
 
 ## A worked upgrade step <!-- level 2 -->
 
@@ -64,11 +64,18 @@ Follow the four steps below.
 
 Put the new number on the class. Old files stay at 1, so the save system knows they are old.
 
+The class is the data class of a saved object, for example the `TData` in `ISavable<PlayerData>` on your player script. Each saved object of that class (each save ID) gets the step on its own.
+
 ```cs
 [DataVersion(2)]
 public class PlayerData
 {
     public float healthFraction;
+}
+
+public class Player : MonoBehaviour, ISavable<PlayerData>
+{
+    // ...
 }
 ```
 
@@ -86,6 +93,8 @@ public class PlayerDataUpgradeStepFrom1To2 : UpgradeStep<PlayerData>
 #### Step 3: write Upgrade
 
 It gets the old data of one object as JSON text and returns the new text. It never sees the whole file, only the `data` part.
+
+The step needs `using Newtonsoft.Json;` and `using Newtonsoft.Json.Linq;`. It must be a public class with no constructor arguments.
 
 ```cs
 public override string Upgrade(string json)

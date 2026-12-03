@@ -41,7 +41,7 @@ public class PlayerDataUpgradeStepFrom1To2 : UpgradeStep<PlayerData>
 
 <details><summary>Show fixes</summary>
 
-- **The Console says the upgrade step failed.** The error names the save file, the step and the backup copy. That object keeps its new-game values, and its saved data stays in the file untouched. Fixing the step and restarting loads it.
+- **The Console says the upgrade step failed.** The error names the save file, the step and the backup copy. That object keeps its new-game values. The next save does not write over its saved data, so the live file keeps the old text, and a copy is in the `Backups/before-<Class>-v<old>-to-v<new>/` folder. Fixing the step and restarting loads it.
 
 </details>
 

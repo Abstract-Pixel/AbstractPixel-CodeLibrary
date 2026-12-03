@@ -23,9 +23,9 @@ A Scene file always needs its scene, as a `SceneField` picked in the inspector, 
 ### The other shapes
 
 ```cs
-SaveStorage.ReadText<SaveFiles.GameProfileData>(otherProfile, out string json);
-SaveStorage.ReadText<SaveFiles.Scene>(forestScene, out string json);
-SaveStorage.ReadText<SaveFiles.Scene>(forestScene, otherProfile, out string json);
+SaveStorage.ReadText<SaveFiles.GameProfileData>(out string json, null, otherProfile);
+SaveStorage.ReadText<SaveFiles.Scene>(out string json, forestScene);
+SaveStorage.ReadText<SaveFiles.Scene>(out string json, forestScene, otherProfile);
 ```
 
 > [!NOTE]

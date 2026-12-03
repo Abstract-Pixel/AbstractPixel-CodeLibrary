@@ -36,6 +36,7 @@ Using a built-in save file class:
 ```cs
 public class Chest : MonoBehaviour, ISavable<ChestData, SaveFiles.Scene>
 {
+    // Your ISavable members go here. The second type argument picks the save file.
 }
 
 SaveActions.Save<SaveFiles.Settings>();

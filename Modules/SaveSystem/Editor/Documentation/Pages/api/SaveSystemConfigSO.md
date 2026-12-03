@@ -2,7 +2,7 @@
 
 <!-- layout new -->
 
-A ScriptableObject. The one settings asset for the save system, at `Assets/Resources/SaveSystemConfig.asset`. It is the source of truth for folders, file type, the save file list and [game profile](../api/GameProfile.md#game-profile) names.
+A ScriptableObject. The one settings asset for the save system, in any folder under `Assets` (the Create Config menu item uses `Assets/Settings/SaveSystem`), kept in Player Settings > Preloaded Assets. It is the source of truth for folders, file type, the save file list and [game profile](../api/GameProfile.md#game-profile) names.
 **Tools > External Project Tools > Save System > Create Config** makes it.
 
 <!-- type-header AbstractPixel.SaveSystem.SaveSystemConfigSO -->
@@ -50,7 +50,7 @@ See [Choose where data goes](../guide/save-files.md).
 <details><summary>Show fixes</summary>
 
 - **"Can't find the save system config" in the Console.** Run Create Config. With no config, save calls do nothing and the game keeps running.
-- **Two configs after a merge.** Only the asset at `Assets/Resources/SaveSystemConfig.asset` is read. Delete the other one.
+- **Two configs after a merge.** Keep only one config asset, the one in Preloaded Assets. A config left in a `Resources` folder is not the one the game reads: move it out with `AbstractPixel.SaveSystem.Editor.SaveSystemConfigAssets.MoveOutOfResources()` from the Editor.
 
 </details>
 

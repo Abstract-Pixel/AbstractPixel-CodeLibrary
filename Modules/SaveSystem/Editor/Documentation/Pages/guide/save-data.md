@@ -30,7 +30,7 @@ public class Health : MonoBehaviour
 }
 ```
 
-Saved fields also work on arrays, `Color`, `Rect`, and any `[Serializable]` class. The editor adds a [Savable Bridge](../api/SavableBridge.md) to the GameObject, which connects every saved script on it to the save system.
+Saved fields also work on arrays, `Color`, `Rect`, and any `[Serializable]` class. The editor adds a [Savable Bridge](../api/SavableBridge.md) to the GameObject, which connects every saved script on it to the save system. The editor adds it when a script is added in the Editor. If you add a saved script with `AddComponent` or from a tool, add a `SavableBridge` to the GameObject yourself.
 
 The order matters. The save system restores saved data between two Unity calls:
 

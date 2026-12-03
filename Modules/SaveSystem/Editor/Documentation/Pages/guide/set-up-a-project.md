@@ -6,7 +6,7 @@ By the end of this page the save system has its config asset, and the game reads
 
 ## Create the config <!-- level 0 -->
 
-1. Choose **Tools > External Project Tools > Save System > Create Config**. Nothing goes in a scene.
+1. Choose **Tools > External Project Tools > Save System > Create Config**. Nothing goes in a scene. This menu item does the whole create step, so you do not need the setup wizard for it.
 2. Add the config asset to **Preloaded Assets** in Player Settings. The save system reads it from there before the first scene loads.
 
 <details><summary>Show the result</summary>

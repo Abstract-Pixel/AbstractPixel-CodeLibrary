@@ -69,7 +69,7 @@ It's also in the Saved Objects window's tab bar.
 
 A save never leaves a half-written file.
 The save system writes a temporary file first, then swaps it in.
-Backups sit in their own folder with the same layout.
+Backups sit in their own folder with the same layout. Before an upgrade, a copy goes in a separate `Backups/before-<Class>-v<old>-to-v<new>/` folder (see [Migration](migration.md)).
 
 **Folder layout**
 

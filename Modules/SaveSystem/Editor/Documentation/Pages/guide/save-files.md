@@ -26,7 +26,7 @@ Which [save location](../api/SaveLocation.md#save-location) each file lives in i
 
 The config holds a [save file list](../api/SaveSystemConfigSO.md#save-file-list). Each row is one [save file](../api/ISaveFile.md#save-file), with a name, a [save location](../api/SaveLocation.md#save-location), and a Backup box.
 
-Every game has five [built-in save files](../api/SaveFiles.md#built-in-save-file). Their classes ship with the library, so library modules and game code can both use them. You can't remove or rename them; only their Backup box changes.
+Every game has five [built-in save files](../api/SaveFiles.md#built-in-save-file). Their classes ship with the library, so library modules and game code can both use them. You can't remove them. Only the Game Profile file is fully locked (its name and save location can't change); you can rename, move and back up the other four like any row.
 
 | Built-in save file | Save location | For |
 |---|---|---|
@@ -89,7 +89,7 @@ The Save System page with the five built-in save file rows. Autosave, file forma
 | Config field | What it does |
 |---|---|
 | Use Debug Path | Saves into a folder inside the project instead of the player's save folder, so you can read the files while you work. |
-| Startup Policy | `AutoSetUp` opens the last [game profile](../api/GameProfile.md#game-profile) before the first scene. `Manual` waits for your own game profile list screen. A new config starts on `AutoSetUp`. |
+| Startup Policy | `AutoSetUp` opens the last [game profile](../api/GameProfile.md#game-profile) before the first scene. `Manual` waits for your own game profile list screen. A new config starts on `AutoSetUp`. With no game profile saved yet, `AutoSetUp` creates one named "Game Profile 1" and opens it. |
 | Default Game Profile Name | The name every new game profile gets, followed by its number, such as "Game Profile 2". |
 | Game Profile Guid Length | How many characters a game profile's folder name has. |
 | Primary File Extension | The file type save files are written as. |

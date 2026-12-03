@@ -33,7 +33,7 @@ void OnDestroy() => SaveActions.Unregister(backpack);
 The class name is the [save ID](term:save-id). A second live instance gets "Inventory 2", then "Inventory 3", in the order they register; see [Saving complex data with ISavable](custom-data.md#inventory-inventory-2-inventory-3) for an example. Renaming the class would change its save ID, so put `[SaveId("Backpack")]` on it first and old saves keep their data.
 
 > [!WARNING]
-> **Two live objects with the same save ID in one save file would overwrite each other.** The save system refuses to register the second one and names both in the Console. Give one a different save ID, or, for a GameObject, remove its Savable Bridge and add it again for a new ID.
+> **Two live objects with the same save ID in one save file would overwrite each other.** The save system refuses to register the second one and names both in the Console. Give one a different save ID. Do not remove and re-add a Savable Bridge to get a new ID: the object then saves under the new ID and its old saved data no longer loads.
 
 <details><summary>If it goes wrong</summary>
 
