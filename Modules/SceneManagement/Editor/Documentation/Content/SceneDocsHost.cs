@@ -88,6 +88,7 @@ namespace AbstractPixel.SceneManagement.Documentation
                 case "code-map": return SceneDocsDiagram.CodeMap();
                 case "diagram": return SceneDocsDiagram.Parts(Navigate);
                 case "scene-status-demo": return SceneDocsStatusDemo.Render();
+                case "scene-change-steps": return DocsStepThroughBlock.Create(SceneDocsChangeSteps.All(), SceneDocsChangeSteps.Zones());
                 case "locate": return SceneDocsLocate.Render(_directive.Argument(0), _directive.Argument(1), _directive.Argument(2));
                 default: return null;
             }

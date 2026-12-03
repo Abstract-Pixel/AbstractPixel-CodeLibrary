@@ -12,7 +12,7 @@ namespace AbstractPixel.SceneManagement.Documentation
         /// <summary>The engine's core names, and the ones only the scene documentation draws.</summary>
         public static readonly HashSet<string> Known = new HashSet<string>(DocsCoreDirectives.Names)
         {
-            "timeline", "your-project", "code-map", "diagram", "scene-status-demo"
+            "timeline", "your-project", "code-map", "diagram", "scene-status-demo", "scene-change-steps"
         };
 
         /// <summary>The action kinds an action directive may name.</summary>

@@ -56,6 +56,12 @@ public async Task<SceneChangeResult> ChangeToOther()
 > [!TIP]
 > "Last result: Change to Arena: Done" on the sample's label.
 
+## What happens during a change <!-- level 1 -->
+
+A [scene change](term:scene-change) covers the game with the loading screen, swaps the scene groups behind it, then shows the game again. Step through it to see when each [scene message](scene-messages.md) fires.
+
+<!-- scene-change-steps -->
+
 ## Read the result <!-- level 1 -->
 
 A [scene change result](term:scene-change-result) is Done, Refused with a reason, or Failed with the scene that failed. A refusal happens before anything touches the screen.
