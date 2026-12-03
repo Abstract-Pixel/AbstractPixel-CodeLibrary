@@ -1,69 +1,141 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Reflection;
 using AbstractPixel.SaveSystem;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
 
 namespace AbstractPixel.Settings.PlayModeTests
 {
-    // Checks that the Settings module saves and restores through the save system.
+    // Checks that Settings start in code, save through save system v2 and come back on the next launch.
     public class SettingsSaveTests
     {
-        const string BridgeId = "Settings Manager GameObject #[settings-bridge]";
-        const string ScriptId = "settings-manager-script";
-
         // One storage for the whole test, so a restarted save system reads what the first one wrote.
         MemoryStorageService storage;
         SaveSystemConfigSO config;
         int settingsLoadedCount;
-        readonly List<GameObject> createdObjects = new List<GameObject>();
+        int settingsFileWriteCount;
+        readonly List<Object> createdObjects = new List<Object>();
 
         [SetUp]
         public void SetUp()
         {
             storage = new MemoryStorageService();
             config = CreateConfig();
-            SaveStartup.Start(config, storage, new UnitySceneInfo(), () => Time.realtimeSinceStartupAsDouble);
+            StartSaveSystemOnMemory();
             settingsLoadedCount = 0;
+            settingsFileWriteCount = 0;
+            SaveEventBus.OnSaveCompleted += CountSettingsFileWrite;
             SettingsActions.OnSettingsLoaded += CountSettingsLoaded;
         }
 
         [TearDown]
         public void TearDown()
         {
+            SaveEventBus.OnSaveCompleted -= CountSettingsFileWrite;
             SettingsActions.OnSettingsLoaded -= CountSettingsLoaded;
-            foreach (GameObject createdObject in createdObjects)
+            foreach (Object createdObject in createdObjects)
             {
                 Object.Destroy(createdObject);
             }
             createdObjects.Clear();
-            // Put back the save system the game itself started, for the tests that run after these.
+            // Put back the save system and Settings the game itself started, for the tests that run after these.
             SaveStartup.StartFromConfig();
+            SettingsStartup.Start(SettingsRegistrySource.Find());
+        }
+
+        [Test]
+        public void TheGamesOwnSettingsAreLoadedBeforeAnyTestSceneRuns()
+        {
+            // The test scene's Awake ran after Unity's BeforeSceneLoad start, as a game's first scene does.
+            Assert.IsTrue(SettingsActions.HasLoaded, "Settings start in code before the first scene, so they are Loaded in its Awake.");
         }
 
         [UnityTest]
-        public IEnumerator ChangedSetting_IsBackAfterTheSaveSystemRestarts_AndSettingsLoadedFiresOnce()
+        public IEnumerator ChangedSetting_IsBackAfterTheGameRestarts_AndSettingsLoadedFiresOnce()
         {
-            SettingsManager firstManager = CreateSettingsManager(out TestToggleSetting firstToggle);
-            yield return null;
-            Assert.AreEqual(1, settingsLoadedCount, "A first launch applies the defaults and fires OnSettingsLoaded once.");
+            StartSettings(out TestToggleSetting firstToggle);
+            Assert.AreEqual(1, settingsLoadedCount, "A first launch applies the Defaults and fires OnSettingsLoaded once.");
             Assert.IsFalse(firstToggle.CurrentValue);
 
-            firstToggle.SetValue(true);
-            SaveActions.Save<SaveFiles.Settings>();
-            Object.Destroy(firstManager.gameObject);
-            yield return null;
+            SettingsActions.Set<TestToggleSetting>(true);
+            yield return new WaitForSecondsRealtime((float)SettingsSaveDelay.DelaySeconds + 0.3f);
+            Assert.AreEqual(1, settingsFileWriteCount, "The Settings Manager writes the file about a second after the change.");
 
             // A new save system on the same storage is what the next launch of the game sees.
-            SaveStartup.Start(config, storage, new UnitySceneInfo(), () => Time.realtimeSinceStartupAsDouble);
+            StartSaveSystemOnMemory();
             settingsLoadedCount = 0;
-            CreateSettingsManager(out TestToggleSetting secondToggle);
+            StartSettings(out TestToggleSetting secondToggle);
+
+            Assert.IsTrue(secondToggle.CurrentValue, "The saved Setting should be back as soon as Settings start.");
+            Assert.AreEqual(1, settingsLoadedCount, "OnSettingsLoaded fires once: from the restore, not again from the Defaults.");
+        }
+
+        [UnityTest]
+        public IEnumerator DraggingASliderForThreeSecondsWritesTheSettingsFileAtMostTwice()
+        {
+            StartSettings(out TestToggleSetting toggle);
+            float dragEnd = Time.realtimeSinceStartup + 3f;
+            bool value = false;
+
+            while (Time.realtimeSinceStartup < dragEnd)
+            {
+                value = !value;
+                SettingsActions.Set<TestToggleSetting>(value);
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime((float)SettingsSaveDelay.DelaySeconds + 0.5f);
+
+            Assert.That(settingsFileWriteCount, Is.InRange(1, 2));
+        }
+
+        [UnityTest]
+        public IEnumerator WhenTheSaveSystemStartsFirst_SettingsStillReadTheSave()
+        {
+            StartSettings(out TestToggleSetting _);
+            SettingsActions.Set<TestToggleSetting>(true);
+            SettingsStartup.SaveIfUnsaved();
             yield return null;
 
-            Assert.IsTrue(secondToggle.CurrentValue, "The saved setting should be restored before the manager's Start.");
-            Assert.AreEqual(1, settingsLoadedCount, "OnSettingsLoaded should fire once: from the restore, not again from the defaults.");
+            StartSaveSystemOnMemory();
+            StartSettings(out TestToggleSetting restoredToggle);
+
+            Assert.IsTrue(restoredToggle.CurrentValue);
+            Assert.IsTrue(SettingsActions.HasLoaded);
+        }
+
+        [UnityTest]
+        public IEnumerator WhenSettingsStartFirst_TheyStartTheSaveSystemThemselves()
+        {
+            // As at the start of Play: no save system yet, and its own BeforeSceneLoad start has not run.
+            SaveStartup.ResetWhenPlayModeStarts();
+            Assert.IsNull(SaveActions.Session);
+
+            StartSettings(out TestToggleSetting _);
+            yield return null;
+
+            Assert.IsNotNull(SaveActions.Session, "Settings must start the save system before reading it.");
+            Assert.IsTrue(SettingsActions.HasLoaded);
+        }
+
+        [UnityTest]
+        public IEnumerator WhenLoadedRunsOnceTheSaveWasRead()
+        {
+            int whenLoadedCount = 0;
+            SettingsStartup.Stop();
+            SettingsActions.WhenLoaded(() => whenLoadedCount++);
+
+            StartSettings(out TestToggleSetting _);
+            yield return null;
+
+            Assert.AreEqual(1, whenLoadedCount);
+        }
+
+        void StartSaveSystemOnMemory()
+        {
+            SaveStartup.Start(config, storage, new UnitySceneInfo(), () => Time.realtimeSinceStartupAsDouble);
         }
 
         void CountSettingsLoaded()
@@ -71,56 +143,40 @@ namespace AbstractPixel.Settings.PlayModeTests
             settingsLoadedCount++;
         }
 
-        // Every manager gets its own registry and setting, so a restored value can't come from memory left over.
-        SettingsManager CreateSettingsManager(out TestToggleSetting toggle)
+        void CountSettingsFileWrite(Type saveFileClass)
+        {
+            if (saveFileClass == typeof(SaveFiles.Settings))
+            {
+                settingsFileWriteCount++;
+            }
+        }
+
+        // Every start gets its own Registry and Setting, so a restored value can't come from memory left over.
+        void StartSettings(out TestToggleSetting toggle)
         {
             toggle = new TestToggleSetting();
             SettingsCategoryGroup group = new SettingsCategoryGroup();
             group.Settings.List.Add(toggle);
             SettingsRegistry registry = ScriptableObject.CreateInstance<SettingsRegistry>();
             registry.AllSettingsList.Add(group);
+            createdObjects.Add(registry);
 
-            GameObject managerObject = new GameObject("Settings Manager");
-            createdObjects.Add(managerObject);
-            managerObject.SetActive(false);
-            SettingsManager manager = managerObject.AddComponent<SettingsManager>();
-            SetField(manager, "activeRegistry", registry);
-            SavableBridge bridge = managerObject.AddComponent<SavableBridge>();
-
-            // The editor fills these in OnValidate; an object built in play mode sets them itself.
-            SetField(bridge, "<UniqueId>k__BackingField", BridgeId);
-            SetField(bridge, "savableTargets", new List<SavableTarget>
-            {
-                new SavableTarget(manager, new SavableIdentification(nameof(SettingsManager), ScriptId))
-            });
-
-            managerObject.SetActive(true);
-            return manager;
+            // Start stops the Settings that ran before, as a new launch of the game would.
+            SettingsStartup.Start(registry);
         }
 
         // SaveFiles.Settings is a built-in save file, so a config with an empty save file list still has its row.
-        static SaveSystemConfigSO CreateConfig()
+        SaveSystemConfigSO CreateConfig()
         {
             SaveSystemConfigSO newConfig = ScriptableObject.CreateInstance<SaveSystemConfigSO>();
             newConfig.ReplaceSaveFileList(new List<SaveFileDefinition>());
+            createdObjects.Add(newConfig);
             return newConfig;
-        }
-
-        static void SetField(object target, string fieldName, object value)
-        {
-            BindingFlags anyInstanceField = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
-            FieldInfo field = target.GetType().GetField(fieldName, anyInstanceField);
-            if (field == null)
-            {
-                // Private fields declared on a base class are only found on that base class.
-                field = target.GetType().BaseType.GetField(fieldName, anyInstanceField);
-            }
-            field.SetValue(target, value);
         }
     }
 
-    // A setting that only stores its value, so the test checks saving and nothing else.
-    [System.Serializable]
+    // A Setting that only stores its value, so the test checks saving and nothing else.
+    [Serializable]
     public sealed class TestToggleSetting : BoolSetting
     {
     }

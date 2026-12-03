@@ -26,7 +26,7 @@ namespace AbstractPixel.Settings
                 return true; 
             }
 
-            ISettingBackend resolvedBackend = SettingsManager.Instance.GetSetting(targetSettingToCheck.TBaseType);
+            ISettingBackend resolvedBackend = SettingsActions.Get(targetSettingToCheck.TBaseType);
             BaseSetting<int> targetSetting = resolvedBackend as BaseSetting<int>;
 
             if (targetSetting != null)

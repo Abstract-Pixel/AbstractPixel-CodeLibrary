@@ -16,26 +16,42 @@ namespace AbstractPixel.SaveSystem
         static bool saveOnQuit;
         static bool saveOnFocusLoss;
         static AutosaveTicker autosaveTicker;
+        static bool hasTriedToStart;
 
         /// <summary>The running autosave ticker, or null when autosave is off. For tests; game code never needs it.</summary>
         internal static AutosaveTicker CurrentAutosaveTicker => autosaveTicker;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetWhenPlayModeStarts()
+        internal static void ResetWhenPlayModeStarts()
         {
             Stop();
+            hasTriedToStart = false;
             SaveEventBus.ClearSaveSystemStartedListeners();
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void StartBeforeTheFirstScene()
         {
+            EnsureStarted();
+        }
+
+        /// <summary>
+        /// Starts the save system once per Play. Other modules that start before the first scene (Settings) call it
+        /// too, because Unity does not promise which BeforeSceneLoad method runs first.
+        /// </summary>
+        internal static void EnsureStarted()
+        {
+            if (hasTriedToStart)
+            {
+                return;
+            }
             StartFromConfig();
         }
 
         /// <summary>Starts the save system with the project's config and real save files on disk.</summary>
         internal static void StartFromConfig()
         {
+            hasTriedToStart = true;
             SaveSystemConfigSO config = SaveSystemConfigSource.FindSaveSystemConfig();
             IDataStorageService storage = config == null ? null : new DiskStorageService(config);
             Start(config, storage, new UnitySceneInfo(), () => Time.realtimeSinceStartupAsDouble);

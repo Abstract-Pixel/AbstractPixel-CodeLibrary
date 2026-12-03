@@ -1,5 +1,4 @@
 using AbstractPixel.Core;
-using AbstractPixel.SaveSystem;
 using UnityEngine;
 
 #if UNITY_EDITOR
@@ -21,7 +20,6 @@ namespace AbstractPixel.Settings
 
         // Assembly-Internal interface implementation
         public ISettingBackend BoundSetting => liveBindedSetting;
-        bool isInitialized;
         private void OnValidate()
         {
 #if UNITY_EDITOR
@@ -40,14 +38,13 @@ namespace AbstractPixel.Settings
         {
             BindToBackendSetting();
             OnStart();
-            isInitialized = true;
         }
 
         protected abstract void OnStart();
 
         private void BindToBackendSetting()
         {
-            ISettingBackend resolvedBackend = SettingsManager.Instance.GetSetting(targetSetting.TBaseType);
+            ISettingBackend resolvedBackend = SettingsActions.Get(targetSetting.TBaseType);
             liveBindedSetting = resolvedBackend as BaseSetting<TValue>;
 
             if (liveBindedSetting == null)
@@ -110,10 +107,8 @@ namespace AbstractPixel.Settings
         {
             if (liveBindedSetting != null)
             {
-                liveBindedSetting.SetValue(_newValue);
-                liveBindedSetting.ApplySettingLogic();
-                SettingsManager.Instance.ReevaluateAllDependencies();
-                SaveSettingsToFile();
+                // The one change path: applies, re-checks rules, updates every Row and asks the Settings Manager to save.
+                SettingsActions.Set(liveBindedSetting, _newValue);
             }
         }
 
@@ -124,14 +119,5 @@ namespace AbstractPixel.Settings
         protected abstract void UpdateUIToMatchBackendSetting(TValue _backendValue);
         protected abstract void UpdateUIInteractableState(bool _isAvailable);
         protected virtual void UpdateMetadataVisuals(SettingMetadata _metadata) { }
-
-        protected virtual void SaveSettingsToFile()
-        {
-            if (!isInitialized)
-            {
-                return;
-            }
-            SaveActions.Save<SaveFiles.Settings>();
-        }
     }
 }

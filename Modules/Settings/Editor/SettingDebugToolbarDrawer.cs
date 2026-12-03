@@ -1,7 +1,6 @@
 using UnityEditor;
 using UnityEngine;
 using System;
-using AbstractPixel.SaveSystem;
 
 namespace AbstractPixel.Settings.Editor
 {
@@ -133,41 +132,8 @@ namespace AbstractPixel.Settings.Editor
                 return;
             }
 
-            ReadAndWriteFileWithUpdatedSettings(actionToExecute, setting);
-        }
-
-        // SaveStorage takes the folder, file type and Backup box from the save system config, so the toolbar reads
-        // and writes the same Settings file the game does.
-        private static bool ReadAndWriteFileWithUpdatedSettings(Action<ISettingBackend, SettingsDTO> actionToExecute, ISettingBackend setting)
-        {
-            if (SaveStorage.ReadText<SaveFiles.Settings>(out string _) == false)
-            {
-                Debug.LogWarning("[Settings System] The toolbar could not read the saved Settings file. If no error above says why, run the game and save once to create it.");
-                return false;
-            }
-
-            bool edited = SaveStorage.EditSavedObject<SaveFiles.Settings, SettingsDTO>(settingsData =>
-            {
-                if (IsSettingsData(settingsData) == false)
-                {
-                    return false;
-                }
-                actionToExecute.Invoke(setting, settingsData);
-                return true;
-            });
-            if (edited)
-            {
-                return true;
-            }
-
-            Debug.LogWarning($"[Settings System] The Settings file at '{SaveStorage.GetFilePath<SaveFiles.Settings>()}' holds no settings data yet. Run the game and save once to create it.");
-            return false;
-        }
-
-        // Another saved object could share the Settings file, so an entry that isn't settings data is skipped, not an error.
-        private static bool IsSettingsData(SettingsDTO settingsData)
-        {
-            return settingsData.FloatSettings != null && settingsData.IntegerSettings != null;
+            // Every save-system call goes through the Settings save adapter.
+            SettingsSaveAdapter.EditSavedSettingsFile(settingsData => actionToExecute.Invoke(setting, settingsData));
         }
     }
 }

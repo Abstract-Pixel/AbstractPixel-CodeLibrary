@@ -9,7 +9,7 @@ namespace AbstractPixel.Settings
     /// A Setting with a value of type TValue. Set Defaults and limits in your constructor, then override only the
     /// hooks your Setting needs (see the "Optional hooks" block below).
     /// </summary>
-    public abstract class BaseSetting<TValue> : ISettingBackend, ICategoryAssignable
+    public abstract class BaseSetting<TValue> : ISettingBackend, ICategoryAssignable, IChangeableSetting
     {
         [field: SerializeField]
         public bool IsEnabled { get; protected set; } = true;
@@ -113,9 +113,57 @@ namespace AbstractPixel.Settings
             CurrentValue = DefaultValue;
         }
 
-        public void SetValue(TValue newValue)
+        // Internal: game code changes a Setting with SettingsActions.Set, which also applies, re-checks rules and saves.
+        internal void SetValue(TValue newValue)
         {
             CurrentValue = newValue;
+            RaiseValueChanged();
+        }
+
+        object IChangeableSetting.BoxedDefaultValue
+        {
+            get
+            {
+                return DefaultValue;
+            }
+        }
+
+        Type IChangeableSetting.ValueType
+        {
+            get
+            {
+                return typeof(TValue);
+            }
+        }
+
+        bool IChangeableSetting.TryStoreWithoutEvents(object newValue)
+        {
+            if (newValue is TValue typedValue)
+            {
+                CurrentValue = typedValue;
+                return true;
+            }
+
+            // Lets Set<MotionBlurSetting>(1) work for a float Setting: a whole number is a fine float.
+            bool bothAreNumbers = newValue is IConvertible && typeof(IConvertible).IsAssignableFrom(typeof(TValue)) && typeof(TValue) != typeof(string);
+            if (bothAreNumbers == false)
+            {
+                return false;
+            }
+
+            try
+            {
+                CurrentValue = (TValue)Convert.ChangeType(newValue, typeof(TValue));
+                return true;
+            }
+            catch (Exception conversionProblem) when (conversionProblem is InvalidCastException || conversionProblem is FormatException || conversionProblem is OverflowException)
+            {
+                return false;
+            }
+        }
+
+        void IChangeableSetting.RaiseChanged()
+        {
             RaiseValueChanged();
         }
 

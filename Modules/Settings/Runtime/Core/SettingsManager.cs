@@ -1,118 +1,156 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using AbstractPixel.Core;
-using AbstractPixel.SaveSystem;
 
 namespace AbstractPixel.Settings
 {
-    public class SettingsManager : PersistentSingleton<SettingsManager>, ISavable<SettingsDTO, SaveFiles.Settings>
+    /// <summary>
+    /// Holds every Setting of the game's Registry and is the one place a Setting changes. A plain class started by
+    /// SettingsStartup before the first scene: there is no Settings Manager object in any scene.
+    /// </summary>
+    internal sealed class SettingsManager
     {
-        [SerializeField] private SettingsRegistry activeRegistry;
+        readonly SettingsCatalog catalog;
+        readonly Action requestSave;
+        bool isRestoringFromSave;
 
-        private SettingsCatalog catalog;
-        private bool hasRestoredFromSave = false;
-
-        public new static SettingsManager Instance
+        internal SettingsManager(SettingsRegistry registry, Action requestSave)
         {
-            get
+            this.requestSave = requestSave;
+            catalog = SettingsCatalog.Build(registry);
+            // Stored before InitializeAll: a Setting may look up another Setting while it starts.
+            SettingsStartup.Current = this;
+            catalog.InitializeAll();
+
+            foreach (ISettingBackend setting in catalog.All)
             {
-                if (instance == null && !isApplicationQuitting)
-                {
-                    instance = FindAnyObjectByType<SettingsManager>(FindObjectsInactive.Include);
-                }
-                return instance;
+                setting.BoxedValueChanged += HandleSettingChanged;
             }
         }
 
-        // Built on first use, not in Awake: the Savable Bridge, the Graphics Preset and game scripts can ask for a
-        // Setting before this Awake runs.
-        private SettingsCatalog Catalog
+        internal bool HasLoaded { get; private set; }
+
+        internal IEnumerable<ISettingBackend> All => catalog.All;
+
+        internal ISettingBackend Find(Type settingType)
         {
-            get
-            {
-                if (catalog == null)
-                {
-                    catalog = SettingsCatalog.Build(activeRegistry);
-                    catalog.InitializeAll();
-                }
-                return catalog;
-            }
+            return catalog.Find(settingType);
         }
 
-        // The Savable Bridge's Start runs first (execution order -10000) and restores the save if one can be read.
-        private void Start()
+        /// <summary>Set, apply, re-check Dependency Rules, raise Changed and AnySettingChanged, then ask to save.</summary>
+        internal void Set(ISettingBackend setting, object newValue)
         {
-            if (hasRestoredFromSave == true)
+            IChangeableSetting changeable = setting as IChangeableSetting;
+            if (changeable == null)
             {
+                Debug.LogError($"[Settings] {setting.GetType().Name} cannot be changed by Set: it does not inherit BaseSetting. Make it inherit BaseSetting<TValue>.");
                 return;
             }
 
-            ApplyDefaultsBecauseNothingWasRestored();
-        }
-
-        private void ApplyDefaultsBecauseNothingWasRestored()
-        {
-            foreach (ISettingBackend setting in Catalog.All)
+            if (changeable.TryStoreWithoutEvents(newValue) == false)
             {
-                setting.ApplyDefaultWithoutSave();
+                string givenType = newValue == null ? "null" : newValue.GetType().Name;
+                Debug.LogError($"[Settings] Set<{setting.GetType().Name}> got a {givenType}, but this Setting holds a {changeable.ValueType.Name}. Pass a {changeable.ValueType.Name}.");
+                return;
             }
 
+            setting.ApplySettingLogic();
             ReevaluateAllDependencies();
-            SettingsActions.RaiseSettingsLoaded();
+            // Raising Changed also reaches HandleSettingChanged, which raises AnySettingChanged and asks to save.
+            changeable.RaiseChanged();
         }
 
-        public ISettingBackend GetSetting(Type requestedType)
+        internal void ResetToDefaults(SettingCategory? onlyThisCategory)
         {
-            return Catalog.Find(requestedType);
-        }
-
-        public void ApplyAllSettings()
-        {
-            foreach (ISettingBackend setting in Catalog.All)
+            foreach (ISettingBackend setting in catalog.All)
             {
-                setting.ApplySettingLogic();
+                if (onlyThisCategory.HasValue && setting.Category != onlyThisCategory.Value)
+                {
+                    continue;
+                }
+                if (setting is IChangeableSetting changeable)
+                {
+                    Set(setting, changeable.BoxedDefaultValue);
+                }
             }
         }
 
-        public void ReevaluateAllDependencies()
+        internal void ReevaluateAllDependencies()
         {
-            foreach (ISettingBackend setting in Catalog.All)
+            foreach (ISettingBackend setting in catalog.All)
             {
                 setting.EvaluateDependencies();
             }
         }
 
-        // --- ISavable Implementation ---
+        /// <summary>No saved Settings to restore (first launch, or no save system): apply the Defaults and become Loaded.</summary>
+        internal void FinishLoadingWithDefaults()
+        {
+            foreach (ISettingBackend setting in catalog.All)
+            {
+                setting.ApplyDefaultWithoutSave();
+            }
+            ReevaluateAllDependencies();
+            MarkLoaded();
+        }
 
-        public SettingsDTO CaptureData()
+        internal SettingsDTO CaptureData()
         {
             SettingsDTO dataTransferObject = new SettingsDTO();
-
-            foreach (ISettingBackend setting in Catalog.All)
+            foreach (ISettingBackend setting in catalog.All)
             {
                 setting.SaveToDataTransferObject(dataTransferObject);
             }
-
             return dataTransferObject;
         }
 
-        public void RestoreData(SettingsDTO _loadedData)
+        internal void RestoreData(SettingsDTO loadedData)
         {
-            if (_loadedData == null)
+            if (loadedData == null)
             {
                 return;
             }
 
-            hasRestoredFromSave = true;
-
-            foreach (ISettingBackend setting in Catalog.All)
+            // Reading the save raises Changed on every Setting; that is not a change the player made, so no save.
+            isRestoringFromSave = true;
+            try
             {
-                setting.LoadFromDataTransferObject(_loadedData);
-                setting.ApplySettingLogicInstantly();
+                foreach (ISettingBackend setting in catalog.All)
+                {
+                    setting.LoadFromDataTransferObject(loadedData);
+                    setting.ApplySettingLogicInstantly();
+                }
+            }
+            finally
+            {
+                isRestoringFromSave = false;
             }
             ReevaluateAllDependencies();
+            MarkLoaded();
+        }
+
+        internal void Stop()
+        {
+            foreach (ISettingBackend setting in catalog.All)
+            {
+                setting.BoxedValueChanged -= HandleSettingChanged;
+            }
+        }
+
+        void MarkLoaded()
+        {
+            HasLoaded = true;
             SettingsActions.RaiseSettingsLoaded();
+        }
+
+        void HandleSettingChanged(ISettingBackend setting)
+        {
+            if (isRestoringFromSave)
+            {
+                return;
+            }
+            SettingsActions.RaiseAnySettingChanged(setting);
+            requestSave?.Invoke();
         }
     }
 }

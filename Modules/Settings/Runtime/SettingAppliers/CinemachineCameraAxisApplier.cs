@@ -39,18 +39,12 @@ namespace AbstractPixel.Settings
 
         private void BindToSettingsBackend()
         {
-            if (SettingsManager.Instance == null)
-            {
-                return;
-            }
-
-            // Fetch specific types from the SettingsManager
-            mouseXSensitivitySetting = SettingsManager.Instance.GetSetting(typeof(MouseXSensitivitySetting)) as BaseCameraSensitivitySetting;
-            mouseYSensitivitySetting = SettingsManager.Instance.GetSetting(typeof(MouseYSensitivitySetting)) as BaseCameraSensitivitySetting;
-            gamepadXSensitivitySetting = SettingsManager.Instance.GetSetting(typeof(GamepadXSensitivitySetting)) as BaseCameraSensitivitySetting;
-            gamepadYSensitivitySetting = SettingsManager.Instance.GetSetting(typeof(GamepadYSensitivitySetting)) as BaseCameraSensitivitySetting;
-            horizontalInversionSetting = SettingsManager.Instance.GetSetting(typeof(HorizontalCameraInversionSetting)) as BaseCameraInversionSetting;
-            verticalInversionSetting = SettingsManager.Instance.GetSetting(typeof(VerticalCameraInversionSetting)) as BaseCameraInversionSetting;
+            mouseXSensitivitySetting = SettingsActions.Get(typeof(MouseXSensitivitySetting)) as BaseCameraSensitivitySetting;
+            mouseYSensitivitySetting = SettingsActions.Get(typeof(MouseYSensitivitySetting)) as BaseCameraSensitivitySetting;
+            gamepadXSensitivitySetting = SettingsActions.Get(typeof(GamepadXSensitivitySetting)) as BaseCameraSensitivitySetting;
+            gamepadYSensitivitySetting = SettingsActions.Get(typeof(GamepadYSensitivitySetting)) as BaseCameraSensitivitySetting;
+            horizontalInversionSetting = SettingsActions.Get(typeof(HorizontalCameraInversionSetting)) as BaseCameraInversionSetting;
+            verticalInversionSetting = SettingsActions.Get(typeof(VerticalCameraInversionSetting)) as BaseCameraInversionSetting;
 
             if (mouseXSensitivitySetting != null)
             {

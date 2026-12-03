@@ -134,7 +134,7 @@ namespace AbstractPixel.Settings
                     continue;
                 }
 
-                ISettingBackend backend = SettingsManager.Instance.GetSetting(mapping.TargetSettingType.TBaseType);
+                ISettingBackend backend = SettingsActions.Get(mapping.TargetSettingType.TBaseType);
                 if (backend == null)
                 {
                     continue;
@@ -167,7 +167,7 @@ namespace AbstractPixel.Settings
                         continue;
                     }
 
-                    ISettingBackend backend = SettingsManager.Instance.GetSetting(mapping.TargetSettingType.TBaseType);
+                    ISettingBackend backend = SettingsActions.Get(mapping.TargetSettingType.TBaseType);
 
                     if (backend != null)
                     {
@@ -266,7 +266,7 @@ namespace AbstractPixel.Settings
                     continue;
                 }
 
-                ISettingBackend backend = SettingsManager.Instance.GetSetting(mapping.TargetSettingType.TBaseType);
+                ISettingBackend backend = SettingsActions.Get(mapping.TargetSettingType.TBaseType);
 
                 // Check option settings (0 = Low, 1 = Medium, 2 = High, etc.)
                 if (backend != null && backend.BoxedValue is int optionIndex)
@@ -309,7 +309,7 @@ namespace AbstractPixel.Settings
                     continue;
                 }
 
-                ISettingBackend backend = SettingsManager.Instance.GetSetting(mapping.TargetSettingType.TBaseType);
+                ISettingBackend backend = SettingsActions.Get(mapping.TargetSettingType.TBaseType);
 
                 if (backend != null)
                 {
@@ -327,7 +327,7 @@ namespace AbstractPixel.Settings
                     continue;
                 }
 
-                ISettingBackend backend = SettingsManager.Instance.GetSetting(mapping.TargetSettingType.TBaseType);
+                ISettingBackend backend = SettingsActions.Get(mapping.TargetSettingType.TBaseType);
 
                 if (backend != null && mapping.MatchesCurrentValue(backend) == false)
                 {
