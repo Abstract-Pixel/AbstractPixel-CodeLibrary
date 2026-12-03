@@ -10,14 +10,14 @@ namespace AbstractPixel.Settings
     internal static class LevelExposure
     {
         // Post Exposure's own default when no Volume overrides it.
-        const float NoExposure = 0f;
+        private const float NO_EXPOSURE = 0f;
 
         internal static float Resolve(IReadOnlyList<ExposureSource> globalVolumes)
         {
             List<ExposureSource> byPriority = new List<ExposureSource>(globalVolumes);
             byPriority.Sort((first, second) => first.Priority.CompareTo(second.Priority));
 
-            float exposure = NoExposure;
+            float exposure = NO_EXPOSURE;
             foreach (ExposureSource volume in byPriority)
             {
                 if (volume.OverridesExposure == false)

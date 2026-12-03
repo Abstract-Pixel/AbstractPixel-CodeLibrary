@@ -10,14 +10,18 @@ namespace AbstractPixel.Settings
     /// Volume gets a twin on the same object: same shape, blend distance and weight, above the Settings Volume, holding
     /// the local exposure plus the Brightness Offset. The twins are made at runtime and go away with their scene.
     /// </summary>
+    // Statics are reset by hand in ResetStatics, so Unity must not clear them too.
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class LocalVolumeOffsets
     {
-        static readonly List<Volume> twins = new List<Volume>();
-        static readonly List<VolumeProfile> twinProfiles = new List<VolumeProfile>();
-        static readonly List<float> designedExposures = new List<float>();
+        private static readonly List<Volume> twins = new List<Volume>();
+        private static readonly List<VolumeProfile> twinProfiles = new List<VolumeProfile>();
+        private static readonly List<float> designedExposures = new List<float>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics()
+        private static void ResetStatics()
         {
             twins.Clear();
             twinProfiles.Clear();
@@ -29,7 +33,7 @@ namespace AbstractPixel.Settings
             RemoveAll();
             foreach (Volume volume in sceneVolumes)
             {
-                if (volume.isGlobal || volume.enabled == false || SceneVolumes.IsMadeBySettings(volume))
+                if (volume.isGlobal || volume.isActiveAndEnabled == false || SceneVolumes.IsMadeBySettings(volume))
                 {
                     continue;
                 }
@@ -73,7 +77,7 @@ namespace AbstractPixel.Settings
             designedExposures.Clear();
         }
 
-        static void AddTwin(Volume localVolume, float designedExposure)
+        private static void AddTwin(Volume localVolume, float designedExposure)
         {
             VolumeProfile twinProfile = ScriptableObject.CreateInstance<VolumeProfile>();
             twinProfile.name = localVolume.name + " (Settings brightness)";
@@ -81,12 +85,11 @@ namespace AbstractPixel.Settings
             exposure.postExposure.overrideState = true;
 
             Volume twin = localVolume.gameObject.AddComponent<Volume>();
-            twin.hideFlags = HideFlags.DontSave;
             twin.isGlobal = false;
             twin.blendDistance = localVolume.blendDistance;
             twin.weight = localVolume.weight;
             // Keeps the local Volumes' order among themselves while all sit above the Settings Volume.
-            twin.priority = SettingsVolume.Priority + 1f + Mathf.Max(0f, localVolume.priority);
+            twin.priority = SettingsVolume.PRIORITY + 1f + Mathf.Max(0f, localVolume.priority);
             twin.sharedProfile = twinProfile;
 
             twins.Add(twin);

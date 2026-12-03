@@ -3,7 +3,7 @@ using NUnit.Framework;
 
 namespace AbstractPixel.Settings.Tests
 {
-    public class LevelExposureTests
+    internal class LevelExposureTests
     {
         [Test]
         public void NoVolumeMeansNoExposure()
@@ -12,7 +12,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void OneVolumeGivesItsOwnExposure()
+        public void OneVolumeGivesItsExposure()
         {
             List<ExposureSource> volumes = new List<ExposureSource>
             {
@@ -23,7 +23,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void HigherPriorityWinsWhateverTheListOrder()
+        public void HighestPriorityWins()
         {
             List<ExposureSource> volumes = new List<ExposureSource>
             {
@@ -35,7 +35,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void AVolumeWithoutExposureLeavesTheValueBelowIt()
+        public void NoExposureKeepsValueBelow()
         {
             List<ExposureSource> volumes = new List<ExposureSource>
             {
@@ -47,7 +47,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void PartWeightBlendsWithTheValueBelowLikeUnity()
+        public void PartWeightBlendsLikeUnity()
         {
             List<ExposureSource> volumes = new List<ExposureSource>
             {
@@ -60,7 +60,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void ShownExposureIsLevelExposurePlusOffset()
+        public void ShownIsLevelPlusOffset()
         {
             Assert.AreEqual(-0.08f, LevelExposure.WithOffset(-1.08f, 1f), 0.0001f);
         }

@@ -53,10 +53,10 @@ namespace AbstractPixel.Settings
 
         protected override void Apply()
         {
-            ApplyLogicToMotionBlurComponent(SettingsVolume.MotionBlur);
+            ApplyToMotionBlur(SettingsVolume.MotionBlur);
         }
 
-        private void ApplyLogicToMotionBlurComponent(MotionBlur _motionBlurComponent)
+        private void ApplyToMotionBlur(MotionBlur _motionBlurComponent)
         {
             if (_motionBlurComponent == null)
             {

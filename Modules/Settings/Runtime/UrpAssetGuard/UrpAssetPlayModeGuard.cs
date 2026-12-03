@@ -12,12 +12,16 @@ namespace AbstractPixel.Settings
     /// that is fine; in the Editor those writes would outlive Play mode and could be saved into the project.
     /// So the values are recorded when Play starts and put back when Play ends.
     /// </summary>
+    // Statics are reset by hand in ResetStatics (RecordWhenPlayStarts here), so Unity must not clear them too.
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class UrpAssetPlayModeGuard
     {
-        static readonly List<UrpAssetSnapshot> snapshots = new List<UrpAssetSnapshot>();
+        private static readonly List<UrpAssetSnapshot> snapshots = new List<UrpAssetSnapshot>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void RecordWhenPlayStarts()
+        private static void RecordWhenPlayStarts()
         {
             snapshots.Clear();
             foreach (UniversalRenderPipelineAsset asset in AllUrpAssets())
@@ -28,7 +32,7 @@ namespace AbstractPixel.Settings
             EditorApplication.playModeStateChanged += HandlePlayModeChanged;
         }
 
-        static void HandlePlayModeChanged(PlayModeStateChange change)
+        private static void HandlePlayModeChanged(PlayModeStateChange change)
         {
             if (change != PlayModeStateChange.EnteredEditMode)
             {
@@ -42,7 +46,7 @@ namespace AbstractPixel.Settings
             snapshots.Clear();
         }
 
-        static HashSet<UniversalRenderPipelineAsset> AllUrpAssets()
+        private static HashSet<UniversalRenderPipelineAsset> AllUrpAssets()
         {
             HashSet<UniversalRenderPipelineAsset> assets = new HashSet<UniversalRenderPipelineAsset>();
             AddIfUrp(assets, GraphicsSettings.defaultRenderPipeline);
@@ -53,7 +57,7 @@ namespace AbstractPixel.Settings
             return assets;
         }
 
-        static void AddIfUrp(HashSet<UniversalRenderPipelineAsset> assets, RenderPipelineAsset pipelineAsset)
+        private static void AddIfUrp(HashSet<UniversalRenderPipelineAsset> assets, RenderPipelineAsset pipelineAsset)
         {
             if (pipelineAsset is UniversalRenderPipelineAsset urpAsset)
             {

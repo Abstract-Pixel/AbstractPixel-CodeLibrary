@@ -32,64 +32,27 @@ namespace AbstractPixel.Settings
 
             DefaultValue = 0; // Default to "Disabled"
 
+            // TAA ignores Quality; its sharpening grows with the level instead.
             OptionValues = new SoftwareAntiAliasingOptionData[]
             {
-                // Index 0: Disabled
-                new SoftwareAntiAliasingOptionData
-                {
-                    Mode = AntialiasingMode.None,
-                    Quality = AntialiasingQuality.Low,
-                    TaaSharpening = 0.0f
-                },
-                // Index 1: FXAA
-                new SoftwareAntiAliasingOptionData
-                {
-                    Mode = AntialiasingMode.FastApproximateAntialiasing,
-                    Quality = AntialiasingQuality.Low,
-                    TaaSharpening = 0.0f
-                },
-                // Index 2: SMAA (Low)
-                new SoftwareAntiAliasingOptionData
-                {
-                    Mode = AntialiasingMode.SubpixelMorphologicalAntiAliasing,
-                    Quality = AntialiasingQuality.Low,
-                    TaaSharpening = 0.0f
-                },
-                // Index 3: SMAA (Medium)
-                new SoftwareAntiAliasingOptionData
-                {
-                    Mode = AntialiasingMode.SubpixelMorphologicalAntiAliasing,
-                    Quality = AntialiasingQuality.Medium,
-                    TaaSharpening = 0.0f
-                },
-                // Index 4: SMAA (High)
-                new SoftwareAntiAliasingOptionData
-                {
-                    Mode = AntialiasingMode.SubpixelMorphologicalAntiAliasing,
-                    Quality = AntialiasingQuality.High,
-                    TaaSharpening = 0.0f
-                },
-                // Index 5: TAA (Low)
-                new SoftwareAntiAliasingOptionData
-                {
-                    Mode = AntialiasingMode.TemporalAntiAliasing,
-                    Quality = AntialiasingQuality.Low, // Ignored by TAA
-                    TaaSharpening = 0.25f
-                },
-                // Index 6: TAA (Medium)
-                new SoftwareAntiAliasingOptionData
-                {
-                    Mode = AntialiasingMode.TemporalAntiAliasing,
-                    Quality = AntialiasingQuality.Medium, // Ignored by TAA
-                    TaaSharpening = 0.60f
-                },
-                // Index 7: TAA (High)
-                new SoftwareAntiAliasingOptionData
-                {
-                    Mode = AntialiasingMode.TemporalAntiAliasing,
-                    Quality = AntialiasingQuality.High, // Ignored by TAA
-                    TaaSharpening = 1.0f
-                }
+                Option(AntialiasingMode.None, AntialiasingQuality.Low, 0.0f),
+                Option(AntialiasingMode.FastApproximateAntialiasing, AntialiasingQuality.Low, 0.0f),
+                Option(AntialiasingMode.SubpixelMorphologicalAntiAliasing, AntialiasingQuality.Low, 0.0f),
+                Option(AntialiasingMode.SubpixelMorphologicalAntiAliasing, AntialiasingQuality.Medium, 0.0f),
+                Option(AntialiasingMode.SubpixelMorphologicalAntiAliasing, AntialiasingQuality.High, 0.0f),
+                Option(AntialiasingMode.TemporalAntiAliasing, AntialiasingQuality.Low, 0.25f),
+                Option(AntialiasingMode.TemporalAntiAliasing, AntialiasingQuality.Medium, 0.60f),
+                Option(AntialiasingMode.TemporalAntiAliasing, AntialiasingQuality.High, 1.0f)
+            };
+        }
+
+        private static SoftwareAntiAliasingOptionData Option(AntialiasingMode mode, AntialiasingQuality quality, float taaSharpening)
+        {
+            return new SoftwareAntiAliasingOptionData
+            {
+                Mode = mode,
+                Quality = quality,
+                TaaSharpening = taaSharpening
             };
         }
 

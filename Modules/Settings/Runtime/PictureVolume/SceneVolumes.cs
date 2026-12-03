@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -10,12 +9,13 @@ namespace AbstractPixel.Settings
     {
         internal static Volume[] FindAll()
         {
-            return Object.FindObjectsByType<Volume>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            // Unity's own list of active Volumes on every layer: no scene search needed.
+            return VolumeManager.instance.GetVolumes(~0);
         }
 
         internal static bool IsMadeBySettings(Volume volume)
         {
-            return volume.priority >= SettingsVolume.Priority;
+            return volume.priority >= SettingsVolume.PRIORITY;
         }
 
         internal static List<ExposureSource> GlobalExposureSources(Volume[] volumes)
@@ -23,7 +23,7 @@ namespace AbstractPixel.Settings
             List<ExposureSource> sources = new List<ExposureSource>();
             foreach (Volume volume in volumes)
             {
-                if (volume.isGlobal == false || volume.enabled == false || IsMadeBySettings(volume))
+                if (volume.isGlobal == false || volume.isActiveAndEnabled == false || IsMadeBySettings(volume))
                 {
                     continue;
                 }

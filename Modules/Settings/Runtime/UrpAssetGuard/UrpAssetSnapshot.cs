@@ -7,14 +7,14 @@ namespace AbstractPixel.Settings
     /// <summary>Editor only. The URP asset values Settings may change during Play, as they were before Play.</summary>
     internal sealed class UrpAssetSnapshot
     {
-        UniversalRenderPipelineAsset asset;
-        float renderScale;
-        float shadowDistance;
-        int shadowCascadeCount;
-        int mainLightShadowmapResolution;
-        int additionalLightsShadowmapResolution;
-        int msaaSampleCount;
-        int maxAdditionalLightsCount;
+        private UniversalRenderPipelineAsset asset;
+        private float renderScale;
+        private float shadowDistance;
+        private int shadowCascadeCount;
+        private int mainLightShadowmapResolution;
+        private int additionalLightsShadowmapResolution;
+        private int msaaSampleCount;
+        private int maxAdditionalLightsCount;
 
         internal static UrpAssetSnapshot Record(UniversalRenderPipelineAsset asset)
         {

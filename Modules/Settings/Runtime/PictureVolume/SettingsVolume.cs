@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -10,24 +11,26 @@ namespace AbstractPixel.Settings
     /// it lives across scenes and has the highest priority, so its overrides win in every level.
     /// Scenes need no setup and their profile assets are never changed.
     /// </summary>
+    // Statics are reset by hand in ResetStatics, so Unity must not clear them too.
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class SettingsVolume
     {
         // High enough to sit above any Volume a level is likely to have.
-        internal const float Priority = 10000f;
-        const string ObjectName = "Settings Volume";
+        internal const float PRIORITY = 10000f;
+        private const string OBJECT_NAME = "Settings Volume";
 
-        static GameObject volumeObject;
-        static VolumeProfile profile;
-        static float brightnessOffset;
-        static float levelExposure;
+        private static GameObject volumeObject;
+        private static VolumeProfile profile;
+        private static float brightnessOffset;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics()
+        private static void ResetStatics()
         {
             volumeObject = null;
             profile = null;
             brightnessOffset = 0f;
-            levelExposure = 0f;
         }
 
         /// <summary>The Settings Volume's Motion Blur, or null when there is no Settings Volume (outside Play mode).</summary>
@@ -53,30 +56,33 @@ namespace AbstractPixel.Settings
             }
 
             profile = ScriptableObject.CreateInstance<VolumeProfile>();
-            profile.name = ObjectName;
+            profile.name = OBJECT_NAME;
             ColorAdjustments exposure = profile.Add<ColorAdjustments>();
             exposure.postExposure.overrideState = true;
             MotionBlur motionBlur = profile.Add<MotionBlur>();
             // Kept active even when off: an active override of 0 is what turns a level's own blur off.
             motionBlur.active = true;
 
-            volumeObject = new GameObject(ObjectName);
-            volumeObject.hideFlags = HideFlags.HideAndDontSave;
+            volumeObject = new GameObject(OBJECT_NAME);
+            // Hidden but not DontSave: Unity must still remove it when Play mode ends.
+            volumeObject.hideFlags = HideFlags.HideInHierarchy | HideFlags.HideInInspector;
             Object.DontDestroyOnLoad(volumeObject);
             Volume volume = volumeObject.AddComponent<Volume>();
             volume.isGlobal = true;
-            volume.priority = Priority;
+            volume.priority = PRIORITY;
             volume.sharedProfile = profile;
 
             SceneManager.sceneLoaded += HandleSceneLoaded;
             SceneManager.sceneUnloaded += HandleSceneUnloaded;
-            ReadLoadedScenes();
+            RenderPipelineManager.beginContextRendering += HandleBeforeRendering;
+            ReadLocalVolumes();
         }
 
         internal static void Destroy()
         {
             SceneManager.sceneLoaded -= HandleSceneLoaded;
             SceneManager.sceneUnloaded -= HandleSceneUnloaded;
+            RenderPipelineManager.beginContextRendering -= HandleBeforeRendering;
             LocalVolumeOffsets.RemoveAll();
             if (volumeObject != null)
             {
@@ -93,35 +99,34 @@ namespace AbstractPixel.Settings
         internal static void SetBrightnessOffset(float offset)
         {
             brightnessOffset = offset;
-            WriteExposure();
             LocalVolumeOffsets.SetOffset(brightnessOffset);
         }
 
-        static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        private static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            ReadLoadedScenes();
+            ReadLocalVolumes();
         }
 
-        static void HandleSceneUnloaded(Scene scene)
+        private static void HandleSceneUnloaded(Scene scene)
         {
-            ReadLoadedScenes();
+            ReadLocalVolumes();
         }
 
-        // The scenes' Volumes are read only when scenes change, so dragging the brightness slider stays cheap.
-        static void ReadLoadedScenes()
+        private static void ReadLocalVolumes()
         {
-            Volume[] sceneVolumes = SceneVolumes.FindAll();
-            levelExposure = LevelExposure.Resolve(SceneVolumes.GlobalExposureSources(sceneVolumes));
-            WriteExposure();
-            LocalVolumeOffsets.Rebuild(sceneVolumes, brightnessOffset);
+            LocalVolumeOffsets.Rebuild(SceneVolumes.FindAll(), brightnessOffset);
         }
 
-        static void WriteExposure()
+        // Read every frame, not once per scene: games fade Volumes in and out while playing (a death or win screen),
+        // and the player must still see those exposure changes under the Brightness Offset.
+        private static void HandleBeforeRendering(ScriptableRenderContext context, List<Camera> cameras)
         {
             if (profile == null || profile.TryGet(out ColorAdjustments exposure) == false)
             {
                 return;
             }
+            Volume[] activeVolumes = SceneVolumes.FindAll();
+            float levelExposure = LevelExposure.Resolve(SceneVolumes.GlobalExposureSources(activeVolumes));
             exposure.postExposure.value = LevelExposure.WithOffset(levelExposure, brightnessOffset);
         }
     }

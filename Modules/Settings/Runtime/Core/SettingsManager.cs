@@ -10,9 +10,9 @@ namespace AbstractPixel.Settings
     /// </summary>
     internal sealed class SettingsManager
     {
-        readonly SettingsCatalog catalog;
-        readonly Action requestSave;
-        bool isRestoringFromSave;
+        private readonly SettingsCatalog catalog;
+        private readonly Action requestSave;
+        private bool isRestoringFromSave;
 
         internal SettingsManager(SettingsRegistry registry, Action requestSave)
         {
@@ -141,13 +141,13 @@ namespace AbstractPixel.Settings
             SettingsVolume.Destroy();
         }
 
-        void MarkLoaded()
+        private void MarkLoaded()
         {
             HasLoaded = true;
             SettingsActions.RaiseSettingsLoaded();
         }
 
-        void HandleSettingChanged(ISettingBackend setting)
+        private void HandleSettingChanged(ISettingBackend setting)
         {
             if (isRestoringFromSave)
             {
