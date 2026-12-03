@@ -30,6 +30,8 @@ namespace AbstractPixel.Settings
         bool TrySetFromBoxed(object newValue);
 
         void Initialize();
+        /// <summary>Drops every listener this Setting holds, so a stopped Setting never reacts to the next start.</summary>
+        void Deconstruct();
         void ApplySettingLogic();
         void ApplySettingLogicInstantly();
         void ApplyDefaultWithoutSave();

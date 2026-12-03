@@ -17,6 +17,8 @@ namespace AbstractPixel.Settings.Tests
         [SetUp]
         public void SetUp()
         {
+            // With domain reload off, Settings from the last Play mode run is still running here.
+            SettingsStartup.Stop();
             steps = new List<string>();
             saveRequestCount = 0;
             recordingSetting = new StepRecordingToggleSetting();

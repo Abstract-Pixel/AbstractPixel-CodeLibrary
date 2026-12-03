@@ -174,10 +174,4 @@ namespace AbstractPixel.Settings.PlayModeTests
             return newConfig;
         }
     }
-
-    // A Setting that only stores its value, so the test checks saving and nothing else.
-    [Serializable]
-    public sealed class TestToggleSetting : BoolSetting
-    {
-    }
 }

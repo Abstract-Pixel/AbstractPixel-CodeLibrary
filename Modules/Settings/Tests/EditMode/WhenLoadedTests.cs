@@ -13,6 +13,8 @@ namespace AbstractPixel.Settings.Tests
         [SetUp]
         public void SetUp()
         {
+            // With domain reload off, Settings from the last Play mode run is still running here.
+            SettingsStartup.Stop();
             callCount = 0;
             registry = ScriptableObject.CreateInstance<SettingsRegistry>();
             SettingsCategoryGroup group = new SettingsCategoryGroup();

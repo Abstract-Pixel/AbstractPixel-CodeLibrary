@@ -58,6 +58,9 @@ namespace AbstractPixel.Settings
             }
 
             saveDelay = new SettingsSaveDelay();
+            // Marked before building: a Setting that looks up another Setting while it starts (Graphics Preset)
+            // calls EnsureStarted, which must not start Settings a second time.
+            hasStarted = true;
             SettingsManager manager = new SettingsManager(registry, RecordChange);
             StartWith(manager);
 

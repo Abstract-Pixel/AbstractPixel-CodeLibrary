@@ -156,7 +156,10 @@ namespace AbstractPixel.Settings
             {
                 if (isGamepadActive == true)
                 {
-                    if (gamepadXSensitivitySetting != null) calculatedSensitivity = gamepadXSensitivitySetting.CurrentValue;
+                    if (gamepadXSensitivitySetting != null)
+                    {
+                        calculatedSensitivity = gamepadXSensitivitySetting.CurrentValue;
+                    }
                     if (horizontalInversionSetting != null)
                     {
                         isUserInverting = horizontalInversionSetting.CurrentValue;
@@ -165,7 +168,10 @@ namespace AbstractPixel.Settings
                 }
                 else
                 {
-                    if (mouseXSensitivitySetting != null) calculatedSensitivity = mouseXSensitivitySetting.CurrentValue;
+                    if (mouseXSensitivitySetting != null)
+                    {
+                        calculatedSensitivity = mouseXSensitivitySetting.CurrentValue;
+                    }
                     if (horizontalInversionSetting != null)
                     {
                         isUserInverting = horizontalInversionSetting.CurrentValue;
@@ -177,7 +183,10 @@ namespace AbstractPixel.Settings
             {
                 if (isGamepadActive == true)
                 {
-                    if (gamepadYSensitivitySetting != null) calculatedSensitivity = gamepadYSensitivitySetting.CurrentValue;
+                    if (gamepadYSensitivitySetting != null)
+                    {
+                        calculatedSensitivity = gamepadYSensitivitySetting.CurrentValue;
+                    }
                     if (verticalInversionSetting != null)
                     {
                         isUserInverting = verticalInversionSetting.CurrentValue;
@@ -186,7 +195,10 @@ namespace AbstractPixel.Settings
                 }
                 else
                 {
-                    if (mouseYSensitivitySetting != null) calculatedSensitivity = mouseYSensitivitySetting.CurrentValue;
+                    if (mouseYSensitivitySetting != null)
+                    {
+                        calculatedSensitivity = mouseYSensitivitySetting.CurrentValue;
+                    }
                     if (verticalInversionSetting != null)
                     {
                         isUserInverting = verticalInversionSetting.CurrentValue;
@@ -204,8 +216,8 @@ namespace AbstractPixel.Settings
             }
             float finalGainMultiplier = calculatedSensitivity * inversionMultiplier;
 
-            var controllerData = axisController.Controllers[axisIndex];
-            controllerData.Input.Gain= finalGainMultiplier;
+            InputAxisControllerBase<CinemachineInputAxisController.Reader>.Controller controllerData = axisController.Controllers[axisIndex];
+            controllerData.Input.Gain = finalGainMultiplier;
         }
     }
 }

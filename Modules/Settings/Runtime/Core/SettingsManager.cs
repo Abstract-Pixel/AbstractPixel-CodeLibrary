@@ -134,6 +134,7 @@ namespace AbstractPixel.Settings
             foreach (ISettingBackend setting in catalog.All)
             {
                 setting.BoxedValueChanged -= HandleSettingChanged;
+                setting.Deconstruct();
             }
         }
 
