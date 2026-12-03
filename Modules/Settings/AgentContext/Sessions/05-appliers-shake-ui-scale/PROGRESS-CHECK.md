@@ -24,3 +24,14 @@ Next checker (part A continued), in this order:
 - Lab tests during the try: 50/50 EditMode, 6/6 PlayMode. After revert the code is back on 51165620's state.
 - Stopped before the settings walk, 6.7 compile and build walk: any B1 fix touches Settings Runtime and makes them stale (Stale if), so they should run after the B1 decision.
 - B1 FIXED: EditMode 50/50, PlayMode 6/6, lint 0, lint rule tests PASS.
+- ctx 144k after B1
+- Unity 6.7 compile: PASS on 828e11dd. 6000.7.0b4 batch compile, throwaway project in my scratchpad (copy of ticket 04's u67 with `git archive HEAD` as Lib). AbstractPixel.Settings, .Editor, .Tests, .PlayModeTests built, 0 Settings warnings. The only errors: 9 lines, all NavMeshAgent in SceneManagement RelocatableHold (AI module not in the throwaway project, same as ticket 04). ctx ~165k
+
+## Handover (checker B, 2026-12-04)
+Reason: context (~165k; the two Rally walks would pass WRAP_AT 250k).
+Done: B1 fixed (828e11dd), lint 0, Lab EditMode 50/50 + PlayMode 6/6, 6.7 compile PASS.
+Next checker, in this order:
+1. Move Rally's library clone to library main 828e11dd (it is on 51165620) and do a clean Rally compile.
+2. Rally settings walk (see the Handover above, step 1), with UI Scale and Camera Shake in steps 2 and 3. Also rerun the UI Scale rows (B1 touched them): 80% and 130% still at 1280x800, menu and HUD.
+3. Rally build walk (Handover above, step 3) with the ticket rows. Back up fonts, materials and the owner save first; Steam closed.
+4. Section 5 review, then close: CHECK-REPORT.md verdict, push, map.
