@@ -27,3 +27,4 @@ Next row: finish R0 and R7.
    (guid bb1fb79c...). Rally's submodule must point at this library commit, then compile Rally and run the Rally settings walk.
 4. Lab: LabSettingsRegistry is the only Registry in Lab Assets, found by type in the Editor. Lab ProjectSettings is the owner's file: not touched.
 Open findings: Rows' Set now uses the slider value every frame; check sliders still feel right (PLAY).
+5. The Lab Editor did NOT come back: `unity open .` ran, but the Editor still had not answered after 10 min (no Pipeline instance found). Check that it is running first, and reopen it if not.
