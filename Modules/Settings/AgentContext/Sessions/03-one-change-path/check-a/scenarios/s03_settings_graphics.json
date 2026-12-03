@@ -1,0 +1,181 @@
+{
+ "name": "s03_settings_graphics",
+ "start": "mainMenu",
+ "timeoutSeconds": 200,
+ "notProven": "Sound by ear.",
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 1280,
+   "y": 800
+  },
+  {
+   "do": "wait",
+   "seconds": 8
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_SETTINGS"
+   },
+   "timeout": 3
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.5
+  },
+  {
+   "do": "screenshot",
+   "name": "display_reopened"
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_first_press"
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "open the preset dropdown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_dropdown"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "pick another preset"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.0
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_preset_picked"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "after_one_down"
+  },
+  {
+   "do": "repeat",
+   "count": 7,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "repeat",
+   "count": 3,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadRight"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_blur"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.5
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "noNewErrors"
+   }
+  }
+ ]
+}

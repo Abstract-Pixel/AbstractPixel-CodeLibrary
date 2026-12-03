@@ -1,0 +1,81 @@
+{
+ "name": "s03_level_settings",
+ "start": "mainMenu",
+ "timeoutSeconds": 120,
+ "notProven": "Values are read by a probe after the run",
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 8
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "menu",
+    "equals": "level select"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "level_select"
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 60
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "screenshot",
+   "name": "in_level"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "activeScene",
+    "notEquals": "MainMenu"
+   }
+  }
+ ],
+ "afterRun": "keep"
+}

@@ -1,0 +1,43 @@
+using System.Text;
+using AbstractPixel.Settings;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+
+// Checker probe for ticket 03: reads what the Settings applied in the running level.
+public static class S03ReadLevelSettings
+{
+    public static string Run()
+    {
+        StringBuilder report = new StringBuilder();
+        report.AppendLine("active scene: " + SceneManager.GetActiveScene().name);
+        report.AppendLine("HasLoaded: " + SettingsActions.HasLoaded);
+        report.AppendLine("brightness setting: " + SettingsActions.Get<BrightnessSetting>().CurrentValue);
+        report.AppendLine("motion blur setting: " + SettingsActions.Get<MotionBlurSetting>().CurrentValue);
+        report.AppendLine("fov setting: " + SettingsActions.Get<FOVSetting>().CurrentValue);
+        report.AppendLine("master volume setting: " + SettingsActions.Get<MasterVolumeSetting>().CurrentValue);
+        report.AppendLine("SettingsManager-like objects: " + Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Length + " behaviours total");
+        foreach (Volume volume in Object.FindObjectsByType<Volume>(FindObjectsSortMode.None))
+        {
+            VolumeProfile profile = volume.HasInstantiatedProfile() ? volume.profile : volume.sharedProfile;
+            if (profile == null)
+            {
+                continue;
+            }
+            string line = volume.gameObject.scene.name + "/" + volume.name + " global=" + volume.isGlobal + " prio=" + volume.priority;
+            if (profile.TryGet(out ColorAdjustments adjustments) && adjustments.postExposure.overrideState)
+            {
+                line += " postExposure=" + adjustments.postExposure.value;
+            }
+            if (profile.TryGet(out MotionBlur blur) && blur.intensity.overrideState)
+            {
+                line += " blur=" + blur.intensity.value + " active=" + blur.active;
+            }
+            report.AppendLine(line);
+        }
+        VolumeStack stack = VolumeManager.instance.stack;
+        report.AppendLine("stack postExposure=" + stack.GetComponent<ColorAdjustments>().postExposure.value + " stack blur=" + stack.GetComponent<MotionBlur>().intensity.value);
+        return report.ToString();
+    }
+}
