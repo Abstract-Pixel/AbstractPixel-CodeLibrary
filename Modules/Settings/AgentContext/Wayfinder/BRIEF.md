@@ -51,12 +51,12 @@ budgets are in each ticket header and stay under the LIMITS.md caps.
 | 19 | Scene setup, toolbar button | M7 | medium | Sonnet high | Sonnet high | 18% |
 | 18 | Copy window | M8 | medium | Sonnet high | Sonnet high | 20% |
 | 10 | README (the stranger's front door) | M8 | small | Sonnet medium | Haiku high | 6% |
-| 11 | Code read, no fixes | none | medium | **Opus medium** (owner starts it) | Sonnet high | 22% |
+| 11 | Code read, no fixes | M5 | medium | **Opus medium** (owner starts it) | Sonnet high | 22% |
 | 12 | Stranger test, no game management | M5 | medium | Haiku high (the stranger) | none (gate by report) | 12% |
 | 13 | Hardening fixes | M5 | big | Sonnet high | second Haiku high stranger + Sonnet high | 33% |
 | 14 | Docs pages and the sample | M6 | small | Sonnet medium | Haiku high | 12% |
 | 15 | Docs window hookup (Documentation module) | M6 | small | Sonnet medium | none | 6% |
-| 16 | Owner walk | none | small | owner | owner | 3% |
+| 16 | Owner walk | M6 | small | owner | owner | 3% |
 
 Hand-off sessions: Haiku high. Orchestrator: Sonnet high (it must be at or above every child it starts).
 

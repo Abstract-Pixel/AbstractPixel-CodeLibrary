@@ -11,6 +11,7 @@ normal per-ticket loop with its own header, checks and close, exactly as in sing
 |---|---|---|
 | 14 | [Docs pages and the sample](../tickets/14-docs-pages-and-sample.md) | ~12% |
 | 15 | [Docs window hookup](../tickets/15-docs-window.md) | ~6% |
+| 16 | [Owner walk: what only a person can check](../tickets/16-owner-walk.md) | ~3% |
 
 Ticket 15 is usually still blocked by game management's 12b: the group then runs only 14 and reports 15.
 
@@ -23,6 +24,6 @@ Ticket 15 is usually still blocked by game management's 12b: the group then runs
    state.
 4. Stop at a ticket boundary when the 5-hour window reaches `USAGE_WAIT_5H` or the week reaches `USAGE_STOP_WEEKLY`
    (LIMITS.md), or a bug list fails twice. Write the ledger line and stop; any mode resumes from the map.
-5. **End of group:** no development build. After this group the orchestrator stops for ticket 16, the owner walk.
+5. **End of group:** no development build. Ticket 16 is the owner walk: the orchestrator prints its steps and stops; the owner closes it.
 
-Usage guide: about 18% of a 5-hour window. If the window resets mid-group, carry on after the reset.
+Usage guide: about 21% of a 5-hour window. If the window resets mid-group, carry on after the reset.

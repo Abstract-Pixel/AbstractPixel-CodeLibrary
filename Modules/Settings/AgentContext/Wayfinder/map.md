@@ -80,17 +80,17 @@ Rules that keep the switch safe:
 | 19 | [Scene setup: a toolbar button and "set up scenes on save"](tickets/19-scene-setup.md) | implement | 17 | M7 | open |
 | 18 | [Make a copy: menu, Row types, Settings and the Registry](tickets/18-copy-window.md) | implement | 19 | M8 | open |
 | 10 | [README: the front door the stranger reads](tickets/10-readme.md) | docs | 18 | M8 | open |
-| 11 | [Code read: bugs, simpler code, slower code (no fixes)](tickets/11-code-read.md) | task | 10 | none | open |
+| 11 | [Code read: bugs, simpler code, slower code (no fixes)](tickets/11-code-read.md) | task | 10 | M5 | open |
 | 12 | [Stranger test: a new developer sets up Settings without game management](tickets/12-stranger-test.md) | implement | 10 | M5 | open |
 | 13 | [Hardening fixes: the code read and the stranger report](tickets/13-hardening-fixes.md) | implement | 11, 12 | M5 | open |
 | 14 | [Docs pages and the sample](tickets/14-docs-pages-and-sample.md) | docs | 13 | M6 | open |
 | 15 | [Docs window hookup](tickets/15-docs-window.md) | implement | 14 | M6 | open |
-| 16 | [Owner walk: what only a person can check](tickets/16-owner-walk.md) | task, owner | 14 | none | open |
+| 16 | [Owner walk: what only a person can check](tickets/16-owner-walk.md) | task, owner | 14 | M6 | open |
 
 Mega groups: [M1 core](mega/M1-core.md) (02, 03) · [M2 scenes](mega/M2-scenes.md) (04, 05) ·
 [M3 features](mega/M3-features.md) (06, 07) · [M4 page](mega/M4-editor.md) (08a, 08b) · [M7 setup](mega/M7-setup.md) (09, 17, 19) ·
 [M8 copies and README](mega/M8-copies-readme.md) (18, 10) ·
-[M5 hardening](mega/M5-hardening.md) (12, 13) · [M6 docs](mega/M6-docs.md) (14, 15). Ticket 11 runs alone (Opus).
+[M5 hardening](mega/M5-hardening.md) (11, 12, 13) · [M6 docs](mega/M6-docs.md) (14, 15, 16). Every open ticket is in a group; 11 and 16 are owner gates inside theirs.
 
 The plan is finished when 16 is done.
 

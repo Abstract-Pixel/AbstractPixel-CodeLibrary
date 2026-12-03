@@ -9,11 +9,12 @@ loop with its own header, checks and close, exactly as in single-ticket mode.
 
 | # | Ticket | Guide |
 |---|---|---|
+| 11 | [Code read: bugs, simpler code, slower code (no fixes)](../tickets/11-code-read.md) | ~22% |
 | 12 | [Stranger test](../tickets/12-stranger-test.md) | ~12% |
 | 13 | [Hardening fixes](../tickets/13-hardening-fixes.md) | ~30% |
 
-Ticket 13 is also blocked by ticket 11, the Opus code read, which is not in any group (the orchestrator cannot start
-Opus). If 11 is not done, this group runs 12 and reports 13.
+Ticket 11 is an owner gate inside the group: it runs on Opus, which only the owner can start. The orchestrator prints
+its one-line prompt and runs 12 meanwhile (12 does not need 11). Ticket 13 waits until 11 and 12 are both done.
 
 ## How the orchestrator runs it
 
@@ -27,4 +28,4 @@ Opus). If 11 is not done, this group runs 12 and reports 13.
    any mode resumes from the map.
 5. **End of group:** no extra build: ticket 13's checker already ran the Rally build walk (PIPELINE.md).
 
-Usage guide: about 45% of a 5-hour window. If the window resets mid-group, carry on after the reset.
+Usage guide: about 67% of a 5-hour window (11 runs in the owner's own session). If the window resets mid-group, carry on after the reset.
