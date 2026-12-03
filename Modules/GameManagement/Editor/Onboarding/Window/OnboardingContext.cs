@@ -1,16 +1,14 @@
+using AbstractPixel.EditorModules.Onboarding;
+
 namespace AbstractPixel.GameManagement.Editor
 {
-    /// <summary>What every page of the setup window shares: the choices, what the run made, and whether Next may be pressed.</summary>
-    internal class OnboardingContext
+    /// <summary>What every page of the setup window shares: the choices and what the run made. Public only because the public window names it.</summary>
+    public class OnboardingContext : OnboardingContextBase
     {
         internal OnboardingChoices Choices;
         internal OnboardingResult Result;
         internal bool PlayExists;
         /// <summary>The folder the settings are in, or will be in.</summary>
         internal string Folder;
-        /// <summary>A page sets this when something it shows makes Next unsafe, for example a folder outside Assets.</summary>
-        internal bool CanContinue = true;
-        /// <summary>A page calls this after it changes CanContinue.</summary>
-        internal System.Action Changed;
     }
 }

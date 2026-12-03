@@ -1,18 +1,24 @@
 using UnityEditor.UIElements;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using AbstractPixel.EditorModules.Onboarding;
 
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>"Input": which input actions the states switch on and off. The dropdown's order is the order of <see cref="InputSourceKind"/>.</summary>
-    internal class OnboardingInputPage : OnboardingPage
+    internal class OnboardingInputPage : OnboardingPage<OnboardingContext>
     {
-        internal override string Template
+        public override string Template
         {
             get { return "OnboardingInput"; }
         }
 
-        internal override void Wire(VisualElement _root, OnboardingContext _context)
+        public override bool ShownOnRunAgain
+        {
+            get { return false; }
+        }
+
+        public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             VisualElement helpHost = _root.Q<VisualElement>("inputHelpHost");
             helpHost.Add(new ShowHelpToggle());

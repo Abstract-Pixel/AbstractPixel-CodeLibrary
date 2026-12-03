@@ -1,18 +1,24 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using AbstractPixel.EditorModules.Onboarding;
 
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>Page 2: where the settings go. Checked as you type; Next stays off until the folder is inside Assets.</summary>
-    internal class OnboardingFolderPage : OnboardingPage
+    internal class OnboardingFolderPage : OnboardingPage<OnboardingContext>
     {
-        internal override string Template
+        public override string Template
         {
             get { return "OnboardingSettingsFolder"; }
         }
 
-        internal override void Wire(VisualElement _root, OnboardingContext _context)
+        public override bool ShownOnRunAgain
+        {
+            get { return false; }
+        }
+
+        public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             TextField field = _root.Q<TextField>("folderPath");
             field.SetValueWithoutNotify(_context.Choices.SettingsFolder);

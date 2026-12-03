@@ -1,16 +1,27 @@
 using UnityEngine.UIElements;
+using AbstractPixel.EditorModules.Onboarding;
 
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>Page 1: the four words the tool uses, and the "Don't show again" switch for this project.</summary>
-    internal class OnboardingWelcomePage : OnboardingPage
+    internal class OnboardingWelcomePage : OnboardingPage<OnboardingContext>
     {
-        internal override string Template
+        public override string Template
         {
             get { return "OnboardingWelcome"; }
         }
 
-        internal override void Wire(VisualElement _root, OnboardingContext _context)
+        public override bool ShownOnRunAgain
+        {
+            get { return false; }
+        }
+
+        public override bool LargeHeader
+        {
+            get { return true; }
+        }
+
+        public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             Toggle dontShow = new Toggle("Don't show again");
             dontShow.name = "dontShowAgain";

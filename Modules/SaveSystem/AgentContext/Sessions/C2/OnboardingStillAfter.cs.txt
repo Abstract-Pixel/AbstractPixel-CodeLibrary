@@ -1,0 +1,43 @@
+using System.Collections.Generic;
+using System.Reflection;
+using AbstractPixel.EditorModules.Onboarding;
+using UnityEditor;
+using UnityEngine;
+
+// C2 after stills: same pages as OnboardingStillBefore, through the shared framework's fields.
+public static class OnboardingStillAfter
+{
+    const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+    const string Asm = ", AbstractPixel.GameManagement.Editor";
+    const string Ns = "AbstractPixel.GameManagement.Editor.";
+
+    static System.Type T(string name) { return System.Type.GetType(Ns + name + Asm); }
+
+    public static string Show(int index, bool runAgain)
+    {
+        System.Type windowType = T("OnboardingWindow");
+        windowType.GetMethod("Open").Invoke(null, null);
+        EditorWindow window = null;
+        foreach (EditorWindow found in Resources.FindObjectsOfTypeAll<EditorWindow>()) if (found.GetType() == windowType) window = found;
+        System.Type baseType = windowType.BaseType;
+        object context = baseType.GetField("context", All).GetValue(window);
+        OnboardingSteps steps = (OnboardingSteps)baseType.GetField("steps", All).GetValue(window);
+        if (runAgain)
+        {
+            Object settings = AssetDatabase.LoadMainAssetAtPath("Packages/com.abstractpixel.library/Modules/GameManagement/Samples/01 Minimal Game/States/Minimal Game Settings.asset");
+            object choices = T("OnboardingChoices").GetMethod("ForExistingSettings").Invoke(null, new object[] { settings });
+            context.GetType().GetField("Choices", All).SetValue(context, choices);
+            context.GetType().GetField("PlayExists", All).SetValue(context, true);
+            context.GetType().GetField("Folder", All).SetValue(context, "Assets/Settings/GameManagement");
+            steps = new OnboardingSteps(new List<OnboardingPage>(steps.All), true);
+            baseType.GetField("steps", All).SetValue(window, steps);
+        }
+        if (index == steps.Count - 1)
+        {
+            context.GetType().GetField("Result", All).SetValue(context, System.Activator.CreateInstance(T("OnboardingResult"), true));
+        }
+        typeof(OnboardingSteps).GetField("currentIndex", All).SetValue(steps, index);
+        baseType.GetMethod("ShowPage", All).Invoke(window, null);
+        return "page " + index + " of " + steps.Count;
+    }
+}

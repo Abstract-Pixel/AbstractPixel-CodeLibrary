@@ -8,6 +8,7 @@
         "AbstractPixel.Core.Editor",
         "AbstractPixel.Core.Editor.UI",
         "AbstractPixel.EditorModules.Documentation",
+        "AbstractPixel.EditorModules.Onboarding",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "Unity.TextMeshPro"

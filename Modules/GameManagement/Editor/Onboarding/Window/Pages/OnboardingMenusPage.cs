@@ -1,18 +1,19 @@
 using UnityEngine.UIElements;
+using AbstractPixel.EditorModules.Onboarding;
 
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>"Which menus?": a tick for each menu. Menus that already exist (a run later) are ticked and locked.</summary>
-    internal class OnboardingMenusPage : OnboardingPage
+    internal class OnboardingMenusPage : OnboardingPage<OnboardingContext>
     {
         private static readonly string[] ToggleNames = { "toggle-mainmenu", "toggle-pause", "toggle-gameover", "toggle-gamewin" };
 
-        internal override string Template
+        public override string Template
         {
             get { return "OnboardingMenus"; }
         }
 
-        internal override void Wire(VisualElement _root, OnboardingContext _context)
+        public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             foreach (OnboardingMenuKind kind in System.Enum.GetValues(typeof(OnboardingMenuKind)))
             {

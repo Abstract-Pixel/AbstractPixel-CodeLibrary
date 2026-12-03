@@ -3,21 +3,22 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using AbstractPixel.EditorModules.Onboarding;
 
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>"How to set up each menu": one card for each menu this run makes, plus one for the Settings screen when a menu asks for it.</summary>
-    internal class OnboardingPathsPage : OnboardingPage
+    internal class OnboardingPathsPage : OnboardingPage<OnboardingContext>
     {
         private OnboardingContext context;
         private VisualElement settingsHost;
 
-        internal override string Template
+        public override string Template
         {
             get { return "OnboardingSetupPaths"; }
         }
 
-        internal override void Wire(VisualElement _root, OnboardingContext _context)
+        public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             context = _context;
             VisualElement container = _root.Q<VisualElement>("pathContainer");
@@ -97,7 +98,7 @@ namespace AbstractPixel.GameManagement.Editor
 
         private VisualElement MakeCard(string _name, int _number, bool _useOwn, GameObject _prefab, System.Action<bool> _onPath, System.Action<GameObject> _onPrefab)
         {
-            VisualElement card = OnboardingPageLoader.LoadTemplate("OnboardingPathCard").CloneTree().Q<VisualElement>("pathCard");
+            VisualElement card = OnboardingPageLoader.LoadTemplate(OnboardingWindow.TemplateFolder, "OnboardingPathCard").CloneTree().Q<VisualElement>("pathCard");
             card.Q<Label>("cardIndex").text = _number.ToString();
             Label name = card.Q<Label>("cardName");
             name.text = _name;

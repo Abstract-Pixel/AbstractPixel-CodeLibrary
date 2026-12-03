@@ -1,25 +1,26 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using AbstractPixel.EditorModules.Onboarding;
 
 namespace AbstractPixel.GameManagement.Editor
 {
     /// <summary>"Ready": what will be made, as numbered points, with a note for every name that is taken. "Set up" makes it.</summary>
-    internal class OnboardingReadyPage : OnboardingPage
+    internal class OnboardingReadyPage : OnboardingPage<OnboardingContext>
     {
         private VisualElement errorHost;
 
-        internal override string Template
+        public override string Template
         {
             get { return "OnboardingReady"; }
         }
 
-        internal override string NextText
+        public override string NextText
         {
             get { return "Set up"; }
         }
 
-        internal override void Wire(VisualElement _root, OnboardingContext _context)
+        public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             VisualElement container = _root.Q<VisualElement>("readyContainer");
             List<string> lines = OnboardingPlan.ReadyLines(_context.Choices, _context.PlayExists);
@@ -39,7 +40,7 @@ namespace AbstractPixel.GameManagement.Editor
         }
 
         // Makes everything. A failure deletes whatever the run made and shows what to fix, staying on this page.
-        internal override bool Leave(VisualElement _root, OnboardingContext _context)
+        public override bool Leave(VisualElement _root, OnboardingContext _context)
         {
             errorHost.Clear();
             try
