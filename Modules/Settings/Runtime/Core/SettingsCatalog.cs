@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace AbstractPixel.Settings
 {
-    /// <summary>Every Setting of one Registry, found by its type. Built once when the Settings Manager starts.</summary>
+    /// <summary>Every Setting of one Registry, found by its type. Built once, the first time the Settings Manager is asked for a Setting.</summary>
     internal sealed class SettingsCatalog
     {
         private readonly Dictionary<Type, ISettingBackend> settingsByType = new Dictionary<Type, ISettingBackend>();
@@ -58,9 +58,17 @@ namespace AbstractPixel.Settings
                 return;
             }
 
-            setting.Initialize();
             AssignCategory(setting, category);
             settingsByType.Add(settingType, setting);
+        }
+
+        // Separate from Build: a Setting may look up other Settings while it starts, so the catalog must be stored first.
+        public void InitializeAll()
+        {
+            foreach (ISettingBackend setting in settingsByType.Values)
+            {
+                setting.Initialize();
+            }
         }
 
         public ISettingBackend Find(Type settingType)

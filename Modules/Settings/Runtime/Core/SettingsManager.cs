@@ -34,6 +34,7 @@ namespace AbstractPixel.Settings
                 if (catalog == null)
                 {
                     catalog = SettingsCatalog.Build(activeRegistry);
+                    catalog.InitializeAll();
                 }
                 return catalog;
             }
