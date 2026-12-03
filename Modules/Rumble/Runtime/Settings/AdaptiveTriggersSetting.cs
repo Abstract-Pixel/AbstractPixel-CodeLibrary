@@ -9,21 +9,15 @@ namespace AbstractPixel.Rumble
     [Serializable]
     public class AdaptiveTriggersSetting : BoolSetting
     {
-        protected override void OnInitialize()
-        {
-        }
-
-        protected override void OnApplySettingLogic()
-        {
-            RumbleService.AreTriggersEnabled = CurrentValue;
-        }
-
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
+        public AdaptiveTriggersSetting()
         {
             DefaultValue = true;
         }
-#endif
+
+        protected override void Apply()
+        {
+            RumbleService.AreTriggersEnabled = CurrentValue;
+        }
     }
 }
 #endif

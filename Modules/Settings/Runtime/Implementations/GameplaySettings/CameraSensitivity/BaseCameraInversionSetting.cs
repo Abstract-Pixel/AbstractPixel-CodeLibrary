@@ -37,12 +37,8 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void OnInitialize()
-        {
-            DefaultValue = false;
-        }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             // EDGE CASE FIX: Stale reference cleanup for inversion list.
             for (int i = registeredAppliersList.Count - 1; i >= 0; i--)
@@ -59,11 +55,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            DefaultValue = false;
-        }
-#endif
     }
 }

@@ -78,12 +78,9 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void OnInitialize()
+        public MotionBlurSetting()
         {
-            if (MinValue == 0.0f && MaxValue == 0.0f)
-            {
-                ConfigureSliderLimits();
-            }
+            ConfigureSliderLimits();
         }
 
         private void ConfigureSliderLimits()
@@ -95,7 +92,7 @@ namespace AbstractPixel.Settings
             DefaultValue = DEFAULT_MOTION_BLUR_INTENSITY;
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             for (int i = motionBlurComponentsList.Count - 1; i >= 0; i--)
             {
@@ -158,26 +155,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            ConfigureSliderLimits();
-
-            if (lowQualityClampValue < 0.0f)
-            {
-                lowQualityClampValue = 0.0f;
-            }
-
-            if (mediumQualityClampValue < lowQualityClampValue)
-            {
-                mediumQualityClampValue = lowQualityClampValue;
-            }
-
-            if (highQualityClampValue < mediumQualityClampValue)
-            {
-                highQualityClampValue = mediumQualityClampValue;
-            }
-        }
-#endif
     }
 }

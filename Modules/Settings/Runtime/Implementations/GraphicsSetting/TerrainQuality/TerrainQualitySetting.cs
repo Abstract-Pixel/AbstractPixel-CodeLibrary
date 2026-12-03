@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AbstractPixel.Settings
 {
     [Serializable]
-    public class TerrainQualitySetting : BaseOptionsSetting<int, TerrainOptionData>
+    public class TerrainQualitySetting : OptionsSetting<TerrainOptionData>
     {
         private List<Terrain> registeredTerrains = new List<Terrain>();
 
@@ -32,12 +32,9 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void OnInitialize()
+        public TerrainQualitySetting()
         {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateDefaultOptions();
-            }
+            GenerateDefaultOptions();
         }
 
         private void GenerateDefaultOptions()
@@ -86,7 +83,7 @@ namespace AbstractPixel.Settings
             };
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             if (OptionValues == null || CurrentValue < 0 || CurrentValue >= OptionValues.Length)
             {
@@ -144,14 +141,5 @@ namespace AbstractPixel.Settings
             _terrain.treeMaximumFullLODCount = _data.MaxMeshTrees;
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateDefaultOptions();
-            }
-        }
-#endif
     }
 }

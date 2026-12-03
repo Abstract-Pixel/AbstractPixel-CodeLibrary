@@ -4,17 +4,13 @@ using UnityEngine;
 namespace AbstractPixel.Settings
 {
     [Serializable]
-    public class FrameRateLimitSetting : BaseOptionsSetting<int, int>
+    public class FrameRateLimitSetting : OptionsSetting<int>
     {
         private const int DEFAULT_FRAMERATE_INDEX = 3; // Index 3 = 60 FPS
 
-        protected override void OnInitialize()
+        public FrameRateLimitSetting()
         {
-            // Runtime safety check: Only generate if missing from the Inspector
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateFrameRateOptions();
-            }
+            GenerateFrameRateOptions();
         }
 
         private void GenerateFrameRateOptions()
@@ -28,7 +24,7 @@ namespace AbstractPixel.Settings
             DefaultValue = DEFAULT_FRAMERATE_INDEX;
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             if (OptionValues != null && CurrentValue >= 0 && CurrentValue < OptionValues.Length)
             {
@@ -36,11 +32,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            GenerateFrameRateOptions();
-        }
-#endif
     }
 }

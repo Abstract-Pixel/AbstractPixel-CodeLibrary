@@ -29,25 +29,21 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void OnInitialize()
+        protected BaseCameraSensitivitySetting()
         {
-
             ConfigureDefaults();
         }
 
         private void ConfigureDefaults()
         {
-            if (MinValue == 0f && MaxValue == 0f)
-            {
-                MinValue = 0.1f;
-                MaxValue = 5.0f;
-                DisplayMinValue = 1.0f;
-                DisplayMaxValue = 10.0f;
-                DefaultValue = 1.0f;
-            }
+            MinValue = 0.1f;
+            MaxValue = 5.0f;
+            DisplayMinValue = 1.0f;
+            DisplayMaxValue = 10.0f;
+            DefaultValue = 1.0f;
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             // EDGE CASE FIX: If an applier was destroyed abruptly without unregistering, 
             // purge it from the list backwards to prevent NullReferenceExceptions.
@@ -65,11 +61,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            ConfigureDefaults();
-        }
-#endif
     }
 }

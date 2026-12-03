@@ -4,14 +4,10 @@ using UnityEngine;
 namespace AbstractPixel.Settings
 {
     [Serializable]
-    public class VSyncSetting : BaseOptionsSetting<int, int>
+    public class VSyncSetting : OptionsSetting<int>
     {
-        protected override void OnInitialize()
+        public VSyncSetting()
         {
-            if (OptionValues != null && OptionValues.Length > 0)
-            {
-                return;
-            }
             GenerateVsyncData();
         }
 
@@ -29,7 +25,7 @@ namespace AbstractPixel.Settings
             DefaultValue = 0;
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             if (OptionValues != null && CurrentValue >= 0 && CurrentValue < OptionValues.Length)
             {
@@ -37,11 +33,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            GenerateVsyncData();
-        }
-#endif
     }
 }

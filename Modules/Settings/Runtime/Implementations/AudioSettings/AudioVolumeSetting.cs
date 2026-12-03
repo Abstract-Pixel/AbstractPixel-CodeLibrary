@@ -60,13 +60,13 @@ namespace AbstractPixel.Settings
         /// </summary>
         public event Action OnVolumeApplied;
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             ApplyVolume(volumeFadeDuration);
         }
 
         // A fade here would play the start of the game at full volume on its way down to the saved value.
-        protected override void OnApplySettingLogicInstantly()
+        protected override void ApplyInstantly()
         {
             ApplyVolume(NO_FADE_SECONDS);
         }
@@ -94,17 +94,6 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void OnInitialize()
-        {
 
-        }
-
-#if UNITY_EDITOR
-        // Nothing to generate. The range and default are configured on the asset, and the debug Reset must not change them.
-        protected override void OnValidateInEditor()
-        {
-
-        }
-#endif
     }
 }

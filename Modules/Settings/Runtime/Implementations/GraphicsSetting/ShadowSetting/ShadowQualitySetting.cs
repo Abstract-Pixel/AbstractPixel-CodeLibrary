@@ -6,14 +6,11 @@ using UnityEngine.Rendering.Universal;
 namespace AbstractPixel.Settings
 {
     [Serializable]
-    public class ShadowQualitySetting : BaseOptionsSetting<int, ShadowOptionData>
+    public class ShadowQualitySetting : OptionsSetting<ShadowOptionData>
     {
-        protected override void OnInitialize()
+        public ShadowQualitySetting()
         {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateDefaultOptions();
-            }
+            GenerateDefaultOptions();
         }
 
         private void GenerateDefaultOptions()
@@ -56,7 +53,7 @@ namespace AbstractPixel.Settings
             };
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             if (OptionValues == null || CurrentValue < 0 || CurrentValue >= OptionValues.Length)
             {
@@ -79,14 +76,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateDefaultOptions();
-            }
-        }
-#endif
     }
 }

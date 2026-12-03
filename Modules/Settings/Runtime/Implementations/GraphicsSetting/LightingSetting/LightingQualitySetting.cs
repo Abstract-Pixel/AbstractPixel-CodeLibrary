@@ -6,14 +6,11 @@ using UnityEngine.Rendering.Universal;
 namespace AbstractPixel.Settings
 {
     [Serializable]
-    public class LightingQualitySetting : BaseOptionsSetting<int, LightingOptionData>
+    public class LightingQualitySetting : OptionsSetting<LightingOptionData>
     {
-        protected override void OnInitialize()
+        public LightingQualitySetting()
         {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateDefaultOptions();
-            }
+            GenerateDefaultOptions();
         }
 
         private void GenerateDefaultOptions()
@@ -29,7 +26,7 @@ namespace AbstractPixel.Settings
             };
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             if (OptionValues == null || CurrentValue < 0 || CurrentValue >= OptionValues.Length)
             {
@@ -47,14 +44,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateDefaultOptions();
-            }
-        }
-#endif
     }
 }

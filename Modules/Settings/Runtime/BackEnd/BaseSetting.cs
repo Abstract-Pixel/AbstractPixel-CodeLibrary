@@ -5,7 +5,11 @@ using UnityEngine;
 
 namespace AbstractPixel.Settings
 {
-    public abstract class BaseSetting<TValue> : ISettingBackend
+    /// <summary>
+    /// A Setting with a value of type TValue. Set Defaults and limits in your constructor, then override only the
+    /// hooks your Setting needs (see the "Optional hooks" block below).
+    /// </summary>
+    public abstract class BaseSetting<TValue> : ISettingBackend, ICategoryAssignable
     {
         [field: SerializeField]
         public bool IsEnabled { get; protected set; } = true;
@@ -20,8 +24,9 @@ namespace AbstractPixel.Settings
         [field: SerializeField, ReadOnly(true)]
         public TValue CurrentValue { get; protected set; }
 
-        [field: SerializeField, ReadOnly(true)]
-        public bool IsActive { get; private set; } = true;
+        public bool IsAvailable { get; private set; } = true;
+
+        public SettingCategory Category { get; private set; }
 
         [field: Header("Configuration Data")]
         [field: SerializeField]
@@ -33,13 +38,74 @@ namespace AbstractPixel.Settings
         [SerializeReference, Polymorphic]
         private List<ISettingDependencyRule> dependencyRulesList = new List<ISettingDependencyRule>();
 
-        // Events
         public event Action<TValue> OnValueChanged = delegate { };
-        public event Action<bool> OnActiveStatusChanged = delegate { };
+        public event Action<bool> AvailabilityChanged = delegate { };
+        public event Action<ISettingBackend> BoxedValueChanged = delegate { };
 
-        // CRITICAL FIX: Serialize this field so it persists across Domain Reloads and Git checkouts!
-        [SerializeField, HideInInspector]
-        private bool isDefaultValuesPreGenerated = false;
+        public string SaveKey
+        {
+            get
+            {
+                return GetType().Name;
+            }
+        }
+
+        public object BoxedValue
+        {
+            get
+            {
+                return CurrentValue;
+            }
+        }
+
+        // ---------------------------------------------------------------------------------------------------------
+        // Optional hooks. Every one does nothing (or the plain thing) by default: override only what you need.
+        //
+        //   OnInitialize()               Build lists that come from the machine (resolutions, monitors). Runs once, before load.
+        //   Apply()                      Push CurrentValue into Unity or the game. Not called while disabled or unavailable.
+        //   ApplyInstantly()             Same, for values restored from a save: skip fades and transitions. Defaults to Apply().
+        //   OnLoaded()                   After a saved value was read into CurrentValue.
+        //   OnAvailabilityChanged(bool)  After a dependency rule switched this Setting on or off.
+        // ---------------------------------------------------------------------------------------------------------
+        protected virtual void OnInitialize()
+        {
+        }
+
+        protected virtual void Apply()
+        {
+        }
+
+        protected virtual void ApplyInstantly()
+        {
+            Apply();
+        }
+
+        protected virtual void OnLoaded()
+        {
+        }
+
+        protected virtual void OnAvailabilityChanged(bool isNowAvailable)
+        {
+        }
+
+        // How the value is written to and read from the settings file. Override only to change the saved form,
+        // as the resolution does ("1920 x 1080" instead of a list position).
+        protected virtual object ValueForSave()
+        {
+            return CurrentValue;
+        }
+
+        protected virtual bool TryReadSavedValue(object savedValue, out TValue loadedValue)
+        {
+            if (savedValue is TValue typedValue)
+            {
+                loadedValue = typedValue;
+                return true;
+            }
+
+            loadedValue = default;
+            return false;
+        }
 
         public void Initialize()
         {
@@ -47,40 +113,41 @@ namespace AbstractPixel.Settings
             CurrentValue = DefaultValue;
         }
 
-        protected abstract void OnInitialize();
-
         public void SetValue(TValue newValue)
         {
             CurrentValue = newValue;
-            OnValueChanged?.Invoke(CurrentValue);
+            RaiseValueChanged();
+        }
+
+        public bool TrySetFromBoxed(object newValue)
+        {
+            if (newValue is TValue typedValue)
+            {
+                SetValue(typedValue);
+                return true;
+            }
+
+            return false;
         }
 
         public void ApplySettingLogic()
         {
-            if (IsEnabled == false || IsActive == false)
+            if (IsEnabled == false || IsAvailable == false)
             {
                 return;
             }
 
-            OnApplySettingLogic();
+            Apply();
         }
 
-        protected abstract void OnApplySettingLogic();
-
-        /// <summary>Applies without any transition, for values restored from a save rather than chosen by the player.</summary>
         public void ApplySettingLogicInstantly()
         {
-            if (IsEnabled == false || IsActive == false)
+            if (IsEnabled == false || IsAvailable == false)
             {
                 return;
             }
 
-            OnApplySettingLogicInstantly();
-        }
-
-        protected virtual void OnApplySettingLogicInstantly()
-        {
-            OnApplySettingLogic();
+            ApplyInstantly();
         }
 
         /// <summary>False when the default is only a label for what the machine already chose, such as the resolution.</summary>
@@ -105,146 +172,84 @@ namespace AbstractPixel.Settings
 
         public bool EvaluateDependencies()
         {
-            bool previousAvailability = IsActive;
             bool isCurrentlyAvailable = true;
 
             foreach (ISettingDependencyRule dependencyRule in dependencyRulesList)
             {
-                if (dependencyRule == null)
-                {
-                    continue;
-                }
-
-                bool ruleResult = dependencyRule.Evaluate();
-                if (ruleResult == false)
+                if (dependencyRule != null && dependencyRule.Evaluate() == false)
                 {
                     isCurrentlyAvailable = false;
                     break;
                 }
             }
 
-            IsActive = isCurrentlyAvailable;
-
-            if (IsActive != previousAvailability)
-            {
-                OnBackendActiveStatusChanged(IsActive);
-                OnActiveStatusChanged?.Invoke(IsActive);
-            }
-
-            return IsActive;
+            SetAvailable(isCurrentlyAvailable);
+            return IsAvailable;
         }
 
-        protected virtual void OnBackendActiveStatusChanged(bool isNowActive)
+        internal void SetAvailable(bool isNowAvailable)
         {
+            if (IsAvailable == isNowAvailable)
+            {
+                return;
+            }
 
+            IsAvailable = isNowAvailable;
+            OnAvailabilityChanged(IsAvailable);
+            AvailabilityChanged?.Invoke(IsAvailable);
+        }
+
+        void ICategoryAssignable.AssignCategory(SettingCategory category)
+        {
+            Category = category;
         }
 
         public virtual void Deconstruct()
         {
             OnValueChanged = delegate { };
-            OnActiveStatusChanged = delegate { };
+            AvailabilityChanged = delegate { };
+            BoxedValueChanged = delegate { };
         }
 
         public void SaveToDataTransferObject(SettingsDTO dataTransferObject)
         {
-            string className = GetType().Name;
-            Type genericType = typeof(TValue);
-
-            if (genericType == typeof(int))
-            {
-                int integerValue = (int)(object)CurrentValue;
-                dataTransferObject.IntegerSettings[className] = integerValue;
-            }
-            else if (genericType == typeof(float))
-            {
-                float floatValue = (float)(object)CurrentValue;
-                dataTransferObject.FloatSettings[className] = floatValue;
-            }
-            else if (genericType == typeof(bool))
-            {
-                bool booleanValue = (bool)(object)CurrentValue;
-                dataTransferObject.BooleanSettings[className] = booleanValue;
-            }
-            else if (genericType == typeof(string))
-            {
-                string stringValue = (string)(object)CurrentValue;
-                dataTransferObject.StringSettings[className] = stringValue;
-            }
+            // Old names are dropped so a converted value is not read again from its old key.
+            RemoveFromDataTransferObject(dataTransferObject);
+            SettingsSaveFormat.Write(dataTransferObject, SaveKey, ValueForSave());
         }
 
         public void LoadFromDataTransferObject(SettingsDTO dataTransferObject)
         {
-            string className = GetType().Name;
-            Type genericType = typeof(TValue);
+            foreach (string saveKey in SettingsSaveFormat.KeysToRead(GetType()))
+            {
+                if (SettingsSaveFormat.TryRead(dataTransferObject, saveKey, out object savedValue) == false)
+                {
+                    continue;
+                }
 
-            if (genericType == typeof(int))
-            {
-                if (dataTransferObject.IntegerSettings.TryGetValue(className, out int loadedInteger))
+                if (TryReadSavedValue(savedValue, out TValue loadedValue))
                 {
-                    CurrentValue = (TValue)(object)loadedInteger;
+                    CurrentValue = loadedValue;
                 }
+                break;
             }
-            else if (genericType == typeof(float))
-            {
-                if (dataTransferObject.FloatSettings.TryGetValue(className, out float loadedFloat))
-                {
-                    CurrentValue = (TValue)(object)loadedFloat;
-                }
-            }
-            else if (genericType == typeof(bool))
-            {
-                if (dataTransferObject.BooleanSettings.TryGetValue(className, out bool loadedBoolean))
-                {
-                    CurrentValue = (TValue)(object)loadedBoolean;
-                }
-            }
-            else if (genericType == typeof(string))
-            {
-                if (dataTransferObject.StringSettings.TryGetValue(className, out string loadedString))
-                {
-                    CurrentValue = (TValue)(object)loadedString;
-                }
-            }
-            OnValueChanged(CurrentValue);
+
+            OnLoaded();
+            RaiseValueChanged();
         }
 
         public void RemoveFromDataTransferObject(SettingsDTO dataTransferObject)
         {
-            string className = GetType().Name;
-
-            dataTransferObject.IntegerSettings.Remove(className);
-            dataTransferObject.FloatSettings.Remove(className);
-            dataTransferObject.BooleanSettings.Remove(className);
-            dataTransferObject.StringSettings.Remove(className);
+            foreach (string saveKey in SettingsSaveFormat.KeysToRead(GetType()))
+            {
+                SettingsSaveFormat.Remove(dataTransferObject, saveKey);
+            }
         }
 
-#if UNITY_EDITOR
-        public void ValidateInEditor(bool forceRevalidation = false)
+        private void RaiseValueChanged()
         {
-            bool canValidate = CanProceedWithValidation(forceRevalidation);
-            if (canValidate == true)
-            {
-                OnValidateInEditor();
-            }
+            OnValueChanged?.Invoke(CurrentValue);
+            BoxedValueChanged?.Invoke(this);
         }
-
-        protected abstract void OnValidateInEditor();
-
-        private bool CanProceedWithValidation(bool forceRevalidation)
-        {
-            if (forceRevalidation == true)
-            {
-                return true;
-            }
-
-            if (isDefaultValuesPreGenerated == false)
-            {
-                isDefaultValuesPreGenerated = true;
-                return true;
-            }
-
-            return false;
-        }
-#endif
     }
 }

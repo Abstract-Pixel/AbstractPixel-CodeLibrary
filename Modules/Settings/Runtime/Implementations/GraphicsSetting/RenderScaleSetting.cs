@@ -7,12 +7,9 @@ namespace AbstractPixel.Settings
     [Serializable]
     public class RenderScaleSetting : FloatSliderSetting
     {
-        protected override void OnInitialize()
+        public RenderScaleSetting()
         {
-            if (MinValue == 0.0f && MaxValue == 0.0f)
-            {
-                ConfigureSliderLimits();
-            }
+            ConfigureSliderLimits();
         }
 
         private void ConfigureSliderLimits()
@@ -24,7 +21,7 @@ namespace AbstractPixel.Settings
             DisplayMaxValue = 1.5f;
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             UniversalRenderPipelineAsset urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
 
@@ -35,11 +32,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            ConfigureSliderLimits();
-        }
-#endif
     }
 }

@@ -57,7 +57,7 @@ namespace AbstractPixel.Settings
             }
 
             liveBindedSetting.OnValueChanged += HandleBackendValueChanged;
-            liveBindedSetting.OnActiveStatusChanged += HandleBackendIsActiveChanged;
+            liveBindedSetting.AvailabilityChanged += HandleBackendAvailabilityChanged;
             SettingsActions.OnSettingsLoaded += RefreshUI;
 
             RefreshUI();
@@ -70,7 +70,7 @@ namespace AbstractPixel.Settings
             if (liveBindedSetting != null)
             {
                 liveBindedSetting.OnValueChanged -= HandleBackendValueChanged;
-                liveBindedSetting.OnActiveStatusChanged -= HandleBackendIsActiveChanged;
+                liveBindedSetting.AvailabilityChanged -= HandleBackendAvailabilityChanged;
             }
 
             SettingsActions.OnSettingsLoaded -= RefreshUI;
@@ -87,9 +87,9 @@ namespace AbstractPixel.Settings
             UpdateUIToMatchBackendSetting(_newValue);
         }
 
-        private void HandleBackendIsActiveChanged(bool _isActive)
+        private void HandleBackendAvailabilityChanged(bool _isAvailable)
         {
-            UpdateUIInteractableState(_isActive);
+            UpdateUIInteractableState(_isAvailable);
         }
 
         public void RefreshUI()
@@ -97,7 +97,7 @@ namespace AbstractPixel.Settings
             if (liveBindedSetting != null)
             {
                 UpdateUIToMatchBackendSetting(liveBindedSetting.CurrentValue);
-                UpdateUIInteractableState(liveBindedSetting.IsActive);
+                UpdateUIInteractableState(liveBindedSetting.IsAvailable);
                 UpdateMetadataVisuals(liveBindedSetting.Metadata);
             }
         }
@@ -122,12 +122,15 @@ namespace AbstractPixel.Settings
         // =========================================================
 
         protected abstract void UpdateUIToMatchBackendSetting(TValue _backendValue);
-        protected abstract void UpdateUIInteractableState(bool _isActive);
+        protected abstract void UpdateUIInteractableState(bool _isAvailable);
         protected virtual void UpdateMetadataVisuals(SettingMetadata _metadata) { }
 
         protected virtual void SaveSettingsToFile()
         {
-            if(!isInitialized) return;
+            if (!isInitialized)
+            {
+                return;
+            }
             SaveActions.Save<SaveFiles.Settings>();
         }
     }

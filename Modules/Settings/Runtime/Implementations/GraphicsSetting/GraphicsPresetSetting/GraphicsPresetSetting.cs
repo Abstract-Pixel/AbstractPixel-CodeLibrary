@@ -6,7 +6,7 @@ namespace AbstractPixel.Settings
 {
     [Serializable]
 #pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
-    public class GraphicsPresetSetting : BaseOptionsSetting<int, QualityPresetTier>
+    public class GraphicsPresetSetting : OptionsSetting<QualityPresetTier>
 #pragma warning restore UAC1002
     {
         [Header("Preset Configuration")]
@@ -17,9 +17,9 @@ namespace AbstractPixel.Settings
         private bool isPushingPresetToChildren = false;
         private bool isSilentlyUpdatingPresetUI = false;
 
+        // The tiers come from the project's Unity quality levels, which only exist at runtime.
         protected override void OnInitialize()
         {
-            // 1. Auto-generate defaults if the developer hasn't configured them yet
             if (OptionValues == null || OptionValues.Length == 0)
             {
                 GenerateDefaultTiers();
@@ -30,7 +30,7 @@ namespace AbstractPixel.Settings
                 SyncDisplayNames();
             }
 
-            // 2. Wait for all saved data to load before we check the state of the children
+            // Wait for all saved data to load before we check the state of the children
             SettingsActions.OnSettingsLoaded -= HandleSettingsLoaded;
             SettingsActions.OnSettingsLoaded += HandleSettingsLoaded;
 
@@ -98,7 +98,7 @@ namespace AbstractPixel.Settings
         // =========================================================
         // TOP-DOWN FLOW (User selects a Preset, we push it to children)
         // =========================================================
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             // If we are just changing the UI to say "Custom", do NOT push data down to the children!
             if (isSilentlyUpdatingPresetUI == true)
@@ -135,27 +135,13 @@ namespace AbstractPixel.Settings
                 }
 
                 ISettingBackend backend = SettingsManager.Instance.GetSetting(mapping.TargetSettingType.TBaseType);
+                if (backend == null)
+                {
+                    continue;
+                }
 
-                if (backend is BaseSetting<int> intSetting)
-                {
-                    intSetting.SetValue(mapping.IntValue);
-                    intSetting.ApplySettingLogic();
-                }
-                else if (backend is BaseSetting<float> floatSetting)
-                {
-                    floatSetting.SetValue(mapping.FloatValue);
-                    floatSetting.ApplySettingLogic();
-                }
-                else if (backend is BaseSetting<bool> boolSetting)
-                {
-                    boolSetting.SetValue(mapping.BoolValue);
-                    boolSetting.ApplySettingLogic();
-                }
-                else if (backend is BaseSetting<string> stringSetting)
-                {
-                    stringSetting.SetValue(mapping.StringValue);
-                    stringSetting.ApplySettingLogic();
-                }
+                backend.TrySetFromBoxed(mapping.ValueMatching(backend.BoxedValue));
+                backend.ApplySettingLogic();
             }
 
             // Unlock the system now that we are done pushing values
@@ -183,34 +169,19 @@ namespace AbstractPixel.Settings
 
                     ISettingBackend backend = SettingsManager.Instance.GetSetting(mapping.TargetSettingType.TBaseType);
 
-                    if (backend is BaseSetting<int> intSetting)
+                    if (backend != null)
                     {
-                        intSetting.OnValueChanged -= OnChildSettingChanged;
-                        intSetting.OnValueChanged += OnChildSettingChanged;
-                    }
-                    else if (backend is BaseSetting<float> floatSetting)
-                    {
-                        floatSetting.OnValueChanged -= OnChildSettingChanged;
-                        floatSetting.OnValueChanged += OnChildSettingChanged;
-                    }
-                    else if (backend is BaseSetting<bool> boolSetting)
-                    {
-                        boolSetting.OnValueChanged -= OnChildSettingChanged;
-                        boolSetting.OnValueChanged += OnChildSettingChanged;
-                    }
-                    else if (backend is BaseSetting<string> stringSetting)
-                    {
-                        stringSetting.OnValueChanged -= OnChildSettingChanged;
-                        stringSetting.OnValueChanged += OnChildSettingChanged;
+                        backend.BoxedValueChanged -= OnChildSettingChanged;
+                        backend.BoxedValueChanged += OnChildSettingChanged;
                     }
                 }
             }
         }
 
-        private void OnChildSettingChanged(int value) { UpdatePresetStateBasedOnChildSettings(); }
-        private void OnChildSettingChanged(float value) { UpdatePresetStateBasedOnChildSettings(); }
-        private void OnChildSettingChanged(bool value) { UpdatePresetStateBasedOnChildSettings(); }
-        private void OnChildSettingChanged(string value) { UpdatePresetStateBasedOnChildSettings(); }
+        private void OnChildSettingChanged(ISettingBackend changedSetting)
+        {
+            UpdatePresetStateBasedOnChildSettings();
+        }
 
         /// <summary>
         /// Looks at all the individual child settings (Shadows, Textures, etc.) and checks if their 
@@ -298,9 +269,9 @@ namespace AbstractPixel.Settings
                 ISettingBackend backend = SettingsManager.Instance.GetSetting(mapping.TargetSettingType.TBaseType);
 
                 // Check option settings (0 = Low, 1 = Medium, 2 = High, etc.)
-                if (backend is BaseSetting<int> intSetting)
+                if (backend != null && backend.BoxedValue is int optionIndex)
                 {
-                    totalScore += intSetting.CurrentValue;
+                    totalScore += optionIndex;
                     settingCount++;
                 }
             }
@@ -358,22 +329,7 @@ namespace AbstractPixel.Settings
 
                 ISettingBackend backend = SettingsManager.Instance.GetSetting(mapping.TargetSettingType.TBaseType);
 
-                if (backend is BaseSetting<int> intSetting && intSetting.CurrentValue != mapping.IntValue)
-                {
-                    return false;
-                }
-
-                if (backend is BaseSetting<float> floatSetting && Mathf.Abs(floatSetting.CurrentValue - mapping.FloatValue) > 0.001f)
-                {
-                    return false;
-                }
-
-                if (backend is BaseSetting<bool> boolSetting && boolSetting.CurrentValue != mapping.BoolValue)
-                {
-                    return false;
-                }
-
-                if (backend is BaseSetting<string> stringSetting && stringSetting.CurrentValue != mapping.StringValue)
+                if (backend != null && mapping.MatchesCurrentValue(backend) == false)
                 {
                     return false;
                 }
@@ -381,15 +337,5 @@ namespace AbstractPixel.Settings
 
             return true;
         }
-
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateDefaultTiers();
-            }
-        }
-#endif
     }
 }

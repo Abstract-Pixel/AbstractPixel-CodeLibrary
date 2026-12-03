@@ -123,18 +123,5 @@ namespace AbstractPixel.Settings.PlayModeTests
     [System.Serializable]
     public sealed class TestToggleSetting : BoolSetting
     {
-        protected override void OnInitialize()
-        {
-        }
-
-        protected override void OnApplySettingLogic()
-        {
-        }
-
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-        }
-#endif
     }
 }

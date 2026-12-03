@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AbstractPixel.Settings
 {
     [Serializable]
-    public class DisplayOutputSetting : BaseOptionsSetting<int, int>
+    public class DisplayOutputSetting : OptionsSetting<int>
     {
         private const string PREFIX_TEXT = "Display ";
 
@@ -18,9 +18,10 @@ namespace AbstractPixel.Settings
             }
         }
 
+        // The monitors are only known at runtime.
         protected override void OnInitialize()
-        {       
-                GenerateDisplayData();
+        {
+            GenerateDisplayData();
         }
 
         private void GenerateDisplayData()
@@ -38,7 +39,7 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             if (OptionValues == null || CurrentValue < 0 || CurrentValue >= OptionValues.Length)
             {
@@ -63,7 +64,7 @@ namespace AbstractPixel.Settings
                     }
                 }
 
-                // FIX: Verify if we are already displaying on this monitor
+                // Moving to the monitor the window is already on would flicker it.
                 if (CurrentValue == currentMonitorIndex)
                 {
                     return;
@@ -82,12 +83,5 @@ namespace AbstractPixel.Settings
             return displayLayout;
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            GenerateDisplayData();
-            DefaultValue = 0;
-        }
-#endif
     }
 }

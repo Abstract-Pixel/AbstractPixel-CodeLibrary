@@ -1,0 +1,45 @@
+{
+    "name": "AbstractPixel.Settings.Tests",
+    "rootNamespace": "AbstractPixel.Settings.Tests",
+    "references": [
+        "AbstractPixel.Settings",
+        "AbstractPixel.Core",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "ABSTRACTPIXEL_URP",
+        "ABSTRACTPIXEL_CINEMACHINE",
+        "ABSTRACTPIXEL_BROAUDIO"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "",
+            "define": "ABSTRACTPIXEL_URP"
+        },
+        {
+            "name": "com.unity.cinemachine",
+            "expression": "3.0.0",
+            "define": "ABSTRACTPIXEL_CINEMACHINE"
+        },
+        {
+            "name": "com.ami.broaudio",
+            "expression": "",
+            "define": "ABSTRACTPIXEL_BROAUDIO"
+        }
+    ],
+    "noEngineReferences": false
+}

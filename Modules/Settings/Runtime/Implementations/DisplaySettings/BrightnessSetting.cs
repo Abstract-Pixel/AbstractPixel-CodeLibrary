@@ -11,24 +11,19 @@ namespace AbstractPixel.Settings
     public class BrightnessSetting : FloatSliderSetting
 #pragma warning restore UAC1002
     {
-        [Header("Exposure Bounds")]
-        [Tooltip("Minimum Post Exposure EV offset allowed.")]
-        [SerializeField]
-        private float minimumPostExposure = -2.0f;
-
-        [Tooltip("Maximum Post Exposure EV offset allowed.")]
-        [SerializeField]
-        private float maximumPostExposure = 2.0f;
-
-        [Tooltip("Default Post Exposure EV offset applied when no save file exists.")]
-        [SerializeField]
-        private float defaultPostExposure = DEFAULT_BRIGHTNESS_OFFSET;
-
         private List<VolumeProfile> registeredProfiles = new List<VolumeProfile>();
         private List<ColorAdjustments> colorAdjustmentsList = new List<ColorAdjustments>();
         private List<float> baseExposureValuesList = new List<float>();
 
-        private const float DEFAULT_BRIGHTNESS_OFFSET = 0.0f;
+        // The value is a Post Exposure offset in EV, added to what each profile was authored with.
+        public BrightnessSetting()
+        {
+            MinValue = -2.0f;
+            MaxValue = 2.0f;
+            DisplayMinValue = -2.0f;
+            DisplayMaxValue = 2.0f;
+            DefaultValue = 0.0f;
+        }
 
         public void RegisterProfile(VolumeProfile _profile)
         {
@@ -83,26 +78,7 @@ namespace AbstractPixel.Settings
             PruneDestroyedReferences();
         }
 
-        protected override void OnInitialize()
-        {
-            ConfigureSliderLimits();
-
-            if (CurrentValue < MinValue || CurrentValue > MaxValue)
-            {
-                CurrentValue = DefaultValue;
-            }
-        }
-
-        private void ConfigureSliderLimits()
-        {
-            MinValue = minimumPostExposure;
-            MaxValue = maximumPostExposure;
-            DisplayMinValue = minimumPostExposure;
-            DisplayMaxValue = maximumPostExposure;
-            DefaultValue = defaultPostExposure;
-        }
-
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             for (int i = colorAdjustmentsList.Count - 1; i >= 0; i--)
             {
@@ -163,11 +139,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            ConfigureSliderLimits();
-        }
-#endif
     }
 }

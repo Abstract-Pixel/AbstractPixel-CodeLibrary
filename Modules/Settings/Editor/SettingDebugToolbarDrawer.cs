@@ -55,16 +55,13 @@ namespace AbstractPixel.Settings.Editor
 
                 if (setting != null)
                 {
-                    // 1. Force the editor validation (e.g., regenerate hardware resolutions)
-                    setting.ValidateInEditor(true);
-
-                    // 2. Revert CurrentValue back to DefaultValue
+                    // Revert CurrentValue back to DefaultValue
                     setting.Initialize();
 
-                    // 3. Tell the Inspector to refresh so we can see the changes visually
+                    // Tell the Inspector to refresh so we can see the changes visually
                     property.serializedObject.Update();
 
-                    Debug.Log($"[Settings System] Editor Time: Reverted '{setting.GetType().Name}' to default and forced re-validation.");
+                    Debug.Log($"[Settings System] Editor Time: Reverted '{setting.GetType().Name}' to default.");
                 }
             }
 

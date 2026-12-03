@@ -15,8 +15,10 @@ namespace AbstractPixel.Settings
 
         private void Update()
         {
-            if (EventSystem.current == null) return;
-
+            if (EventSystem.current == null)
+            {
+                return;
+            }
             GameObject currentSelected = EventSystem.current.currentSelectedGameObject;
 
             if (currentSelected != lastSelectedObject)

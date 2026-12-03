@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AbstractPixel.Settings
 {
     [Serializable]
-    public class ScreenModeSetting : BaseOptionsSetting<int, FullScreenMode>
+    public class ScreenModeSetting : OptionsSetting<FullScreenMode>
     {
         // The default would flash a fullscreen mode switch on first launch.
         public override bool AppliesDefaultWithoutSave
@@ -15,13 +15,9 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void OnInitialize()
+        public ScreenModeSetting()
         {
-            // Runtime safety check
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateScreenModeTypesData();
-            }
+            GenerateScreenModeTypesData();
         }
 
         private void GenerateScreenModeTypesData()
@@ -43,7 +39,7 @@ namespace AbstractPixel.Settings
             DefaultValue = 0;
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             if (OptionValues != null && CurrentValue >= 0 && CurrentValue < OptionValues.Length)
             {
@@ -57,11 +53,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            GenerateScreenModeTypesData();
-        }
-#endif
     }
 }

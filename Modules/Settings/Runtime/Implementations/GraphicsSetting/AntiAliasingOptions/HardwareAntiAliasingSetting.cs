@@ -6,15 +6,12 @@ using UnityEngine.Rendering.Universal;
 namespace AbstractPixel.Settings
 {
     [Serializable]
-    public class HardwareAntiAliasingSetting : BaseOptionsSetting<int, int>
+    public class HardwareAntiAliasingSetting : OptionsSetting<int>
     {
         const int DISABLED_OPTION_VALUE = 1;
-        protected override void OnInitialize()
+        public HardwareAntiAliasingSetting()
         {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateOptions();
-            }
+            GenerateOptions();
         }
 
         private void GenerateOptions()
@@ -24,7 +21,7 @@ namespace AbstractPixel.Settings
             DefaultValue = 0;
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             if (OptionValues == null || CurrentValue < 0 || CurrentValue >= OptionValues.Length)
             {
@@ -39,7 +36,7 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void OnBackendActiveStatusChanged(bool _isNowActive)
+        protected override void OnAvailabilityChanged(bool _isNowActive)
         {
             if (_isNowActive == false)
             {
@@ -53,14 +50,5 @@ namespace AbstractPixel.Settings
             }    
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                GenerateOptions();
-            }
-        }
-#endif
     }
 }

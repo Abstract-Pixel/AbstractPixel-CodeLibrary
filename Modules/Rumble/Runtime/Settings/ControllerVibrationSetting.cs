@@ -9,27 +9,19 @@ namespace AbstractPixel.Rumble
     [Serializable]
     public class ControllerVibrationSetting : FloatSliderSetting
     {
-        private const float DefaultIntensity = 1f;
-
-        protected override void OnInitialize()
-        {
-        }
-
-        protected override void OnApplySettingLogic()
-        {
-            RumbleService.PlayerIntensity = CurrentValue;
-        }
-
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
+        public ControllerVibrationSetting()
         {
             MinValue = 0f;
             MaxValue = 1f;
             DisplayMinValue = 0f;
             DisplayMaxValue = 100f;
-            DefaultValue = DefaultIntensity;
+            DefaultValue = 1f;
         }
-#endif
+
+        protected override void Apply()
+        {
+            RumbleService.PlayerIntensity = CurrentValue;
+        }
     }
 }
 #endif

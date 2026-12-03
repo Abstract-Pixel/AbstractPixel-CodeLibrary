@@ -25,8 +25,10 @@ namespace AbstractPixel.Settings
         public void OnPointerExit(PointerEventData _eventData)
         {
             // Intentional: Only clear focus on exit if the mode is STRICTLY hover to prevent UI flickering.
-            if (SettingDescriptionPanel.CurrentMouseTriggerMode != MouseTriggerMode.OnHover) return;
-
+            if (SettingDescriptionPanel.CurrentMouseTriggerMode != MouseTriggerMode.OnHover)
+            {
+                return;
+            }
             SettingUIFocusEvents.RaiseFocusCleared();
         }
 

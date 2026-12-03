@@ -77,12 +77,9 @@ namespace AbstractPixel.Settings
             }
         }
 
-        protected override void OnInitialize()
+        public FOVSetting()
         {
-            if(MinValue ==0 || MaxValue ==0f || DefaultValue ==0f )
-            {
-                ConfigureSliderLimits();
-            }
+            ConfigureSliderLimits();
         }
 
         private void ConfigureSliderLimits()
@@ -94,7 +91,7 @@ namespace AbstractPixel.Settings
             DefaultValue = DEFAULT_FOV_ON_RESET;
         }
 
-        protected override void OnApplySettingLogic()
+        protected override void Apply()
         {
             if (targetType == FOVTargetType.MainCamera)
             {
@@ -125,11 +122,5 @@ namespace AbstractPixel.Settings
             }
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidateInEditor()
-        {
-            ConfigureSliderLimits();
-        }
-#endif
     }
 }
