@@ -1,0 +1,48 @@
+{
+ "name": "s04_level10_start",
+ "start": "Assets/[1]Project/GameplaySystems/GameCore/Stages/Stage3/Levels/Level 10/level 10.unity",
+ "timeoutSeconds": 90,
+ "useThrowawaySave": true,
+ "notProven": "start only; the tunnel probe reads the rest",
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 854,
+   "y": 480
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 40
+  },
+  {
+   "do": "carImmune",
+   "value": 600
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "autopilot",
+   "value": 1
+  },
+  {
+   "do": "screenshot",
+   "name": "road"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "activeScene",
+    "notEquals": "MainMenu"
+   }
+  }
+ ],
+ "afterRun": "keep"
+}

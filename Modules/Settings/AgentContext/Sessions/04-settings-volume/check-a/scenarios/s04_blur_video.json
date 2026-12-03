@@ -1,0 +1,141 @@
+{
+ "name": "s04_blur_video",
+ "start": "Assets/[1]Project/GameplaySystems/GameCore/Stages/Stage3/Levels/Level 9/level 9.unity",
+ "timeoutSeconds": 180,
+ "useThrowawaySave": true,
+ "notProven": "blur visibility judged from stills and the clip",
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 854,
+   "y": 480
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 40
+  },
+  {
+   "do": "carImmune",
+   "value": 600
+  },
+  {
+   "do": "autopilot",
+   "value": 1
+  },
+  {
+   "do": "wait",
+   "seconds": 4
+  },
+  {
+   "do": "recordStart",
+   "name": "clip"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "driving_blur_off"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "mouseClick",
+   "target": "SettingsButton"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "mouseClick",
+   "x": 0.281,
+   "y": 0.806,
+   "note": "Graphics tab"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "screenshot",
+   "name": "blur_row"
+  },
+  {
+   "do": "mouseClick",
+   "x": 0.374,
+   "y": 0.077,
+   "note": "motion blur slider, right end"
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "screenshot",
+   "name": "blur_full"
+  },
+  {
+   "do": "press",
+   "button": "East"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "screenshot",
+   "name": "after_back"
+  },
+  {
+   "do": "mouseClick",
+   "target": "ResumeButton"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "driving_blur_on"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "recordStop"
+  },
+  {
+   "do": "autopilot",
+   "name": "stop"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "noNewErrors"
+   }
+  }
+ ]
+}
