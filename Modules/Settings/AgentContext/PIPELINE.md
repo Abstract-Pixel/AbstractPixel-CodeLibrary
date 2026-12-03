@@ -84,7 +84,9 @@ Lint checks only the files a ticket changed (`--since`), so old code doesn't blo
   - `const` names are UPPER_SNAKE_CASE;
   - a public class with no base class has `[Serializable]` (static and abstract classes are exempt);
   - method names at most 6 words and 25 characters; method body at most 40 lines; nesting at most 3; at most 4 parameters;
-  - in Runtime folders: no `FindObjectOfType`-style calls or `GameObject.Find`, no `Debug.Log` (use `SuperLogger`);
+  - in Runtime folders: no `FindObjectOfType`-style calls or `GameObject.Find`, no `Debug.Log` (use `SuperLogger`).
+    One exception: `Settings/Runtime/.../UIScale/CanvasScalerSizes.cs` may call `FindObjectsByType` (UI Scale finds
+    spawned canvases with zero setup; ticket 05 bug B1). The path is listed in `lint_gm.sh` next to `findAllowed`;
   - no empty `catch`;
   - an asmdef may only reference what `$T/asmdef-allowlist.txt` lists for it.
 - WARN: 2 types in a file, a static with no reset, a class with more than 15 public members.

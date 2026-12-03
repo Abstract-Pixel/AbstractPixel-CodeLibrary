@@ -103,9 +103,13 @@ for file in $FILES; do
   # Structure rules (access words, names, method size and shape, banned calls, empty catch, class width).
   runtime=0
   case "/$file" in */Runtime/*) runtime=1 ;; esac
+  # The one Runtime file allowed to search the scene: UI Scale must find canvases spawned anywhere, with zero setup
+  # (Settings ticket 05, bug B1). Every other Runtime file keeps the ban.
+  findAllowed=0
+  case "/$file" in */Settings/Runtime/Implementations/DisplaySettings/UIScale/CanvasScalerSizes.cs) findAllowed=1 ;; esac
   while IFS=$'\t' read -r level line message; do
     [ -n "$level" ] && report "$level" "$file" "$line" "$message"
-  done < <(tr -d '\r' < "$file" | awk -v runtime="$runtime" -f "$TOOLS/structure_rules.awk")
+  done < <(tr -d '\r' < "$file" | awk -v runtime="$runtime" -v findAllowed="$findAllowed" -f "$TOOLS/structure_rules.awk")
 
   # Statics: a mutable static field needs a reset at SubsystemRegistration, or [NoAutoStaticsCleanup] if it only holds names.
   if ! grep -q "RuntimeInitializeOnLoadMethod\|NoAutoStaticsCleanup" "$file"; then

@@ -184,7 +184,7 @@ function endStatement(    raw, text) {
     if (name !~ /^[A-Z][A-Z0-9_]*$/) print "ERROR\t" NR "\tconst " name " must be UPPER_SNAKE_CASE (for example MAX_SAVE_DELAY)"
   }
   if (runtime) {
-    if (match(code, /(FindObjectOfType|FindObjectsOfType|FindFirstObjectByType|FindAnyObjectByType|FindObjectsByType|GameObject\.Find[ \t]*\()/)) {
+    if (findAllowed != 1 && match(code, /(FindObjectOfType|FindObjectsOfType|FindFirstObjectByType|FindAnyObjectByType|FindObjectsByType|GameObject\.Find[ \t]*\()/)) {
       call = substr(code, RSTART, RLENGTH); sub(/[ \t]*\($/, "", call)
       print "ERROR\t" NR "\t" call " is banned in Runtime code: pass the reference in (inspector field, service locator or registry)"
     }

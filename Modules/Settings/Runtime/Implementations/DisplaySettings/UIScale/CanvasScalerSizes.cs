@@ -11,12 +11,16 @@ namespace AbstractPixel.Settings
     internal sealed class CanvasScalerSizes
     {
         private readonly Dictionary<CanvasScaler, Vector2> designedResolutions = new Dictionary<CanvasScaler, Vector2>();
-        private int lastRootObjectCount;
+        // Searching the scene costs one array, so spawned canvases are looked for at most 4 times a second.
+        private const float SECONDS_BETWEEN_SEARCHES = 0.25f;
+
+        private readonly HashSet<CanvasScaler> skippedScalers = new HashSet<CanvasScaler>();
+        private float nextSearchTime;
 
         internal void ApplyToAll(float uiScale)
         {
             ForgetDestroyedScalers();
-            lastRootObjectCount = LoadedSceneObjects.RootObjectCount();
+            skippedScalers.Clear();
             foreach (CanvasScaler scaler in LoadedSceneObjects.CollectAll<CanvasScaler>())
             {
                 ApplyTo(scaler, uiScale);
@@ -24,14 +28,24 @@ namespace AbstractPixel.Settings
         }
 
         /// <summary>
-        /// Runs every frame. Only when an object was spawned at the top of a scene does it search again; canvases
-        /// that were inactive were already sized by the last search.
+        /// Runs every frame, searches at most 4 times a second. Sizes only active scalers not seen before, wherever
+        /// they were spawned: at the top of a scene or under an existing object.
         /// </summary>
         internal void ApplyToSpawned(float uiScale)
         {
-            if (LoadedSceneObjects.RootObjectCount() != lastRootObjectCount)
+            if (Time.unscaledTime < nextSearchTime)
             {
-                ApplyToAll(uiScale);
+                return;
+            }
+            nextSearchTime = Time.unscaledTime + SECONDS_BETWEEN_SEARCHES;
+            CanvasScaler[] activeScalers = Object.FindObjectsByType<CanvasScaler>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            foreach (CanvasScaler scaler in activeScalers)
+            {
+                bool seenBefore = designedResolutions.ContainsKey(scaler) || skippedScalers.Contains(scaler);
+                if (seenBefore == false)
+                {
+                    ApplyTo(scaler, uiScale);
+                }
             }
         }
 
@@ -39,6 +53,7 @@ namespace AbstractPixel.Settings
         {
             if (IsScaled(scaler) == false)
             {
+                skippedScalers.Add(scaler);
                 return;
             }
             if (designedResolutions.TryGetValue(scaler, out Vector2 designedResolution) == false)

@@ -1,6 +1,6 @@
 # 05 bug list
 
-## B1 UI Scale skips canvases spawned under an existing object (OPEN)
+## B1 UI Scale skips canvases spawned under an existing object (FIXED, checker B)
 - Where: `Runtime/Implementations/DisplaySettings/UIScale/CanvasScalerSizes.cs` `ApplyToSpawned`.
 - Steps: UI Scale 130%, then in Play instantiate a prefab with a screen-space Canvas Scaler as a child of any scene object.
 - Expected: the new canvas is 130% at once (ticket must-have 6, "canvases spawned later").
@@ -10,3 +10,4 @@
   1. Allow `FindObjectsByType` for this one class (lint allowlist), plus `UnityEngine.UI` in the test asmdef allowlist. Smallest change; costs one array per frame.
   2. Search with `LoadedSceneObjects.CollectAll` a few times a second instead of every frame. No banned API; a spawned canvas may show its designed size for up to that interval, and the search walks every object.
   3. Accept the gap and change the ticket wording: canvases spawned at the top of a scene are covered; under an existing object, add a small component (breaks "zero components" for that case only).
+- Fixed (orchestrator chose option 1, throttled): search at most 4 times a second with `FindObjectsByType<CanvasScaler>`, size only scalers not seen before. One-file lint exception in lint_gm.sh (`findAllowed`), UnityEngine.UI allowed for Settings.Tests. Test `SpawnedChildCanvasScales` failed first, passes now.

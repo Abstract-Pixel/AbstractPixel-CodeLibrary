@@ -4,6 +4,7 @@
     "references": [
         "AbstractPixel.Settings",
         "AbstractPixel.Core",
+        "UnityEngine.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

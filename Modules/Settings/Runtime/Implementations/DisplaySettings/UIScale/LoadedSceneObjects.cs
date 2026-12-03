@@ -24,17 +24,6 @@ namespace AbstractPixel.Settings
             return found;
         }
 
-        /// <summary>Changes when an object is spawned at the top of a scene: cheap enough to read every frame.</summary>
-        internal static int RootObjectCount()
-        {
-            int count = 0;
-            foreach (Scene scene in LoadedScenes())
-            {
-                count += scene.rootCount;
-            }
-            return count;
-        }
-
         private static IEnumerable<Scene> LoadedScenes()
         {
             for (int index = 0; index < SceneManager.sceneCount; index++)
