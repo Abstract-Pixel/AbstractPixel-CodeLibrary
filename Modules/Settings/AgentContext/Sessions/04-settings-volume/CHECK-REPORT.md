@@ -30,3 +30,12 @@ Acceptable for now, not a duplicate in the strict sense: GameLogger (Core) only 
 - SettingsLog decision: keep. SaveLog is not a copy (it also has warnings, info and test expectations); a shared Core error call would add public Core API for one line of saving.
 - Review (no change needed): names match the glossary (Settings Volume, Brightness Offset); events unsubscribed in Destroy/Deconstruct; nulls checked. Note for later: the per-frame exposure read allocates a Volume array and a list each frame (small GC on Steam Deck); worth pooling in the hardening ticket.
 - Still open: none. Unchecked: rally-build-walk.
+
+## Part C (2026-12-03)
+- Rally build walk PASS in levels 3, 5 and 10 (BUILD-WALK.md). The dev player was rebuilt with levels 5 and 10.
+- Owner clips: tunnel brightness from the pause menu; high brightness through a death and a win. Death and win
+  screens keep the brightness offset on top (1.84 and 0.84 at brightness 1.84). No bug.
+- Not this ticket: BroAudio "Invalid target player" errors in Player.log.
+- Still open: none.
+
+VERDICT: PASS

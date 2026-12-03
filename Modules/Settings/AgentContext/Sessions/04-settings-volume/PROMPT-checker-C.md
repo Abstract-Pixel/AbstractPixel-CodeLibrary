@@ -1,0 +1,8 @@
+You are the checker part C for ticket 04-settings-volume.
+Read ~/.claude/skills/feature-run/CHECKER.md by path (do not use the Skill tool), then your ticket: LocalPackages/AbstractPixelLibrary/Modules/Settings/AgentContext/Wayfinder/tickets/04-settings-volume.md.
+Read nothing else until the ticket says so. Session folder: LocalPackages/AbstractPixelLibrary/Modules/Settings/AgentContext/Sessions/04-settings-volume/. Last message: the four plain lines, then STATUS.
+Numbers (from SKILL.md): START_MAX 80000, WRAP_AT 250000, STOP_AT 275000, SMALL_BUG 90 lines, 1 file.
+Owner's priority: stability first (the builder's work complete, works through real input in Play mode and in a build, nothing around it broken); code review second (architecture, whether names make sense, coupling, readability). Skip anything the lint covers (PIPELINE.md "Lint rules"); run lint once.
+Continues: LocalPackages/AbstractPixelLibrary/Modules/Settings/AgentContext/Sessions/04-settings-volume/PROGRESS-CHECK.md (left: only the Rally build walk, the two owner clips in OWNER-VIDEO.md, then close). Commit by path with the 04 prefix.
+Owner videos: OWNER-VIDEO.md has two requested clips (tunnel brightness from pause; brightness high then death and win fades). Record both in the dev player you build-walk; they come first, before close. No blur or AA clips.
+Never end a turn to wait on an Editor or a build: wait inside the turn with a run_in_background loop (sleep 20). Editor check: `unity command editor status`. Stuck Editor or pop-up: close and reopen it with the unity CLI yourself (Steam closed). Before any Rally player build, back up Rally's uncommitted font and material files and the owner's save (TRAPS.md), restore them after.
