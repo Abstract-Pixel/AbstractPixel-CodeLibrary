@@ -91,6 +91,13 @@ A Unity dialog blocks every `unity command` until someone clicks it. Nobody is a
 - Never press a button that deletes, overwrites a save, upgrades the project or changes the Unity version.
 - Write every dialog you pressed in your notes (title, button), so the next role knows.
 
+## Verify UI with ffmpeg (owner, 2026-12-02)
+Every builder and checker that touches UI uses ffmpeg (on PATH, version 9) to check its own work, not only a single still:
+- Animation or motion: take a run of 2x stills while it plays (for example every 0.1 s into `stills/<row>-frames/f%03d.png`), then join them: `ffmpeg -framerate 10 -i f%03d.png -vf "tile=6x3" sheet.png` (one sheet shows every frame; read it to catch overlaps mid-move) and `ffmpeg -framerate 10 -i f%03d.png -vf "fps=10,scale=760:-1" anim.gif` for the owner.
+- Before/after: `ffmpeg -i before.png -i after.png -filter_complex hstack pair.png`.
+- Sharpness or a small area: crop and zoom, `ffmpeg -i in.png -vf "crop=400:200:X:Y,scale=iw*2:ih*2:flags=neighbor" zoom.png`.
+Read every sheet or crop you cite. ffmpeg only joins Editor stills; it never captures the Windows screen.
+
 ## Commands
 
 Run from the Lab in Git Bash. `T=LocalPackages/AbstractPixelLibrary/Modules/GameManagement/AgentContext/Tools`.

@@ -116,3 +116,14 @@ Trap: a "Scene(s) Have Been Modified" dialog (my staged scene) blocked Play sile
 Surprises: none for the player.
 ## Handover
 Left: Hierarchy badge and bridge inspector at 1x (Play, Chest objects, save once, floating hierarchy window 285x212; bridge: Player + Health + Savable Bridge, current = 90, Inspector 784x336), row 13 PLAY (OWNER steps in 4f), the 7 Scenes images and GM state inspector (deferred). Context about 235k.
+
+# C4 fix round
+Built (library main, not pushed): B3 `7e5996cb`, B2 `567ebefd`, locate button `44d01978`, B1 `c115b364`.
+- B3 FIXED: `DocsWindowBase.OpenAtTopic` re-checks the asked topic for 1 s and puts it back once if Unity's restore replaced it. Checked in the Lab with the bug's steps (open platforms, close, OpenAt guide/events): CurrentTopic = guide/events. No automated test: the restore happens frames later and a same-frame test passes without the fix.
+- B2 FIXED: 14 "Used in sample" lines are links; all 14 targets resolve (script). 
+- Locate button FIXED: own group at the right, wraps to its own line, divider removed. Still read: `stills/fix1-locate-760.png` (2x).
+- B1 FIXED: `SceneDocsChangeSteps` + host case + directive + page section in change-scene.md; test: no overlap. Six stills read, sheet `stills/fix1-scenesteps-sheet.png`. No engine change.
+Tests: Save 490/490, Docs 106/106, Scene docs 32/32. Compile: no new warnings seen.
+Surprises: "Select in Hierarchy" now has a border and background in every Find-it block; the thin divider before it is gone.
+Not checked: B2 links clicked in the window (only resolved by script). Lint: `DocsWindowBase.cs` is 421 lines (was 403 before my change) and two folders hold more than 8 scripts: all three were already over the limit.
+Uncommitted: these notes (AgentContext is not part of the fix commits).

@@ -52,3 +52,4 @@ save file type, which creates the save file class through the existing code gene
 | Id | Row | Verify by | Evidence expected |
 |---|---|---|---|
 | 7 | Save onboarding: steps rail on the left with ticks and a live preview of what the step changes, on every page; Game Management onboarding unchanged | LOOK | stills per step, Game Management before and after |
+| 8 | (orchestrator, from C4) The Save docs "Config fields" section now points at the Project Settings page: retake its guide image as the settings page at 2x (`<name>@2x.png`, C4 import rule), page text updated to the new place | LOOK | still of the docs section at 760 px |

@@ -125,3 +125,40 @@ Points spent mega C so far: 1 (weekly 66->67).
 - C4 builder 2 | sonnet-5.5 low (app) | 5h 12-33 | weekly 67-70 | ctx 0-327k (OVER STOP_AT, partly my 4 mid-run messages) | BUILT rows 4-7 (00b1191a, 2516d779, 0fe8f960 2x stills, TRAPS). Unverified: 16 page stills not read, inspector ? rows, page facts. Decided: teal accent; Auto format not mentioned.
 - Batch 3 split (10 rows > BATCH_MAX 5): 3a rows 8, 9, 10, 11, 14b (+16 rule, SaveDisk move); 3b rows 12, 13, 14, 17, 15. Builder 3a = local_93a0a460 cleared and reused.
 Points spent mega C: 4 (weekly 66->70).
+- C4 builder 3a turn 1 | 5h 33-36 | weekly 70-71 | ctx 0-144k | row 14b done (285032f6) + SaveDisk moved; rows 8-11 not started (Editor hung on script run). Sent back to continue rows 8-11 (Auto removed in B3, confirmed in code).
+- Owner 2026-12-02: builder 3a at 275k not wrapping -> orchestrator stopped it (stop_session). Uncommitted rows 8-11 work left on disk. New builder 3a-2 continues from the tree (PROMPT-builder-3a-2.md). Lesson: no more piling follow-ups into one builder; one batch per session.
+- C4 builder 3a-2 | sonnet-5.5 low | 5h 42-50 | weekly 71-73 | ctx 0-222k | BUILT rows 8-11 (f7aa3a25). Not caught: mid-move step-through still.
+- Owner look feedback 2026-12-02 on 3a-2 result: tab-row lesson picker, show lesson code, JSON colors (row 8b); step-through real write story temp folder -> move/rename, live data stays (row 10b); labeled subparts global (row 18); row 17 add washed-out/squished, don't retake config image (moves to Project Settings in C2). Title tint/colored headings = row 12, history resize = row 14 (already planned).
+- Batch 3b: rows 12, 14, 8b, 10b, 18 (new builder). Batch 3c: rows 13, 17, 15. Forecast: +1 builder session over plan.
+Points spent mega C: 7 (weekly 66->73).
+- Owner 2026-12-02 (away 2h): be autonomous; watchdog cron every 25 min checks silent children; ffmpeg UI verification rule added to PIPELINE.md (frame sheets, gifs, before/after, zoom crops). Builder 3b started before the rule; its checker applies it, and every later prompt names it.
+- C4 builder 3b | sonnet-5.5 low | 5h 50-58 | weekly 73-74 | ctx 0-~250k | rows 8b (ac27b651), 12 (a7075693), notes 04cc4388. 14, 10b, 18 left. Builders spend ~120k per UI row: plan 2 rows per builder from now.
+- Re-split: 3c rows 10b, 14 (session local_b7001fbf cleared + reused, start refused on event turn); 3d rows 18, 13; 3e rows 17, 15.
+Points spent mega C: 8 (weekly 66->74).
+- C4 builder 3c | 5h 58-66 | weekly 74-76 | ctx 0-214k | rows 10b (58e9a52d), 14 (4488b449). UNVERIFIED: real mouse drag of history line, width after reload -> checker. Truth over picture: real code writes progress.json.tmp in the SAME folder (DiskStorageService.cs 79-96, File.Replace to backup), not a separate temp folder as owner pictured -> OWNER-WALK note. I read the frame sheet: fine; no 1200 px shot -> checker.
+- 3d rows 18, 13 started (session reused again).
+Points spent mega C: 10 (weekly 66->76).
+- C4 builder 3d | 5h 66-75 | weekly 76-77 | ctx 0-248k | row 18 (ab4081fb; subparts on save-data rename, save-files, save-objects), row 13 code + tests (word cards, Console links). UNVERIFIED: 13 PLAY (real warning + click, real hover). Note: every [SaveSystem] Editor warning now ends with a docs link.
+- GATE WAIT: 5h at 75% (>= 70). Next: batch 3e (13 PLAY, 17, 15) after reset 2026-12-02 21:20Z (01:20 local). One-shot cron set. Watchdog: do not start a child before the reset.
+Points spent mega C: 11 (weekly 66->77).
+- Owner round 2 (2026-12-03 00:30): rows 19-25 added. No earlier ticket held "tooltips with name + definition": treated as word cards (row 25). Images retaken LAST (row 17 in 4e).
+- New batch plan: 4a rows 19, 20, 21 | 4b rows 22, 25 | 4c row 23 | 4d row 24 | 4e rows 13 PLAY, 17, 15. Then 2 checkers, fix round, delete prototype, push, C4S. Prompts PROMPT-builder-4a..4e.md written. 3e prompt superseded by 4e.
+- Forecast: 5 builders x ~1.5 weekly + checkers 3 + C4S 3 = ~13.5 -> weekly ~91% at C4S end. C2, C3, C5 do NOT fit this week (92% stop); they run after the weekly reset (2026-12-05 14:00Z). Mega C will pass its 26 points (owner added C4S and two look rounds).
+- GATE WAIT until 5h reset 21:20Z; one-shot cron at 01:24 local starts 4a.
+- OWNER 2026-12-03 ~00:45 (asleep ~4-5 h): expects by morning: docs done, images right, wording right, onboarding done, stranger test done. USAGE_STOP_WEEKLY raised 92 -> 98 by owner.
+- Plan tonight: 4a, 4b, 4c, 4d (row 24 widened: interactive wherever it helps, >= 6 uses), 4e (images last) -> C4 checker -> C2 (onboarding framework) -> C3 (settings + save onboarding) -> ONE combined stranger run (C4S + C5 merged: setup stranger uses docs AND onboarding; reader as C4S) + one fix round -> hand-off, OWNER-WALK, run report. Delete prototype after C4 checker.
+- 01:25 5h reset (0%), weekly 78. Batch 4a started (session local_b7001fbf cleared + reused).
+- 4a done (760461f4) 5h 0-5, weekly 78-79. 4b started (+ row 19 alignment leftover).
+- 4b done (4a3870bc) 5h 5-11, weekly 79-80. 4c started.
+- 4c done (11bd309b) 5h 11-17, weekly 80-81. 4d started.
+- 4d done (3c91d0d7) 5h 17-25, weekly 81-82: 6 new step-throughs (load order, startup, profiles, autosave, forget, upgrade on load). No new try-its. Unread: startup sheet, mid-move frames. 4e started (last build batch).
+- C4 checkers: 2 prompts written (PROMPT-checker-1/2.md), grouped into 5 areas each (25 rows > 2x5 LOOK rows; grouped by area to fit budget). Run ONE AT A TIME (one Lab Editor). Sessions: reuse idle Opus-low sessions a497776a (checker 1) and a90220bf (checker 2) by clear+send (start refused on event turns; can't raise effort).
+- 4e partial (b785539b: import rule + @2x drawing, 16 metas). 4f started for the 14 retakes, 15, 13 PLAY. 5h 28, weekly 82.
+- 4f partial: 5 images retaken. Row 15 FAIL 1141 ms first visit. Decision: 4g = row 15 perf fix + 3 images (hierarchy badge, bridge inspector, GM debugger). Deferred to OWNER-WALK / later: 6 Scenes images + GM state inspector (now imported sharp, still 1x); row 13 PLAY = OWNER steps. Reason: weekly 83, C2/C3/stranger still to fit.
+- 4g: row 15 PASS by builder (first visit 1141->21 ms etc.), GM debugger retaken. Badge + bridge images deferred (checker 2 may retake). C4 BUILD DONE. Next: checker 1 (a497776a), then checker 2 (a90220bf).
+- Prompts ready: Sessions/C2/PROMPT-builder-1.md (Opus low session d44fe404), Sessions/C3/PROMPT-builder-1.md, -2.md (Sonnet low session b7001fbf). C3 row 8 added: docs config image retaken from the new settings page. Order after checkers: C4 fix round (if bugs) -> delete prototype -> push -> C2 -> C3 b1 -> C3 b2 -> combined stranger.
+- Checker 1: try-it PASS, press-Save 760 PASS, history N-earlier fixed (63285af9), B1 open (no non-save page uses try-it/step-through). Weekly 86 -> trimmed checker 2 to 5 areas incl. checker 1 leftovers; rows 1-3 skipped; 13/25 OWNER unless SendEvent works. B1 goes to the final fix round.
+- Checker 2 (opus medium): rows 22, 10@1200, 24 (2 fixed), 19 all PASS (real events), 20, 21, 12, 18 PASS; B2 (14 API pages unlinked samples), B3 (closed window opens last page) open. Not done: 13/25 real (OWNER), 15 rerun, image zoom -> accepted, no checker 3 (weekly 88).
+- Fix round C4: PROMPT-fix-1.md (B3, B2, Select wrap at 760, B1 Scenes step-through) in session b7001fbf.
+- DECISION: keep Assets/SaveDocsLookPrototype until C3 is built (C3 uses it as the look reference), delete after C3. C2 and C3 get no separate checker (weekly); the combined stranger run exercises them; OWNER-WALK lists the look checks.
+- Combined stranger: Sessions/C4S/PROMPT-setup.md written (Sonnet). Then stranger (Haiku) + reader (Haiku) in GmStrangerTest, then one fix round, then restore GmStrangerTest.

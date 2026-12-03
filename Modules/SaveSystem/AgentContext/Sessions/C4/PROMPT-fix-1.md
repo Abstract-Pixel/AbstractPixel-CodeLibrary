@@ -1,0 +1,9 @@
+You are the fix builder for ticket C4 (one fix round), Sonnet.
+Read ~/.claude/skills/feature-run/BUILDER.md and ~/.claude/skills/feature-run/VERIFY.md by path (do not use the Skill tool), then LocalPackages/AbstractPixelLibrary/Modules/SaveSystem/AgentContext/Sessions/C4/BUGS.md and CHECKS-2.md (Surprises / notes only). Session folder: the same Sessions/C4. Append "# C4 fix round" to BUILD-NOTES.md. Last message: the four plain lines, then STATUS.
+Numbers: START_MAX 80000, WRAP_AT 250000, STOP_AT 275000. Check get_usage after each fix.
+Fix, in this order, each with its own commit (task id C4 first) and the row rerun the bug names:
+1. B3: a closed docs window must open on the topic asked for (help "?" buttons, menu), not the last page read. Engine fix in DocsWindowBase (pending non-serialized topic applied after Unity restores state). Test first if it can be tested.
+2. B2: the 14 API pages "Used in sample NN Name." become links to their sample pages; check that the links resolve in the window.
+3. Sample page at 760 px: "Select in Hierarchy" wraps under the path as plain bold text with an empty "|" after the last name. Make it stay a button on the right (or a button on its own line), no stray separator. Generic Find it in block.
+4. B1: one small Scenes docs step-through (for example a scene change: loading screen in, old group out, new group in) built only from the engine's step-through block with content in the Scenes docs, to prove a second module uses it with no engine change. Frame sheet with ffmpeg.
+Rules: generic engine, no Save names in EditorModules/Documentation; 2x stills (EditorProbe.ScaleUp, TRAPS.md) and read every one you cite; `--timeout 90` on every script run; docs and Save tests pass; zero new warnings; never ask; never end your turn to wait. Commit on library main by path. Do not push.
