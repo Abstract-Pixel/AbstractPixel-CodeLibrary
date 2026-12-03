@@ -26,6 +26,7 @@ MonoBehaviour:
       - rid: 8789862167657578620
       - rid: 8789862167657578624
       - rid: 8789862167657578625
+      - rid: 4102209801044099150
   - GroupName: All Display Settings
     Category: 1
     Settings:
@@ -38,6 +39,7 @@ MonoBehaviour:
       - rid: 8789862167657578630
       - rid: 8789862167657578631
       - rid: 4102209796305846352
+      - rid: 4102209801044099151
   - GroupName: All Audio Settings
     Category: 3
     Settings:
@@ -178,6 +180,49 @@ MonoBehaviour:
         <MaxValue>k__BackingField: 1
         <DisplayMinValue>k__BackingField: 0
         <DisplayMaxValue>k__BackingField: 100
+    - rid: 4102209801044099150
+      type: {class: UpscalerSetting, ns: AbstractPixel.Settings, asm: AbstractPixel.Settings}
+      data:
+        <IsEnabled>k__BackingField: 1
+        editorDebugToolbar: 0
+        <CurrentValue>k__BackingField: 0
+        <Metadata>k__BackingField:
+          DisplayName: 
+          Description: 
+        <DefaultValue>k__BackingField: 0
+        dependencyRulesList: []
+        <OptionValues>k__BackingField:
+        - off
+        - amd.fsr1
+        - unity.stp
+        <OptionDisplayNames>k__BackingField:
+        - Off
+        - FSR 1
+        - STP
+    - rid: 4102209801044099151
+      type: {class: FpsCounterSetting, ns: AbstractPixel.Settings, asm: AbstractPixel.Settings}
+      data:
+        <IsEnabled>k__BackingField: 1
+        editorDebugToolbar: 0
+        <CurrentValue>k__BackingField: 0
+        <Metadata>k__BackingField:
+          DisplayName: 
+          Description: 
+        <DefaultValue>k__BackingField: 0
+        dependencyRulesList: []
+        <OptionValues>k__BackingField: 000000000100000002000000i
+        <OptionDisplayNames>k__BackingField:
+        - Off
+        - FPS
+        - FPS and frame time
+        corner: 2
+        textSize: 28
+    - rid: 4102209801044099152
+      type: {class: DependencyRule_NoTemporalUpscaler, ns: AbstractPixel.Settings, asm: AbstractPixel.Settings}
+      data: 
+    - rid: 4102209801044099153
+      type: {class: DependencyRule_UpscalerOn, ns: AbstractPixel.Settings, asm: AbstractPixel.Settings}
+      data: 
     - rid: 8789862167657578613
       type: {class: GraphicsPresetSetting, ns: AbstractPixel.Settings, asm: AbstractPixel.Settings}
       data:
@@ -1265,7 +1310,8 @@ MonoBehaviour:
           DisplayName: Render Scale
           Description: "Changes the game's internal rendering resolution, which is completely separate from your screen resolution.\r\n\r\n\u26A0\uFE0F <b>Note:</b> Be cautious setting values above 1, as this will cause a heavy performance hit!"
         <DefaultValue>k__BackingField: 1
-        dependencyRulesList: []
+        dependencyRulesList:
+        - rid: 4102209801044099153
         <MinValue>k__BackingField: 0.1
         <MaxValue>k__BackingField: 1.5
         <DisplayMinValue>k__BackingField: 0
@@ -1280,7 +1326,8 @@ MonoBehaviour:
           DisplayName: Hardware Anti Aliasing
           Description: "Uses MSAA to smooth out jagged edges. It looks very crisp but comes with a high performance cost.\r\n\r\n\u26A0\uFE0F <b>Note:</b> This setting is disabled if Software Anti-aliasing is turned on!"
         <DefaultValue>k__BackingField: 1
-        dependencyRulesList: []
+        dependencyRulesList:
+        - rid: 4102209801044099152
         <OptionValues>k__BackingField: 01000000020000000400000008000000i
         <OptionDisplayNames>k__BackingField:
         - Disabled

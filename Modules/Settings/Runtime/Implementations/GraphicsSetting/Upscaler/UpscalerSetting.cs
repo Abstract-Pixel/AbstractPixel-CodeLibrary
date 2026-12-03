@@ -24,6 +24,15 @@ namespace AbstractPixel.Settings
             DefaultValue = 0;
         }
 
+        /// <summary>True when any upscaler is picked (not Off).</summary>
+        public bool IsUpscaling
+        {
+            get
+            {
+                return HasSelectedOption && SelectedOption != UpscalerChoices.OFF_ID;
+            }
+        }
+
         /// <summary>True while STP, FSR 2 to 4 or DLSS runs. These need MSAA off.</summary>
         public bool IsTemporalSelected
         {
