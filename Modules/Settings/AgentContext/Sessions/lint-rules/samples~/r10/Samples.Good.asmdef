@@ -1,0 +1,6 @@
+{
+    "name": "Samples.Good",
+    "references": [
+        "Samples.Allowed"
+    ]
+}

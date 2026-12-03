@@ -10,8 +10,16 @@
 #                     A ticket that changes another module adds its folders, for example Modules/SceneManagement/Editor/Settings
 #
 # Rules: ERROR var, GetInstanceID, a file over 400 lines, a folder with more than 8 scripts, more than 2 types in a
-# file, code crammed on one line. WARN: 2 types in one file, a static field with no reset or no-cleanup attribute.
-LIB="$(cd "$(dirname "$0")/../../../.." && pwd)"
+# file, code crammed on one line, a field or method with no access word, a const not in UPPER_SNAKE_CASE, a public
+# class with no base and no [Serializable], a method name over 6 words or 25 characters, a method body over 40 lines,
+# nesting over 3, more than 4 parameters, Find calls or Debug.Log in Runtime folders, an empty catch, an asmdef
+# reference not in asmdef-allowlist.txt. WARN: 2 types in one file, a static field with no reset or no-cleanup
+# attribute, a class with more than 10 public members.
+# The structure rules live in structure_rules.awk. Tests: Modules/Settings/AgentContext/Sessions/lint-rules/test_lint.sh
+# LINT_ALLOWLIST=<file> uses another allowlist (the tests do this).
+TOOLS="$(cd "$(dirname "$0")" && pwd)"
+LIB="$(cd "$TOOLS/../../../.." && pwd)"
+ALLOWLIST="${LINT_ALLOWLIST:-$TOOLS/asmdef-allowlist.txt}"
 MODE="since"
 BASE="HEAD"
 MODULE="GameManagement"
@@ -26,6 +34,8 @@ while [ $# -gt 0 ]; do
   shift
 done
 # AgentContext holds throwaway session tools, so it is not linted.
+ASMDEF_ROOTS=("${PATHS[@]}")
+[ ${#PATHS[@]} -eq 0 ] && ASMDEF_ROOTS=("Modules/$MODULE")
 [ ${#PATHS[@]} -eq 0 ] && PATHS=("Modules/$MODULE/Runtime" "Modules/$MODULE/Editor" "Modules/$MODULE/Tests" "Modules/$MODULE/Samples")
 
 cd "$LIB" || exit 2
@@ -90,6 +100,13 @@ for file in $FILES; do
       else if (top == 2) print "WARN\t1\t2 types in one file: the second must be small and belong to the first"
     }')
 
+  # Structure rules (access words, names, method size and shape, banned calls, empty catch, class width).
+  runtime=0
+  case "/$file" in */Runtime/*) runtime=1 ;; esac
+  while IFS=$'\t' read -r level line message; do
+    [ -n "$level" ] && report "$level" "$file" "$line" "$message"
+  done < <(tr -d '\r' < "$file" | awk -v runtime="$runtime" -f "$TOOLS/structure_rules.awk")
+
   # Statics: a mutable static field needs a reset at SubsystemRegistration, or [NoAutoStaticsCleanup] if it only holds names.
   if ! grep -q "RuntimeInitializeOnLoadMethod\|NoAutoStaticsCleanup" "$file"; then
     first="$(tr -d '\r' < "$file" | grep -nE '^[[:space:]]*(public|internal|private|protected)?[[:space:]]*static[[:space:]]+[A-Za-z_<>,\[\]\. ?]+[[:space:]]+[A-Za-z_]+[[:space:]]*(=.*)?;[[:space:]]*$' \
@@ -103,6 +120,47 @@ for folder in $(for f in $FILES; do dirname "$f"; done | sort -u); do
   count="$(ls "$folder"/*.cs 2>/dev/null | wc -l | tr -d ' ')"
   [ "$count" -gt 8 ] && report ERROR "$folder" 0 "folder has $count scripts (limit 8): split it into folders named for their part of the module"
 done
+
+# Module coupling: every asmdef reference must be on the asmdef's line in the allowlist. GUID references are
+# resolved to asmdef names through the .meta files, so the list stays readable.
+# Prints the "name" value of an asmdef file.
+asmdef_name() {
+  tr -d '\r\n' < "$1" | grep -o '"name"[[:space:]]*:[[:space:]]*"[^"]*"' | head -1 | sed 's/.*"\([^"]*\)"$/\1/'
+}
+declare -A GUID_NAMES
+asmdef_name_for() {
+  local reference="$1" guid meta
+  case "$reference" in GUID:*) ;; *) echo "$reference"; return ;; esac
+  guid="${reference#GUID:}"
+  # Package asmdefs live outside the library, so the allowlist names them: "guid <guid> = <name>".
+  [ -z "${GUID_NAMES[$guid]}" ] && GUID_NAMES[$guid]="$(tr -d '\r' < "$ALLOWLIST" 2>/dev/null | awk -v g="$guid" '$1 == "guid" && $2 == g { print $4 }')"
+  if [ -z "${GUID_NAMES[$guid]}" ]; then
+    meta="$(grep -rl --include='*.asmdef.meta' "guid: $guid" "$LIB" 2>/dev/null | head -1)"
+    if [ -n "$meta" ]; then
+      GUID_NAMES[$guid]="$(asmdef_name "${meta%.meta}")"
+    else
+      GUID_NAMES[$guid]="$reference"
+    fi
+  fi
+  echo "${GUID_NAMES[$guid]}"
+}
+while IFS= read -r asmdef; do
+  name="$(asmdef_name "$asmdef")"
+  entry="$(tr -d '\r' < "$ALLOWLIST" 2>/dev/null | grep -v "^guid " | awk -F: -v n="$name" '$1 == n' | head -1)"
+  if [ -z "$entry" ]; then
+    report ERROR "$asmdef" 1 "asmdef $name is not in $(basename "$ALLOWLIST"): add a line \"$name: <references it may use>\""
+    continue
+  fi
+  allowed="$(echo "$entry" | cut -d: -f2- | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+  references="$(tr -d '\r\n' < "$asmdef" | grep -o '"references"[[:space:]]*:[[:space:]]*\[[^]]*\]' | grep -o '"[^"]*"' | tail -n +2 | tr -d '"')"
+  for reference in $references; do
+    referenceName="$(asmdef_name_for "$reference")"
+    if ! echo "$allowed" | grep -qxF "$referenceName"; then
+      line="$(grep -nF "\"$reference\"" "$asmdef" | head -1 | cut -d: -f1)"
+      report ERROR "$asmdef" "${line:-1}" "$name references $referenceName, which its allowlist line does not allow: remove the reference, or add it to $(basename "$ALLOWLIST") if the owner agrees"
+    fi
+  done
+done < <(find "${ASMDEF_ROOTS[@]}" -path '*/AgentContext' -prune -o -name '*.asmdef' -print 2>/dev/null | sort)
 
 echo "lint_gm: $(echo "$FILES" | wc -l | tr -d ' ') files, $ERRORS errors, $WARNINGS warnings ($MODE)"
 [ "$ERRORS" -gt 0 ] && exit 1

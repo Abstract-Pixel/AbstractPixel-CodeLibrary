@@ -1,0 +1,28 @@
+# Module coupling for lint_gm.sh: each asmdef and the asmdefs it may reference.
+# Format: "<asmdef name>: <reference>, <reference>". A new reference needs the owner's OK before it goes here.
+# Package asmdefs referenced by GUID are named here: "guid <guid> = <asmdef name>".
+
+guid 6055be8ebefd69e48b49212b09b47b2f = Unity.TextMeshPro
+guid 111d4e39aeddad44898002abada9c174 = BroAudio
+guid 75469ad4d38634e559750d17036d5f7c = Unity.InputSystem
+guid 15fc0a57446b3144c949da3e2b9737a9 = Unity.RenderPipelines.Universal.Runtime
+guid df380645f10b7bc4b97d4f5eb6303d95 = Unity.RenderPipelines.Core.Runtime
+guid 4307f53044263cf4b835bd812fc161a4 = Unity.Cinemachine
+
+# Settings
+AbstractPixel.Settings: AbstractPixel.Core, AbstractPixel.SaveSystem, Unity.TextMeshPro, BroAudio, Unity.InputSystem, Unity.RenderPipelines.Universal.Runtime, Unity.RenderPipelines.Core.Runtime, Unity.Cinemachine
+AbstractPixel.Settings.Editor: AbstractPixel.Settings, AbstractPixel.SaveSystem, AbstractPixel.Core
+AbstractPixel.Settings.Tests: AbstractPixel.Settings, AbstractPixel.Core, UnityEngine.TestRunner, UnityEditor.TestRunner
+AbstractPixel.Settings.PlayModeTests: AbstractPixel.Settings, AbstractPixel.SaveSystem, AbstractPixel.Core, UnityEngine.TestRunner, UnityEditor.TestRunner
+
+# GameManagement
+AbstractPixel.GameManagement: AbstractPixel.Core, Unity.InputSystem
+AbstractPixel.GameManagement.BroAudio: AbstractPixel.GameManagement, BroAudio
+AbstractPixel.GameManagement.Debugger: AbstractPixel.GameManagement, Unity.InputSystem
+AbstractPixel.GameManagement.Editor: AbstractPixel.GameManagement, AbstractPixel.GameManagement.Debugger, AbstractPixel.Core, AbstractPixel.Core.Editor, AbstractPixel.Core.Editor.UI, AbstractPixel.EditorModules.Documentation, AbstractPixel.EditorModules.Onboarding, Unity.InputSystem, UnityEngine.UI, Unity.TextMeshPro
+AbstractPixel.GameManagement.Editor.Documentation: AbstractPixel.EditorModules.Documentation, AbstractPixel.Core, AbstractPixel.Core.Editor, AbstractPixel.GameManagement, AbstractPixel.GameManagement.Editor
+AbstractPixel.GameManagement.Samples.MinimalGame: AbstractPixel.GameManagement, Unity.InputSystem, UnityEngine.UI
+AbstractPixel.GameManagement.Samples.MinimalGame.Tests: UnityEngine.TestRunner, UnityEditor.TestRunner, AbstractPixel.GameManagement, AbstractPixel.Core, AbstractPixel.GameManagement.Samples.MinimalGame, UnityEngine.UI, Unity.InputSystem
+AbstractPixel.GameManagement.Tests: AbstractPixel.GameManagement, AbstractPixel.Core, AbstractPixel.GameManagement.Editor, AbstractPixel.GameManagement.Editor.Documentation, AbstractPixel.EditorModules.Documentation, AbstractPixel.GameManagement.Debugger, Unity.InputSystem, UnityEngine.UI, UnityEngine.TestRunner, UnityEditor.TestRunner
+AbstractPixel.GameManagement.PlayModeTests: AbstractPixel.GameManagement, AbstractPixel.GameManagement.Debugger, UnityEngine.TestRunner, UnityEditor.TestRunner
+AbstractPixel.GameManagement.BroAudioPlayModeTests: AbstractPixel.GameManagement, AbstractPixel.GameManagement.BroAudio, UnityEngine.TestRunner, UnityEditor.TestRunner

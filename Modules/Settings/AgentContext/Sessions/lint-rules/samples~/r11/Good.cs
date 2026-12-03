@@ -1,0 +1,19 @@
+using System;
+
+namespace Samples
+{
+    [Serializable]
+    public class WideGood
+    {
+        public int Value1;
+        public int Value2;
+        public int Value3;
+        public int Value4;
+        public int Value5;
+        public int Value6;
+        public int Value7;
+        public int Value8;
+        public int Value9;
+        public int Value10;
+    }
+}

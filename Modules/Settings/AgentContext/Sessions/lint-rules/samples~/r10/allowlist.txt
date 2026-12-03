@@ -1,0 +1,3 @@
+# asmdef: references it may use
+Samples.Bad: Samples.Allowed
+Samples.Good: Samples.Allowed

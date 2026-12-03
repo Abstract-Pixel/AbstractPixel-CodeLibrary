@@ -1,0 +1,7 @@
+{
+    "name": "Samples.Bad",
+    "references": [
+        "Samples.Allowed",
+        "Samples.Forbidden"
+    ]
+}

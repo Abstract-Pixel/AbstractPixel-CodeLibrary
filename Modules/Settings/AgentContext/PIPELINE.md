@@ -74,6 +74,22 @@ Run from the Lab in Git Bash. `T=LocalPackages/AbstractPixelLibrary/Modules/Game
 | Known test failures | None. Every Settings test must pass. |
 | Editor windows, pop-ups, focus | `T/EditorProbe.cs`; `../ProjectRallyShift/AgentScripts/Tools/` (`ReadUnityDialog.ps1`, `focus_unity_project.ps1`). Never `capture editor_window` on the Lab. |
 
+### Lint rules
+
+Lint checks only the files a ticket changed (`--since`), so old code doesn't block a ticket. ERROR fails the ticket.
+
+- ERROR (old): `var`, `GetInstanceID`, file over 400 lines, folder over 8 scripts, more than 2 types in a file, code crammed on one line.
+- ERROR (new, 2026-12-03):
+  - every field and method has an access word (interface members and enum values are exempt);
+  - `const` names are UPPER_SNAKE_CASE;
+  - a public class with no base class has `[Serializable]` (static and abstract classes are exempt);
+  - method names at most 6 words and 25 characters; method body at most 40 lines; nesting at most 3; at most 4 parameters;
+  - in Runtime folders: no `FindObjectOfType`-style calls or `GameObject.Find`, no `Debug.Log` (use `SuperLogger`);
+  - no empty `catch`;
+  - an asmdef may only reference what `$T/asmdef-allowlist.txt` lists for it.
+- WARN: 2 types in a file, a static with no reset, a class with more than 10 public members.
+- Rule tests: `bash Modules/Settings/AgentContext/Sessions/lint-rules/test_lint.sh` (from the library root).
+
 ## Close checks (at every ticket close)
 
 1. Settings EditMode and PlayMode tests pass in the Lab.
