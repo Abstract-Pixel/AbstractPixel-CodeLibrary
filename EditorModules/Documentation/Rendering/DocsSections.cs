@@ -24,6 +24,7 @@ namespace AbstractPixel.EditorModules.Documentation
         {
             VisualElement sectionBody = null;
             VisualElement partBody = null;
+            VisualElement subpartBody = null;
             Foldout sample = null;
             bool sampleHasAction = false;
             VisualElement lastAction = null;
@@ -44,14 +45,28 @@ namespace AbstractPixel.EditorModules.Documentation
                     partNumber = 0;
                     VisualElement section = new VisualElement();
                     section.AddToClassList("docs-section");
-                    section.Add(DocsRenderer.HeadingRow(_context.SectionCount + ".  " + block.Text, block.Id, block.Level, block.Pill, _context));
+                    VisualElement headerRow = DocsRenderer.HeadingRow(_context.SectionCount + ".  " + block.Text, block.Id, block.Level, block.Pill, _context);
+                    section.Add(headerRow);
+                    DocsSectionFold.Attach(section, headerRow, _context.Settings.ViewKeyPrefix + "-section:" + _context.Page.Path + "#" + block.Id);
                     sectionBody = new VisualElement();
                     sectionBody.AddToClassList("docs-section-body");
                     bodies.Add(sectionBody);
                     section.Add(sectionBody);
                     _page.Add(section);
                     partBody = null;
+                    subpartBody = null;
                     sample = null;
+                    continue;
+                }
+                if (block.Kind == DocsBlockKind.Heading && block.Level >= 4 && sectionBody != null)
+                {
+                    VisualElement subpartParent = partBody ?? sectionBody;
+                    Foldout subpart = DocsSessionFoldout.Create(block.Text, _context.Page.Path + "#subpart", _context.Settings.ViewKeyPrefix);
+                    subpart.RemoveFromClassList("docs-fold");
+                    subpart.AddToClassList("docs-subpart-fold");
+                    _context.HeadingRows[block.Id] = subpart;
+                    subpartParent.Add(subpart);
+                    subpartBody = subpart.contentContainer;
                     continue;
                 }
                 string partTitle = PartTitle(block);
@@ -68,6 +83,7 @@ namespace AbstractPixel.EditorModules.Documentation
                     }
                     sectionBody.Add(part);
                     partBody = part.contentContainer;
+                    subpartBody = null;
                     bodies.Add(partBody);
                     sample = partTitle == SampleTitle ? part : null;
                     sampleHasAction = false;
@@ -78,6 +94,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 {
                     sectionBody = null;
                     partBody = null;
+                    subpartBody = null;
                     sample = null;
                 }
                 VisualElement element = DocsRenderer.RenderBlock(block, _context);
@@ -92,7 +109,7 @@ namespace AbstractPixel.EditorModules.Documentation
                     AddSampleFolder(sample, _context.Host.SampleFolder(block.Directive.Argument(1)));
                     continue;
                 }
-                VisualElement target = partBody ?? sectionBody ?? _page;
+                VisualElement target = subpartBody ?? partBody ?? sectionBody ?? _page;
                 // A button with fact rows right under it: one foldout, the button on its strip and the rows inside.
                 if (lastAction != null && lastAction.parent == target && block.Kind == DocsBlockKind.List && DocsFactRows.Applies(block))
                 {

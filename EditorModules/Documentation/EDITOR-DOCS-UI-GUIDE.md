@@ -130,7 +130,15 @@ These parts have no Unity equivalent. All of them use the tokens above, square c
 
 ### Labeled subparts
 
-A section that explains several related kinds of thing (fields, classes, a move from one style to another) is split into subparts. Write `#### Name` before each kind: the engine draws a thin separator and a small bold label (`DocsSubpart`). Never put several code blocks in a row with nothing between them but a sentence. A subpart is not collapsible and is not listed in "On this page"; use `###` when each kind needs its own foldout and number.
+A section that explains several related kinds of thing (fields, classes, a move from one style to another) is split into subparts. Write `#### Name` before each kind: the engine draws a thin separator and a small bold label (`DocsSubpart`). Never put several code blocks in a row with nothing between them but a sentence. Inside a section a subpart is a foldout, closed by default (see "Everything folds"); it is not listed in "On this page". Use `###` when each kind needs its own number.
+
+### Everything folds
+
+Every page is easy to skim: only the intro text before the first heading is always visible. Each `##` section, `###` part and `####` subpart is a foldout, closed by default. Clicking a heading opens or closes it. "On this page", search results, links, help "?" buttons and `#anchor` links open the target and its parents, then scroll to it. The page header has "Expand all" and "Collapse all". Open or closed is remembered per page for the editor session (`DocsSectionFold`, `DocsSessionFoldout`). Step-throughs and try-its work as usual once their section is open. Never add a section that cannot fold.
+
+### Resizable panels
+
+Each resizable panel (the history row, the "On this page" panel) has its own saved width (`DocsPanelWidth`) and its own drag handle (`DocsRailResizer`). Never share one width between two panels. A handle must be added after its siblings so nothing sits on top of it, and it ends its drag when the pointer capture is lost.
 
 ## Screenshots
 

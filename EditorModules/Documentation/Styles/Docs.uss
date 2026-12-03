@@ -81,7 +81,6 @@
     flex-direction: row;
     align-items: center;
     flex-shrink: 1;
-    max-width: 60%;
 }
 
 .docs-toolbar-collapsed .docs-trail-group {
@@ -98,7 +97,7 @@
     left: 0;
     top: 0;
     bottom: 0;
-    width: 4px;
+    width: 8px;
     cursor: resize-horizontal;
     border-left-width: 1px;
     border-left-color: var(--unity-colors-default-border);

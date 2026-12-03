@@ -34,7 +34,7 @@ namespace AbstractPixel.EditorModules.Documentation
             Root.Add(list);
             pageScroll.verticalScroller.valueChanged += _value => MarkCurrent();
             // The left edge drags to resize the rail.
-            resizer = new DocsRailResizer(Root, "docs-rail-handle", "docs-rail-handle-dragging");
+            resizer = new DocsRailResizer(Root, DocsPanelWidth.Rail, "docs-rail-handle", "docs-rail-handle-dragging");
         }
 
         /// <summary>Rebuilds the tree from the drawn page: its section boxes and the part strips inside them.</summary>
@@ -61,7 +61,8 @@ namespace AbstractPixel.EditorModules.Documentation
                 VisualElement headingRow = heading.parent;
                 VisualElement row = Row(heading.text, false, sectionParts.Count > 0, children, () =>
                 {
-                    pageScroll.ScrollTo(target);
+                    DocsSectionFold.OpenIfSection(target);
+                    pageScroll.schedule.Execute(() => pageScroll.ScrollTo(target)).StartingIn(20);
                     // The page shows where the click landed, and the rail marks it at once.
                     Flash(headingRow);
                     MarkClicked(sectionIndex, -1);
@@ -72,9 +73,11 @@ namespace AbstractPixel.EditorModules.Documentation
                 foreach (Foldout part in sectionParts)
                 {
                     Foldout open = part;
+                    VisualElement openSection = _section;
                     int partIndex = parts.Count;
                     VisualElement partRow = Row(part.text, true, false, null, () =>
                     {
+                        DocsSectionFold.OpenIfSection(openSection);
                         open.value = true;
                         pageScroll.schedule.Execute(() => pageScroll.ScrollTo(open)).StartingIn(20);
                         Flash(open.Q<Toggle>());

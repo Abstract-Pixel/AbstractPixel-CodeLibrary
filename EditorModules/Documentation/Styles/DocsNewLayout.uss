@@ -1681,3 +1681,33 @@
     margin-left: 6px;
     opacity: 0.75;
 }
+
+/* Sections open and close from the header bar; closed by default. */
+.docs-section-closed > .docs-section-body {
+    display: none;
+}
+
+.docs-section-header {
+    cursor: link;
+}
+
+.docs-section-arrow {
+    font-size: 9px;
+    margin: 0 8px 0 0;
+    padding: 0;
+    opacity: 0.7;
+}
+
+.docs-subpart-fold > .unity-foldout__toggle {
+    -unity-font-style: bold;
+    margin: 10px 0 6px 0;
+}
+
+.docs-fold-all {
+    flex-direction: row;
+    margin-left: auto;
+}
+
+.docs-fold-all > Button {
+    margin: 0 0 0 4px;
+}

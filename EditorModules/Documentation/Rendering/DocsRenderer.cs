@@ -14,9 +14,27 @@ namespace AbstractPixel.EditorModules.Documentation
         {
             VisualElement page = new VisualElement();
             page.AddToClassList("docs-page-content");
-            page.Add(TitleRow(_context.Page, _context.Settings));
+            VisualElement titleRow = TitleRow(_context.Page, _context.Settings);
+            page.Add(titleRow);
             DocsSections.AddBlocks(page, _context.Page.Blocks, _context);
+            titleRow.Add(FoldAllButtons(page));
             return page;
+        }
+
+        // Two small buttons at the right of the page header: open or close every section on the page.
+        private static VisualElement FoldAllButtons(VisualElement _page)
+        {
+            VisualElement buttons = new VisualElement();
+            buttons.AddToClassList("docs-fold-all");
+            Button expand = new Button(() => DocsSectionFold.SetAll(_page, true));
+            expand.text = "Expand all";
+            expand.tooltip = "Open every section on this page";
+            Button collapse = new Button(() => DocsSectionFold.SetAll(_page, false));
+            collapse.text = "Collapse all";
+            collapse.tooltip = "Close every section on this page";
+            buttons.Add(expand);
+            buttons.Add(collapse);
+            return buttons;
         }
 
         private static VisualElement TitleRow(DocsPage _page, DocsModuleSettings _settings)

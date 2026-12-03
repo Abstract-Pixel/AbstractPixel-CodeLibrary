@@ -18,6 +18,7 @@ namespace AbstractPixel.EditorModules.Documentation
             // A heading inside closed parts opens them first, so the link lands on something you can see.
             for (VisualElement parent = row; parent != null; parent = parent.parent)
             {
+                DocsSectionFold.OpenIfSection(parent);
                 Foldout fold = parent as Foldout;
                 if (fold != null)
                 {
