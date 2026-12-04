@@ -26,3 +26,6 @@ if the project itself does not have Ultra, that you add Ultra to it" (project qu
   as the player sees it (100%), on the row and in the opened Setting. Fix first in this ticket (small).
 - The picker offers "Upscaler Quality Setting" to Rally, which already has that row since 07b: check it lists only
   missing types against the shown Registry.
+
+## Owner correction (2026-12-05)
+- Remove the Ultra step from game management's setup (UltraOnboardingStep, its All set card, and the Settings.Editor -> EditorModules.Onboarding reference plus its allowlist line). Ultra in onboarding moves to ticket 09 (Create Settings). The "Add Ultra" button on the Settings Page Setup card stays.
