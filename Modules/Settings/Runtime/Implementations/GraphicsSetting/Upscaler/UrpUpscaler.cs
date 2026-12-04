@@ -7,10 +7,12 @@ namespace AbstractPixel.Settings
     /// <summary>
     /// Talks to URP for the Upscaler Setting. Unity 6.7 added a list of registered upscalers that packages (DLSS,
     /// FSR 2 to 4) add to, and made the URP asset's Upscaling Filter obsolete; older versions only have that filter.
+    /// URP 17.7 on Unity 6.7 (seen in 6000.7.0b4) has that list only when Unity defines ENABLE_UPSCALER_FRAMEWORK;
+    /// without it the old filter is used there too. Unity 7's URP always has the list.
     /// </summary>
     internal static class UrpUpscaler
     {
-#if UNITY_6000_7_OR_NEWER
+#if UNITY_7000_0_OR_NEWER || (UNITY_6000_7_OR_NEWER && ENABLE_UPSCALER_FRAMEWORK)
         private const string UNITY_AUTO_ID = "unity.auto";
 
         /// <summary>The running URP pipeline, or null before the first frame renders (URP makes it then).</summary>
