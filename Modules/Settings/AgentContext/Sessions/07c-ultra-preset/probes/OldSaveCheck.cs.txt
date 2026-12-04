@@ -1,0 +1,43 @@
+using System.Collections.Generic;
+using AbstractPixel.Settings;
+using UnityEditor;
+using UnityEngine;
+
+// Checker B (07c bug round): loads a save made before Ultra (3-tier list: preset 2 = High, Shadow/Lighting/Terrain 2 = High)
+// into a COPY of Rally's real Registry (with Ultra added) and reads what each Setting picks. The asset is not changed.
+public static class OldSaveCheck
+{
+    private const string REGISTRY_PATH = "Assets/[1]Project/ProjectServices/Settings/SettingsRegistry.asset";
+
+    public static string Run()
+    {
+        SettingsRegistry original = AssetDatabase.LoadAssetAtPath<SettingsRegistry>(REGISTRY_PATH);
+        SettingsRegistry copy = Object.Instantiate(original);
+        string line = "";
+        foreach (SettingsCategoryGroup group in copy.AllSettingsList)
+        {
+            foreach (ISettingBackend setting in group.Settings)
+            {
+                if (setting is GraphicsPresetSetting || setting is ShadowQualitySetting || setting is LightingQualitySetting || setting is TerrainQualitySetting)
+                {
+                    line += Load(setting) + " | ";
+                }
+            }
+        }
+        Object.DestroyImmediate(copy);
+        return line;
+    }
+
+    private static string Load(ISettingBackend setting)
+    {
+        SettingsDTO oldSave = new SettingsDTO();
+        oldSave.IntegerSettings = new Dictionary<string, int> { { setting.SaveKey, 2 } };
+        oldSave.FloatSettings = new Dictionary<string, float>();
+        oldSave.StringSettings = new Dictionary<string, string>();
+        oldSave.BooleanSettings = new Dictionary<string, bool>();
+        setting.LoadFromSaveData(oldSave);
+        IOptionsSetting options = (IOptionsSetting)setting;
+        int index = (int)setting.BoxedValue;
+        return setting.SaveKey + " saved 2 -> " + options.OptionDisplayNames[index] + " (of " + string.Join("/", options.OptionDisplayNames) + ")";
+    }
+}

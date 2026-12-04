@@ -1,6 +1,6 @@
 # 07c bug list
 
-## B1 Ultra shadows equal High: the Ultra URP asset's 4096 shadow maps are overwritten at once (FIXED a8c21230, 52f1f35b)
+## B1 Ultra shadows equal High: the Ultra URP asset's 4096 shadow maps are overwritten at once (FIXED a8c21230, 52f1f35b; VERIFIED by checker B in Rally Play: Ultra 4096 / High 2048)
 - What: Add Ultra makes "PC_RPAsset Ultra.asset" with shadow maps 4096. When the player picks Ultra, the Shadow Quality
   Setting applies its own option (it has only Low, Medium, High; High = 2048, distance 150) to the live URP asset. So
   Ultra plays with 2048 shadows, the same as High. The shadow raise in `UltraPipelineAsset` has no effect in a game that

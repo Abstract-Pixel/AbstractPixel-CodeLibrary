@@ -1,0 +1,20 @@
+PASS c07c_ultra_b4 49/49 steps 30.1s asserts=16
+state: playing scenes=level 2*,ManagerBootScene,GameBootScene selected=Dropdown menu=not in main menu scene timeScale=0
+input: last device=ProbeGamepad editor focused=no
+1:PASS c07c_ultra_b4 49/49 steps 30.1s asserts=16
+50:16 assert componentValue QualitySettings renderPipeline.name 0.00s ok=True
+61:27 assert componentValue QualitySettings renderPipeline.name 0.00s ok=True
+62:28 assert componentValue QualitySettings renderPipeline.mainLightShadowmapResolution 0.00s ok=True
+63:29 assert componentValue QualitySettings renderPipeline.additionalLightsShadowmapResolution 0.00s ok=True
+64:30 assert componentValue QualitySettings renderPipeline.shadowDistance 0.00s ok=True
+65:31 assert componentValue QualitySettings renderPipeline.maxAdditionalLightsCount 0.00s ok=True
+66:32 assert componentValue Terrain basemapDistance 0.00s ok=True
+67:33 assert componentValue Terrain treeMaximumFullLODCount 0.00s ok=True
+68:34 assert componentValue Terrain detailObjectDistance 0.00s ok=True
+77:43 assert componentValue QualitySettings renderPipeline.name 0.00s ok=True
+78:44 assert componentValue QualitySettings renderPipeline.mainLightShadowmapResolution 0.00s ok=True
+79:45 assert componentValue QualitySettings renderPipeline.shadowDistance 0.00s ok=True
+80:46 assert componentValue QualitySettings renderPipeline.maxAdditionalLightsCount 0.00s ok=True
+81:47 assert componentValue Terrain basemapDistance 0.00s ok=True
+82:48 assert componentValue Terrain treeMaximumFullLODCount 0.00s ok=True
+83:49 assert componentValue Terrain detailObjectDistance 0.00s ok=True

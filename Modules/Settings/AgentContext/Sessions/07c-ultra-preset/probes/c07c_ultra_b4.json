@@ -1,0 +1,295 @@
+{
+ "name": "c07c_ultra_b4",
+ "start": "Assets/[1]Project/GameplaySystems/GameCore/Stages/Stage1/Levels/Level 2/level 2.unity",
+ "timeoutSeconds": 240,
+ "useThrowawaySave": true,
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 1280,
+   "y": 800
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 40
+  },
+  {
+   "do": "carImmune",
+   "value": 600
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_high"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.name",
+    "equals": "PC_RPAsset"
+   }
+  },
+  {
+   "do": "wait",
+   "seconds": 8
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "screenshot",
+   "name": "dropdown_open"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_ultra_top"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.name",
+    "equals": "PC_RPAsset Ultra"
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.mainLightShadowmapResolution",
+    "equals": 4096
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.additionalLightsShadowmapResolution",
+    "equals": 4096
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.shadowDistance",
+    "equals": 250
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.maxAdditionalLightsCount",
+    "equals": 8
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "Terrain",
+    "member": "basemapDistance",
+    "equals": 4000
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "Terrain",
+    "member": "treeMaximumFullLODCount",
+    "equals": 200
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "Terrain",
+    "member": "detailObjectDistance",
+    "equals": 250
+   }
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "screenshot",
+   "name": "dropdown_from_ultra"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_high_again"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.name",
+    "equals": "PC_RPAsset"
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.mainLightShadowmapResolution",
+    "equals": 2048
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.shadowDistance",
+    "equals": 150
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "QualitySettings",
+    "member": "renderPipeline.maxAdditionalLightsCount",
+    "equals": 8
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "Terrain",
+    "member": "basemapDistance",
+    "equals": 2000
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "Terrain",
+    "member": "treeMaximumFullLODCount",
+    "equals": 100
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "Terrain",
+    "member": "detailObjectDistance",
+    "equals": 150
+   }
+  }
+ ]
+}

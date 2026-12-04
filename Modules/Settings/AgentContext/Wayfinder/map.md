@@ -76,7 +76,7 @@ Rules that keep the switch safe:
 | 07b | [Upscaler Quality presets that follow the Graphics Preset and the graphics card](tickets/07b-upscaler-quality-presets.md) | implement | 07 | M3 | done (library template rows of must-haves 7/8 and the GmStrangerTest scroll clip moved to tickets 18/09) |
 | 08a | [Settings Page: setup card and the Settings list](tickets/08a-settings-page-list.md) | implement | 07b | M4 | done |
 | 08b | [The opened Setting, Add Setting and the Preset table](tickets/08b-opened-setting-and-presets.md) | implement | 08a | M4 | done |
-| 07c | [Ultra Graphics Preset that every Setting and onboarding knows](tickets/07c-ultra-preset.md) | implement | 08b | M4 | open |
+| 07c | [Ultra Graphics Preset that every Setting and onboarding knows](tickets/07c-ultra-preset.md) | implement | 08b | M4 | done (onboarding Ultra moved to ticket 09; Rally build walk NEEDS BUILD) |
 | 09 | [Create Settings, Game Copy, Fill Rows and the game management hook](tickets/09-create-settings.md) | implement | 08b | M7 | open |
 | 09b | [Settings as a sub-state of the Main Menu and Pause menu](tickets/09b-settings-substate-in-menus.md) | implement | 09 | M7 | open |
 | 17 | [Keyboard and controller navigation that sets itself up](tickets/17-controller-navigation.md) | implement | 09 | M7 | open |
@@ -117,6 +117,7 @@ Anything a later ticket needs goes into that ticket's file under `## From ticket
 
 - Ticket 06 (2026-12-04): the Upscaler offers STP only when the build has STP's shaders (Unity strips them unless a URP asset in the build picks STP); a saved choice it cannot run falls back to Off with one log line.
 - Ticket 08b (2026-12-04): the opened Setting has five boxed foldouts and one range control (min, bar with the Default marker, max); its list fields are drawn with IMGUI because UI Toolkit lists squash inside the page; Add Setting on the All tab lists each type once, then asks for its Category (a type has no home Category); the debug toolbar moved into the row's ⋯ menu. Real-mouse checks were blocked by a Windows Firewall prompt (owner walk).
+- Ticket 07c (2026-12-05): Graphics Preset has a fourth tier, Ultra. Shadow, Lighting and Terrain get an "Ultra" option appended at the end of their lists (old saved numbers keep their meaning); the Settings Page's Add Ultra adds the Unity quality level (with its own URP asset copy), the tier and those options to an older Registry. Onboarding's Ultra step moved to ticket 09 (owner).
 
 ## Not yet specified
 

@@ -50,3 +50,51 @@
 - Row 6 clip: copy probes/c07c_ultra.json, setResolution 854x480, put recordStart before the first preset change and
   recordStop at the end, step Low > Meduim > High > Ultra (South, DpadUp/Down, South) with 2 s waits, then scroll the
   rows. Output lands in Rally `Recordings/Probes/`; check size under 2 MB, copy to videos/.
+
+---
+
+# Checker B: re-check of the bug round (B1) and close
+
+Library main 4307bc20 (code 52f1f35b, from b1f13151). Rally and GmStrangerTest library clones at 52f1f35b.
+
+## Passes done
+1. State: both Editors ready; lint 0/0 (12 files); Lab EditMode 130/130, PlayMode 6/6; Rally files hashed before and after
+   (unchanged; my scenario file removed again, copy in probes/).
+2. Rally Play, level 2, pause > Settings > Graphics with the virtual gamepad: Ultra, then High from the same dropdown.
+   16 live reads, all pass (CHECKS.md "B1 / 2"). Stills read: every driven row says Ultra, then High.
+3. Old save: a pre-Ultra save holding 2 loads High for Graphics Preset, Lighting, Shadow and Terrain on a copy of Rally's
+   real (Ultra-upgraded) Registry.
+4. 6.7: GmStrangerTest compiled 52f1f35b with 0 errors (Editor.log after the commit). The UrpUpscaler errors in
+   Editor-prev.log are from 2026-12-04 02:58, older code.
+5. Review (below).
+
+## Review of the bug round (b1f13151..HEAD)
+- Names follow the glossary and read plainly (`UltraOptions.AddTo`, `PickUltraOptions`, `HasUltraOption`, `LowToUltra`).
+- No duplication: the Ultra values live once, in each Setting's own option list; `UltraOptions.AddTo` copies from a fresh
+  Setting, and `UltraPipelineAsset` now uses the same 250 m (comment says why).
+- Old data is safe: Ultra is appended at the end, so saved option numbers keep their meaning (test + Rally check above).
+  Add Ultra records Undo before it changes the Registry and marks it dirty only when something changed.
+- Null and empty lists: a missing Setting in a Registry falls to `default` in the switch; no events added.
+- Tests: `OldHighSaveStillHigh` would fail if Ultra were inserted before High; `OldUltraTierMovesUp` checks a non-target
+  mapping stays put. None would pass without the code.
+- Note 1 (no bug today): the Ultra tier points Shadow, Lighting and Terrain at option 3 even when a game edited that
+  list to a length other than 3 (then `AddTo` skips it). With 2 options nothing applies (HasSelectedOption guards it);
+  with 5, option 3 is whatever the game put there. Same family as checker A's note on hard-coded indexes. Fit for ticket
+  09 (Create Settings) or hardening.
+- Note 2: Lighting's Ultra equals High (8 lights per object is URP's limit). Honest and written in BUILD-NOTES-bugs.md;
+  the player sees "Ultra" with no visible change for that one row.
+
+## Found and fixed
+- Nothing new to fix. B1 verified fixed.
+
+## Still open
+- B2 (Rally data, older than 07c, owner decides): Rally's menu asks for 4 Settings its Registry lacks. Not a 07c bug.
+- NEEDS BUILD: Rally build walk not run in this re-check (steps in CHECKS.md "build-walk").
+- OWNER: watch videos/graphics_preset_low_to_ultra.mp4.
+
+## Surprises
+- Picking Ultra also turns on 4096 additional-light shadow maps, 250 m shadows and bigger terrain distances (Terrain
+  base map 4000, 200 mesh trees). Heavier on the GPU than High; written in BUILD-NOTES-bugs.md.
+- The library template Registry keeps 3 options per Setting; a game gets the Ultra option when it presses Add Ultra.
+
+VERDICT: PASS

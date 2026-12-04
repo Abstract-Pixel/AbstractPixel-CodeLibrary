@@ -17,3 +17,10 @@ Passes:
 - Pass 4 done: Rally Play choose Ultra (virtual gamepad), stills, live asserts; B1 found; ctx 242k
 ## Handover
 WRAP_AT reached after pass 4. Not done: pass 5 (6.7 compile at 861650c9), pass 6 (owner clip). See CHECK-REPORT.md.
+
+# 07c checker B (re-check of B1 and close)
+START-READ: ~110k (shared context with prompt, CHECKER, ticket, bug notes, PIPELINE)
+- Pass 1 state: lint 0, EditMode 130/130, PlayMode 6/6, Rally hashed; ctx 120k
+- Pass 2 Rally Play Ultra then High: PASS 16 asserts; ctx 150k
+- Pass 3 old save loads High: PASS; 6.7 compile PASS; ctx 170k
+- Pass 4 review + close: VERDICT PASS; ctx 186k
