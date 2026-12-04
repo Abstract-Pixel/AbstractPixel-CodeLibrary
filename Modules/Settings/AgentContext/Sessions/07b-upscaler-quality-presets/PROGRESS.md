@@ -41,3 +41,10 @@ Open findings / not checked:
 - B1 in Rally dev player: Master 0.5 -> BroAudio mixer -6 dB after fresh launch, not yet checked.
 
 Uncommitted paths: none of mine.
+
+## Builder 2 (2026-12-04)
+
+Start size 102k. 5-hour plan window already at 82% (resets 09:30 UTC, in 1h36m). The rows left (registry assets,
+two prefabs, scroll view, Rally Play checks, two owner clips) need Editor work and a Rally player, far more than the
+18% left. Window guard: started no row, nothing changed. Next builder: start after the reset, from the row
+"MH1/3 assets" above; the handover above still holds.
