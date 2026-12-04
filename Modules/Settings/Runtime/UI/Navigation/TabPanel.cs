@@ -86,6 +86,9 @@ namespace AbstractPixel.Settings
                 return;
             }
 
+            // A panel switched on this frame has not been laid out yet, so its rows still share one position and the
+            // Reset to Defaults button below them read as the top-most option. Lay the panel out before comparing.
+            Canvas.ForceUpdateCanvases();
             Selectable firstSelectable = FindFirstUsableSelectable();
             EventSystem eventSystem = EventSystem.current;
             if (firstSelectable == null || eventSystem == null)
