@@ -32,3 +32,12 @@ Next, in this order:
 4. Owner clip (480p, < 2 MB) of add then remove, after the stills look right.
 5. Batch 1 leftovers: real-mouse FOV drag (os_input.ps1), Unity 6.7 compile in GmStrangerTest.
 Uncommitted: this notes folder only (committed with the notes commit).
+
+# 08b builder part 3 progress
+Start commit: 5e9e2d15. Start size 111k (fixed tool/skill load ~60k plus notes reads).
+- [x] Stills 760 in Rally: card2-top, opened-preset, opened-setting, more-menu ctx 150k
+- [x] 7 PLAY Rally: Preset cell edited with real keys, Play, Low tier gives Render Scale 0.6 (found + fixed thin cells) ctx 170k
+- [x] 6/11 PLAY Rally: Add Setting (found + fixed: picker added nothing), Remove dialog, Ctrl+Z ctx 190k
+- [x] 12 Clip videos/add-remove-setting.mp4 (68 KB, 480p) ctx 190k
+- [x] 3 PLAY Rally real-mouse FOV drag + Ctrl+Z; 6.7 compile clean in GmStrangerTest ctx 211k
+- [x] 9 untouched; 10 lint 0 errors, Settings EditMode 113/113 (review is checker B's)
