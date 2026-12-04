@@ -15,6 +15,12 @@ namespace AbstractPixel.Settings.Editor
 
         internal static void AskForFolderAndMake()
         {
+            GameCopy existing = GameCopyMaker.FindAnywhere();
+            if (existing != null)
+            {
+                ShowExisting(existing);
+                return;
+            }
             string picked = EditorUtility.SaveFolderPanel("Create Settings: pick the folder for your Settings", "Assets", "Settings");
             if (string.IsNullOrEmpty(picked))
             {
@@ -40,12 +46,28 @@ namespace AbstractPixel.Settings.Editor
             EditorUtility.DisplayDialog(TITLE, LastPage(copy, ultra), "OK");
         }
 
+        // Either onboarding may have made the Game Copy already: say who, add Ultra if missing, offer Select, copy nothing.
+        private static void ShowExisting(GameCopy existing)
+        {
+            SettingsRegistry registry = AssetDatabase.LoadAssetAtPath<SettingsRegistry>(existing.RegistryPath);
+            string ultra = registry == null ? null : UltraQualityLevel.AddWhereMissing(registry);
+            AssetDatabase.SaveAssets();
+            string madeBy = existing.MadeByGameManagement ? "by game management onboarding" : "by Create Settings";
+            string message = "Settings is already set up, " + madeBy + ": " + existing.MenuPath + "\nNothing new was copied.\n"
+                + (ultra ?? "Ultra was already a quality level.");
+            if (EditorUtility.DisplayDialog(TITLE, message, "Select", "Close"))
+            {
+                Selection.activeObject = AssetDatabase.LoadAssetAtPath<GameObject>(existing.MenuPath);
+                EditorGUIUtility.PingObject(Selection.activeObject);
+            }
+        }
+
         private static string LastPage(GameCopy copy, string ultra)
         {
             List<string> lines = new List<string>();
             if (copy.WasAlreadyThere)
             {
-                lines.Add("Settings is already set up in this folder, so nothing new was made: " + copy.MenuPath);
+                lines.Add("Settings is already set up, so nothing new was made: " + copy.MenuPath);
             }
             else
             {

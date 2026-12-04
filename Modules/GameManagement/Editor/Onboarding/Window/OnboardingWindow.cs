@@ -42,6 +42,9 @@ namespace AbstractPixel.GameManagement.Editor
             OnboardingContext context = new OnboardingContext();
             context.RunAgain = settingsExist;
             context.Choices = settingsExist ? OnboardingChoices.ForExistingSettings(settings) : new OnboardingChoices();
+            AbstractPixel.Core.Editor.ISettingsScreenMaker screenMaker = SettingsScreenHook.Find();
+            context.Choices.SettingsModuleFound = screenMaker != null;
+            context.Choices.ExistingSettingsMenuPath = screenMaker == null ? null : screenMaker.FindSettingsScreen();
             context.Folder = settingsExist ? System.IO.Path.GetDirectoryName(AssetDatabase.GetAssetPath(settings)).Replace('\\', '/') : OnboardingChoices.CleanFolder(context.Choices.SettingsFolder);
             context.PlayExists = settingsExist && OnboardingStateMaker.FindListed(settings.Catalog, OnboardingMenuInfo.PlayStateName) != null;
             return context;

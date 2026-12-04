@@ -38,7 +38,8 @@ namespace AbstractPixel.Settings.Editor
             VisualElement buttons = PageParts.ButtonLine();
             Button create = PageParts.LeftButton("Create Settings", CreateSettings.AskForFolderAndMake);
             create.tooltip = "Copies the starting Registry, the menu, its Rows and the description panel into a folder you pick, and adds an Ultra quality level if missing.";
-            create.SetEnabled(registry == null);
+            // Also on when a Game Copy exists (maybe made by game management's onboarding): the press then says so.
+            create.SetEnabled(registry == null || GameCopyMaker.FindAnywhere() != null);
             buttons.Add(create);
             Button select = PageParts.LeftButton("Select the Registry", () => Selection.activeObject = registry);
             select.SetEnabled(registry != null);

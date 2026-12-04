@@ -193,5 +193,24 @@ namespace AbstractPixel.GameManagement.Tests
             StringAssert.Contains("will not show", OnboardingPlan.TextMeshProWarning(true));
             StringAssert.Contains("Import TMP Essential Resources", OnboardingPlan.TextMeshProSteps()[0].Text);
         }
+
+        [Test]
+        public void ReadyLines_SettingsModuleCopiesItsMenu()
+        {
+            OnboardingChoices choices = new OnboardingChoices();
+            choices.SettingsModuleFound = true;
+            List<string> lines = OnboardingPlan.ReadyLines(choices, false);
+            Assert.AreEqual("Settings menu, copied from the Settings module, opening over Pause. Create Settings will find it and not copy it again", lines[3]);
+        }
+
+        [Test]
+        public void ReadyLines_ExistingSettingsMenuIsUsed()
+        {
+            OnboardingChoices choices = new OnboardingChoices();
+            choices.SettingsModuleFound = true;
+            choices.ExistingSettingsMenuPath = "Assets/Game/Settings Menu.prefab";
+            List<string> lines = OnboardingPlan.ReadyLines(choices, false);
+            Assert.AreEqual("Settings menu: your existing one (Assets/Game/Settings Menu.prefab), opening over Pause. Nothing new is copied", lines[3]);
+        }
     }
 }

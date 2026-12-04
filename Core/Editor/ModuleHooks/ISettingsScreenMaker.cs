@@ -12,5 +12,11 @@ namespace AbstractPixel.Core.Editor
         /// Returns the Assets path of the menu prefab, whose root holds one child named Content with a "Back Button" inside.
         /// </summary>
         string MakeSettingsScreen(string folder);
+
+        /// <summary>
+        /// The Assets path of the Settings screen already in the project (made by either onboarding), or null.
+        /// Lets onboarding offer the existing menu instead of making a second one.
+        /// </summary>
+        string FindSettingsScreen();
     }
 }

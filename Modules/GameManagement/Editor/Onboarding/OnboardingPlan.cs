@@ -42,7 +42,7 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 List<string> parents = _choices.SettingsParents().Select(_menu => OnboardingMenuInfo.DisplayName(_menu.Kind)).ToList();
                 string opening = "opening over " + JoinWithAnd(parents);
-                lines.Add(_choices.UseOwnSettingsMenu ? "Settings menu: " + OwnLine(_choices.OwnSettingsPrefab != null) + ". It opens over " + JoinWithAnd(parents) : "Settings menu, copied from the library, " + opening);
+                lines.Add(_choices.UseOwnSettingsMenu ? "Settings menu: " + OwnLine(_choices.OwnSettingsPrefab != null) + ". It opens over " + JoinWithAnd(parents) : SettingsCopyLine(_choices, opening));
             }
             else if (_choices.SettingsStateExists && _choices.SettingsParents().Count > 0)
             {
@@ -54,6 +54,20 @@ namespace AbstractPixel.GameManagement.Editor
                 lines.Add(OnboardingMenuInfo.DisplayName(menu.Kind) + ": " + OwnLine(menu.OwnPrefab != null));
             }
             return lines;
+        }
+
+        // Says what this run does with the Settings menu and what the Settings module's Create Settings will still do.
+        private static string SettingsCopyLine(OnboardingChoices _choices, string _opening)
+        {
+            if (!string.IsNullOrEmpty(_choices.ExistingSettingsMenuPath))
+            {
+                return "Settings menu: your existing one (" + _choices.ExistingSettingsMenuPath + "), " + _opening + ". Nothing new is copied";
+            }
+            if (_choices.SettingsModuleFound)
+            {
+                return "Settings menu, copied from the Settings module, " + _opening + ". Create Settings will find it and not copy it again";
+            }
+            return "Settings menu, copied from the library, " + _opening;
         }
 
         private static string OwnLine(bool _hasPrefab)

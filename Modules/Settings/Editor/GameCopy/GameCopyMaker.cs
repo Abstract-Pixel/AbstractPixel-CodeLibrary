@@ -16,10 +16,16 @@ namespace AbstractPixel.Settings.Editor
         internal const string REGISTRY_NAME = "Settings Registry.asset";
         internal const string ROWS_FOLDER = "Rows";
 
-        /// <summary>Makes the Game Copy in <paramref name="folder"/>, or returns the one already there.</summary>
+        // An asset label, so Create Settings can say which onboarding made the copy it found.
+        private const string GAME_MANAGEMENT_LABEL = "MadeByGameManagementOnboarding";
+
+        /// <summary>
+        /// Makes the Game Copy in <paramref name="folder"/>, or returns the one already in the project (in any folder),
+        /// so the two onboardings never make a second copy.
+        /// </summary>
         internal static GameCopy Make(string folder)
         {
-            GameCopy existing = FindIn(folder);
+            GameCopy existing = FindAnywhere();
             if (existing != null)
             {
                 return existing;
@@ -56,7 +62,36 @@ namespace AbstractPixel.Settings.Editor
             existing.MenuPath = menuPath;
             existing.RegistryPath = folder + "/" + REGISTRY_NAME;
             existing.WasAlreadyThere = true;
+            existing.MadeByGameManagement = System.Array.IndexOf(AssetDatabase.GetLabels(menu), GAME_MANAGEMENT_LABEL) >= 0;
             return existing;
+        }
+
+        /// <summary>The first Game Copy anywhere under Assets, or null.</summary>
+        internal static GameCopy FindAnywhere()
+        {
+            string menuName = System.IO.Path.GetFileNameWithoutExtension(MENU_NAME);
+            foreach (string guid in AssetDatabase.FindAssets("\"" + menuName + "\" t:Prefab", new[] { "Assets" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (System.IO.Path.GetFileName(path) != MENU_NAME)
+                {
+                    continue;
+                }
+                GameCopy found = FindIn(System.IO.Path.GetDirectoryName(path).Replace('\\', '/'));
+                if (found != null)
+                {
+                    return found;
+                }
+            }
+            return null;
+        }
+
+        /// <summary>Marks the copy as made by game management's onboarding.</summary>
+        internal static void MarkMadeByGameManagement(GameCopy copy)
+        {
+            GameObject menu = AssetDatabase.LoadAssetAtPath<GameObject>(copy.MenuPath);
+            AssetDatabase.SetLabels(menu, new[] { GAME_MANAGEMENT_LABEL });
+            copy.MadeByGameManagement = true;
         }
 
         private static string CopyFromLibrary(string libraryPath, string wantedPath)

@@ -18,6 +18,10 @@ namespace AbstractPixel.GameManagement.Editor
         public bool SettingsExist;
         /// <summary>The project's Settings state already exists, so new menus only become its parents.</summary>
         public bool SettingsStateExists;
+        /// <summary>The Settings module is in the project, so it makes (or finds) the Settings screen.</summary>
+        public bool SettingsModuleFound;
+        /// <summary>The Settings screen already made (by Create Settings or an earlier run), or null. Used instead of a new copy.</summary>
+        public string ExistingSettingsMenuPath;
 
         public OnboardingChoices()
         {

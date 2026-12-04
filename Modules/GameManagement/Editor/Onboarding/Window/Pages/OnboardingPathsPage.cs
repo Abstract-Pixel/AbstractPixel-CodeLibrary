@@ -92,6 +92,12 @@ namespace AbstractPixel.GameManagement.Editor
             List<string> parents = choices.SettingsParents().ConvertAll(_menu => OnboardingMenuInfo.DisplayName(_menu.Kind));
             Label hint = card.Q<Label>("settingsHint");
             hint.text = "<b>NOTE:</b> One Settings screen, opening over " + OnboardingPlan.JoinWithAnd(parents) + ".";
+            if (!string.IsNullOrEmpty(choices.ExistingSettingsMenuPath))
+            {
+                // Settings onboarding (Create Settings) ran first: offer its menu instead of a second copy.
+                card.Q<RadioButtonGroup>("pathRadio").choices = new List<string> { "Use your existing Settings menu", "Use my own" };
+                hint.text = "<b>Use your existing Settings menu as the Settings sub-state?</b> " + choices.ExistingSettingsMenuPath + ". Nothing new is copied.";
+            }
             hint.style.display = DisplayStyle.Flex;
             settingsHost.Add(card);
         }

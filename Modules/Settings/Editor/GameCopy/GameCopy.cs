@@ -10,5 +10,7 @@ namespace AbstractPixel.Settings.Editor
         internal string MenuPath;
         /// <summary>True when Create Settings found a copy already made and made nothing new.</summary>
         internal bool WasAlreadyThere;
+        /// <summary>True when game management's onboarding made this copy (through the Settings screen hook).</summary>
+        internal bool MadeByGameManagement;
     }
 }

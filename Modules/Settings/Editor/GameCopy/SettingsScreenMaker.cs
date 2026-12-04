@@ -10,7 +10,18 @@ namespace AbstractPixel.Settings.Editor
     {
         public string MakeSettingsScreen(string folder)
         {
-            return GameCopyMaker.Make(folder).MenuPath;
+            GameCopy copy = GameCopyMaker.Make(folder);
+            if (copy.WasAlreadyThere == false)
+            {
+                GameCopyMaker.MarkMadeByGameManagement(copy);
+            }
+            return copy.MenuPath;
+        }
+
+        public string FindSettingsScreen()
+        {
+            GameCopy existing = GameCopyMaker.FindAnywhere();
+            return existing == null ? null : existing.MenuPath;
         }
     }
 }
