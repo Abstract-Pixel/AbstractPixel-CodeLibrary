@@ -3,10 +3,10 @@ using NUnit.Framework;
 namespace AbstractPixel.Settings.Tests
 {
     // The non-generic face lets callers read and set any Setting without knowing its value type.
-    public class SettingFaceTests
+    internal class SettingFaceTests
     {
         [Test]
-        public void BoxedValueIsTheCurrentValue()
+        public void BoxedValueIsCurrent()
         {
             ISettingBackend setting = new FOVSetting();
             setting.TrySetFromBoxed(75.0f);
@@ -15,7 +15,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void TrySetFromBoxedRefusesTheWrongType()
+        public void TrySetRefusesWrongType()
         {
             ISettingBackend setting = new FOVSetting();
 
@@ -25,7 +25,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void ApplyDoesNotRunWhileUnavailable()
+        public void NoApplyWhileUnavailable()
         {
             TestToggleSetting setting = new TestToggleSetting();
             setting.SetAvailable(false);
@@ -39,7 +39,7 @@ namespace AbstractPixel.Settings.Tests
         // last Play must start available again, or the next rule check sees no change and never applies the fallback
         // (Render Scale kept the URP asset's own value while the Upscaler was Off).
         [Test]
-        public void InitializeMakesTheSettingAvailableAgain()
+        public void InitializeMakesAvailable()
         {
             TestToggleSetting setting = new TestToggleSetting();
             setting.SetAvailable(false);
@@ -50,7 +50,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void DefaultsComeFromTheConstructor()
+        public void DefaultsFromConstructor()
         {
             FOVSetting fieldOfView = new FOVSetting();
             BrightnessSetting brightness = new BrightnessSetting();

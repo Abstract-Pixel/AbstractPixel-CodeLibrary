@@ -34,7 +34,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void StpIsNotOfferedWhenTheBuildHasNoStpResources()
+        public void StpHiddenWithoutShaders()
         {
             string[] registered = { "unity.auto", "amd.fsr1", "unity.stp", "nvidia.dlss4" };
 

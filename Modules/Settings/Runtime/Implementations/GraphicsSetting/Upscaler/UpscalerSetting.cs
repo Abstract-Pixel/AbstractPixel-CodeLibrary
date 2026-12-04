@@ -45,6 +45,12 @@ namespace AbstractPixel.Settings
 
         protected override void OnInitialize()
         {
+            // With domain reload off this object outlives a Play; a Play stopped before its first frame must not leave
+            // an old waiting id behind for the next Play to save.
+            listIsFinal = false;
+            savedIdWaiting = null;
+            RenderPipelineManager.beginContextRendering -= FinishListAtFirstFrame;
+
             if (TryBuildFinalList())
             {
                 return;
