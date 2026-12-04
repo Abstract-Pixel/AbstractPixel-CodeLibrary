@@ -27,3 +27,35 @@ Open findings:
 - Asset files made by Create Settings cannot be undone by Unity's Undo; only the Preloaded Assets change records Undo.
 - Game management's onboarding: the hook menu path is not added to OnboardingResult.CreatedPaths, so a failed run does not delete it.
 - OnboardingBuilderTests.cs has old over-long test names (lint ERROR when the file is linted on its own; not in the Settings gate).
+
+# Batch 2
+
+Start commit: 9641d5bf. Start size 94k (above START_MAX 80k: system prompt, tools, memory).
+
+- [x] Ultra PLAY (GmStrangerTest): PASS. Real click on Create Settings, real folder picker; Quality = Mobile,PC,Ultra; last page names Ultra; Registry in Preloaded. ctx 158k
+- [x] Menu PLAY (in GmStrangerTest, 6.7): PASS after fix 7956daf9. Real-click Fill Rows x4 (9/11/5/7 Rows, 2nd press adds none); real-click open; keyboard Down picks Display tab then Rows; Back closes; no warnings. stills b2-02..04. Int slider not PLAYed (Template has no IntSliderSetting). ctx 220k
+- [x] LOOK Settings Page card 1: PASS, stills/b2-01-settings-page-card1.png. ctx 158k
+- [ ] Lab + Rally compile
+- [x] Split OnboardingBuilder.MakeMenus (lint): 3b251c61, GM 581/581, GM lint 26 -> 24 errors. ctx 120k
+- [~] 5 cold setup: DESIGN 10 steps 1, 5, 6, 9 done in GmStrangerTest (standalone path, SetActive On Click, no script edits). Steps 2-4, 7, 8 not done. ctx 220k
+- [ ] 6 hand-over path
+
+## Handover (batch 2)
+
+Stopped at WRAP_AT (~225k). Committed: 3b251c61 (MakeMenus split), 1c1e92c2 (unused panel prefabs deleted), 7956daf9 (menu root fix).
+Tests: Settings 138/138, GM 581/581. Lint: Settings 0 errors; GM 24 (was 26), none new.
+
+Next (in order):
+1. Rally compile (wait_compile.sh rally AbstractPixel.Settings) after moving Rally's library clone; Lab compile is clean.
+2. Must-have 6 hand-over in GmStrangerTest (scene Assets/Scenes/SettingsCold.unity is ready): GM onboarding, "use my own menu" =
+   Assets/GameSettings/Settings Menu.prefab; record each manual step (DESIGN 11.3).
+3. Must-haves 7-9 (both onboarding orders) and DESIGN 10 steps 2-4, 7, 8.
+4. Int slider PLAY: Template has no IntSliderSetting; add one with Add Setting in the scratch project, Fill Rows, drag in Play.
+5. Restore GmStrangerTest after (git checkout; delete Assets/GameSettings, Assets/Scenes/SettingsCold.unity, PC_RPAsset Ultra).
+
+Open findings:
+- Menu has no background: hard to read over the scene (stills/b2-03-play-open.png). LOOK / owner call.
+- Display Row for FpsCounterSetting shows the label "Screen Space Ambient Occlusion" (Template Registry name?).
+- Keyboard Down from the Display tab skips the Resolution Row (goes to Screen Mode). Not looked into.
+- os_input.ps1 "key" sends no scan code, so Unity's Input System ignores it; a scan-code sender worked ($TEMP/key.ps1 idea: MapVirtualKey).
+- capture editor_window crashed GmStrangerTest under DX12 (Unity 6.7b4 GrabIntoRenderTexture); reopened with -force-d3d11, fine since.
