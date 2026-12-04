@@ -12,8 +12,8 @@ namespace AbstractPixel.Settings
         [SerializeField] private TMP_Text settingValueText;
 
         [Header("Text Formatting")]
-        [SerializeField] string DISPLAY_TEXT_PREFIX = "%";
-        [SerializeField] bool showValueTextAsInt = true;
+        [SerializeField] private string DISPLAY_TEXT_PREFIX = "%";
+        [SerializeField] private bool showValueTextAsInt = true;
 
         protected override void OnStart()
         {
@@ -28,7 +28,7 @@ namespace AbstractPixel.Settings
                 }
 
                 targetSlider.SetValueWithoutNotify(liveBindedSetting.CurrentValue);
-                UpdateSliderDisplayValueText(liveBindedSetting.CurrentValue);
+                ShowDisplayValue(liveBindedSetting.CurrentValue);
                 targetSlider.onValueChanged.AddListener(OnUserChangedSlider);
             }
         }
@@ -45,17 +45,17 @@ namespace AbstractPixel.Settings
         private void OnUserChangedSlider(float newValue)
         {
             PushValueToBackend(newValue);
-            UpdateSliderDisplayValueText(newValue);
+            ShowDisplayValue(newValue);
         }
 
         // =========================================================
         // DATA FLOW: BACKEND -> FRONTEND
         // =========================================================
 
-        protected override void UpdateUIToMatchBackendSetting(float backendValue)
+        protected override void ShowBackendValue(float backendValue)
         {
             targetSlider.SetValueWithoutNotify(backendValue);
-            UpdateSliderDisplayValueText(backendValue);
+            ShowDisplayValue(backendValue);
         }
 
         protected override void UpdateUIInteractableState(bool isActive)
@@ -76,7 +76,7 @@ namespace AbstractPixel.Settings
         // DISPLAY VALUE CONVERSION LOGIC
         // =========================================================
 
-        private void UpdateSliderDisplayValueText(float backendValue)
+        private void ShowDisplayValue(float backendValue)
         {
             if (settingValueText == null)
             {
@@ -85,11 +85,7 @@ namespace AbstractPixel.Settings
 
             if (liveBindedSetting is FloatSliderSetting sliderSetting)
             {
-                // Step 1: Find out what percentage the current value is between Min and Max.
-                float percentage = Mathf.InverseLerp(sliderSetting.MinValue, sliderSetting.MaxValue, backendValue);
-
-                // Step 2: Apply that percentage to the Display limits.
-                float displayValue = Mathf.Lerp(sliderSetting.DisplayMinValue, sliderSetting.DisplayMaxValue, percentage);
+                float displayValue = sliderSetting.DisplayValueFor(backendValue);
 
                 string formattedText = showValueTextAsInt
                                                    ? displayValue.ToString("0")   // Formats as an int (no decimals)

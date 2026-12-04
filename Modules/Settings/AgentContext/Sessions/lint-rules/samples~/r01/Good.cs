@@ -3,7 +3,7 @@ using System;
 namespace Samples
 {
     [Serializable]
-    public class AccessGood
+    public class AccessGood : ITicker
     {
         [UnityEngine.SerializeField]
         private int count;
@@ -15,6 +15,15 @@ namespace Samples
         public void Tick()
         {
             count++;
+        }
+
+        // C# allows no access word on an explicit interface member.
+        int ITicker.Count
+        {
+            get
+            {
+                return count;
+            }
         }
     }
 }

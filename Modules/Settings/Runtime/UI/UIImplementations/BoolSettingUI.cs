@@ -44,7 +44,7 @@ namespace AbstractPixel.Settings
         // DATA FLOW: BACKEND -> FRONTEND
         // =========================================================
 
-        protected override void UpdateUIToMatchBackendSetting(bool backendValue)
+        protected override void ShowBackendValue(bool backendValue)
         {
             if (targetToggle != null)
             {

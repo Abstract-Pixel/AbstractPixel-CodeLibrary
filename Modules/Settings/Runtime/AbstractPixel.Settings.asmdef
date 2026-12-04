@@ -18,9 +18,7 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [
-        "ABSTRACTPIXEL_URP",
-        "ABSTRACTPIXEL_CINEMACHINE",
-        "ABSTRACTPIXEL_BROAUDIO"
+        "ABSTRACTPIXEL_URP"
     ],
     "versionDefines": [
         {

@@ -69,6 +69,8 @@ function checkMember(text, line, isMethod,    kind) {
   if (text ~ /^(public|private|internal|protected)[ \t]/) return
   if (text ~ /^(static[ \t]+[A-Za-z_][A-Za-z0-9_]*[ \t]*\(|~|partial[ \t])/) return
   if (isMethod && substr(text, 1, index(text, "(")) ~ /[A-Za-z_]\.[A-Za-z_][A-Za-z0-9_<>, ]*[ \t]*\($/) return
+  # An explicit interface property or event (Type IName.Member): C# allows no access word there.
+  if (!isMethod && text ~ /[ \t]I[A-Z][A-Za-z0-9_<>, ]*\.[A-Za-z_][A-Za-z0-9_]*[ \t]*(\{|=>|$)/) return
   print "ERROR\t" line "\tfield or method has no access word: write private, public, internal or protected"
 }
 

@@ -1,3 +1,5 @@
+// Needs Cinemachine 3: without it this component does not exist, and objects that held it show a Missing Script.
+#if ABSTRACTPIXEL_CINEMACHINE
 using UnityEngine;
 using Unity.Cinemachine;
 using AbstractPixel.Core;
@@ -64,3 +66,4 @@ namespace AbstractPixel.Settings
         }
     }
 }
+#endif

@@ -10,7 +10,7 @@ namespace AbstractPixel.Settings
     [RequireComponent(typeof(PointerSettingDescriptionTrigger))]
     public abstract class AbstractSettingUI<TValue> : MonoBehaviour, ISettingUIBinding
     {
-        [SerializeField, ReadOnly(true)] bool renameAutomatically = true;
+        [SerializeField, ReadOnly(true)] private bool renameAutomatically = true;
         [Header("Backend Connection")]
         [Tooltip("Select the exact setting this UI element controls (e.g., MasterVolumeSetting)")]
         [SerializeField]
@@ -49,12 +49,12 @@ namespace AbstractPixel.Settings
 
             if (liveBindedSetting == null)
             {
-                Debug.LogError($"[Settings UI] Could not bind {gameObject.name} to {targetSetting.TClassName}. Was it added to the SettingsRegistry?");
+                SettingsLog.Error($"[Settings UI] Could not bind {gameObject.name} to {targetSetting.TClassName}. Add it to the Settings Registry, or remove this row.");
                 return;
             }
 
             liveBindedSetting.OnValueChanged += HandleBackendValueChanged;
-            liveBindedSetting.AvailabilityChanged += HandleBackendAvailabilityChanged;
+            liveBindedSetting.AvailabilityChanged += HandleAvailabilityChanged;
             SettingsActions.OnSettingsLoaded += RefreshUI;
 
             RefreshUI();
@@ -67,7 +67,7 @@ namespace AbstractPixel.Settings
             if (liveBindedSetting != null)
             {
                 liveBindedSetting.OnValueChanged -= HandleBackendValueChanged;
-                liveBindedSetting.AvailabilityChanged -= HandleBackendAvailabilityChanged;
+                liveBindedSetting.AvailabilityChanged -= HandleAvailabilityChanged;
             }
 
             SettingsActions.OnSettingsLoaded -= RefreshUI;
@@ -81,10 +81,10 @@ namespace AbstractPixel.Settings
 
         private void HandleBackendValueChanged(TValue _newValue)
         {
-            UpdateUIToMatchBackendSetting(_newValue);
+            ShowBackendValue(_newValue);
         }
 
-        private void HandleBackendAvailabilityChanged(bool _isAvailable)
+        private void HandleAvailabilityChanged(bool _isAvailable)
         {
             UpdateUIInteractableState(_isAvailable);
         }
@@ -93,7 +93,7 @@ namespace AbstractPixel.Settings
         {
             if (liveBindedSetting != null)
             {
-                UpdateUIToMatchBackendSetting(liveBindedSetting.CurrentValue);
+                ShowBackendValue(liveBindedSetting.CurrentValue);
                 UpdateUIInteractableState(liveBindedSetting.IsAvailable);
                 UpdateMetadataVisuals(liveBindedSetting.Metadata);
             }
@@ -116,7 +116,7 @@ namespace AbstractPixel.Settings
         // ABSTRACT METHODS
         // =========================================================
 
-        protected abstract void UpdateUIToMatchBackendSetting(TValue _backendValue);
+        protected abstract void ShowBackendValue(TValue _backendValue);
         protected abstract void UpdateUIInteractableState(bool _isAvailable);
         protected virtual void UpdateMetadataVisuals(SettingMetadata _metadata) { }
     }

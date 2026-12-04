@@ -4,7 +4,9 @@ using UnityEngine;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+#if ABSTRACTPIXEL_CINEMACHINE
     [NeedsApplier(typeof(CinemachineCameraAxisApplier), "each Cinemachine Input Axis Controller the player looks around with")]
+#endif
 #pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
     public abstract class BaseCameraInversionSetting : BoolSetting
 #pragma warning restore UAC1002

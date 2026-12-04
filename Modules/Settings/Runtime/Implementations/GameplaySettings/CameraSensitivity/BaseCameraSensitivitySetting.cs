@@ -3,7 +3,9 @@ using System;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+#if ABSTRACTPIXEL_CINEMACHINE
     [NeedsApplier(typeof(CinemachineCameraAxisApplier), "each Cinemachine Input Axis Controller the player looks around with")]
+#endif
     public abstract class BaseCameraSensitivitySetting : FloatSliderSetting
     {
         // EDGE CASE FIX: TargetAxis is now abstract. Designers cannot accidentally mismatch 

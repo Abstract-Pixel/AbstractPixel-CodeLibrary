@@ -21,6 +21,13 @@ namespace AbstractPixel.Settings
         [field: SerializeField]
         public float DisplayMaxValue { get; protected set; } = 100.0f;
 
+        /// <summary>The number the menu shows for a stored value: its place between Min and Max, moved onto the display range.</summary>
+        internal float DisplayValueFor(float backendValue)
+        {
+            float percentage = Mathf.InverseLerp(MinValue, MaxValue, backendValue);
+            return Mathf.Lerp(DisplayMinValue, DisplayMaxValue, percentage);
+        }
+
         /// <summary>How gamepad and keyboard moves step this slider. Null keeps Unity's fixed 10% of the range.</summary>
         public virtual AcceleratingStep NavigationStep
         {

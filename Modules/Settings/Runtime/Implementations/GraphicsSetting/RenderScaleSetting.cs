@@ -19,8 +19,8 @@ namespace AbstractPixel.Settings
             MinValue = 0.1f;
             MaxValue = 1.5f;
             DefaultValue = 1.0f;
-            DisplayMinValue = 0.0f;
-            DisplayMaxValue = 1.5f;
+            DisplayMinValue = 10.0f;
+            DisplayMaxValue = 150.0f;
         }
 
         protected override void Apply()

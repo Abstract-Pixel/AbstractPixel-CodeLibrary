@@ -21,9 +21,7 @@
     "autoReferenced": false,
     "defineConstraints": [
         "UNITY_INCLUDE_TESTS",
-        "ABSTRACTPIXEL_URP",
-        "ABSTRACTPIXEL_CINEMACHINE",
-        "ABSTRACTPIXEL_BROAUDIO"
+        "ABSTRACTPIXEL_URP"
     ],
     "versionDefines": [
         {

@@ -1,14 +1,18 @@
-using Ami.BroAudio;
 using System;
+#if ABSTRACTPIXEL_BROAUDIO
+using Ami.BroAudio;
+#endif
 
 namespace AbstractPixel.Settings
 {
     [Serializable]
-    public class UIVolumeSetting : AudioVolumeSetting 
+    public class UIVolumeSetting : AudioVolumeSetting
     {
         public UIVolumeSetting()
         {
+#if ABSTRACTPIXEL_BROAUDIO
             targetBroAudioType = BroAudioType.UI;
+#endif
         }
     }
 }

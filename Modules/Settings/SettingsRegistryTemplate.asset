@@ -1314,8 +1314,8 @@ MonoBehaviour:
         - rid: 4102209801044099153
         <MinValue>k__BackingField: 0.1
         <MaxValue>k__BackingField: 1.5
-        <DisplayMinValue>k__BackingField: 0
-        <DisplayMaxValue>k__BackingField: 1.5
+        <DisplayMinValue>k__BackingField: 10
+        <DisplayMaxValue>k__BackingField: 150
     - rid: 8789862167657578619
       type: {class: HardwareAntiAliasingSetting, ns: AbstractPixel.Settings, asm: AbstractPixel.Settings}
       data:

@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.Audio;
+#if ABSTRACTPIXEL_BROAUDIO
 using Ami.BroAudio;
+#endif
 using System;
 using System.Collections.Generic;
 using AbstractPixel.Core;
@@ -13,8 +15,10 @@ namespace AbstractPixel.Settings
 #pragma warning restore UAC1002
     {
         [Header("Audio Configuration")]
+#if ABSTRACTPIXEL_BROAUDIO
         [Tooltip("Which BroAudio category should this control?")]
         [SerializeField, HideInInspector] protected BroAudioType targetBroAudioType = BroAudioType.All;
+#endif
 
         [Tooltip("The exact string name of the exposed parameter in the Unity AudioMixer (e.g., 'Master', 'SFX')")]
         [SerializeField,ReadOnly(true)] protected string exposedParameterName = "Master";
@@ -80,7 +84,11 @@ namespace AbstractPixel.Settings
         private void SetVolumeForAllGroups(float linearVolume, float _fadeSeconds)
         {
             // 1. Send the linear value directly to BroAudio, which accepts values above 1 as a boost
+#if ABSTRACTPIXEL_BROAUDIO
             BroAudio.SetVolume(targetBroAudioType, linearVolume, _fadeSeconds);
+#else
+            MissingPackageReport.ReportOnce(GetType().Name, MissingPackageReport.BROAUDIO_PACKAGE, "Volume Settings still set the Unity Audio Mixer Groups listed on them.");
+#endif
 
             // 2. Convert to Decibels for standard Unity Mixers, which also accept values above 0 dB
             float decibelVolume = AudioVolumeMath.ToDecibels(linearVolume);

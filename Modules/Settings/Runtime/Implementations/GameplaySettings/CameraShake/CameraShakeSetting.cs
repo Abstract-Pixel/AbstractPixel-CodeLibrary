@@ -1,6 +1,8 @@
 using System;
+#if ABSTRACTPIXEL_CINEMACHINE
 using Unity.Cinemachine;
 using UnityEngine.SceneManagement;
+#endif
 
 namespace AbstractPixel.Settings
 {
@@ -13,7 +15,9 @@ namespace AbstractPixel.Settings
     public class CameraShakeSetting : FloatSliderSetting
 #pragma warning restore UAC1002
     {
+#if ABSTRACTPIXEL_CINEMACHINE
         private ImpulseListenerGains listenerGains = new ImpulseListenerGains();
+#endif
 
         public CameraShakeSetting()
         {
@@ -25,6 +29,7 @@ namespace AbstractPixel.Settings
             Metadata = new SettingMetadata { DisplayName = "Camera Shake", Description = "How much the camera shakes on crashes and impacts. 0% turns shake off." };
         }
 
+#if ABSTRACTPIXEL_CINEMACHINE
         protected override void OnInitialize()
         {
             listenerGains = new ImpulseListenerGains();
@@ -54,5 +59,11 @@ namespace AbstractPixel.Settings
         {
             listenerGains.ApplyToAll(CurrentValue);
         }
+#else
+        protected override void OnInitialize()
+        {
+            MissingPackageReport.ReportOnce(GetType().Name, MissingPackageReport.CINEMACHINE_PACKAGE, "Camera Shake keeps its value but changes nothing.");
+        }
+#endif
     }
 }

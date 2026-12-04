@@ -1,3 +1,4 @@
+#if ABSTRACTPIXEL_CINEMACHINE
 using System.Collections.Generic;
 using Unity.Cinemachine;
 
@@ -52,3 +53,4 @@ namespace AbstractPixel.Settings
         }
     }
 }
+#endif
