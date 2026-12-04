@@ -75,7 +75,7 @@ Rules that keep the switch safe:
 | 07 | [Optional packages and Unity 6.7](tickets/07-optional-packages.md) | implement | 06 | M3 | done |
 | 07b | [Upscaler Quality presets that follow the Graphics Preset and the graphics card](tickets/07b-upscaler-quality-presets.md) | implement | 07 | M3 | done (library template rows of must-haves 7/8 and the GmStrangerTest scroll clip moved to tickets 18/09) |
 | 08a | [Settings Page: setup card and the Settings list](tickets/08a-settings-page-list.md) | implement | 07b | M4 | done |
-| 08b | [The opened Setting, Add Setting and the Preset table](tickets/08b-opened-setting-and-presets.md) | implement | 08a | M4 | open |
+| 08b | [The opened Setting, Add Setting and the Preset table](tickets/08b-opened-setting-and-presets.md) | implement | 08a | M4 | done |
 | 07c | [Ultra Graphics Preset that every Setting and onboarding knows](tickets/07c-ultra-preset.md) | implement | 08b | M4 | open |
 | 09 | [Create Settings, Game Copy, Fill Rows and the game management hook](tickets/09-create-settings.md) | implement | 08b | M7 | open |
 | 09b | [Settings as a sub-state of the Main Menu and Pause menu](tickets/09b-settings-substate-in-menus.md) | implement | 09 | M7 | open |
@@ -116,6 +116,7 @@ Anything a later ticket needs goes into that ticket's file under `## From ticket
   16 tickets in 6 mega groups.
 
 - Ticket 06 (2026-12-04): the Upscaler offers STP only when the build has STP's shaders (Unity strips them unless a URP asset in the build picks STP); a saved choice it cannot run falls back to Off with one log line.
+- Ticket 08b (2026-12-04): the opened Setting has five boxed foldouts and one range control (min, bar with the Default marker, max); its list fields are drawn with IMGUI because UI Toolkit lists squash inside the page; Add Setting on the All tab lists each type once, then asks for its Category (a type has no home Category); the debug toolbar moved into the row's ⋯ menu. Real-mouse checks were blocked by a Windows Firewall prompt (owner walk).
 
 ## Not yet specified
 

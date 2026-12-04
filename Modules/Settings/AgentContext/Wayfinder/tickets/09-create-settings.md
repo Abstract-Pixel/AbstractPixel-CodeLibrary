@@ -75,3 +75,7 @@ LIB/Modules/Settings/Editor LIB/Modules/Settings/Runtime/Prefabs LIB/Modules/Set
   controller from the start. Fill Rows rebuilds navigation after adding Rows. Ticket 17 then fixes and proves it.
 - Save system v2 only: the old v1 branch rule is gone (DECISIONS round 6). Code goes on library `main`.
 - Owner's three priorities in every review: beginner-readable names; easy to use; stable.
+
+## From ticket 08b
+- Checker: a Setting whose class was deleted (null in the Registry) gets no row on the Settings Page and no warning, so a developer cannot see or remove it (`SettingsListCard.AddRowsOfGroup` skips null). Show a "Missing script" row with Remove, like the Preset table does.
+- Checker: 08a row 6b (tick box and ≡ drag with the real OS mouse in Rally) and a real-mouse Add Setting / Remove / Undo run are still owner items: a Windows Firewall prompt covered the screen during 08b's check.

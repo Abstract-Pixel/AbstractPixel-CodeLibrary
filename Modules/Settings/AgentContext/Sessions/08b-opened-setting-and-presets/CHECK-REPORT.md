@@ -36,3 +36,35 @@
   --entry PageStill.Grab --args '["<out.png>",0]'`; the window sits at x 0 on monitor 1. A white dialog (likely the
   Firewall prompt for Rally's dev build) pokes into the right edge of the grab; I did not touch it.
 - Owner's own files: not hashed this session (I changed no Lab or Rally file outside the library).
+
+# Checker B (code review and close)
+
+## Passes
+1. Fixed B1 and B2 (a5de5faa); found and fixed B3 (7d6fe6e2). Lab compile clean, Settings EditMode 114/114,
+   PlayMode 6/6, lint 0 errors (1 old WARN: BaseSetting has 22 public members).
+2. Rally (6.3) at 7d6fe6e2: compile 0 errors; stills of Master Volume's mixer-group list and Screen Mode's Option
+   Values at 760 (both full height); picker tree read back (All tab: 5 types, each once; test type gone).
+3. 6.7: GmStrangerTest's library copy moved to 7d6fe6e2, 0 errors.
+4. Render Scale Default: 1 is right. It is the stored value (1 = full resolution); Rally's menu range is 0..1.5,
+   and the row and the marker now agree.
+5. Real mouse: blocked. A Windows Firewall prompt ("Windows Security", PickerHost, open since 2026-12-03 17:01) dims
+   the whole screen and takes every click. Answering it changes a system security setting, so I left it for the
+   owner. 08a row 6b and a real-mouse Add / Remove / Undo run stay OWNER rows (also noted in ticket 09).
+
+## Review (row 10)
+| Area | Result |
+|---|---|
+| Stability: events | Row and button handlers live on elements the page rebuilds; the page's Undo and projectChanged hooks are removed on close. OK |
+| Stability: null and missing types | Preset table names a missing script. The list skips a null Setting with no row and no warning: pre-existing from 08a, noted in ticket 09 |
+| Undo and dirty | Every edit goes through SerializedObject or Undo (range, Default, Options, preset cells, add, remove, order) |
+| Names | Plain and from the glossary (Setting, Category, Default, Save Key, Preset table). Nit: `SettingMoreMenu.EditSavedFile` passes "Saved"/"Wiped" as a mode string; a bool would read better |
+| Duplication | Reuses game management's panel look and Core's dropdown; no second copy found |
+| Interface depth | Everything is `internal`; `RangeWithDefaultField` has a small face (lowest, highest, default, whole numbers) |
+| Tests that pass without the code | None seen; the new picker test failed before the fix |
+| Size | Largest files 211 (PresetTableView) and 200 (ValueFoldout) lines; lint clean |
+
+## Not done
+- The Rally settings walk and build walk: NEEDS BUILD (runtime changes are renames only; Rally compiles clean).
+- Owner items: 08a row 6b, a real-mouse Add / Remove / Undo, the Firewall prompt itself.
+
+VERDICT: PASS
