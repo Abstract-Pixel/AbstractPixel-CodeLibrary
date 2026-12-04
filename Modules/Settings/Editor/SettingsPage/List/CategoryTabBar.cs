@@ -17,6 +17,8 @@ namespace AbstractPixel.Settings.Editor
                 string text = category + " (" + SettingsSearch.CountInCategory(registry, category) + ")";
                 bar.Add(Tab(text, category, openCategory, tabClicked));
             }
+            // UI Toolkit has no :last-child, so the last tab is marked to drop its right border inside the bar's frame.
+            bar[bar.childCount - 1].AddToClassList("settings-tab-last");
             return bar;
         }
 
@@ -24,6 +26,8 @@ namespace AbstractPixel.Settings.Editor
         {
             Button tab = new Button(() => tabClicked(category));
             tab.text = text;
+            // On a narrow page the tab text is cut with "…"; hovering shows the full name and count.
+            tab.tooltip = text;
             tab.AddToClassList("settings-tab");
             if (category == openCategory)
             {

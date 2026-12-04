@@ -5,15 +5,16 @@ namespace AbstractPixel.Settings.Editor
     /// <summary>Which Settings the Settings Page's search box finds: by name, Category, description or class name, any case.</summary>
     internal static class SettingsSearch
     {
+        // A missing Setting (its class was deleted) never matches: it has no row, so it must not be counted either.
         internal static bool Matches(string searchText, ISettingBackend setting, SettingCategory category)
         {
-            if (string.IsNullOrWhiteSpace(searchText))
-            {
-                return true;
-            }
             if (setting == null)
             {
                 return false;
+            }
+            if (string.IsNullOrWhiteSpace(searchText))
+            {
+                return true;
             }
             string wanted = searchText.Trim();
             SettingMetadata metadata = setting.Metadata;
@@ -44,9 +45,16 @@ namespace AbstractPixel.Settings.Editor
             int count = 0;
             foreach (SettingsCategoryGroup group in registry.AllSettingsList)
             {
-                if (group.Category == category)
+                if (group.Category != category)
                 {
-                    count += group.Settings.Count;
+                    continue;
+                }
+                foreach (ISettingBackend setting in group.Settings)
+                {
+                    if (setting != null)
+                    {
+                        count++;
+                    }
                 }
             }
             return count;

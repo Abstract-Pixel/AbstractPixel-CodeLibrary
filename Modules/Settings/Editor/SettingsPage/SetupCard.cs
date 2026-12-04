@@ -24,6 +24,11 @@ namespace AbstractPixel.Settings.Editor
             {
                 card.Add(PageParts.StatusLine(line.IsFine, line.Text));
             }
+            // Always true once a Registry exists: Settings save only through save system v2 (SettingsSaveAdapter).
+            if (registry != null)
+            {
+                card.Add(PageParts.StatusLine(true, "Saved with the save system (v2)."));
+            }
             card.Add(PageParts.Hint("No Registry yet? Create Settings copies the starting Registry, the menu and its Rows into a folder you pick."));
 
             VisualElement buttons = PageParts.ButtonLine();

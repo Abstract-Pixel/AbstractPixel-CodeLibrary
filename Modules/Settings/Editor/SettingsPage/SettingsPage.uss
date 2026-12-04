@@ -13,7 +13,7 @@
 .gm-page .settings-search { width: auto; flex-grow: 1; align-self: stretch; margin: 0 0 4px 0; }
 .settings-tab-bar { margin: 6px 0 4px 0; border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 4px; overflow: hidden; }
 .settings-tab { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0; border-width: 0 1px 0 0; border-radius: 0; border-color: var(--unity-colors-default-border); padding: 3px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.settings-tab:last-child { border-right-width: 0; }
+.settings-tab-last { border-right-width: 0; }
 .settings-tab-open { background-color: rgba(167, 139, 250, 0.16); -unity-font-style: bold; }
 
 /* header line and Setting rows */
@@ -32,8 +32,8 @@
 .settings-col { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; -unity-text-align: middle-left; }
 .settings-col-name { width: 150px; flex-shrink: 1; min-width: 60px; }
 .settings-col-kind { width: 80px; flex-shrink: 1; min-width: 40px; }
-.settings-col-default { width: 70px; flex-shrink: 1; min-width: 36px; }
-.settings-col-needs { width: 190px; flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.settings-col-default { width: 140px; flex-shrink: 1; min-width: 36px; }
+.settings-col-needs { width: 190px; flex-grow: 1; flex-shrink: 1; min-width: 60px; }
 .settings-separated { border-left-width: 1px; border-left-color: rgba(255, 255, 255, 0.12); padding-left: 6px; }
 .settings-col-more { width: 24px; height: 16px; flex-shrink: 0; }
 .gm-page .settings-row-body .settings-col-more { margin: 0; padding: 0; border-width: 0 0 0 1px; border-radius: 0 2px 2px 0; border-color: rgba(167, 139, 250, 0.22); background-color: rgba(255, 255, 255, 0.04); }

@@ -5,10 +5,10 @@ using UnityEngine.UIElements;
 
 namespace AbstractPixel.Settings.Editor
 {
+    /// <summary>The Project Settings &gt; Abstract Pixel &gt; Settings page. It rebuilds after every change, Undo and project change.</summary>
     #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     #endif
-    /// <summary>The Project Settings &gt; Abstract Pixel &gt; Settings page. It rebuilds after every change, Undo and project change.</summary>
     internal static class SettingsPageProvider
     {
         internal const string PAGE_PATH = "Project/Abstract Pixel/Settings";

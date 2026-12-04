@@ -67,5 +67,15 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(1, SettingsSearch.CountInCategory(registry, SettingCategory.Audio));
             Assert.AreEqual(0, SettingsSearch.CountInCategory(registry, SettingCategory.Controls));
         }
+
+        // An entry whose class was deleted loads as null and gets no row, so the counts must not include it either.
+        [Test]
+        public void MissingSettingNotCounted()
+        {
+            registry.AllSettingsList[0].Settings.List.Add(null);
+
+            Assert.AreEqual(3, SettingsSearch.CountMatches(registry, ""));
+            Assert.AreEqual(2, SettingsSearch.CountInCategory(registry, SettingCategory.Display));
+        }
     }
 }
