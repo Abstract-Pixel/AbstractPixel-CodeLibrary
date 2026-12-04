@@ -36,6 +36,18 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
+        public void ChoicesSkipEveryTestAssembly()
+        {
+            List<Type> choices = AddSettingChoices.ForRegistry(registry);
+
+            foreach (Type choice in choices)
+            {
+                string assemblyName = choice.Assembly.GetName().Name;
+                Assert.IsFalse(assemblyName.EndsWith("Tests"), choice.Name + " comes from the test assembly " + assemblyName + " and must not be offered to a game.");
+            }
+        }
+
+        [Test]
         public void ChoicesAreSortedByName()
         {
             List<Type> candidates = new List<Type> { typeof(TestToggleSetting), typeof(TestOtherToggleSetting) };

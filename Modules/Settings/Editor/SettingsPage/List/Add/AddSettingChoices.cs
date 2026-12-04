@@ -15,13 +15,13 @@ namespace AbstractPixel.Settings.Editor
             return Missing(registry, GameSettingTypes());
         }
 
-        // Test Settings live in test assemblies; a game never wants them in its picker.
+        // Test Settings live in test assemblies (".Tests", "PlayModeTests"); a game never wants them in its picker.
         private static List<Type> GameSettingTypes()
         {
             List<Type> types = new List<Type>();
             foreach (Type type in TypeCache.GetTypesDerivedFrom<ISettingBackend>())
             {
-                bool isTestType = type.Assembly.GetName().Name.EndsWith(".Tests");
+                bool isTestType = type.Assembly.GetName().Name.EndsWith("Tests");
                 if (!type.IsAbstract && !type.IsGenericTypeDefinition && !isTestType)
                 {
                     types.Add(type);
