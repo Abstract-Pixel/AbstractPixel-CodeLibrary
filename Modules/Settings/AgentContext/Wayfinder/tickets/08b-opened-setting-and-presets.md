@@ -82,3 +82,8 @@ LIB/Modules/Settings/Editor LIB/Core/Editor LIB/Modules/Settings/Runtime/Impleme
 - `stills/fov-760.png`: the Field Of View row says Default 64, the opened slider says "Default 70". One of them is wrong.
 - The All tab numbers restart at 1 for each Category (Graphics 1-9, then Display 1, 2...). In the All tab a
   developer reads that as a broken order; show one running number in All, or show the Category per row.
+- `stills/card2-top-760.png` (part 3): Render Scale Default shows "1"; batch 1 stills showed 100. Check which is right.
+- Same still: card 1 shows "No Registry yet? Create Settings copies..." while a Registry is set and green. Show that
+  hint only when there is no Registry.
+- `videos/add-remove-setting.mp4` (re-recorded): add and remove work (31 -> 32 -> 31, Remove asks first), but the picker
+  lists "Camera Shake Setting" five times. One entry per type. Clip is still a screen capture (taskbar in frame).
