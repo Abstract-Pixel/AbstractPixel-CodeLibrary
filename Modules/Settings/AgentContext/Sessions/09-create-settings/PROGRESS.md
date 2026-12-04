@@ -59,3 +59,34 @@ Open findings:
 - Keyboard Down from the Display tab skips the Resolution Row (goes to Screen Mode). Not looked into.
 - os_input.ps1 "key" sends no scan code, so Unity's Input System ignores it; a scan-code sender worked ($TEMP/key.ps1 idea: MapVirtualKey).
 - capture editor_window crashed GmStrangerTest under DX12 (Unity 6.7b4 GrabIntoRenderTexture); reopened with -force-d3d11, fine since.
+
+# Batch 3
+
+Start commit: 736a6874. Start size ~95k (system prompt, tools, memory).
+
+- [x] Rally compile: CLEAN. Rally's library clone moved to 736a6874 (21 untracked AgentContext .meta files that blocked checkout were moved to scratchpad rally-lib-untracked/, not deleted). recompile, compilationFailed false, 0 CS errors. ctx 120k
+- [x] 7-9 logic (TEST): 88140705. GameCopyFinderTests 5/5, OnboardingPlanTests 2 new. Settings 143/143, GM 583/583. Lint Settings 0, GM no new errors (7 old ones in touched files). ctx 160k
+- [ ] 7-9 PLAY both orders in fresh GmStrangerTest
+- [ ] 6 hand-over path PLAY
+- [ ] Int slider Row PLAY
+- [ ] Owner clip
+
+## Handover (batch 3)
+
+Stopped early at 160k: the four open rows are all real-click PLAY in GmStrangerTest and would not fit before WRAP_AT.
+
+What 88140705 does:
+- ISettingsScreenMaker gains FindSettingsScreen(). GameCopyMaker.Make now reuses a Game Copy in ANY Assets folder (was: same folder only).
+- A copy made through the hook is labelled MadeByGameManagementOnboarding.
+- Create Settings, when a copy exists: dialog "Settings is already set up, by game management onboarding|by Create Settings: <path>", Select/Close, still adds Ultra. The button is now enabled when a copy exists even with a Registry.
+- GM window: Settings card's first choice becomes "Use your existing Settings menu" with the question as its hint; Ready page line names the existing path, or says Create Settings will not copy again.
+
+Next (in order):
+1. GmStrangerTest: move its library clone to 88140705 (same as Rally: fetch Lab library main, checkout). Restore fresh (git checkout; delete Assets/GameSettings, Assets/Scenes/SettingsCold.unity, PC_RPAsset Ultra).
+2. Order 8 PLAY: GM onboarding (Settings ticked) -> Create Settings: dialog says "by game management onboarding", Select works, no 2nd copy. Restore fresh.
+3. Order 7 PLAY: Create Settings -> GM onboarding: Settings card shows the question, Ready line names the path, run makes no 2nd copy. Keep this state for 6.
+4. Must-have 6: GM onboarding "Use my own" = the menu copy; record each manual step.
+5. Int slider: Add Setting (an IntSliderSetting) on the Settings Page, Fill Rows, drag in Play: whole numbers.
+6. Owner clip (480p, <2 MB, inside Unity, videos/ here), then restore GmStrangerTest.
+
+Open findings: as batch 2 (no menu background; FPS Row label; Down skips Resolution).
