@@ -6,7 +6,7 @@ namespace AbstractPixel.Settings
 {
     [Serializable]
 #pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
-    public partial class GraphicsPresetSetting : OptionsSetting<QualityPresetTier>
+    public class GraphicsPresetSetting : OptionsSetting<QualityPresetTier>
 #pragma warning restore UAC1002
     {
         [Header("Preset Configuration")]
@@ -29,7 +29,6 @@ namespace AbstractPixel.Settings
             }
             else
             {
-                // Sync display names with the tier names configured in the inspector
                 SyncDisplayNames();
             }
 
@@ -50,7 +49,6 @@ namespace AbstractPixel.Settings
             OptionValues = new QualityPresetTier[totalTiers];
             OptionDisplayNames = new string[totalTiers];
 
-            // Generate a tier for every native Unity Quality Level
             for (int i = 0; i < unityQualityNames.Length; i++)
             {
                 OptionValues[i] = new QualityPresetTier
@@ -62,7 +60,6 @@ namespace AbstractPixel.Settings
                 OptionDisplayNames[i] = unityQualityNames[i];
             }
 
-            // Append the "Custom" tier at the very end
             customTierIndex = unityQualityNames.Length;
             OptionValues[customTierIndex] = new QualityPresetTier
             {
@@ -101,9 +98,7 @@ namespace AbstractPixel.Settings
             SettingsActions.AnySettingChanged -= OnAnySettingChanged;
         }
 
-        // =========================================================
         // TOP-DOWN FLOW (User selects a Preset, we push it to children)
-        // =========================================================
         protected override void Apply()
         {
             // If we are just changing the UI to say "Custom", do NOT push data down to the children!
@@ -112,7 +107,6 @@ namespace AbstractPixel.Settings
                 return;
             }
 
-            // Safety check
             if (OptionValues == null || CurrentValue < 0 || CurrentValue >= OptionValues.Length)
             {
                 return;
@@ -129,15 +123,12 @@ namespace AbstractPixel.Settings
 
             QualityPresetTier selectedTier = OptionValues[CurrentValue];
 
-            // 1. Apply Unity's Baseline First
             QualitySettings.SetQualityLevel(selectedTier.UnityQualityIndex, true);
 
-            // 2. Apply Custom Overrides Second (Our settings are the Ultimate Authority)
             PushTierMappings(selectedTier);
 
             PresetUpscaling.Apply(CurrentValue, PresetCount);
 
-            // Unlock the system now that we are done pushing values
             isPushingPresetToChildren = false;
         }
 
@@ -161,9 +152,7 @@ namespace AbstractPixel.Settings
             }
         }
 
-        // =========================================================
         // BOTTOM-UP FLOW (User changes a child setting, we update the Preset UI)
-        // =========================================================
         private void SubscribeToChildSettings()
         {
             if (OptionValues == null)
@@ -218,6 +207,21 @@ namespace AbstractPixel.Settings
             isPushingPresetToChildren = false;
         }
 
+        protected override object ValueForSave()
+        {
+            return GraphicsPresetSaveForm.ValueFor(OptionValues, CurrentValue);
+        }
+
+        protected override bool TryReadSavedValue(object savedValue, out int loadedValue)
+        {
+            return GraphicsPresetSaveForm.TryRead(OptionValues, ultraAddedAtIndex, savedValue, out loadedValue);
+        }
+
+        internal void MarkUltraAddedAt(int ultraIndex)
+        {
+            ultraAddedAtIndex = ultraIndex;
+        }
+
         internal int CustomTierIndex
         {
             get
@@ -259,7 +263,6 @@ namespace AbstractPixel.Settings
             // If the preset dropdown needs to change (e.g., to "Custom")
             if (CurrentValue != newPresetIndex)
             {
-                // Lock the Top-Down flow so we don't accidentally overwrite the child settings
                 isSilentlyUpdatingPresetUI = true;
 
                 // DYNAMIC BASELINE MATCHING:
@@ -275,10 +278,8 @@ namespace AbstractPixel.Settings
                     ReapplyLiveSettings();
                 }
 
-                // Update the UI Dropdown visually to "Custom"
                 SetValue(newPresetIndex);
 
-                // Unlock
                 isSilentlyUpdatingPresetUI = false;
             }
         }
