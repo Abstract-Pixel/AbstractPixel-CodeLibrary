@@ -9,6 +9,7 @@
 #   ./os_input.ps1 wheel  -X 800 -Y 400 -Amount -3              # mouse wheel (negative = down)
 #   ./os_input.ps1 key    -Key 0x28                             # virtual-key code (0x28 = Down arrow)
 #   ./os_input.ps1 where  -Title "ProjectRallyShift"            # print the window's screen rectangle
+#   ./os_input.ps1 minimize -Title "ProjectRallyShift"          # minimize a Unity window that covers the one you test
 # Coordinates are screen pixels. Use 'where' plus a Unity still to find a control's position.
 param(
     [Parameter(Mandatory = $true)][string]$Action,
@@ -59,6 +60,10 @@ switch ($Action) {
         [OsInput]::ShowWindow($window, 9) | Out-Null
         [OsInput]::SetForegroundWindow($window) | Out-Null
     }
+    "minimize" {
+        $window = Find-UnityWindow $Title
+        [OsInput]::ShowWindow($window, 6) | Out-Null
+    }
     "where" {
         $window = Find-UnityWindow $Title
         $rect = New-Object OsInput+Rect
@@ -91,5 +96,5 @@ switch ($Action) {
         [OsInput]::keybd_event([byte]$Key, 0, 0, [IntPtr]::Zero); Pause-Briefly
         [OsInput]::keybd_event([byte]$Key, 0, $KEY_UP, [IntPtr]::Zero)
     }
-    default { throw "Unknown action '$Action'. Use focus, where, click, drag, wheel or key." }
+    default { throw "Unknown action '$Action'. Use focus, minimize, where, click, drag, wheel or key." }
 }
