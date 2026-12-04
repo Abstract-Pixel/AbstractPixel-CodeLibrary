@@ -15,7 +15,6 @@ namespace AbstractPixel.Settings.Editor
         private readonly List<Type> choices;
         private readonly SettingCategory openCategory;
         private readonly Action<SettingCategory, Type> picked;
-        private readonly Dictionary<int, KeyValuePair<SettingCategory, Type>> itemsById = new Dictionary<int, KeyValuePair<SettingCategory, Type>>();
 
         public AddSettingPicker(List<Type> choices, SettingCategory openCategory, Action<SettingCategory, Type> picked) : base(new AdvancedDropdownState())
         {
@@ -48,9 +47,9 @@ namespace AbstractPixel.Settings.Editor
 
         protected override void ItemSelected(AdvancedDropdownItem item)
         {
-            if (itemsById.TryGetValue(item.id, out KeyValuePair<SettingCategory, Type> choice))
+            if (item is AddSettingItem choice)
             {
-                picked(choice.Key, choice.Value);
+                picked(choice.Category, choice.SettingType);
             }
         }
 
@@ -58,10 +57,7 @@ namespace AbstractPixel.Settings.Editor
         {
             foreach (Type choice in choices)
             {
-                AdvancedDropdownItem item = new AdvancedDropdownItem(ObjectNames.NicifyVariableName(choice.Name));
-                item.id = itemsById.Count + 1;
-                itemsById[item.id] = new KeyValuePair<SettingCategory, Type>(category, choice);
-                parent.AddChild(item);
+                parent.AddChild(new AddSettingItem(ObjectNames.NicifyVariableName(choice.Name), category, choice));
             }
         }
     }

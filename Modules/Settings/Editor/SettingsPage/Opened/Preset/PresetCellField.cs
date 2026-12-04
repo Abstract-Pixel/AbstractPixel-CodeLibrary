@@ -19,9 +19,33 @@ namespace AbstractPixel.Settings.Editor
                 return OptionsDropdown(mapping.FindPropertyRelative("IntValue"), options.OptionDisplayNames);
             }
             object currentValue = target != null ? target.BoxedValue : 0f;
-            PropertyField field = new PropertyField(mapping.FindPropertyRelative(PresetTableRows.ValueFieldName(currentValue)), " ");
+            SerializedProperty value = mapping.FindPropertyRelative(PresetTableRows.ValueFieldName(currentValue));
+            VisualElement field = UnlabelledField(value);
             field.AddToClassList("settings-preset-cell");
             return field;
+        }
+
+        // A PropertyField always keeps room for a label, which left the number box too thin to read in a table cell.
+        private static VisualElement UnlabelledField(SerializedProperty value)
+        {
+            BindableElement field = CreateFieldFor(value.propertyType);
+            field.BindProperty(value);
+            return field;
+        }
+
+        private static BindableElement CreateFieldFor(SerializedPropertyType kind)
+        {
+            switch (kind)
+            {
+                case SerializedPropertyType.Integer:
+                    return new IntegerField();
+                case SerializedPropertyType.Float:
+                    return new FloatField();
+                case SerializedPropertyType.Boolean:
+                    return new Toggle();
+                default:
+                    return new TextField();
+            }
         }
 
         private static VisualElement OptionsDropdown(SerializedProperty optionIndex, string[] names)
