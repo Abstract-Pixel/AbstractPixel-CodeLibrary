@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.Settings.Editor
@@ -57,8 +58,43 @@ namespace AbstractPixel.Settings.Editor
                 {
                     continue;
                 }
+                if (IsList(child))
+                {
+                    content.Add(ListField(child.Copy(), null));
+                    continue;
+                }
                 content.Add(new PropertyField(child.Copy()));
             }
+        }
+
+        private static bool IsList(SerializedProperty field)
+        {
+            return field.isArray && field.propertyType == SerializedPropertyType.Generic;
+        }
+
+        // A list drawn by a PropertyField inside the page's ScrollView squashes its items into a 14 px box (08b bug B1).
+        // The Inspector's own IMGUI list has no such problem, so lists are drawn that way.
+        private static VisualElement ListField(SerializedProperty list, GUIContent label)
+        {
+            IMGUIContainer container = new IMGUIContainer(() =>
+            {
+                if (list.serializedObject.targetObject == null)
+                {
+                    return;
+                }
+                list.serializedObject.Update();
+                if (label == null)
+                {
+                    EditorGUILayout.PropertyField(list, true);
+                }
+                else
+                {
+                    EditorGUILayout.PropertyField(list, label, true);
+                }
+                list.serializedObject.ApplyModifiedProperties();
+            });
+            container.AddToClassList("settings-list-field");
+            return container;
         }
 
         private static bool IsShownElsewhere(string fieldName, ISettingBackend backend)
@@ -139,9 +175,8 @@ namespace AbstractPixel.Settings.Editor
             SerializedProperty shownNames = SettingProperties.Field(setting, "OptionDisplayNames");
             if (shownNames != null)
             {
-                PropertyField optionsField = new PropertyField(shownNames, "Options");
-                optionsField.tooltip = "The names the player sees, in menu order.";
-                content.Add(optionsField);
+                GUIContent optionsLabel = new GUIContent("Options", "The names the player sees, in menu order.");
+                content.Add(ListField(shownNames.Copy(), optionsLabel));
             }
         }
 
