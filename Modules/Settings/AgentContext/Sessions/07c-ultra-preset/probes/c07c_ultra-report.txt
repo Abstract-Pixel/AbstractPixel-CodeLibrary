@@ -1,0 +1,94 @@
+FAIL c07c_ultra 55/57 steps 39.2s asserts=4
+step 56: assert componentValue QualitySettings renderPipeline.mainLightShadowmapResolution (waited 0.0s)
+expected: QualitySettings.renderPipeline.mainLightShadowmapResolution = 4096
+actual: QualitySettings.renderPipeline.mainLightShadowmapResolution = 2048
+state: playing scenes=level 2*,ManagerBootScene,GameBootScene selected=Dropdown menu=not in main menu scene timeScale=0
+input: last device=ProbeGamepad editor focused=no
+console since start: 9 errors, 33 warnings
+  error x1 [Settings UI] Could not bind [UpscalerQualitySetting] to UpscalerQualitySetting. Add it to the Settings Registry, or remove this row.
+  error x1 [Steamworks.NET] SteamAPI_Init() failed. Refer to Valve's documentation or the comment above this line for more information.
+  error x1 [Settings] UpscalerQualitySetting is not in Registry 'SettingsRegistry'. Add it to the Registry, or stop asking for it.
+  error x1 [Settings UI] Could not bind [UpscalerSetting] to UpscalerSetting. Add it to the Settings Registry, or remove this row.
+  error x1 [Settings] UpscalerSetting is not in Registry 'SettingsRegistry'. Add it to the Registry, or stop asking for it.
+  +15 more kinds in details file
+shots: Recordings/Probes/c07c_ultra_graphics_high.png Recordings/Probes/c07c_ultra_dropdown_open.png Recordings/Probes/c07c_ultra_graphics_ultra_top.png Recordings/Pro...
+not proven: how it looks or feels; physical hardware | details: Temp/ProbeRuns/c07c_ultra.txt
+--- all console groups
+1x error=True [Settings UI] Could not bind [UpscalerQualitySetting] to UpscalerQualitySetting. Add it to the Settings Registry, or remove this row.
+1x error=True [Steamworks.NET] SteamAPI_Init() failed. Refer to Valve's documentation or the comment above this line for more information.
+1x error=True [Settings] UpscalerQualitySetting is not in Registry 'SettingsRegistry'. Add it to the Registry, or stop asking for it.
+1x error=True [Settings UI] Could not bind [UpscalerSetting] to UpscalerSetting. Add it to the Settings Registry, or remove this row.
+1x error=True [Settings] UpscalerSetting is not in Registry 'SettingsRegistry'. Add it to the Registry, or stop asking for it.
+1x error=True [Settings UI] Could not bind [FpsCounterSetting] to FpsCounterSetting. Add it to the Settings Registry, or remove this row.
+1x error=True [Settings] FpsCounterSetting is not in Registry 'SettingsRegistry'. Add it to the Registry, or stop asking for it.
+1x error=True [Settings] UIScaleSetting is not in Registry 'SettingsRegistry'. Add it to the Registry, or stop asking for it.
+1x error=True [Settings UI] Could not bind [UIScaleSetting] to UIScaleSetting. Add it to the Settings Registry, or remove this row.
+14x error=False BoxCollider does not support negative scale or size.
+7x error=False TerrainCollider: MeshCollider is not supported on terrain at the moment.
+3x error=False The referenced script (Unknown) on this Behaviour is missing!
+2x error=False The character with Unicode value \u26A0 was not found in the [Exo2-Regular SDF] font asset or any potential fallbacks. It was replaced by Unicode character \u25A1 in text object [DescriptionText].
+1x error=False Cross scene references are not supported: 'monster bheaviour 1' in scene level 2 has an invalid reference to 'Car' in scene GameBootScene. This reference will not be saved in the scene.
+1x error=False 'MONSTER TARGET' in scene GameBootScene (click to ping it)
+1x error=False Cross scene references are not supported: 'monster bheaviour 1' in scene level 2 has an invalid reference to 'MONSTER TARGET' in scene GameBootScene. This reference will not be saved in the scene.
+1x error=False Couldn't create a Convex Mesh from source mesh, within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh. Source mesh name: carCollider
+1x error=False DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+1x error=False [Game management] The game differs from state 'SettingsStateSO' for more than 3 s: input maps is UI+Player but the state wants UI. Fix: find the script that writes this value and remove it, or let the state own it (the state asset is pinged by this message). Turn these warnings off with 'Warn when effects differ' in the Game Management settings.
+1x error=False 'Car' in scene GameBootScene (click to ping it)
+--- run details
+1 setResolution 1280x800 0.00s ok=True
+2 waitUntil componentValue BombTimer IsRunning 0.03s ok=True
+3 carImmune 600 s 0.00s ok=True
+4 press Start 0.90s ok=True
+5 waitUntil selected 0.06s ok=True
+6 wait 1s 1.01s ok=True
+7 press DpadDown 0.06s ok=True
+8 wait 0.4s 0.40s ok=True
+9 press DpadDown 0.06s ok=True
+10 wait 0.4s 0.40s ok=True
+11 press South 0.31s ok=True
+12 wait 2s 2.01s ok=True
+13 press RightShoulder 0.08s ok=True
+14 wait 1.5s 1.50s ok=True
+15 screenshot graphics_high 0.05s ok=True
+16 assert componentValue QualitySettings renderPipeline.name 0.00s ok=True
+17 wait 8s 8.00s ok=True
+18 press South 0.32s ok=True
+19 wait 1s 1.16s ok=True
+20 screenshot dropdown_open 0.06s ok=True
+21 press DpadDown 0.07s ok=True
+22 wait 0.5s 0.67s ok=True
+23 press South 0.08s ok=True
+24 wait 2s 2.00s ok=True
+25 screenshot graphics_ultra_top 0.05s ok=True
+26 wait 10s 10.00s ok=True
+27 press DpadDown 0.07s ok=True
+28 wait 0.4s 0.72s ok=True
+29 press DpadDown 0.07s ok=True
+30 wait 0.4s 0.40s ok=True
+31 press DpadDown 0.29s ok=True
+32 wait 0.4s 0.40s ok=True
+33 press DpadDown 0.07s ok=True
+34 wait 0.4s 0.40s ok=True
+35 screenshot ultra_rows_4 0.06s ok=True
+36 press DpadDown 0.29s ok=True
+37 wait 0.4s 0.40s ok=True
+38 press DpadDown 0.07s ok=True
+39 wait 0.4s 0.40s ok=True
+40 press DpadDown 0.38s ok=True
+41 wait 0.4s 0.41s ok=True
+42 screenshot ultra_rows_7 0.05s ok=True
+43 press DpadDown 0.29s ok=True
+44 wait 0.4s 0.41s ok=True
+45 press DpadDown 0.07s ok=True
+46 wait 0.4s 0.41s ok=True
+47 screenshot ultra_rows_9 0.06s ok=True
+48 press DpadDown 0.30s ok=True
+49 wait 0.4s 0.40s ok=True
+50 press DpadDown 0.29s ok=True
+51 wait 0.4s 0.46s ok=True
+52 screenshot ultra_rows_11 0.06s ok=True
+53 wait 1s 1.00s ok=True
+54 assert componentValue QualitySettings renderPipeline.name 0.00s ok=True
+55 assert componentValue QualitySettings renderPipeline.msaaSampleCount 0.00s ok=True
+56 assert componentValue QualitySettings renderPipeline.mainLightShadowmapResolution 0.00s ok=False
+

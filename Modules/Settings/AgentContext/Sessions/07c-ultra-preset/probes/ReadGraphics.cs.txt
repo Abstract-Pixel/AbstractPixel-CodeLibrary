@@ -1,0 +1,39 @@
+using System;
+using System.Reflection;
+using AbstractPixel.Settings;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public static class ReadGraphics
+{
+    static readonly string[] Names = { "GraphicsPresetSetting", "LightingQualitySetting", "ShadowQualitySetting", "TextureQualitySetting", "TerrainQualitySetting", "RenderScaleSetting", "HardwareAntiAliasingSetting", "SoftwareAntiAliasingSetting", "MotionBlurSetting", "FrameRateLimitSetting" };
+
+    public static string Read()
+    {
+        if (!Application.isPlaying) return "not playing";
+        string line = "quality " + QualitySettings.names[QualitySettings.GetQualityLevel()];
+        RenderPipelineAsset pipeline = QualitySettings.renderPipeline != null ? QualitySettings.renderPipeline : GraphicsSettings.defaultRenderPipeline;
+        line += " | urp " + (pipeline != null ? pipeline.name : "none");
+        if (pipeline != null)
+        {
+            foreach (string member in new[] { "msaaSampleCount", "renderScale", "mainLightShadowmapResolution", "shadowDistance" })
+            {
+                PropertyInfo property = pipeline.GetType().GetProperty(member);
+                line += " " + member + "=" + (property != null ? property.GetValue(pipeline) : "?");
+            }
+        }
+        foreach (string name in Names)
+        {
+            Type type = typeof(SettingsActions).Assembly.GetType("AbstractPixel.Settings." + name);
+            ISettingBackend setting = type != null ? SettingsActions.Get(type) : null;
+            if (setting == null)
+            {
+                line += " | " + name + " missing";
+                continue;
+            }
+            PropertyInfo current = setting.GetType().GetProperty("CurrentValue");
+            line += " | " + name.Replace("Setting", "") + "=" + (current != null ? current.GetValue(setting) : "?");
+        }
+        return line;
+    }
+}

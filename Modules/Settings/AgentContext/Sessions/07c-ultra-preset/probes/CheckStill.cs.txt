@@ -1,0 +1,97 @@
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditorInternal;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public static class CheckStill
+{
+    const BindingFlags Statics = BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
+
+    static EditorWindow Window()
+    {
+        foreach (EditorWindow window in Resources.FindObjectsOfTypeAll<EditorWindow>())
+        {
+            if (window.GetType().Name == "ProjectSettingsWindow") return window;
+        }
+        return null;
+    }
+
+    public static string Open(int x, int width, int height)
+    {
+        SettingsService.OpenProjectSettings("Project/Abstract Pixel/Settings");
+        EditorWindow window = Window();
+        window.position = new Rect(x, 60, width, height);
+        return "open " + window.position;
+    }
+
+    // search: text for the list's search box; openKey: Save Key of the Setting to open ("" closes all).
+    public static string Show(string search, string openKey)
+    {
+        System.Type card = System.Type.GetType("AbstractPixel.Settings.Editor.SettingsListCard, AbstractPixel.Settings.Editor");
+        card.GetField("searchText", Statics).SetValue(null, search);
+        card.GetField("openSettingKey", Statics).SetValue(null, openKey);
+        // Selecting another page and back makes the Settings Page build its elements again.
+        SettingsService.OpenProjectSettings("Project/Abstract Pixel/Game Management");
+        SettingsService.OpenProjectSettings("Project/Abstract Pixel/Settings");
+        Window().Repaint();
+        return "shown";
+    }
+
+    public static string Scroll(float y)
+    {
+        EditorWindow window = Window();
+        int count = 0;
+        window.rootVisualElement.Query<ScrollView>().ForEach(view => { if (view.GetFirstAncestorOfType<ListView>() == null && view.Q<ScrollView>(className: "settings-none") == null && count < 99) { view.scrollOffset = new Vector2(0, y); count++; } });
+        window.Repaint();
+        return "scrolled " + count;
+    }
+
+    public static string Grab(string outPath, int offsetX)
+    {
+        EditorWindow window = Window();
+        window.Focus();
+        float scale = EditorGUIUtility.pixelsPerPoint;
+        Rect rect = window.position;
+        int width = Mathf.RoundToInt(rect.width * scale);
+        int height = Mathf.RoundToInt(rect.height * scale);
+        Color[] pixels = InternalEditorUtility.ReadScreenPixel(new Vector2(offsetX + rect.x * scale, rect.y * scale), width, height);
+        Texture2D texture = new Texture2D(width, height, TextureFormat.RGB24, false);
+        texture.SetPixels(pixels);
+        texture.Apply();
+        File.WriteAllBytes(outPath, texture.EncodeToPNG());
+        Object.DestroyImmediate(texture);
+        return "screen " + Screen.currentResolution.width + "x" + Screen.currentResolution.height + " scale " + scale + " saved " + outPath + " " + width + "x" + height;
+    }
+
+    // Screen pixel centre of the first Button whose text matches, for a real mouse click.
+    public static string ButtonAt(string text)
+    {
+        EditorWindow window = Window();
+        Button found = window.rootVisualElement.Query<Button>().Where(b => b.text == text).First();
+        if (found == null) return "no button " + text;
+        float scale = EditorGUIUtility.pixelsPerPoint;
+        Rect bound = found.worldBound;
+        int x = Mathf.RoundToInt((window.position.x + bound.center.x) * scale);
+        int y = Mathf.RoundToInt((window.position.y + bound.center.y) * scale);
+        return x + "," + y;
+    }
+
+    public static string Quality()
+    {
+        return string.Join(", ", QualitySettings.names);
+    }
+
+    // Unity's own mouse down and up at the button's position (the OS click is blocked by a Windows prompt).
+    public static string ClickButton(string text)
+    {
+        EditorWindow window = Window();
+        Button found = window.rootVisualElement.Query<Button>().Where(b => b.text == text).First();
+        if (found == null) return "no button " + text;
+        Vector2 point = found.worldBound.center;
+        window.SendEvent(new Event { type = EventType.MouseDown, mousePosition = point, button = 0, clickCount = 1 });
+        window.SendEvent(new Event { type = EventType.MouseUp, mousePosition = point, button = 0, clickCount = 1 });
+        return "clicked " + text + " at " + point;
+    }
+}
