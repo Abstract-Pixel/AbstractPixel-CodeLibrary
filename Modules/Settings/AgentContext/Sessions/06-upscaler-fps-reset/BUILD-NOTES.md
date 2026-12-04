@@ -30,3 +30,34 @@ Decided without you: 6.7 without the framework uses the old upscalingFilter path
 Repo state: library main 1b4ab09a, all mine committed. Rally: SettingsRegistry.asset and SettingsMenu.prefab modified
 (ticket 05's uncommitted work + mine), Rally library clone at 061f5540 (needs 1b4ab09a). GmStrangerTest library clone
 at 061f5540 + UrpUpscaler.cs copied in (uncommitted, = 1b4ab09a); its PC_RPAsset.asset change is the owner's.
+
+# 06 part 3 (builder 3): DLSS / FSR on Unity 6.7 in GmStrangerTest
+Result: the define DOES unlock the framework, both packages install, the real Upscaler Setting lists them, DLSS 4 runs.
+FSR 2/3/4 are listed and selectable but do NOT run on this NVIDIA card in 6000.7.0b4 (Unity's FSR says "not available").
+Steps and what I saw:
+- Added `ENABLE_UPSCALER_FRAMEWORK` to Scripting Define Symbols (Standalone). Recompile clean, no CS errors. URP then has
+  `availableUpscalerIds`, `SetUpscaler`, `activeUpscalerName`; library 1b4ab09a's Unity-6.7-with-define path compiles.
+- Packages (built-in modules shipped with the 6.7 Editor, added through the Package Manager, `unity command package add`):
+  `com.unity.modules.amd` 1.0.0 ("AMD") and `com.unity.modules.nvidia` 1.0.0 ("NVIDIA"). No other DLSS/FSR package exists.
+- URP's registered list after install: unity.auto, unity.bilinear, unity.point, amd.fsr1, unity.stp, amd.fsr2, amd.fsr3,
+  amd.fsr4, nvidia.dlss4. No DLSS 5, as expected.
+- PLAY (RollABall, D3D12, RTX 5070 Ti, real Settings started from a copied Template Registry; changes via
+  `SettingsActions.Set`, not menu clicks): the Upscaler Setting lists Off, FSR 1, STP, FSR 2, FSR 3, FSR 4, DLSS 4.
+  Picking each makes URP's `activeUpscalerName` change to the matching upscaler. Render scale 0.5.
+- MSAA: 4 for Off and FSR 1; 1 (off) for STP, FSR 2, FSR 3, FSR 4, DLSS 4. PASS. Not checked: MSAA coming back to 4
+  after leaving a temporal upscaler in this run.
+- Image: DLSS 4 gives clean sharp edges vs URP bilinear at 0.5 (stills compared by pixel, different). FSR 1 differs too.
+  FSR 2/3/4: console "FSR is not available on this device" and "[UpscalerContextManager] Temporal upscaler 'FidelityFX
+  Super Resolution N' returned null context" every frame. So on NVIDIA these do nothing useful in 6.7b4. Likely needs an
+  AMD GPU or a later beta: UNVERIFIED on AMD. Odd: STP still was byte-identical to plain bilinear here (Editor Game view).
+- Suggest (not done): the Setting could hide upscalers whose `isSupportedOnDevice` is false, so players on NVIDIA do not
+  see FSR 2/3/4 that do nothing. Owner's call.
+- Owner clip: `videos/s06_upscaler_off_fsr1_dlss4.mp4` (9 s, 854x480, Off > FSR 1 > DLSS 4, 3 s each, zoomed crop of
+  the Editor Game view, frames by ScreenCapture). FSR 1 used for "FSR" because FSR 2-4 do not run here.
+Changes left in GmStrangerTest (test project, not reverted):
+- ProjectSettings.asset: Standalone define ENABLE_UPSCALER_FRAMEWORK.
+- Packages/manifest.json + packages-lock.json: com.unity.modules.amd 1.0.0, com.unity.modules.nvidia 1.0.0.
+- Assets/S06SettingsRegistry.asset (+ .meta): copy of the library's SettingsRegistryTemplate, so Settings start in Play.
+- Not done: fast-forwarding its library clone to main (permission check refused). Its UrpUpscaler.cs copy equals
+  1b4ab09a, and main after that is notes only, so the test ran current Settings code.
+Library code: unchanged. Lint not needed (no code).
