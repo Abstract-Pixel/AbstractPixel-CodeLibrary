@@ -37,3 +37,18 @@
 .settings-separated { border-left-width: 1px; border-left-color: rgba(255, 255, 255, 0.12); padding-left: 6px; }
 .settings-col-more { width: 24px; height: 16px; flex-shrink: 0; }
 .gm-page .settings-row-body .settings-col-more { margin: 0; padding: 0; border-width: 0 0 0 1px; border-radius: 0 2px 2px 0; border-color: rgba(167, 139, 250, 0.22); background-color: rgba(255, 255, 255, 0.04); }
+
+/* the opened Setting: full width under its row, joined to it, one outline */
+.settings-row-open .settings-row-body { border-bottom-right-radius: 0; }
+.settings-opened { margin: -2px 0 2px 0; padding: 4px 8px 8px 8px; border-width: 0 1px 1px 1px; border-color: rgba(167, 139, 250, 0.22); border-bottom-left-radius: 3px; border-bottom-right-radius: 3px; background-color: rgba(255, 255, 255, 0.03); }
+.settings-opened .settings-box { margin-top: 6px; }
+.settings-opened .si-panel-foldout > .unity-foldout__content { padding: 6px 8px; }
+.settings-opened .settings-buttons { margin-top: 8px; }
+
+/* range control: lowest box, bar with the Default marker, highest box */
+.settings-range { flex-direction: row; align-items: center; margin-top: 18px; }
+.gm-page .settings-range-box { width: 60px; min-width: 60px; flex-grow: 0; flex-shrink: 0; margin: 0; }
+.settings-range-bar { flex-grow: 1; height: 18px; margin: 0 12px; }
+.settings-range-track { position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background-color: rgba(255, 255, 255, 0.15); }
+.settings-range-marker { position: absolute; top: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; border-width: 2px; border-color: rgb(32, 32, 32); background-color: rgb(167, 139, 250); }
+.settings-range-label { position: absolute; top: -17px; width: 90px; margin-left: -45px; -unity-text-align: middle-center; font-size: 10px; color: rgb(196, 181, 253); padding: 0; }

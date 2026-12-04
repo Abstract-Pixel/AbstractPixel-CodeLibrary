@@ -18,10 +18,14 @@ namespace AbstractPixel.Settings.Editor
         // Kept between page rebuilds (Undo, project change), so the developer stays where they were.
         private static string searchText = "";
         private static SettingCategory openCategory = SettingCategory.None;
+        // Only one Setting is open at a time; remembered by its Save Key so a reorder keeps it open.
+        private static string openSettingKey = "";
 
         private readonly SettingsRegistry registry;
         private readonly Action registryChanged;
         private readonly VisualElement tabsAndRows = new VisualElement();
+        private bool isSearching;
+        private SettingRowDrag drag;
 
         public SettingsListCard(SettingsRegistry registry, Action registryChanged)
         {
@@ -55,19 +59,19 @@ namespace AbstractPixel.Settings.Editor
         private void Fill()
         {
             tabsAndRows.Clear();
-            bool isSearching = !string.IsNullOrWhiteSpace(searchText);
+            isSearching = !string.IsNullOrWhiteSpace(searchText);
             int allCount = SettingsSearch.CountMatches(registry, searchText);
             tabsAndRows.Add(CategoryTabBar.Create(registry, openCategory, allCount, OpenTab));
-            tabsAndRows.Add(PageParts.Hint(CountHint(isSearching, allCount)));
+            tabsAndRows.Add(PageParts.Hint(CountHint(allCount)));
             tabsAndRows.Add(SettingColumns.HeaderLine());
-            SettingRowDrag drag = new SettingRowDrag(MoveRow);
+            drag = new SettingRowDrag(MoveRow);
             for (int groupIndex = 0; groupIndex < registry.AllSettingsList.Count; groupIndex++)
             {
-                AddRowsOfGroup(groupIndex, isSearching, drag);
+                AddRowsOfGroup(groupIndex);
             }
         }
 
-        private void AddRowsOfGroup(int groupIndex, bool isSearching, SettingRowDrag drag)
+        private void AddRowsOfGroup(int groupIndex)
         {
             SettingsCategoryGroup group = registry.AllSettingsList[groupIndex];
             // A search looks through every tab; without one, only the open tab's Settings show.
@@ -83,16 +87,31 @@ namespace AbstractPixel.Settings.Editor
                 {
                     continue;
                 }
-                SettingRowView row = new SettingRowView(setting, groupIndex, settingIndex, isSearching);
-                int rowGroup = groupIndex;
-                int rowSetting = settingIndex;
-                row.EnabledChanged += _isEnabled => SetEnabled(rowGroup, rowSetting, _isEnabled);
-                drag.Register(row);
-                tabsAndRows.Add(row);
+                AddRow(setting, groupIndex, settingIndex);
             }
         }
 
-        private string CountHint(bool isSearching, int matchCount)
+        private void AddRow(ISettingBackend setting, int groupIndex, int settingIndex)
+        {
+            bool isOpen = setting.SaveKey == openSettingKey;
+            SettingRowView row = new SettingRowView(setting, groupIndex, settingIndex, new RowLook(isSearching, isOpen));
+            row.EnabledChanged += _isEnabled => SetEnabled(groupIndex, settingIndex, _isEnabled);
+            row.OpenClicked += () => ToggleOpen(setting.SaveKey);
+            drag.Register(row);
+            tabsAndRows.Add(row);
+            if (isOpen)
+            {
+                tabsAndRows.Add(new OpenedSettingView(registry, groupIndex, settingIndex, registryChanged));
+            }
+        }
+
+        private void ToggleOpen(string saveKey)
+        {
+            openSettingKey = openSettingKey == saveKey ? "" : saveKey;
+            Fill();
+        }
+
+        private string CountHint(int matchCount)
         {
             if (!isSearching)
             {

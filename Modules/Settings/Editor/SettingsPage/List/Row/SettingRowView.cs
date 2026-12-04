@@ -10,12 +10,13 @@ namespace AbstractPixel.Settings.Editor
     internal class SettingRowView : VisualElement
     {
         public event Action<bool> EnabledChanged;
+        public event Action OpenClicked;
 
         public VisualElement Handle { get; }
         public int GroupIndex { get; }
         public int SettingIndex { get; }
 
-        public SettingRowView(ISettingBackend setting, int groupIndex, int settingIndex, bool isSearchMatch)
+        public SettingRowView(ISettingBackend setting, int groupIndex, int settingIndex, RowLook look)
         {
             GroupIndex = groupIndex;
             SettingIndex = settingIndex;
@@ -23,7 +24,8 @@ namespace AbstractPixel.Settings.Editor
             style.flexDirection = FlexDirection.Row;
             style.alignItems = Align.Center;
             EnableInClassList("settings-row-off", !setting.IsEnabled);
-            EnableInClassList("settings-row-match", isSearchMatch);
+            EnableInClassList("settings-row-match", look.IsSearchMatch);
+            EnableInClassList("settings-row-open", look.IsOpen);
 
             Toggle inGame = new Toggle();
             inGame.value = setting.IsEnabled;
@@ -32,9 +34,10 @@ namespace AbstractPixel.Settings.Editor
             inGame.RegisterValueChangedCallback(_change => ShowEnabled(_change.newValue));
             Add(inGame);
 
-            Label arrow = new Label("▶");
-            arrow.tooltip = "Opening a Setting here comes in a later ticket.";
+            Label arrow = new Label(look.IsOpen ? "▼" : "▶");
+            arrow.tooltip = look.IsOpen ? "Close this Setting." : "Open this Setting to change its name, value, saving and rules.";
             arrow.AddToClassList("settings-arrow");
+            arrow.RegisterCallback<ClickEvent>(_click => OpenClicked?.Invoke());
             Add(arrow);
 
             Handle = new Label("≡");

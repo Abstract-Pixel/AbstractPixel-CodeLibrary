@@ -14,6 +14,7 @@ namespace AbstractPixel.Settings.Editor
         internal const string PAGE_PATH = "Project/Abstract Pixel/Settings";
         // Game management's sheet is loaded by path: Settings code never references game management's assembly.
         private const string BASE_SHEET_PATH = "Packages/com.abstractpixel.library/Modules/GameManagement/Editor/Settings/GameManagementSettingsPage.uss";
+        private const string FOLDOUT_SHEET_PATH = "Packages/com.abstractpixel.library/Modules/GameManagement/Editor/Inspector/StateInspector.uss";
         private const string SETTINGS_SHEET_PATH = "Packages/com.abstractpixel.library/Modules/Settings/Editor/SettingsPage/SettingsPage.uss";
 
         private static ScrollView page;
@@ -37,6 +38,7 @@ namespace AbstractPixel.Settings.Editor
             page.AddToClassList("gm-page");
             page.AddToClassList("settings-page");
             AddSheet(BASE_SHEET_PATH);
+            AddSheet(FOLDOUT_SHEET_PATH);
             AddSheet(SETTINGS_SHEET_PATH);
             root.Add(page);
             Undo.undoRedoPerformed += QueueRebuild;

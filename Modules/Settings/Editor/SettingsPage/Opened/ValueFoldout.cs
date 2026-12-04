@@ -1,0 +1,127 @@
+using System;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.UIElements;
+using UnityEngine.UIElements;
+
+namespace AbstractPixel.Settings.Editor
+{
+    /// <summary>
+    /// The Value foldout of an opened Setting. It changes with the kind: a range control for sliders, the options and a
+    /// Default picked from them for lists, a toggle for on/off. Other kinds show their Default field as it is.
+    /// </summary>
+    internal static class ValueFoldout
+    {
+        internal static void Fill(VisualElement content, SerializedProperty setting, ISettingBackend backend, Action changeFinished)
+        {
+            if (backend is FloatSliderSetting)
+            {
+                content.Add(Range(setting, false, changeFinished));
+                return;
+            }
+            if (backend is IntSliderSetting)
+            {
+                content.Add(Range(setting, true, changeFinished));
+                return;
+            }
+            if (backend is IOptionsSetting options)
+            {
+                AddList(content, setting, options);
+                return;
+            }
+            PropertyField defaultField = new PropertyField(SettingProperties.Field(setting, "DefaultValue"), "Default");
+            defaultField.tooltip = "The value a new player starts with, and the one Reset to Default goes back to.";
+            content.Add(defaultField);
+        }
+
+        private static VisualElement Range(SerializedProperty setting, bool isWholeNumbers, Action changeFinished)
+        {
+            SerializedProperty lowest = SettingProperties.Field(setting, "MinValue");
+            SerializedProperty highest = SettingProperties.Field(setting, "MaxValue");
+            SerializedProperty defaultValue = SettingProperties.Field(setting, "DefaultValue");
+            RangeWithDefault start = new RangeWithDefault(Read(lowest), Read(highest), Read(defaultValue), isWholeNumbers);
+            RangeWithDefaultField field = new RangeWithDefaultField(start);
+            field.Changed += _range => Save(_range, lowest, highest, defaultValue);
+            field.ChangeFinished += () =>
+            {
+                // A whole drag becomes one Undo step.
+                Undo.IncrementCurrentGroup();
+                changeFinished();
+            };
+            return field;
+        }
+
+        private static float Read(SerializedProperty number)
+        {
+            if (number.propertyType == SerializedPropertyType.Integer)
+            {
+                return number.intValue;
+            }
+            return number.floatValue;
+        }
+
+        private static void Save(RangeWithDefault range, SerializedProperty lowest, SerializedProperty highest, SerializedProperty defaultValue)
+        {
+            Write(lowest, range.Lowest);
+            Write(highest, range.Highest);
+            Write(defaultValue, range.Default);
+            Undo.SetCurrentGroupName("Change Setting range");
+            lowest.serializedObject.ApplyModifiedProperties();
+        }
+
+        private static void Write(SerializedProperty number, float value)
+        {
+            if (number.propertyType == SerializedPropertyType.Integer)
+            {
+                number.intValue = (int)Math.Round(value);
+                return;
+            }
+            number.floatValue = value;
+        }
+
+        private static void AddList(VisualElement content, SerializedProperty setting, IOptionsSetting options)
+        {
+            SerializedProperty defaultIndex = SettingProperties.Field(setting, "DefaultValue");
+            List<string> names = OptionNames(options);
+            if (names.Count == 0)
+            {
+                content.Add(PageParts.Hint("This list is built when the game runs (for example from the player's screen), so its Default is the first choice the player's machine offers."));
+                return;
+            }
+            int startIndex = Math.Max(0, Math.Min(defaultIndex.intValue, names.Count - 1));
+            PopupField<string> picker = new PopupField<string>("Default", names, startIndex);
+            picker.tooltip = "The choice a new player starts with.";
+            picker.RegisterValueChangedCallback(_change =>
+            {
+                defaultIndex.intValue = names.IndexOf(_change.newValue);
+                Undo.SetCurrentGroupName("Change Setting Default");
+                defaultIndex.serializedObject.ApplyModifiedProperties();
+            });
+            content.Add(picker);
+            SerializedProperty shownNames = SettingProperties.Field(setting, "OptionDisplayNames");
+            if (shownNames != null)
+            {
+                PropertyField optionsField = new PropertyField(shownNames, "Options");
+                optionsField.tooltip = "The names the player sees, in menu order.";
+                content.Add(optionsField);
+            }
+        }
+
+        private static List<string> OptionNames(IOptionsSetting options)
+        {
+            List<string> names = new List<string>();
+            string[] shown = options.OptionDisplayNames;
+            if (shown == null)
+            {
+                return names;
+            }
+            for (int index = 0; index < shown.Length; index++)
+            {
+                string name = string.IsNullOrEmpty(shown[index]) ? "Choice " + (index + 1) : shown[index];
+                // A popup cannot hold two equal names, so a repeat gets its place added.
+                names.Add(names.Contains(name) ? name + " (" + (index + 1) + ")" : name);
+            }
+            return names;
+        }
+    }
+}
