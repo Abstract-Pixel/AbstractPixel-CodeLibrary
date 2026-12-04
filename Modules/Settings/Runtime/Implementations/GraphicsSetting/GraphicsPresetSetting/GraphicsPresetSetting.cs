@@ -35,6 +35,8 @@ namespace AbstractPixel.Settings
             SettingsActions.OnSettingsLoaded += HandleSettingsLoaded;
 
             SubscribeToChildSettings();
+            SettingsActions.AnySettingChanged -= OnAnySettingChanged;
+            SettingsActions.AnySettingChanged += OnAnySettingChanged;
         }
 
         private void GenerateDefaultTiers()
@@ -86,13 +88,14 @@ namespace AbstractPixel.Settings
         private void HandleSettingsLoaded()
         {
             SubscribeToChildSettings();
-            UpdatePresetStateBasedOnChildSettings();
+            ShowPresetOfChildren();
         }
 
         public override void Deconstruct()
         {
             base.Deconstruct();
             SettingsActions.OnSettingsLoaded -= HandleSettingsLoaded;
+            SettingsActions.AnySettingChanged -= OnAnySettingChanged;
         }
 
         // =========================================================
@@ -127,6 +130,16 @@ namespace AbstractPixel.Settings
             QualitySettings.SetQualityLevel(selectedTier.UnityQualityIndex, true);
 
             // 2. Apply Custom Overrides Second (Our settings are the Ultimate Authority)
+            PushTierMappings(selectedTier);
+
+            PresetUpscaling.Apply(CurrentValue, PresetCount);
+
+            // Unlock the system now that we are done pushing values
+            isPushingPresetToChildren = false;
+        }
+
+        private static void PushTierMappings(QualityPresetTier selectedTier)
+        {
             foreach (SettingOverrideMapping mapping in selectedTier.Mappings)
             {
                 if (mapping.TargetSettingType == null || mapping.TargetSettingType.TBaseType == null)
@@ -143,9 +156,6 @@ namespace AbstractPixel.Settings
                 backend.TrySetFromBoxed(mapping.ValueMatching(backend.BoxedValue));
                 backend.ApplySettingLogic();
             }
-
-            // Unlock the system now that we are done pushing values
-            isPushingPresetToChildren = false;
         }
 
         // =========================================================
@@ -180,14 +190,45 @@ namespace AbstractPixel.Settings
 
         private void OnChildSettingChanged(ISettingBackend changedSetting)
         {
-            UpdatePresetStateBasedOnChildSettings();
+            ShowPresetOfChildren();
+        }
+
+        // The Upscaler rows are not tier mappings, so they are watched here.
+        private void OnAnySettingChanged(ISettingBackend changedSetting)
+        {
+            if (changedSetting is UpscalerSetting || changedSetting is UpscalerQualitySetting)
+            {
+                ShowPresetOfChildren();
+            }
+        }
+
+        /// <summary>First start: sets the Upscaler and its Quality the current preset asks for on this card.</summary>
+        internal void ApplyUpscalingOnly()
+        {
+            if (CurrentValue == customTierIndex || CurrentValue < 0)
+            {
+                SettingsActions.Get<UpscalerSetting>().UseBestForCard();
+                return;
+            }
+            isPushingPresetToChildren = true;
+            PresetUpscaling.Apply(CurrentValue, PresetCount);
+            isPushingPresetToChildren = false;
+        }
+
+        // Every tier but Custom.
+        private int PresetCount
+        {
+            get
+            {
+                return customTierIndex >= 0 ? OptionValues.Length - 1 : OptionValues.Length;
+            }
         }
 
         /// <summary>
         /// Looks at all the individual child settings (Shadows, Textures, etc.) and checks if their 
         /// current combination matches "Low", "Medium", "High", or if it should be changed to "Custom".
         /// </summary>
-        private void UpdatePresetStateBasedOnChildSettings()
+        private void ShowPresetOfChildren()
         {
             // If we are currently pushing a preset down, ignore the events echoing back up to us.
             if (isPushingPresetToChildren == true)
@@ -195,25 +236,7 @@ namespace AbstractPixel.Settings
                 return;
             }
 
-            // Assume the settings are "Custom" unless we find a perfect match below
-            int newPresetIndex = customTierIndex;
-
-            // Loop through all our defined presets (Low, Medium, High, etc.)
-            for (int i = 0; i < OptionValues.Length; i++)
-            {
-                if (i == customTierIndex)
-                {
-                    continue;
-                }
-
-                QualityPresetTier presetToCheck = OptionValues[i];
-
-                if (DoesPresetTierMatchAllChildSettings(presetToCheck) == true)
-                {
-                    newPresetIndex = i;
-                    break;
-                }
-            }
+            int newPresetIndex = MatchingTierIndex();
 
             // If the preset dropdown needs to change (e.g., to "Custom")
             if (CurrentValue != newPresetIndex)
@@ -226,12 +249,12 @@ namespace AbstractPixel.Settings
                 // the user's average choices so hidden engine settings scale properly!
                 if (newPresetIndex == customTierIndex)
                 {
-                    int dominantBaselineIndex = CalculateDominantBaselineTierIndex();
+                    int dominantBaselineIndex = DominantBaselineTier();
                     QualitySettings.SetQualityLevel(dominantBaselineIndex, true);
 
                     // Swapping the QualityLevel resets URP overrides back to asset defaults.
                     // We must re-apply the live custom settings on top of the new baseline asset!
-                    ReapplyAllLiveCustomSettings();
+                    ReapplyLiveSettings();
                 }
 
                 // Update the UI Dropdown visually to "Custom"
@@ -242,11 +265,28 @@ namespace AbstractPixel.Settings
             }
         }
 
+        // The first tier whose values all match the live Settings, or Custom.
+        private int MatchingTierIndex()
+        {
+            for (int i = 0; i < OptionValues.Length; i++)
+            {
+                if (i == customTierIndex)
+                {
+                    continue;
+                }
+                if (TierMatchesChildren(OptionValues[i]) && PresetUpscaling.Matches(i, PresetCount))
+                {
+                    return i;
+                }
+            }
+            return customTierIndex;
+        }
+
         /// <summary>
         /// Calculates the average quality level of all mapped child settings (0 = Low, 1 = Med, 2 = High).
         /// Returns the nearest QualityLevel index so Unity's URP asset matches the user's overall intent.
         /// </summary>
-        private int CalculateDominantBaselineTierIndex()
+        private int DominantBaselineTier()
         {
             if (OptionValues == null || OptionValues.Length == 0)
             {
@@ -293,7 +333,7 @@ namespace AbstractPixel.Settings
         /// Re-applies the live custom values of all mapped child settings.
         /// Called right after swapping QualitySettings.SetQualityLevel() to preserve custom tweaks.
         /// </summary>
-        private void ReapplyAllLiveCustomSettings()
+        private void ReapplyLiveSettings()
         {
             if (OptionValues == null || OptionValues.Length == 0)
             {
@@ -318,7 +358,7 @@ namespace AbstractPixel.Settings
             }
         }
 
-        private bool DoesPresetTierMatchAllChildSettings(QualityPresetTier tier)
+        private bool TierMatchesChildren(QualityPresetTier tier)
         {
             foreach (SettingOverrideMapping mapping in tier.Mappings)
             {

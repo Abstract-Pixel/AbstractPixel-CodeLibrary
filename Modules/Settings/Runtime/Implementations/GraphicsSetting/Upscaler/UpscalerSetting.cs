@@ -17,6 +17,7 @@ namespace AbstractPixel.Settings
         private UpscalerChoices choices;
         private bool listIsFinal;
         private string savedIdWaiting;
+        private bool hadSavedValue;
 
         public UpscalerSetting()
         {
@@ -43,16 +44,34 @@ namespace AbstractPixel.Settings
             }
         }
 
+        /// <summary>Picks the upscaler that suits this graphics card (DLSS on NVIDIA, FSR on AMD, else STP).</summary>
+        public void UseBestForCard()
+        {
+            SettingsActions.Set<UpscalerSetting>(choices.PositionOf(BestForCard()));
+        }
+
+        internal bool IsBestForCard()
+        {
+            return HasSelectedOption && SelectedOption == BestForCard();
+        }
+
+        private string BestForCard()
+        {
+            return UpscalerForCard.Pick(SystemInfo.graphicsDeviceVendorID, choices.Ids);
+        }
+
         protected override void OnInitialize()
         {
             // With domain reload off this object outlives a Play; a Play stopped before its first frame must not leave
             // an old waiting id behind for the next Play to save.
             listIsFinal = false;
             savedIdWaiting = null;
+            hadSavedValue = false;
             RenderPipelineManager.beginContextRendering -= FinishListAtFirstFrame;
 
             if (TryBuildFinalList())
             {
+                SettingsActions.WhenLoaded(PickForCardOnFirstStart);
                 return;
             }
             // Unity 6.7: URP lists its upscalers only once it renders, so the list is finished at the first frame.
@@ -84,6 +103,7 @@ namespace AbstractPixel.Settings
             {
                 return false;
             }
+            hadSavedValue = true;
 
             if (listIsFinal == false)
             {
@@ -114,6 +134,23 @@ namespace AbstractPixel.Settings
                 savedIdWaiting = null;
                 SettingsActions.Set<UpscalerSetting>(PositionOrOff(savedId));
             }
+            SettingsActions.WhenLoaded(PickForCardOnFirstStart);
+        }
+
+        // First start only: a saved pick, even Off, is the player's and stays.
+        private void PickForCardOnFirstStart()
+        {
+            if (hadSavedValue)
+            {
+                return;
+            }
+            GraphicsPresetSetting preset = SettingsActions.Get<GraphicsPresetSetting>();
+            if (preset != null)
+            {
+                preset.ApplyUpscalingOnly();
+                return;
+            }
+            UseBestForCard();
         }
 
         private bool TryBuildFinalList()
