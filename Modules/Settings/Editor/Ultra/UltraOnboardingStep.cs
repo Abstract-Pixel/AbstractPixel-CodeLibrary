@@ -14,7 +14,10 @@ namespace AbstractPixel.Settings.Editor
 
         private static string AddUltra()
         {
-            return UltraQualityLevel.AddWhereMissing(SettingsRegistryLookup.Find());
+            string line = UltraQualityLevel.AddWhereMissing(SettingsRegistryLookup.Find());
+            // Setup saved its own assets before this step, so this step saves what it changed.
+            AssetDatabase.SaveAssets();
+            return line;
         }
     }
 }
