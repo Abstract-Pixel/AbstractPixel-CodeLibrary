@@ -16,7 +16,7 @@ namespace AbstractPixel.Settings
         [SerializeField] private AnimationCurve fadeCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
         // World-space distance under which two selectables count as one row when picking the first option.
-        private const float RowTolerance = 0.01f;
+        private const float ROW_TOLERANCE = 0.01f;
 
         private Coroutine activeFadeRoutine;
 
@@ -32,7 +32,10 @@ namespace AbstractPixel.Settings
         {
             gameObject.SetActive(true);
             BecomeScrollContent();
-            if (activeFadeRoutine != null) StopCoroutine(activeFadeRoutine);
+            if (activeFadeRoutine != null)
+            {
+                StopCoroutine(activeFadeRoutine);
+            }
             activeFadeRoutine = StartCoroutine(FadeRoutine(1.0f, true, false));
             SetFirstElementSelected();
         }
@@ -53,13 +56,19 @@ namespace AbstractPixel.Settings
 
         public void HidePanel(bool _disableGameObject)
         {
-            if (activeFadeRoutine != null) StopCoroutine(activeFadeRoutine);
+            if (activeFadeRoutine != null)
+            {
+                StopCoroutine(activeFadeRoutine);
+            }
             activeFadeRoutine = StartCoroutine(FadeRoutine(0.0f, false, _disableGameObject));
         }
 
         public void HidePanelImmediate(bool _disableGameObject)
         {
-            if (activeFadeRoutine != null) StopCoroutine(activeFadeRoutine);
+            if (activeFadeRoutine != null)
+            {
+                StopCoroutine(activeFadeRoutine);
+            }
             panelCanvasGroup.alpha = 0.0f;
             gameObject.SetActive(!_disableGameObject);
         }
@@ -130,8 +139,8 @@ namespace AbstractPixel.Settings
 
                 Vector3 position = selectable.transform.position;
                 bool isFirstFound = firstSelectable == null;
-                bool isHigher = position.y > firstPosition.y + RowTolerance;
-                bool isSameRowFurtherLeft = Mathf.Abs(position.y - firstPosition.y) <= RowTolerance && position.x < firstPosition.x;
+                bool isHigher = position.y > firstPosition.y + ROW_TOLERANCE;
+                bool isSameRowFurtherLeft = Mathf.Abs(position.y - firstPosition.y) <= ROW_TOLERANCE && position.x < firstPosition.x;
                 if (isFirstFound || isHigher || isSameRowFurtherLeft)
                 {
                     firstSelectable = selectable;
