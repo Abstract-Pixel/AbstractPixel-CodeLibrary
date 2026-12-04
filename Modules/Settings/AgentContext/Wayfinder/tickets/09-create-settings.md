@@ -42,6 +42,18 @@ Usage guide: about 24% of a 5-hour window.
    own menu" on the menu copy shows the right part (`Content`). Record each manual step it needed; do not change
    game management's own-menu path (its gaps are the owner's call, map "Not yet specified").
 
+## Two onboardings, no clash (owner, 2026-12-04)
+There are two onboardings. **Settings onboarding** (Create Settings on the Settings Page) copies the Settings menu,
+Rows and Registry into the game; it never makes a game management state. **Game management onboarding** ("add a
+Settings menu for Start and Pause") copies the Settings module's menu through the ticket-09 hook and makes it a
+sub-state (ticket 09b). Either can run first:
+7. Settings first, then game management: game management finds the existing Game Copy (through the hook) and asks
+   "Use your existing Settings menu as the Settings sub-state?" instead of making a second copy.
+8. Game management first, then Settings: Create Settings finds the copy game management made and says so ("Settings
+   is already set up, by game management onboarding: <path>"), offering Select, never a duplicate.
+9. Each window says in one plain line what it did and what the other one will still do. TEST + PLAY both orders in a
+   scratch project; owner clip of both orders once they work (checked frames first).
+
 ## Done and verified
 
 - Tests pass (Settings and game management EditMode), lint clean, Lab and Rally compile clean.

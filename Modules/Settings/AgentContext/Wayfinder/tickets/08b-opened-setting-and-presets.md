@@ -77,3 +77,8 @@ LIB/Modules/Settings/Editor LIB/Core/Editor LIB/Modules/Settings/Runtime/Impleme
 - Checker A: 08a row 6b (tick box and ≡ drag handle with the real OS mouse in Rally's Editor) using PIPELINE.md "Real
   mouse and keyboard". Steps in Sessions/08a-settings-page-list/OWNER-SUMMARY.md. Record PASS/FAIL in this ticket's CHECKS.md.
 - Checker A: saving Rally's Registry from the page drops 67 lines of old fields: confirm no live field or saved value is lost.
+
+## Seen by the orchestrator in batch 1 stills (checker A: confirm and fix)
+- `stills/fov-760.png`: the Field Of View row says Default 64, the opened slider says "Default 70". One of them is wrong.
+- The All tab numbers restart at 1 for each Category (Graphics 1-9, then Display 1, 2...). In the All tab a
+  developer reads that as a broken order; show one running number in All, or show the Category per row.
