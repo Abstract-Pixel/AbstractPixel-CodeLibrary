@@ -8,14 +8,14 @@ namespace AbstractPixel.Settings
     {
         internal static void Apply(int presetLevel, int presetCount)
         {
-            UpscalerSetting upscaler = SettingsActions.Get<UpscalerSetting>();
+            UpscalerSetting upscaler = ListedSetting<UpscalerSetting>();
             if (upscaler == null)
             {
                 return;
             }
 
             upscaler.UseBestForCard();
-            if (SettingsActions.Get<UpscalerQualitySetting>() != null)
+            if (ListedSetting<UpscalerQualitySetting>() != null)
             {
                 SettingsActions.Set<UpscalerQualitySetting>(UpscalerQualityModes.ForPresetLevel(presetLevel, presetCount));
             }
@@ -24,7 +24,7 @@ namespace AbstractPixel.Settings
         /// <summary>False when the player changed the Upscaler or its Quality away from what this preset sets.</summary>
         internal static bool Matches(int presetLevel, int presetCount)
         {
-            UpscalerSetting upscaler = SettingsActions.Get<UpscalerSetting>();
+            UpscalerSetting upscaler = ListedSetting<UpscalerSetting>();
             if (upscaler == null)
             {
                 return true;
@@ -34,12 +34,32 @@ namespace AbstractPixel.Settings
                 return false;
             }
 
-            UpscalerQualitySetting quality = SettingsActions.Get<UpscalerQualitySetting>();
+            UpscalerQualitySetting quality = ListedSetting<UpscalerQualitySetting>();
             if (quality == null || upscaler.IsUpscaling == false)
             {
                 return true;
             }
             return quality.CurrentValue == UpscalerQualityModes.ForPresetLevel(presetLevel, presetCount);
+        }
+
+        // The Upscaler rows are optional for a game with a Graphics Preset, so a Registry without them is not an
+        // error. SettingsActions.Get would log one on every preset change.
+        private static TSetting ListedSetting<TSetting>() where TSetting : class, ISettingBackend
+        {
+            SettingsManager manager = SettingsStartup.Current;
+            if (manager == null)
+            {
+                return null;
+            }
+
+            foreach (ISettingBackend setting in manager.All)
+            {
+                if (setting is TSetting found)
+                {
+                    return found;
+                }
+            }
+            return null;
         }
     }
 }
