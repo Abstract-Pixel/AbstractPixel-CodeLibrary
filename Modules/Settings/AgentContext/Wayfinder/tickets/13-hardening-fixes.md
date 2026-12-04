@@ -63,3 +63,7 @@ LIB/Modules/Settings/Runtime LIB/Modules/Settings/Editor LIB/Modules/Settings/RE
 ## Carried from 08b (hand-off, 2026-12-04)
 
 - NEEDS BUILD: Rally build walk after the 08b renames (ApplySettingLogicInstantly -> ApplyLogicInstantly, Save/Load/RemoveFromDataTransferObject -> SaveToSaveData / LoadFromSaveData / RemoveFromSaveData, and the removed editor-only debug toolbar field). Rally compiles clean at 7d6fe6e2; the runtime change is renames only. Steps: PIPELINE.md, "The Rally build walk".
+
+## Carried from 07c (hand-off, 2026-12-05)
+
+- NEEDS BUILD: Rally build walk for Ultra (Graphics Preset Ultra in the player; quality level "Ultra" and main shadow map 4096 read; quit, relaunch, Ultra still set). Steps: PIPELINE.md, "The Rally build walk". Session: Sessions/07c-ultra-preset/HANDOFF.md.
