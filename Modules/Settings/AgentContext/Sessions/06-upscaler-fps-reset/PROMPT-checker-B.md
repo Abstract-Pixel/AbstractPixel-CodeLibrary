@@ -1,0 +1,8 @@
+You are the checker part B for ticket 06-upscaler-fps-reset.
+Read ~/.claude/skills/feature-run/CHECKER.md by path (do not use the Skill tool), then your ticket: LocalPackages/AbstractPixelLibrary/Modules/Settings/AgentContext/Wayfinder/tickets/06-upscaler-fps-reset.md
+Read nothing else until the ticket says so. Session folder: LocalPackages/AbstractPixelLibrary/Modules/Settings/AgentContext/Sessions/06-upscaler-fps-reset/. Last message: the four plain lines, then STATUS.
+Numbers (from SKILL.md): START_MAX 80000, WRAP_AT 250000, STOP_AT 275000, SMALL_BUG 90 lines, 1 file.
+Owner's priority: stability first (the builder's work complete, works through real input in Play mode and in a build, nothing around it broken); code review second (architecture, names, coupling, readability). Skip anything the lint covers (PIPELINE.md "Lint rules"); run lint once.
+Continues: LocalPackages/AbstractPixelLibrary/Modules/Settings/AgentContext/Sessions/06-upscaler-fps-reset/PROGRESS-CHECK.md and the handover in CHECK-REPORT.md. First fix B1 (BUG-LIST.md) if it fits SMALL_BUG, then passes 2, 3, 4 and 6; pass 5 (FSR on NVIDIA) is done: keep them listed for now, the owner decides later. Check B2 during pass 2. Keep reads short.
+Commit by path with the 06 prefix.
+Never end a turn to wait on an Editor or a build: wait inside the turn with a run_in_background loop (sleep 20). Editor check: `unity command editor status`. Stuck Editor or pop-up: close and reopen it with the unity CLI yourself (Steam closed). Unsaved scene you did not make: save it. Before any Rally player build, back up Rally's uncommitted font and material files and the owner's save (TRAPS.md), restore them after.

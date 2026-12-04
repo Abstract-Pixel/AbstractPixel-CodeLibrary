@@ -43,3 +43,42 @@ module (a new optional dependency). Owner choice:
 - Left: Upscaler Off/FSR 1/STP in Rally Play with URP asset read-back and stills at render scale 0.5; render scale
   unavailable while Off (B2); Reset on Display tab; build walk; UI Scale clip (OWNER-REQUESTS item 2); B1 first, so
   runs stop writing the Editor save.
+
+# Checker B (CONTINUE at WRAP_AT, ctx 250k)
+
+## Passes
+- B1 fixed first (Rally `ProbeSaveIsolation.cs` cleared the old folder; details in BUG-LIST).
+- Pass 2 done: Upscaler lists Off, FSR 1, STP. Each one read back from the URP asset in Play (runner
+  `componentValue` on `GraphicsSettings.currentRenderPipeline.*`): FSR 1 = FSR, MSAA kept; STP = STP, MSAA 1;
+  back to Off = Auto, scale 1.0, MSAA back on. Stills at render scale about 0.52 show each image change.
+  Render Scale is skipped by gamepad navigation while Off. Reset to Defaults on Display puts the FPS Counter and
+  Frame Rate back. Lab EditMode 58/58, PlayMode 6/6, Rally compile fresh at 5cd592a3.
+
+## Found and fixed
+4. B3: Render Scale kept the URP asset's own value while Off (Settings outlive a Play with domain reload off).
+   `BaseSetting.Initialize` now starts every Setting available. Library 5cd592a3, test first.
+5. B1: probe save isolation (Rally AgentScripts, uncommitted).
+
+## Still open
+- B2 (Render Scale text "1%"): real, older than 06, needs code plus 3 Registry assets. Not small.
+- My mistake: one run wrote the owner's Rally Editor save; values restored, bytes not (BUG-LIST).
+
+## Surprises
+- Render Scale row does not look greyed while Off in Rally's menu; only navigation skips it.
+- Picking an Upscaler or moving Render Scale turns Graphics Preset to Custom.
+- The "R to reset to stable ground" hint draws over the pause/Settings menu (Rally HUD, not 06).
+- A throwaway save starts as a copy of the Editor save, so it is not a first launch (90 FPS, render scale 1.1).
+
+## Handover (next checker)
+- Left: pass 3 (Rally build walk + URP read-back in the player, FPS vs frame count over 5 s, Reset survives a
+  restart), pass 4 (UI Scale clip, OWNER-REQUESTS item 2), pass 6 (review + close). Pass 5 stays OWNER.
+- Rally library clone is on 5cd592a3 (B3 fix). Rally uncommitted: B1 fix in `AgentScripts/Probes/Tools/ProbeSaveIsolation.cs`
+  and `AgentScripts/README.md`, plus the earlier menu and Registry fixes.
+- Scenarios in `scenarios/`: c06_up, c06_off, c06_fsr1, c06_stp, c06_reset (all `useThrowawaySave: true`).
+  Never run one without it: the runner then turns the throwaway save off on purpose and the real save is written.
+- Menu navigation: the Upscaler row is 2 DpadDown after RightShoulder on the first Settings visit only; later
+  visits differ, and while Off DpadDown skips Render Scale. Do the whole check in one visit.
+- `afterRun: keep` does not keep Play with a throwaway save (the runner stops it). Read values inside the run with
+  `componentValue` (static members work).
+- Review notes so far: B3 shows Registry Settings carry non-saved state between Plays; other non-saved fields
+  (`UpscalerSetting.savedIdWaiting`, `listIsFinal`) are worth the same look in pass 6.
