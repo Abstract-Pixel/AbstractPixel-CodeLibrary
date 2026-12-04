@@ -14,7 +14,7 @@ namespace AbstractPixel.Settings
         [field: SerializeField] 
         public float MaxValue { get; protected set; } = 1.0f;
 
-        [field:Header("DisplayConfiguration")]
+        [field: Header("Number the player sees in the menu")]
         [field: SerializeField]
         public float DisplayMinValue { get; protected set; } = 0.0f;
 

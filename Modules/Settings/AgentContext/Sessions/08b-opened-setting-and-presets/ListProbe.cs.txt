@@ -1,0 +1,23 @@
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public static class ListProbe
+{
+    public static string Measure()
+    {
+        string report = "";
+        foreach (EditorWindow window in Resources.FindObjectsOfTypeAll<EditorWindow>())
+        {
+            if (window.GetType().Name != "ProjectSettingsWindow") continue;
+            window.rootVisualElement.Query<ListView>().ForEach(list =>
+            {
+                ScrollView inner = list.Q<ScrollView>();
+                VisualElement e = inner; string chain = ""; while (e != null && e != list.parent) { chain += e.GetType().Name + "(" + e.layout.height + " grow=" + e.resolvedStyle.flexGrow + " shrink=" + e.resolvedStyle.flexShrink + " minH=" + e.resolvedStyle.minHeight + ") < "; e = e.parent; } report += chain + " content=" + inner.contentContainer.layout.height + " viewport=" + inner.contentViewport.layout.height + " :: " + list.bindingPath + " h=" + list.layout.height + " scroll=" + inner.scrollOffset.y + " items=" + list.itemsSource?.Count + " fixedH=" + list.fixedItemHeight + " vh=" + list.virtualizationMethod + " | ";
+                inner.scrollOffset = Vector2.zero; inner.style.flexShrink = 0; list.style.flexShrink = 0; for (VisualElement up = list.parent; up != null && !up.ClassListContains("settings-opened"); up = up.parent) { report += "^" + up.GetType().Name + ":" + up.layout.height + ":" + up.resolvedStyle.flexShrink + ":" + up.resolvedStyle.height + " "; }
+            });
+            window.Repaint();
+        }
+        return report;
+    }
+}

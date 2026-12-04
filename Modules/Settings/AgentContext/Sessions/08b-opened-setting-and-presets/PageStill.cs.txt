@@ -43,7 +43,7 @@ public static class PageStill
     {
         EditorWindow window = Window();
         int count = 0;
-        window.rootVisualElement.Query<ScrollView>().ForEach(view => { view.scrollOffset = new Vector2(0, y); count++; });
+        window.rootVisualElement.Query<ScrollView>().ForEach(view => { if (view.GetFirstAncestorOfType<ListView>() == null && view.Q<ScrollView>(className: "settings-none") == null && count < 99) { view.scrollOffset = new Vector2(0, y); count++; } });
         window.Repaint();
         return "scrolled " + count;
     }
