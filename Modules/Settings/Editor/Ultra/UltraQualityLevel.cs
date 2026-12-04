@@ -81,9 +81,22 @@ namespace AbstractPixel.Settings.Editor
                 return false;
             }
             Undo.RecordObject(registry, "Add Ultra Graphics Preset tier");
+            AddUltraOptions(registry);
             bool added = GraphicsPresetUltra.Add(preset, ultraIndex);
             EditorUtility.SetDirty(registry);
             return added;
+        }
+
+        // The Ultra tier picks the Ultra option of Shadow, Lighting and Terrain, so a Registry from before Ultra needs it.
+        private static void AddUltraOptions(SettingsRegistry registry)
+        {
+            foreach (SettingsCategoryGroup group in registry.AllSettingsList)
+            {
+                foreach (ISettingBackend setting in group.Settings)
+                {
+                    UltraOptions.AddTo(setting);
+                }
+            }
         }
 
         private static GraphicsPresetSetting FindPreset(SettingsRegistry registry)

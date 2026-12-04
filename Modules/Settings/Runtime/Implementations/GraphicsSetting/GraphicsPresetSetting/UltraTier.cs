@@ -12,8 +12,7 @@ namespace AbstractPixel.Settings
     {
         internal const string NAME = "Ultra";
 
-        // Option index of each graphics list at its best. Texture Quality counts down (0 = Full).
-        private const int HIGHEST_OF_THREE = 2;
+        // Option index of each graphics list at its best (Shadow, Lighting, Terrain: UltraOptions). Texture Quality counts down (0 = Full).
         private const int FULL_TEXTURES = 0;
         private const int MSAA_4X = 2;
 
@@ -43,7 +42,7 @@ namespace AbstractPixel.Settings
             Type target = highMapping.TargetSettingType != null ? highMapping.TargetSettingType.TBaseType : null;
             if (target == typeof(ShadowQualitySetting) || target == typeof(LightingQualitySetting) || target == typeof(TerrainQualitySetting))
             {
-                ultraMapping.IntValue = Mathf.Max(highMapping.IntValue, HIGHEST_OF_THREE);
+                ultraMapping.IntValue = Mathf.Max(highMapping.IntValue, UltraOptions.ULTRA_OPTION);
             }
             else if (target == typeof(TextureQualitySetting))
             {

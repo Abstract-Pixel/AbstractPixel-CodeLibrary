@@ -27,9 +27,9 @@ namespace AbstractPixel.Settings.Tests
 
             Assert.AreEqual("Ultra", ultra.TierName);
             Assert.AreEqual(3, ultra.UnityQualityIndex);
-            Assert.AreEqual(2, IntFor<ShadowQualitySetting>(ultra), "Shadows High");
-            Assert.AreEqual(2, IntFor<LightingQualitySetting>(ultra), "Lighting High");
-            Assert.AreEqual(2, IntFor<TerrainQualitySetting>(ultra), "Terrain High");
+            Assert.AreEqual(UltraOptions.ULTRA_OPTION, IntFor<ShadowQualitySetting>(ultra), "Shadows Ultra");
+            Assert.AreEqual(UltraOptions.ULTRA_OPTION, IntFor<LightingQualitySetting>(ultra), "Lighting Ultra");
+            Assert.AreEqual(UltraOptions.ULTRA_OPTION, IntFor<TerrainQualitySetting>(ultra), "Terrain Ultra");
             Assert.AreEqual(0, IntFor<TextureQualitySetting>(ultra), "Textures Full");
             Assert.AreEqual(2, IntFor<HardwareAntiAliasingSetting>(ultra), "MSAA 4x");
             Assert.AreEqual(UltraTier.SMAA_HIGH, IntFor<SoftwareAntiAliasingSetting>(ultra), "SMAA High");

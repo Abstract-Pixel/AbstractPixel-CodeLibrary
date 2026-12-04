@@ -15,41 +15,29 @@ namespace AbstractPixel.Settings
 
         private void GenerateDefaultOptions()
         {
-            OptionDisplayNames = new string[] { "Low", "Medium", "High" };
+            OptionDisplayNames = new string[] { "Low", "Medium", "High", "Ultra" };
             DefaultValue = 1; // Default to "Medium"
 
+            // Ultra is last, so option numbers saved before it still match.
             OptionValues = new ShadowOptionData[]
             {
-                // Index 0: LOW
-                new ShadowOptionData
-                {
-                    MaxShadowDistance = 30.0f,
-                    ShadowCascadeCount = 1,
-                    ShadowDepthBias = 1.0f,
-                    ShadowNormalBias = 1.0f,
-                    MainLightShadowResolution = 512,
-                    AdditionalLightShadowAtlasResolution = 512
-                },
-                // Index 1: MEDIUM
-                new ShadowOptionData
-                {
-                    MaxShadowDistance = 75.0f,
-                    ShadowCascadeCount = 2,
-                    ShadowDepthBias = 1.0f,
-                    ShadowNormalBias = 1.0f,
-                    MainLightShadowResolution = 1024,
-                    AdditionalLightShadowAtlasResolution = 1024
-                },
-                // Index 2: HIGH
-                new ShadowOptionData
-                {
-                    MaxShadowDistance = 150.0f,
-                    ShadowCascadeCount = 4,
-                    ShadowDepthBias = 1.0f,
-                    ShadowNormalBias = 1.0f,
-                    MainLightShadowResolution = 2048,
-                    AdditionalLightShadowAtlasResolution = 2048
-                }
+                Option(maxDistance: 30f, cascades: 1, resolution: 512),
+                Option(maxDistance: 75f, cascades: 2, resolution: 1024),
+                Option(maxDistance: 150f, cascades: 4, resolution: 2048),
+                Option(maxDistance: 250f, cascades: 4, resolution: 4096)
+            };
+        }
+
+        private static ShadowOptionData Option(float maxDistance, int cascades, int resolution)
+        {
+            return new ShadowOptionData
+            {
+                MaxShadowDistance = maxDistance,
+                ShadowCascadeCount = cascades,
+                ShadowDepthBias = 1.0f,
+                ShadowNormalBias = 1.0f,
+                MainLightShadowResolution = resolution,
+                AdditionalLightShadowAtlasResolution = resolution
             };
         }
 

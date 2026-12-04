@@ -12,7 +12,8 @@ namespace AbstractPixel.Settings.Editor
     {
         private const int SHADOWMAP_4096 = 4096;
         private const int MSAA_4X = 4;
-        private const float ULTRA_SHADOW_DISTANCE = 150f;
+        // Same as Shadow Quality's Ultra option, which rewrites these when the player picks Ultra.
+        private const float ULTRA_SHADOW_DISTANCE = 250f;
 
         internal static RenderPipelineAsset CopyOf(RenderPipelineAsset source)
         {

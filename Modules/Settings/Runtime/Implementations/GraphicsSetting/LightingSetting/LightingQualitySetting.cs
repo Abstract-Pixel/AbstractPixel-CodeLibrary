@@ -15,14 +15,15 @@ namespace AbstractPixel.Settings
 
         private void GenerateDefaultOptions()
         {
-            OptionDisplayNames = new string[] { "Low", "Medium", "High" };
+            OptionDisplayNames = new string[] { "Low", "Medium", "High", "Ultra" };
             DefaultValue = 1; // Default to "Medium"
 
             OptionValues = new LightingOptionData[]
             {
                 new LightingOptionData { MaxAdditionalLightsPerObject = 2 }, // Low
                 new LightingOptionData { MaxAdditionalLightsPerObject = 4 }, // Medium
-                new LightingOptionData { MaxAdditionalLightsPerObject = 8 }  // High
+                new LightingOptionData { MaxAdditionalLightsPerObject = 8 }, // High
+                new LightingOptionData { MaxAdditionalLightsPerObject = 8 }  // Ultra: 8 is URP's most per object
             };
         }
 

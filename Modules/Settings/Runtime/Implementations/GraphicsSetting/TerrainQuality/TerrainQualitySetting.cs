@@ -14,9 +14,9 @@ namespace AbstractPixel.Settings
 
         private void GenerateDefaultOptions()
         {
-            OptionDisplayNames = new string[] { "Low", "Medium", "High" };
+            OptionDisplayNames = new string[] { "Low", "Medium", "High", "Ultra" };
             DefaultValue = 1; // Medium
-            OptionValues = TerrainQualityPresets.LowMediumHigh();
+            OptionValues = TerrainQualityPresets.LowToUltra();
         }
 
         // Unity's own list of active Terrains: the Setting keeps no list. A Terrain that turns on later needs a

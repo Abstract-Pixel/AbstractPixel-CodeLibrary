@@ -36,6 +36,17 @@ namespace AbstractPixel.Settings
             }
         }
 
+        internal void AppendOption(TOption optionValue, string optionDisplayName)
+        {
+            TOption[] values = new TOption[OptionValues.Length + 1];
+            OptionValues.CopyTo(values, 0);
+            values[OptionValues.Length] = optionValue;
+            string[] names = new string[OptionDisplayNames.Length + 1];
+            OptionDisplayNames.CopyTo(names, 0);
+            names[OptionDisplayNames.Length] = optionDisplayName;
+            SetOptions(values, names);
+        }
+
         protected void SetOptions(TOption[] optionValues, string[] optionDisplayNames)
         {
             OptionValues = optionValues;
