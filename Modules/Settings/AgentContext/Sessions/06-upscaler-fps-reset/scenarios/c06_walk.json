@@ -1,0 +1,684 @@
+{
+ "name": "c06_walk",
+ "start": "Assets/[1]Project/GameplaySystems/GameCore/Stages/Stage1/Levels/Level 2/level 2.unity",
+ "timeoutSeconds": 300,
+ "useThrowawaySave": true,
+ "notProven": "image change and labels read from stills",
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 1280,
+   "y": 800
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 40
+  },
+  {
+   "do": "carImmune",
+   "value": 600
+  },
+  {
+   "do": "recordStart",
+   "name": "uiscale"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "hud_default"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "repeat",
+   "count": 5,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "repeat",
+   "count": 15,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadLeft"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.12
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "screenshot",
+   "name": "uiscale_small_menu"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "hud_small"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "repeat",
+   "count": 5,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "repeat",
+   "count": 30,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadRight"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.12
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "hud_large"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "repeat",
+   "count": 5,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "repeat",
+   "count": 10,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadLeft"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.12
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "recordStop"
+  },
+  {
+   "do": "recordStart",
+   "name": "fps_upscaler"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "repeat",
+   "count": 8,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "screenshot",
+   "name": "fps_row"
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "repeat",
+   "count": 2,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "screenshot",
+   "name": "fps_set"
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_tab"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "screenshot",
+   "name": "upscaler_row"
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "screenshot",
+   "name": "upscaler_open"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "screenshot",
+   "name": "renderscale_row"
+  },
+  {
+   "do": "repeat",
+   "count": 15,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadLeft"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.12
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "screenshot",
+   "name": "fsr1_menu"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "fsr1_game"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "screenshot",
+   "name": "stp_menu"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "stp_game"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "repeat",
+   "count": 2,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadUp"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "screenshot",
+   "name": "off_menu"
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "off_game"
+  },
+  {
+   "do": "recordStop"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "noNewErrors"
+   }
+  }
+ ]
+}
