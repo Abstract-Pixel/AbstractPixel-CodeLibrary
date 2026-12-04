@@ -175,3 +175,12 @@ have. These go to the owner walk (ticket 16).
 
 Token caps come from LIMITS.md. The usage guide per mega group is in `AC/Wayfinder/BRIEF.md`. Nobody calls
 `budget start` inside a run.
+
+## Real mouse and keyboard (owner away, 2026-12-04)
+- `powershell -File Modules/Settings/AgentContext/Tools/os_input.ps1 <focus|where|click|drag|wheel|key> ...` sends real
+  Windows input (cursor, clicks, drags, wheel, keys). Use it when a row asks for the real OS mouse or keyboard, after
+  checking with Unity's own events. `focus` first, then act; take a Unity still before and after.
+- Only Unity Editor and Unity player windows. Never touch Windows Security, sign-in, UAC, browser or other windows.
+  Owner rule: the only Windows boxes an agent may answer are Windows Firewall network-access prompts for Unity or a
+  Unity build: choose Private networks only, never Public. Anything else: leave it and note it.
+- The owner is away for 3 days: an OWNER row that needs real input is tried with this tool before it is left OWNER.

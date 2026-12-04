@@ -72,3 +72,8 @@ Angles: Rally's real Registry; a long description; 480 px width.
 LIB/Modules/Settings/Editor LIB/Core/Editor LIB/Modules/Settings/Runtime/Implementations/GraphicsSetting/GraphicsPresetSetting
 
 ## From ticket NN
+
+## From ticket 08a
+- Checker A: 08a row 6b (tick box and ≡ drag handle with the real OS mouse in Rally's Editor) using PIPELINE.md "Real
+  mouse and keyboard". Steps in Sessions/08a-settings-page-list/OWNER-SUMMARY.md. Record PASS/FAIL in this ticket's CHECKS.md.
+- Checker A: saving Rally's Registry from the page drops 67 lines of old fields: confirm no live field or saved value is lost.
