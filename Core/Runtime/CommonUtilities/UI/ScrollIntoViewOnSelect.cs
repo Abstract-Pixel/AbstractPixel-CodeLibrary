@@ -26,40 +26,7 @@ namespace AbstractPixel.Core
                 return;
             }
 
-            ScrollToShow(scrollRect);
-        }
-
-        /// <summary>Moves the content vertically by the amount this item sticks out of the viewport, if any.</summary>
-        private void ScrollToShow(ScrollRect _scrollRect)
-        {
-            // The dropdown builds its list this frame; lay it out first so the item rects are final.
-            Canvas.ForceUpdateCanvases();
-
-            RectTransform viewport = _scrollRect.viewport != null ? _scrollRect.viewport : (RectTransform)_scrollRect.transform;
-            Bounds itemInViewport = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, transform);
-            Rect viewportRect = viewport.rect;
-
-            float overflowAbove = itemInViewport.max.y - viewportRect.yMax;
-            float overflowBelow = viewportRect.yMin - itemInViewport.min.y;
-
-            float contentShift = 0f;
-            if (overflowAbove > 0f)
-            {
-                contentShift = -overflowAbove;
-            }
-            else if (overflowBelow > 0f)
-            {
-                contentShift = overflowBelow;
-            }
-
-            if (Mathf.Approximately(contentShift, 0f))
-            {
-                return;
-            }
-
-            _scrollRect.StopMovement();
-            RectTransform content = _scrollRect.content;
-            content.anchoredPosition += new Vector2(0f, contentShift);
+            ScrollRectReveal.ScrollToShow(scrollRect, transform);
         }
     }
 }

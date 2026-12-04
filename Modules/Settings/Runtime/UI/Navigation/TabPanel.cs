@@ -31,9 +31,24 @@ namespace AbstractPixel.Settings
         public void ShowPanel()
         {
             gameObject.SetActive(true);
+            BecomeScrollContent();
             if (activeFadeRoutine != null) StopCoroutine(activeFadeRoutine);
             activeFadeRoutine = StartCoroutine(FadeRoutine(1.0f, true, false));
             SetFirstElementSelected();
+        }
+
+        // Tabs share one scroll area: the shown tab becomes its content and starts at the top.
+        private void BecomeScrollContent()
+        {
+            ScrollRect scrollRect = GetComponentInParent<ScrollRect>();
+            if (scrollRect == null)
+            {
+                return;
+            }
+
+            scrollRect.StopMovement();
+            scrollRect.content = (RectTransform)transform;
+            scrollRect.verticalNormalizedPosition = 1f;
         }
 
         public void HidePanel(bool _disableGameObject)
