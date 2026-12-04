@@ -131,21 +131,27 @@ namespace AbstractPixel.GameManagement.Editor
                     problem.RemoveFromClassList("gm-shown");
                 }
             });
-            field.RegisterValueChangedCallback(_change =>
+            WatchPrefabField(field, problem, _onPrefab);
+            card.Q<Button>("learnMore").clicked += () => GameManagementDocs.Open(GameManagementDocTopics.OnboardingPaths);
+            return card;
+        }
+
+        // A picked prefab that cannot be used is cleared at once, with the reason shown under the field.
+        private static void WatchPrefabField(ObjectField _field, Label _problem, System.Action<GameObject> _onPrefab)
+        {
+            _field.RegisterValueChangedCallback(_change =>
             {
                 GameObject picked = _change.newValue as GameObject;
                 string reason = PrefabProblem(picked);
-                problem.text = reason;
-                problem.EnableInClassList("gm-shown", reason != null);
+                _problem.text = reason;
+                _problem.EnableInClassList("gm-shown", reason != null);
                 if (reason != null)
                 {
-                    field.SetValueWithoutNotify(null);
+                    _field.SetValueWithoutNotify(null);
                     picked = null;
                 }
                 _onPrefab(picked);
             });
-            card.Q<Button>("learnMore").clicked += () => GameManagementDocs.Open(GameManagementDocTopics.OnboardingPaths);
-            return card;
         }
 
         private static void ShowPath(VisualElement _card, VisualElement _ownExtra, bool _useOwn)

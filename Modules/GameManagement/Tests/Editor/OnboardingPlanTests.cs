@@ -195,7 +195,7 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void ReadyLines_SettingsModuleCopiesItsMenu()
+        public void ReadyLines_SettingsCopy()
         {
             OnboardingChoices choices = new OnboardingChoices();
             choices.SettingsModuleFound = true;
@@ -204,7 +204,7 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void ReadyLines_ExistingSettingsMenuIsUsed()
+        public void ReadyLines_ExistingMenu()
         {
             OnboardingChoices choices = new OnboardingChoices();
             choices.SettingsModuleFound = true;
