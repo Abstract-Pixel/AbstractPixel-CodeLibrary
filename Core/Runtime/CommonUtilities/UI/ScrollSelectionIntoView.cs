@@ -39,8 +39,30 @@ namespace AbstractPixel.Core
             bool selectedInsideContent = selected != null && scrollRect.content != null && selected.transform.IsChildOf(scrollRect.content);
             if (selectedInsideContent)
             {
-                ScrollRectReveal.ScrollToShow(scrollRect, selected.transform);
+                ScrollRectReveal.ScrollToShow(scrollRect, FindRowOf(selected.transform));
             }
+        }
+
+        /// <summary>
+        /// The list row that holds the selected control. A row's label and frame can reach past its control (a
+        /// dropdown box inside a taller row), so showing only the control left half the row under the edge.
+        /// A row is a direct child of the content, or a child of a vertical list inside it.
+        /// </summary>
+        private Transform FindRowOf(Transform _selected)
+        {
+            Transform candidate = _selected;
+            while (candidate.parent != null && candidate.parent != scrollRect.content)
+            {
+                bool parentIsVerticalList = candidate.parent.GetComponent<VerticalLayoutGroup>() != null;
+                if (parentIsVerticalList)
+                {
+                    return candidate;
+                }
+
+                candidate = candidate.parent;
+            }
+
+            return candidate;
         }
     }
 }
