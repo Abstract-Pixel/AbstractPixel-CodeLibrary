@@ -1,0 +1,18 @@
+# 07 checker progress (builder code 9180d1bd, notes 7d9efdca)
+
+Passes:
+1. State: repos, owner hashes (check/), Lab compile, lint once, EditMode + PlayMode suite once.
+2. Rally settings walk (PIPELINE.md), Rally Play mode, real keys + virtual pad.
+3. Rally build walk (dev Mono build, PIPELINE.md), with Cinemachine and BroAudio present: volume and camera Settings work in the player.
+4. Unity 6.7 compile in GmStrangerTest itself (6000.7.0b4): 0 errors in the Settings assemblies.
+5. Review (names, duplication, null/destroyed, events, tests that pass without code).
+6. Close: owner hashes, map row 07 done, commit, push.
+
+Nothing visible changed except Render Scale 10-150: no clips (prompt).
+
+## Checker A
+- [x] 1 State: PASS; fixed UAL warnings in MissingPackageReport (48ebc754). ctx 164k
+- [~] 2 Rally settings walk: steps 1 and 3 (load) PASS; step 2 script out of step, 3-5 not run. ctx ~205k
+- Stopped here: the rest (walk fix + steps 2-5, build walk, 6.7, review) will not fit before WRAP_AT 250k.
+  Handover in CHECK-REPORT.md. Lab and Rally owner files match; owner save 20/20 restored.
+

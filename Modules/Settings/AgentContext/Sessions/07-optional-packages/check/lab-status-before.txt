@@ -1,0 +1,6 @@
+ M Assets/SaveSystemLab/Settings/LabSettingsRegistry.asset
+ M LocalPackages/AbstractPixelLibrary
+ M ProjectSettings/ProjectSettings.asset
+ M ProjectSettings/QualitySettings.asset
+?? Assets/_Recovery.meta
+?? Assets/_Recovery/
