@@ -52,3 +52,10 @@ fresh project, and a re-check of each code finding.
 LIB/Modules/Settings/Runtime LIB/Modules/Settings/Editor LIB/Modules/Settings/README.md
 
 ## From ticket NN
+
+## Carried from 07b (hand-off, 2026-12-04)
+
+- UNVERIFIED: image sharpness at each render scale. Clips are 480p. Steps: Rally at 1080p, Native, Quality and Performance; compare a fixed frame.
+- NEEDS BUILD: B1 BroAudio volume after restart. Steps: Rally dev player, Master Volume 0.5, quit, fresh launch, BroAudio mixer Master should read -6 dB.
+- OWNER (deferred to 18/09): Upscaling group and scroll bars in the library template prefabs (BaseSettingsMenu, GraphicSettingsPanel); GmStrangerTest scroll clip.
+- Older from 07, not fixed: FOV shows 64% for 70; Reset to Defaults text over Horizontal Sensitivity; Low plus VSync change switches Low to Medium.
