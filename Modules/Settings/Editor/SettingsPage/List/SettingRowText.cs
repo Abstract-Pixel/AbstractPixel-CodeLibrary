@@ -36,7 +36,7 @@ namespace AbstractPixel.Settings.Editor
             }
             if (setting is FloatSliderSetting floatSlider)
             {
-                return floatSlider.DisplayValueFor(floatSlider.DefaultValue).ToString("0.##", CultureInfo.InvariantCulture);
+                return floatSlider.DisplayValueFor(floatSlider.DefaultValue).ToString("0", CultureInfo.InvariantCulture);
             }
             PropertyInfo defaultProperty = setting.GetType().GetProperty("DefaultValue", BindingFlags.Public | BindingFlags.Instance);
             object value = defaultProperty != null ? defaultProperty.GetValue(setting) : null;
