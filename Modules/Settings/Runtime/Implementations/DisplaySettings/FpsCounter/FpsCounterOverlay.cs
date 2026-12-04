@@ -8,6 +8,9 @@ namespace AbstractPixel.Settings
     /// The FPS counter's own overlay canvas, made in code and kept across scenes. Drawn above every game canvas.
     /// </summary>
     [AddComponentMenu("")]
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal sealed class FpsCounterOverlay : MonoBehaviour
     {
         private const int DRAW_ABOVE_EVERYTHING = 32760;
