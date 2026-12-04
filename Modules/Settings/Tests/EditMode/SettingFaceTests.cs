@@ -35,6 +35,20 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(0, setting.ApplyCount);
         }
 
+        // With domain reload off, a Registry's Settings live on from one Play to the next. One left unavailable by the
+        // last Play must start available again, or the next rule check sees no change and never applies the fallback
+        // (Render Scale kept the URP asset's own value while the Upscaler was Off).
+        [Test]
+        public void InitializeMakesTheSettingAvailableAgain()
+        {
+            TestToggleSetting setting = new TestToggleSetting();
+            setting.SetAvailable(false);
+
+            setting.Initialize();
+
+            Assert.IsTrue(setting.IsAvailable);
+        }
+
         [Test]
         public void DefaultsComeFromTheConstructor()
         {

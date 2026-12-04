@@ -109,6 +109,9 @@ namespace AbstractPixel.Settings
 
         public void Initialize()
         {
+            // Registry Settings outlive a Play when domain reload is off: start available, so the first rule check
+            // that turns this Setting off still runs OnAvailabilityChanged.
+            IsAvailable = true;
             OnInitialize();
             CurrentValue = DefaultValue;
         }
