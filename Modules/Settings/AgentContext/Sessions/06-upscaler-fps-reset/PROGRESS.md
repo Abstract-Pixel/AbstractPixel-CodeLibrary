@@ -5,8 +5,8 @@ Start size: 120k (over START_MAX 80k: ~70k fixed tools/system prompt; reads: DES
 - [x] 1 Upscaler setting (6.3 path + 6.7 path, saved id, fallback to Off) - code + TEST pass. ctx 185k
 - [x] 2 Render scale unavailable while Off; MSAA off while temporal, restored after - code + Template rules. ctx 195k
 - [x] 3 FPS counter setting + overlay + counter maths - code + TEST pass. Not played yet.
-- [ ] 4 Reset to Defaults button on each tab of BaseSettingsMenu.prefab (script ResetCategoryButton exists; prefab not edited)
-- [ ] 5 Rally Registry + Rally menu rows + Rally menu reset button
+- [x] 4 Reset button on 3 tabs of BaseSettingsMenu.prefab (061f5540; Unity 7 font swap reverted by hand). ctx 125k
+- [x] 5 Rally Registry (Upscaler, FPS, both rules) + Rally SettingsMenu.prefab rows ([UpscalerSetting] before render scale, [FpsCounterSetting] after VSync) + Reset button on 4 tabs. Uncommitted in Rally (on top of ticket 05's uncommitted Registry/menu changes). Rally compile clean. ctx 150k
 - [ ] Checks: Rally compile, PLAY walk, build walk, stills, owner videos, Unity 6.7 compile
 
 ## Handover
@@ -19,3 +19,8 @@ Open findings / to check:
 - On 6.7+ the list is finished at the first rendered frame (beginContextRendering); a saved id is held until then and re-applied with SettingsActions.Set. Needs a PLAY check with a saved STP.
 - FPS overlay uses TMP default font (TMP_Settings); check it shows in a build.
 Uncommitted: none of mine.
+
+## Builder 2 notes
+- Rally Play BLOCKED: runner refuses, MainMenu scene in Rally Editor has unsaved changes (likely from my prefab saves); discarding them was denied by the permission check. Scenario ready: AgentScripts/Probes/Scenarios/s06_walk.json (UI scale small/large, FPS, Upscaler FSR1/STP/Off at render scale 0.5).
+- GmStrangerTest library moved to 061f5540; Editor opened with unity open.
+- 6.7 compile failed then fixed (1b4ab09a); 6.7 PLAY of UrpUpscaler path ok. Lab Editor stuck on save dialog; Rally Play blocked. BLOCKED. ctx ~215k
