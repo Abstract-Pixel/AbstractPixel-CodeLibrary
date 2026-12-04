@@ -20,3 +20,8 @@ Start: library main b0c70141 (code = bc68c0f2). Rally library clone at bc68c0f2.
 
 ## Handover
 See CHECK-REPORT.md "Handover (checker B)".
+
+# Checker B
+- B1-B6 fixed, rows 1-2 stills in Rally. ctx ~150k.
+- 6.7 compile clean. Review done; Rally replay found B7, fixed and replayed. ctx 217k.
+- Close: map 08a done, report VERDICT PASS.

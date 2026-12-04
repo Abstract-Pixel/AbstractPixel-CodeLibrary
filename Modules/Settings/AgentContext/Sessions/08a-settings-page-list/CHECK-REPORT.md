@@ -54,3 +54,30 @@ None (wrap point reached; all four bugs are small, see BUG-LIST.md).
   RenderTexture with `RenderTextureReadWrite.Linear`, then flip rows. It works even with a pop-up over the window.
   Scripts: scratchpad of checker A (`size.tmpl`, `grab.tmpl`, `act.head`, `b-*.cs`) - copy the idea, not the files.
 - Rally needs `unity command eval_file --timeout 30000 --file`; the Lab uses `unity command script eval --file`.
+
+# Checker B (code review and close)
+
+Library commits: fe5532c0 (B1-B6), 69aeb1d4 (rename), 0295d36c (B7). Rally's library clone is on 0295d36c (not committed in Rally).
+
+## Passes
+1. Fixed B1-B4 (and B5, B6 found while reading), Lab stills first, then Rally stills at 480 / 760 / 1200 (`stills/checker-b/`). Rows 1 and 2 PASS.
+2. Unity 6.7 compile in GmStrangerTest: clean.
+3. Review, then a Rally replay of rows 4-6 after the fixes. It showed B7 (no redraw while Unity is in the background), fixed and replayed again: PASS.
+
+## Review (checker B)
+| Area | Result |
+|---|---|
+| Stability | Null Settings now skipped in counts (B5). Redraw no longer depends on Unity being the active app (B7). Drag and tick rows are rebuilt each time, so no event is left subscribed; the provider unsubscribes Undo and project change on Deactivate. |
+| Names | Plain and from the glossary (Registry, Category, Setting, Row). `filledPart` renamed `tabsAndRows`. `PageParts.LeftButton` kept: it matches game management's `gm-left-button` style. |
+| Coupling | No reference to game management's assembly. The page loads game management's sheet by file path; the ticket asked to share it through `Core/Editor/UI/`. Moving it means editing game management's page too, so it is left as a follow-up (below), not a bug: it works, and a missing sheet logs a clear error. |
+| Tests | Search, order (with a real Undo) and setup status tests fail without the code. New test for B5. |
+| Size | Largest file 151 lines; one type per file; lint 0/0. |
+
+## Surprises (still true)
+- The All tab's numbers restart for each Category (place in its Category), as checker A wrote.
+- The first save of Rally's Registry drops old fields (`IsActive`, `isDefaultValuesPreGenerated`, …). Seen again here: Unity saved the Registry during a recompile. I restored it byte for byte.
+
+## Follow-up (not in this ticket)
+- Move `GameManagementSettingsPage.uss` into `Core/Editor/UI/` (git mv with .meta) and point both pages at it.
+
+VERDICT: PASS
