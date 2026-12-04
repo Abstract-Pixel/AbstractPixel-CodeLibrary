@@ -13,7 +13,9 @@
   `SettingsActions.Set<GraphicsPresetSetting>(0)` → Render Scale 0.6. Tier picked by code, not the in-game menu. Put back to 0.5 and High.
 - PLAY rows 6 and 11: picker shows only missing types, search works, added Camera Shake into the folder picked
   (Display or Gameplay), Remove asks first ("Remove "Camera Shake" from this game? … Ctrl+Z brings it back"), Ctrl+Z restores it. PASS.
-- OWNER row 12 clip: videos/add-remove-setting.mp4 (68 KB, 480p): picker, search "camera", added, dialog, removed. Frames checked.
+- OWNER row 12 clip: videos/add-remove-setting.mp4 (42 KB, 406x480, 10.5 s), remade from Unity's own grabs (no taskbar):
+  All 31, picker, search "camera", All 32 with Display 8, then All 31 after Remove. Frames checked from the final file.
+  The Remove dialog itself is not in it: a Windows dialog pauses Unity, so Unity cannot grab it.
 - PLAY row 3 (batch 1 leftover): real-mouse drag of the FOV marker to 88.43 saved, Ctrl+Z restored (stills/rally-fov-realmouse-760.png). PASS.
 - Unity 6.7: GmStrangerTest library copy moved to 86b4f034, 0 errors, 0 Settings warnings.
 - TEST: Settings EditMode 113/113. Lint 0 errors. Row 9: polymorphic drawer untouched.
@@ -25,7 +27,7 @@
   Category shown; the first one goes to Display. Worth a Category label in search results (checker A).
 - FOV is a decimal Setting, so dragging gives "Default 88.429"; no rounding to a step.
 - A Preset cell's tooltip is the developer text from `SettingOverrideMapping` ("Use this if the target is a BaseSetting<float>…").
-- The clip and the ⋯ menu still are Windows screen captures (ffmpeg gdigrab): a Windows menu pauses Unity, so Unity cannot grab it.
+- The ⋯ menu still is a Windows screen capture (ffmpeg gdigrab): a Windows menu pauses Unity, so Unity cannot grab it.
 ## Decided without you
 - Did not answer the Windows Firewall prompt for Rally's dev build (security setting; owner's yes not given in chat). Moved
   Rally's Project Settings window to monitor 2 instead.
