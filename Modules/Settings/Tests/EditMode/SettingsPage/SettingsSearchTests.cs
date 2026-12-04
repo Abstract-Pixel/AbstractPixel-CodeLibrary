@@ -47,6 +47,13 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(1, SettingsSearch.CountMatches(registry, "camera sees"));
         }
 
+        // Developers know a Setting by its class too: "fov" finds FOVSetting even when its name says "Field of View".
+        [Test]
+        public void ClassNameFindsSetting()
+        {
+            Assert.AreEqual(3, SettingsSearch.CountMatches(registry, "namedtoggle"));
+        }
+
         [Test]
         public void NoMatchCountsZero()
         {

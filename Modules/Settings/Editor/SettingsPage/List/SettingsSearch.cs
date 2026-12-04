@@ -2,7 +2,7 @@ using System;
 
 namespace AbstractPixel.Settings.Editor
 {
-    /// <summary>Which Settings the Settings Page's search box finds: by name, Category or description, any case.</summary>
+    /// <summary>Which Settings the Settings Page's search box finds: by name, Category, description or class name, any case.</summary>
     internal static class SettingsSearch
     {
         internal static bool Matches(string searchText, ISettingBackend setting, SettingCategory category)
@@ -19,7 +19,8 @@ namespace AbstractPixel.Settings.Editor
             SettingMetadata metadata = setting.Metadata;
             return Contains(metadata.DisplayName, wanted)
                 || Contains(category.ToString(), wanted)
-                || Contains(metadata.Description, wanted);
+                || Contains(metadata.Description, wanted)
+                || Contains(setting.GetType().Name, wanted);
         }
 
         internal static int CountMatches(SettingsRegistry registry, string searchText)

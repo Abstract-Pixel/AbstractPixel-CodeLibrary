@@ -27,8 +27,17 @@ namespace AbstractPixel.Settings.Editor
             return ObjectNames.NicifyVariableName(setting.GetType().Name);
         }
 
+        // The Default as the player sees it in the menu: the option's name, or the slider's shown number.
         internal static string DefaultValue(ISettingBackend setting)
         {
+            if (setting is IOptionsSetting options)
+            {
+                return OptionName(options, setting);
+            }
+            if (setting is FloatSliderSetting floatSlider)
+            {
+                return floatSlider.DisplayValueFor(floatSlider.DefaultValue).ToString("0.##", CultureInfo.InvariantCulture);
+            }
             PropertyInfo defaultProperty = setting.GetType().GetProperty("DefaultValue", BindingFlags.Public | BindingFlags.Instance);
             object value = defaultProperty != null ? defaultProperty.GetValue(setting) : null;
             if (value == null)
@@ -44,6 +53,18 @@ namespace AbstractPixel.Settings.Editor
                 return number.ToString("0.##", CultureInfo.InvariantCulture);
             }
             return value.ToString();
+        }
+
+        // Lists built from the machine (resolutions, monitors) have no names until the game runs.
+        private static string OptionName(IOptionsSetting options, ISettingBackend setting)
+        {
+            int index = setting is BaseSetting<int> intSetting ? intSetting.DefaultValue : 0;
+            string[] names = options.OptionDisplayNames;
+            if (names != null && index >= 0 && index < names.Length && !string.IsNullOrEmpty(names[index]))
+            {
+                return names[index];
+            }
+            return "Choice " + (index + 1);
         }
 
         internal static string NeedsInScene(ISettingBackend setting)
