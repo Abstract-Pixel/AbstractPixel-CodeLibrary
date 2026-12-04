@@ -46,6 +46,8 @@ namespace AbstractPixel.GameManagement.Editor
             try
             {
                 _context.Result = OnboardingBuilder.Run(_context.Choices);
+                // Other modules' finish steps (an Ultra Graphics Preset, for example) run only after a good build.
+                _context.Result.AlsoAdded.AddRange(OnboardingFinishSteps.RunAll());
                 return true;
             }
             catch (System.Exception exception)
