@@ -42,3 +42,15 @@ Usage guide: about 13% of a 5-hour window (3% is the Rally build walk).
 LIB/Modules/Settings/Runtime LIB/Modules/Settings/Editor
 
 ## From ticket NN
+
+## From ticket 06
+
+Checks to add (not done in 06; details in `Sessions/06-upscaler-fps-reset/BUG-LIST.md` and `CHECK-REPORT.md`):
+- B2 (older than 06): Render Scale shows "1%" in Rally. The display range 0.0-1.5 is in code and saved in 3 Registry
+  assets (Rally, Template, Lab copy). Fix: display 10 to 150 everywhere; test that 1.0 shows 100%.
+- Lint ERRORs in old `Runtime/BackEnd/BaseSetting.cs` code: lines 126 and 134 are explicit interface members (C# allows
+  no access word there: a lint false positive, fix the lint rule); `ApplySettingLogicInstantly`,
+  `LoadFromDataTransferObject`, `RemoveFromDataTransferObject` are over 25 characters and are `ISettingBackend` names
+  used in 6 files (rename as a planned API change).
+- FSR 2/3/4 on NVIDIA are listed but do nothing (owner choice A or B in 06 CHECK-REPORT). Pass 5 (6.7 Play in
+  GmStrangerTest) stays with the owner.

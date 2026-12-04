@@ -15,7 +15,7 @@
 - Fix: `ProbeSaveIsolation.cs` clears `DebugSaveFiles` (Rally `AgentScripts`, uncommitted like the rest of the Rally
   work, plus one README line). Checked: after c06 runs the folder is gone and `UseDebugPath` is back to 0.
 
-## B2 Render Scale row reads "1%" in Rally - OPEN (real; not from 06, since 2026-07-29)
+## B2 Render Scale row reads "1%" in Rally - MOVED to ticket 07 "From ticket 06" (real; not from 06, since 2026-07-29)
 - Still `stills/c06_rows_g_upscaler_open.png`: Upscaler Off, Render Scale slider value text "1%".
 - Expected: 100% (or a clear unavailable look). Save holds 1.1. Check the slider's display mapping and whether a value
   above 1 is allowed, and how an unavailable row looks in Rally's menu.
@@ -40,7 +40,7 @@
   Render Scale 1.1, Upscaler off, every other value as loaded. The old file (1717 bytes, 2026-12-03 22:16) cannot be
   rebuilt byte for byte. Copy of the changed files: scratchpad `realsave-after-mistake`.
 
-## B4 STP throws every frame in a Rally player build - OPEN (found in the build walk, checker C)
+## B4 STP throws every frame in a Rally player build - FIXED (checker D, 1c1d9162 + 9256226d) (found in the build walk, checker C)
 - What: picking STP in the dev player sets the URP filter to STP (read back), but every frame logs
   "Render Graph Execution error" + `NullReferenceException` at `STP.Execute` (core `Runtime/STP/STP.cs:1111`,
   `runtimeResources.setupCS` is null). 554 in about 6 s. Off or FSR 1 stops it. The Editor never shows it.
@@ -56,3 +56,8 @@
   2. Docs/README: "To offer STP in a build, set the Upscaling Filter of one URP asset in the build to STP."
   3. Owner: does Rally want STP? If yes, one of Rally's URP assets (quality levels) must pick STP.
 - Rows to rerun: build-walk (STP row), stp stills in the player.
+- Fix (checker D): `UrpUpscaler.StpCanRun()` asks `GraphicsSettings` for STP's resources (type found on the public `STP`
+  class by name, since Unity keeps it internal; if Unity renames it, STP stays offered). `UpscalerChoices` drops STP
+  when it is false, on both the 6.3 and the 6.7+ path. Test `StpHiddenWithoutShaders` failed first.
+- Checked in the rebuilt dev player: list Off/FSR 1; a save holding `unity.stp` loads as Off with one log line; 0 errors.
+- Still the owner's choice (item 3 above): to offer STP in Rally, set one of Rally's URP assets' Upscaling Filter to STP.

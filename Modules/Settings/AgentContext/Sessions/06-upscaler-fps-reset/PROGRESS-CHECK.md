@@ -16,3 +16,14 @@ Tier: medium (sections 1 to 6 in one session). Builder commits a0544b28..512445d
   NoAutoStaticsCleanup attribute like the other Settings statics. 94847f8a. Lab recompile: only ticket 05's 2 CS0618 left.
 - Not from 06: BaseSettingsMenu.prefab import error (4 missing nested prefab guids) was already there at a1568240.
 - Builder's s06_walk.json pointed at `Levels/Level2/level2.unity` (wrong path); my copy is scenarios/c06_walk.json.
+
+## Checker D (2026-12-04)
+START-READ ~122k. Passes: B4 fix, rerun STP row in the player, pass 4 (UI Scale clip), pass 6 (review + close). Pass 5 OWNER.
+- [x] B4 fix: test `StpIsNotOfferedWhenTheBuildHasNoStpResources` failed first (compile), passes; Lab EditMode 59/59.
+  Library 1c1d9162 + 9256226d (6.3 path call missed, caught by the Rally compile). Rally clone fast-forwarded to 9256226d
+  (5 untracked Unity metas that blocked it moved to scratchpad `rally-lib-metas`). Lab and Rally compile clean,
+  `UrpUpscaler.StpCanRun()` is true in both Editors. ctx ~150k
+- [x] STP row rerun in the dev player at 9256226d: PASS (BUILD-WALK.md). Owner save 20/20, owner files 17/17 restored.
+- [x] 4 UI Scale clip: videos/level2_ui_scale_100_80_130_100.mp4 (1.1 MB). Banner smaller at 80%, bigger at 130%
+  (partly off the bottom: Rally layout), dashboard unchanged. ctx 196k
+- [x] 6 Review + close: VERDICT PASS. Map 06 done; leftovers in ticket 07. ctx ~220k

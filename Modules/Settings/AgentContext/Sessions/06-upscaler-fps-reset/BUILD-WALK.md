@@ -30,3 +30,11 @@ hand. Reset to Defaults did change the screen to 1920x1080 fullscreen and it cam
   That is what "Defaults" means, but a player pressing it in a window may not expect it.
 - Frame Rate: first launch with no save gave 90 FPS, Reset gives 60 FPS (its Default). Known from checker B (`reset-play`).
 - The development console sits over the main menu's Quit icon in a dev build after errors; my first click hit the console.
+
+## STP row rerun (checker D, library 9256226d, 2026-12-04)
+Rebuilt the dev player with the same script (Build Finished, Result: Success). Owner save copied, hashed and moved
+aside, then restored: 20/20 match. The build rewrote 4 owner TMP fonts again; restored, all 17 owner files match.
+- Fresh launch: Upscaler options `Off | FSR 1`, `StpCanRun` False, URP filter Auto. PASS.
+- Set FSR 1, quit with `Application.Quit`, edited the save's `UpscalerSetting` to `unity.stp`, launched: Upscaler Off,
+  URP filter Auto, one line "[Settings] The saved Upscaler 'unity.stp' cannot run on this machine, so the Upscaler is
+  Off." Player.log: 0 NullReferenceException, 0 Render Graph errors, no other `[Settings]` warning or error. PASS.

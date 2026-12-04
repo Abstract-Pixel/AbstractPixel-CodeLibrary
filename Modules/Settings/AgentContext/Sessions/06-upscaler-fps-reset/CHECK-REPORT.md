@@ -114,3 +114,40 @@ module (a new optional dependency). Owner choice:
   `AppDomain.CurrentDomain.GetAssemblies()`). `--runtime RallyShift` fails (it also finds the crash handler).
   Keyboard `simulate_key` did not move menu focus; mouse clicks work. Main menu at 1280x800: Settings (240, 300),
   Quit icon at 1920x1080 (205, 272), y from the bottom; the dev console can cover the Quit icon.
+
+# Checker D (last part, 2026-12-04)
+
+## Passes
+- B4 fixed (test first) and the STP row rerun in a rebuilt Rally dev player: PASS (BUILD-WALK.md, last section).
+- Pass 4: owner clip `videos/level2_ui_scale_100_80_130_100.mp4` (dev player, level 2, 100 > 80 > 130 > 100%).
+- Pass 6: lint once, review, Lab EditMode 59/59 and PlayMode 6/6, Lab and Rally compile clean, owner files 17/17 and
+  owner save 20/20 restored and matching. Pass 5 stays OWNER.
+
+## Found and fixed
+7. B4: Upscaler offered STP in builds without STP's shaders (errors every frame). Now hidden there; a saved STP falls
+   back to Off with one log line. Library 1c1d9162, 9256226d (the 6.3 path call, caught by the Rally compile).
+8. Review note from checker C: `UpscalerSetting` kept `listIsFinal` and `savedIdWaiting` between Plays (domain
+   reload off). Reset at the start of `OnInitialize`, and the first-frame listener is removed before it is added again.
+   No test: it needs two Plays with domain reload off; checked by reading and by the tests still passing. d40ffdb8.
+9. Lint: 7 test names over 25 characters and a public test class, renamed / made internal. d40ffdb8.
+
+## Review (pass 6)
+- Names match the glossary words (Upscaler, Setting, Registry, Reset to Defaults). No duplicate of an existing tool.
+- `UrpUpscaler.StpCanRun` uses reflection on one internal Unity type, with a safe answer (offer STP) if Unity renames
+  it. Small and commented; the only way, since Unity has no public lookup by type.
+- `FpsCounterOverlay`: static reset, no allocation per frame, removed in `Deconstruct`. Its TMP label has no font set,
+  so a game with no TMP Settings default font shows no text (fine in Rally and the Lab).
+- `ResetCategoryButton`: subscribes in Awake, unsubscribes in OnDestroy.
+- `UpscalerChoicesTests` would fail without the code (the STP test failed first).
+
+## Still open (moved, not from 06)
+- B2 Render Scale "1%" and the old BaseSetting.cs lint ERRORs: in ticket 07 "From ticket 06".
+- Owner choices: FSR 2/3/4 on NVIDIA (A hide / B keep); does Rally want STP (then one Rally URP asset must pick STP).
+
+## Surprises
+- UI Scale 130% pushes Rally's "R to reset to stable ground" banner partly off the bottom of the screen. The banner
+  seems anchored to the screen centre; anchoring it to the bottom in Rally would keep it on screen. Rally layout.
+- A Rally build no longer offers STP (none of its URP assets picks STP): the Upscaler shows Off and FSR 1 only. The Editor still lists STP, since it always has the shaders.
+
+VERDICT: PASS
+

@@ -71,7 +71,7 @@ Rules that keep the switch safe:
 | 03 | [The manager starts itself; one way to change a Setting; saving; WhenLoaded; save v1 and v2](tickets/03-one-change-path.md) | implement | 02 | M1 | done |
 | 04 | [Settings Volume: brightness, motion blur and anti-aliasing with no per-level setup](tickets/04-settings-volume.md) | implement | 03 | M2 | done |
 | 05 | [Appliers know their Setting; Camera Shake and UI Scale with zero setup](tickets/05-appliers-shake-ui-scale.md) | implement | 04 | M2 | done |
-| 06 | [Upscaler, FPS counter and Reset to Defaults](tickets/06-upscaler-fps-reset.md) | implement | 05 | M3 | open |
+| 06 | [Upscaler, FPS counter and Reset to Defaults](tickets/06-upscaler-fps-reset.md) | implement | 05 | M3 | done |
 | 07 | [Optional packages and Unity 6.7](tickets/07-optional-packages.md) | implement | 06 | M3 | open |
 | 07b | [Upscaler Quality presets that follow the Graphics Preset and the graphics card](tickets/07b-upscaler-quality-presets.md) | implement | 07 | M3 | open |
 | 08a | [Settings Page: setup card and the Settings list](tickets/08a-settings-page-list.md) | implement | 07b | M4 | open |
@@ -112,6 +112,8 @@ Anything a later ticket needs goes into that ticket's file under `## From ticket
   Preloaded Assets); no open/close script for the menu; a standalone path and a hand-over path to game management;
   hardening = Opus code read + Haiku stranger test + one fix ticket; README before hardening, docs pages after;
   16 tickets in 6 mega groups.
+
+- Ticket 06 (2026-12-04): the Upscaler offers STP only when the build has STP's shaders (Unity strips them unless a URP asset in the build picks STP); a saved choice it cannot run falls back to Off with one log line.
 
 ## Not yet specified
 
