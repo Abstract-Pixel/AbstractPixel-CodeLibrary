@@ -1,0 +1,50 @@
+{
+ "name": "c07_walk_l2",
+ "notProven": "audio by ear; values read from the save file and stills",
+ "start": "Assets/[1]Project/GameplaySystems/GameCore/Stages/Stage1/Levels/Level 2/level 2.unity",
+ "timeoutSeconds": 150,
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 1280,
+   "y": 800
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 40
+  },
+  {
+   "do": "carImmune",
+   "value": 600
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "screenshot",
+   "name": "level"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "componentValue",
+    "component": "CinemachineImpulseListener",
+    "member": "Gain",
+    "equals": 1.0
+   }
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "noNewErrors"
+   }
+  }
+ ]
+}

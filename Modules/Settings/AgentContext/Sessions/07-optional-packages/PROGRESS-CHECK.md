@@ -16,3 +16,9 @@ Nothing visible changed except Render Scale 10-150: no clips (prompt).
 - Stopped here: the rest (walk fix + steps 2-5, build walk, 6.7, review) will not fit before WRAP_AT 250k.
   Handover in CHECK-REPORT.md. Lab and Rally owner files match; owner save 20/20 restored.
 
+## Checker B
+- [x] 2 Rally settings walk: steps 2, 3, 4 PASS; found and fixed gamepad selection on Reset to Defaults (aa4480ee). Step 5 not run. ctx ~200k
+- [x] 4 Unity 6.7 in GmStrangerTest: PASS (0 errors). ctx 223k
+- [~] 5 Review: read the 07 diff, notes in CHECK-REPORT; not finished.
+- Stopped at ctx ~235k (WRAP_AT 250k): build walk, walk step 5, review finish and close left. Handover in CHECK-REPORT.md.
+

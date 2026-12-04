@@ -54,300 +54,102 @@
    "seconds": 1.5
   },
   {
-   "do": "press",
-   "button": "South"
+   "do": "mouseClick",
+   "x": 0.359,
+   "y": 0.4975
   },
   {
    "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.2
   },
   {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "South"
+   "do": "mouseClick",
+   "x": 0.375,
+   "y": 0.4375
   },
   {
    "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.2
   },
   {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
+   "do": "mouseClick",
+   "x": 0.355,
+   "y": 0.685
   },
   {
    "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.5
   },
   {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
+   "do": "mouseClick",
+   "x": 0.32,
+   "y": 0.6375
   },
   {
    "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.5
   },
   {
    "do": "screenshot",
    "name": "display"
   },
   {
-   "do": "press",
-   "button": "RightShoulder"
+   "do": "mouseClick",
+   "x": 0.28,
+   "y": 0.776
   },
   {
    "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.5
   },
   {
-   "do": "press",
-   "button": "South"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
+   "do": "mouseClick",
+   "x": 0.344,
+   "y": 0.659
   },
   {
    "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.5
   },
   {
-   "do": "press",
-   "button": "South"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
+   "do": "mouseClick",
+   "x": 0.3,
+   "y": 0.6275
   },
   {
    "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.5
   },
   {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
+   "do": "mouseClick",
+   "x": 0.341,
+   "y": 0.066
   },
   {
    "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadDown"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadRight"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.2
   },
   {
    "do": "screenshot",
    "name": "graphics"
   },
   {
-   "do": "press",
-   "button": "RightShoulder"
+   "do": "mouseClick",
+   "x": 0.43,
+   "y": 0.78
   },
   {
    "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.5
   },
   {
-   "do": "press",
-   "button": "DpadLeft"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadLeft"
+   "do": "mouseClick",
+   "x": 0.29,
+   "y": 0.695
   },
   {
    "do": "wait",
-   "seconds": 0.4
-  },
-  {
-   "do": "press",
-   "button": "DpadLeft"
-  },
-  {
-   "do": "wait",
-   "seconds": 0.4
+   "seconds": 1.2
   },
   {
    "do": "screenshot",
