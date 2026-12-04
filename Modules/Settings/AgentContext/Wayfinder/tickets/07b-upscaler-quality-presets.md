@@ -34,3 +34,13 @@ Owner request (2026-12-04): players know Quality / Balanced / Performance, not r
    (6.7): DLSS chosen on this NVIDIA card.
 6. Owner clip (OWNER-VIDEO.md rules): Graphics Preset Low > Medium > High > Ultra in Rally pause menu, showing the
    Upscaler, Upscaler Quality and anti-aliasing rows change, ~3 s each.
+7. **Upscaling group in the Graphics tab (owner, 2026-12-04).** The Graphics tab gets a heading "Upscaling" with
+   two rows under it: Upscaler (Off, FSR, DLSS, STP...) and Upscaler Quality (Native ... Custom). Upscaler Quality is
+   shown greyed out and cannot be picked while the Upscaler is Off; it turns on as soon as an upscaler is chosen.
+   Render Scale stays the advanced row (under the group, or hidden behind Custom; builder picks, writes why).
+8. **Every tab of the settings menu scrolls (owner, 2026-12-04).** The library's menu template (and Rally's copy)
+   gets a vertical scroll bar in each category tab, so tabs with more rows than fit on screen still work. Must work
+   with mouse wheel, dragging the bar, and keyboard/controller: moving the selection to a row off screen scrolls it
+   into view. This is placeholder UI until the Settings copy and duplicate work (tickets 18 and 09) adds more rows.
+   Rally PLAY row: a tab with more rows than the screen (add test rows in a throwaway save or use UI Scale large)
+   scrolls by wheel, bar and controller.
