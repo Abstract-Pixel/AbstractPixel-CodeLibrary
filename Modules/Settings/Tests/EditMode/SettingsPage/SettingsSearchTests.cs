@@ -1,0 +1,64 @@
+using System;
+using AbstractPixel.Settings.Editor;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace AbstractPixel.Settings.Tests
+{
+    [Serializable]
+    public class SettingsSearchTests
+    {
+        private SettingsRegistry registry;
+
+        [SetUp]
+        public void CreateRegistry()
+        {
+            registry = TestRegistryBuilder.Create();
+        }
+
+        [TearDown]
+        public void DestroyRegistry()
+        {
+            UnityEngine.Object.DestroyImmediate(registry);
+        }
+
+        [Test]
+        public void EmptySearchMatchesAll()
+        {
+            Assert.AreEqual(3, SettingsSearch.CountMatches(registry, ""));
+        }
+
+        [Test]
+        public void NamePartIgnoresCase()
+        {
+            Assert.AreEqual(1, SettingsSearch.CountMatches(registry, "field"));
+            Assert.AreEqual(1, SettingsSearch.CountMatches(registry, "VOLUME"));
+        }
+
+        [Test]
+        public void CategoryFindsAllInIt()
+        {
+            Assert.AreEqual(2, SettingsSearch.CountMatches(registry, "display"));
+        }
+
+        [Test]
+        public void DescriptionFindsSetting()
+        {
+            Assert.AreEqual(1, SettingsSearch.CountMatches(registry, "camera sees"));
+        }
+
+        [Test]
+        public void NoMatchCountsZero()
+        {
+            Assert.AreEqual(0, SettingsSearch.CountMatches(registry, "rumble"));
+        }
+
+        [Test]
+        public void CategoryCountIsOwnOnly()
+        {
+            Assert.AreEqual(2, SettingsSearch.CountInCategory(registry, SettingCategory.Display));
+            Assert.AreEqual(1, SettingsSearch.CountInCategory(registry, SettingCategory.Audio));
+            Assert.AreEqual(0, SettingsSearch.CountInCategory(registry, SettingCategory.Controls));
+        }
+    }
+}

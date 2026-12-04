@@ -3,6 +3,7 @@
     "rootNamespace": "AbstractPixel.Settings.Tests",
     "references": [
         "AbstractPixel.Settings",
+        "AbstractPixel.Settings.Editor",
         "AbstractPixel.Core",
         "UnityEngine.UI",
         "UnityEngine.TestRunner",

@@ -1,0 +1,147 @@
+using System;
+using UnityEditor;
+using UnityEditor.UIElements;
+using UnityEngine.UIElements;
+
+namespace AbstractPixel.Settings.Editor
+{
+    /// <summary>
+    /// Card 2 "Settings in this game": search box, Category tabs, one row per Setting and the footer.
+    /// Typing refills only the tabs and rows, so the search box keeps its focus.
+    /// </summary>
+    internal class SettingsListCard
+    {
+        // Kept between page rebuilds (Undo, project change), so the developer stays where they were.
+        private static string searchText = "";
+        private static SettingCategory openCategory = SettingCategory.None;
+
+        private readonly SettingsRegistry registry;
+        private readonly Action registryChanged;
+        private readonly VisualElement filledPart = new VisualElement();
+
+        public SettingsListCard(SettingsRegistry registry, Action registryChanged)
+        {
+            this.registry = registry;
+            this.registryChanged = registryChanged;
+        }
+
+        public VisualElement Create()
+        {
+            VisualElement section = PageParts.Section("2. Settings in this game", "Find, order and switch off the Settings of this game. The order here is the order of the Rows in the menu.", out VisualElement card);
+            if (registry == null)
+            {
+                card.Add(PageParts.Hint("No Registry yet. Create one in card 1 to see its Settings here."));
+                return section;
+            }
+            ToolbarSearchField search = new ToolbarSearchField();
+            search.value = searchText;
+            search.AddToClassList("settings-search");
+            search.RegisterValueChangedCallback(_change =>
+            {
+                searchText = _change.newValue;
+                Fill();
+            });
+            card.Add(search);
+            card.Add(filledPart);
+            Fill();
+            card.Add(Footer());
+            return section;
+        }
+
+        private void Fill()
+        {
+            filledPart.Clear();
+            bool isSearching = !string.IsNullOrWhiteSpace(searchText);
+            int allCount = SettingsSearch.CountMatches(registry, searchText);
+            filledPart.Add(CategoryTabBar.Create(registry, openCategory, allCount, OpenTab));
+            filledPart.Add(PageParts.Hint(CountHint(isSearching, allCount)));
+            filledPart.Add(SettingColumns.HeaderLine());
+            SettingRowDrag drag = new SettingRowDrag(MoveRow);
+            for (int groupIndex = 0; groupIndex < registry.AllSettingsList.Count; groupIndex++)
+            {
+                AddRowsOfGroup(groupIndex, isSearching, drag);
+            }
+        }
+
+        private void AddRowsOfGroup(int groupIndex, bool isSearching, SettingRowDrag drag)
+        {
+            SettingsCategoryGroup group = registry.AllSettingsList[groupIndex];
+            // A search looks through every tab; without one, only the open tab's Settings show.
+            bool isGroupShown = isSearching || openCategory == SettingCategory.None || openCategory == group.Category;
+            if (!isGroupShown)
+            {
+                return;
+            }
+            for (int settingIndex = 0; settingIndex < group.Settings.Count; settingIndex++)
+            {
+                ISettingBackend setting = group.Settings[settingIndex];
+                if (setting == null || !SettingsSearch.Matches(searchText, setting, group.Category))
+                {
+                    continue;
+                }
+                SettingRowView row = new SettingRowView(setting, groupIndex, settingIndex, isSearching);
+                int rowGroup = groupIndex;
+                int rowSetting = settingIndex;
+                row.EnabledChanged += _isEnabled => SetEnabled(rowGroup, rowSetting, _isEnabled);
+                drag.Register(row);
+                filledPart.Add(row);
+            }
+        }
+
+        private string CountHint(bool isSearching, int matchCount)
+        {
+            if (!isSearching)
+            {
+                return "Counts show how many Settings each Category has. Drag ≡ to change the order.";
+            }
+            string matchWord = matchCount == 1 ? " match" : " matches";
+            return matchCount + matchWord + " for \"" + searchText.Trim() + "\". Counts show how many Settings each Category has.";
+        }
+
+        private void OpenTab(SettingCategory category)
+        {
+            openCategory = category;
+            Fill();
+        }
+
+        private void MoveRow(SettingRowView dragged, SettingRowView dropTarget)
+        {
+            SettingsListOrder.Move(registry, dragged.GroupIndex, dragged.SettingIndex, dropTarget.SettingIndex);
+            registryChanged();
+        }
+
+        private void SetEnabled(int groupIndex, int settingIndex, bool isEnabled)
+        {
+            using (SerializedObject registryData = new SerializedObject(registry))
+            {
+                string path = SettingsListOrder.SettingsListPath(groupIndex) + ".Array.data[" + settingIndex + "].<IsEnabled>k__BackingField";
+                SerializedProperty enabled = registryData.FindProperty(path);
+                if (enabled == null)
+                {
+                    UnityEngine.Debug.LogError("[Settings] The Settings Page could not find the Enabled box at " + path + " in " + registry.name + ". Reimport the library or report it.");
+                    return;
+                }
+                enabled.boolValue = isEnabled;
+                Undo.SetCurrentGroupName(isEnabled ? "Keep Setting in game" : "Leave Setting out of game");
+                registryData.ApplyModifiedProperties();
+            }
+            registryChanged();
+        }
+
+        private static VisualElement Footer()
+        {
+            VisualElement footer = PageParts.Row("gm-list-footer");
+            Label hint = new Label("\"Needs in a scene\" says what a scene must have for the Setting to work. Untick a Setting to leave it out of this game.");
+            hint.tooltip = hint.text;
+            hint.AddToClassList("gm-drop-hint");
+            footer.Add(hint);
+            Button add = new Button();
+            add.text = "+";
+            add.tooltip = "Add Setting: comes in a later ticket.";
+            add.SetEnabled(false);
+            add.AddToClassList("gm-small-button");
+            footer.Add(add);
+            return footer;
+        }
+    }
+}

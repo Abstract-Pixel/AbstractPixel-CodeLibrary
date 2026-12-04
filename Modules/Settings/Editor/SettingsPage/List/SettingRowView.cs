@@ -1,0 +1,53 @@
+using System;
+using UnityEngine.UIElements;
+
+namespace AbstractPixel.Settings.Editor
+{
+    /// <summary>
+    /// One Setting in the list: in-game tick box, arrow, ≡ handle, number badge and one joined box with the
+    /// Setting's name, kind, Default, what it needs in a scene, and a ⋯ button. Built like game management's state rows.
+    /// </summary>
+    internal class SettingRowView : VisualElement
+    {
+        public event Action<bool> EnabledChanged;
+
+        public VisualElement Handle { get; }
+        public int GroupIndex { get; }
+        public int SettingIndex { get; }
+
+        public SettingRowView(ISettingBackend setting, int groupIndex, int settingIndex, bool isSearchMatch)
+        {
+            GroupIndex = groupIndex;
+            SettingIndex = settingIndex;
+            AddToClassList("settings-row");
+            style.flexDirection = FlexDirection.Row;
+            style.alignItems = Align.Center;
+            EnableInClassList("settings-row-off", !setting.IsEnabled);
+            EnableInClassList("settings-row-match", isSearchMatch);
+
+            Toggle inGame = new Toggle();
+            inGame.value = setting.IsEnabled;
+            inGame.tooltip = "In this game. Untick to leave this Setting out: it is never applied or shown.";
+            inGame.AddToClassList("settings-col-toggle");
+            inGame.RegisterValueChangedCallback(_change => EnabledChanged?.Invoke(_change.newValue));
+            Add(inGame);
+
+            Label arrow = new Label("▶");
+            arrow.tooltip = "Opening a Setting here comes in a later ticket.";
+            arrow.AddToClassList("settings-arrow");
+            Add(arrow);
+
+            Handle = new Label("≡");
+            Handle.tooltip = "Drag to change the order. It is also the order of the Rows in the menu.";
+            Handle.AddToClassList("gm-handle");
+            Add(Handle);
+
+            Label badge = new Label((settingIndex + 1).ToString());
+            badge.tooltip = "Place in its Category, the same as in the menu.";
+            badge.AddToClassList("gm-rank");
+            Add(badge);
+
+            Add(SettingColumns.Body(SettingRowText.Name(setting), SettingRowText.Kind(setting), SettingRowText.DefaultValue(setting), SettingRowText.NeedsInScene(setting)));
+        }
+    }
+}
