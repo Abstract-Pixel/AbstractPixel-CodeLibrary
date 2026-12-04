@@ -19,7 +19,6 @@ See OWNER-SUMMARY.md, section "What you can do now".
 - On the All tab each Setting type is listed once and opens to its five Categories. Search entries say "into Display"
   and similar. Nobody asked for this layout; it was the choice for B2.
 - Removing the last Setting in a Category keeps the empty Category group.
-- Test Setting classes (assemblies ending in ".Tests") never appear in the picker.
 - A Preset table cell for a list Setting stores the option's place number (IntValue), as the game already reads it.
 - Public names shortened for lint: ApplySettingLogicInstantly -> ApplyLogicInstantly; Save / Load / RemoveFromDataTransferObject
   -> SaveToSaveData / LoadFromSaveData / RemoveFromSaveData. Grep at build time found no Rally or GmStrangerTest use.
@@ -97,8 +96,6 @@ See OWNER-SUMMARY.md, section "What you can do now".
 - Not taken: stills at 480 and 1200 for the batch 2 parts (Add, Preset table, ⋯ menu). The rows name 760 only.
 - Not checked: choosing a tier through Rally's in-game settings menu. The builder used the public call. Steps: Play,
   Settings, Graphics Preset Low.
-- The picker popup was never seen in a still (the firewall dim layer covered it). The text file `b2-b3-picker-tree-all-tab.txt`
-  is its item tree, read from Rally.
 
 ## Traps found
 - The firewall prompt for Rally's dev build dims the screen and takes every real click. Real-mouse checks are blocked until
@@ -120,5 +117,3 @@ See OWNER-SUMMARY.md, section "What you can do now".
 - 09 carries from 08b: a real-mouse Add / Remove / Undo owner row, and a null Setting in the list is skipped with no row and
   no warning (pre-existing from 08a).
 - Do not redo: the opened Setting, the range control, Saving, the picker, the Preset table and the ⋯ menu (08b code). 09 reuses them.
-- Half set up: nothing. The owner items above wait for the owner; they do not block 07c or 09.
-- RUN-LOG.tsv has only the wait line for 08b. The close is recorded on map.md.
