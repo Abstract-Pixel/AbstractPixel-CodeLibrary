@@ -7,6 +7,9 @@ namespace AbstractPixel.Settings
     /// Tells the developer once per play session that a Setting needs a package the project does not have. The
     /// Setting classes always compile, so a Registry saved with them still loads; only the package part does nothing.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class MissingPackageReport
     {
         internal const string CINEMACHINE_PACKAGE = "Cinemachine 3 (com.unity.cinemachine)";
