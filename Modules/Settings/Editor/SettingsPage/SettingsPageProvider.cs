@@ -64,6 +64,8 @@ namespace AbstractPixel.Settings.Editor
         }
 
         // Delayed, so an element is never destroyed while it is still handling its own click or drop.
+        // The page's own scheduler, not EditorApplication.delayCall: delayCall never runs while the Editor is not the
+        // active app, so a drag or Undo left old numbers on screen until the developer clicked back into Unity.
         private static void QueueRebuild()
         {
             if (isRebuildQueued || page == null)
@@ -71,7 +73,7 @@ namespace AbstractPixel.Settings.Editor
                 return;
             }
             isRebuildQueued = true;
-            EditorApplication.delayCall += Rebuild;
+            page.schedule.Execute(Rebuild);
         }
 
         private static void Rebuild()
