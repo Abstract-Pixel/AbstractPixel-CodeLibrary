@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -12,6 +14,24 @@ namespace AbstractPixel.Settings
     /// </summary>
     internal static class UrpUpscaler
     {
+        /// <summary>
+        /// False in a build without STP's shaders. Unity strips them when no URP asset in the build picks STP.
+        /// Unity keeps STP's resource type internal, so it is found by name; if Unity renames it, STP stays offered.
+        /// </summary>
+        internal static bool StpCanRun()
+        {
+            Type resourcesType = typeof(STP).GetNestedType("RuntimeResources", BindingFlags.Public | BindingFlags.NonPublic);
+            MethodInfo tryGetSettings = typeof(GraphicsSettings).GetMethod(nameof(GraphicsSettings.TryGetRenderPipelineSettings));
+            if (resourcesType == null || tryGetSettings == null)
+            {
+                return true;
+            }
+
+            object[] arguments = { null };
+            bool found = (bool)tryGetSettings.MakeGenericMethod(resourcesType).Invoke(null, arguments);
+            return found && arguments[0] != null;
+        }
+
 #if UNITY_7000_0_OR_NEWER || (UNITY_6000_7_OR_NEWER && ENABLE_UPSCALER_FRAMEWORK)
         private const string UNITY_AUTO_ID = "unity.auto";
 

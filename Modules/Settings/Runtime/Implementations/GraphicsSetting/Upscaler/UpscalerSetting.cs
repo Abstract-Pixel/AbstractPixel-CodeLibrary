@@ -20,7 +20,8 @@ namespace AbstractPixel.Settings
 
         public UpscalerSetting()
         {
-            SetChoices(UpscalerChoices.ForOldUnity());
+            // A placeholder until OnInitialize: Unity APIs cannot be called while an asset is being loaded.
+            SetChoices(UpscalerChoices.ForOldUnity(true));
             DefaultValue = 0;
         }
 
@@ -115,7 +116,7 @@ namespace AbstractPixel.Settings
             {
                 return false;
             }
-            SetChoices(UpscalerChoices.FromRegistered(registeredIds));
+            SetChoices(UpscalerChoices.FromRegistered(registeredIds, UrpUpscaler.StpCanRun()));
             listIsFinal = true;
             return true;
         }

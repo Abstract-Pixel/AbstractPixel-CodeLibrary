@@ -9,6 +9,7 @@ namespace AbstractPixel.Settings
     internal sealed class UpscalerChoices
     {
         internal const string OFF_ID = "off";
+        private const string STP_ID = "unity.stp";
 
         // Every upscaler the Setting knows, in menu order. Unity's other ids (auto, bilinear, point) are not a choice.
         private static readonly string[] KNOWN_IDS = { "amd.fsr1", "unity.stp", "amd.fsr2", "amd.fsr3", "amd.fsr4", "nvidia.dlss4" };
@@ -28,13 +29,17 @@ namespace AbstractPixel.Settings
         internal string[] DisplayNames { get; }
 
         /// <summary>Unity 6.3 to 6.6: the three filters the URP asset's Upscaling Filter offers.</summary>
-        internal static UpscalerChoices ForOldUnity()
+        internal static UpscalerChoices ForOldUnity(bool stpCanRun)
         {
-            return FromRegistered(new[] { "amd.fsr1", "unity.stp" });
+            return FromRegistered(new[] { "amd.fsr1", "unity.stp" }, stpCanRun);
         }
 
-        /// <summary>Unity 6.7 and later: only the upscalers URP registered, which needs their packages installed.</summary>
-        internal static UpscalerChoices FromRegistered(IEnumerable<string> registeredIds)
+        /// <summary>
+        /// Unity 6.7 and later: only the upscalers URP registered, which needs their packages installed.
+        /// <paramref name="stpCanRun"/> is false in a build that has no STP shaders: Unity strips them when no URP
+        /// asset in the build picks STP, and STP then throws every frame.
+        /// </summary>
+        internal static UpscalerChoices FromRegistered(IEnumerable<string> registeredIds, bool stpCanRun)
         {
             HashSet<string> registered = new HashSet<string>(registeredIds);
             List<string> ids = new List<string> { OFF_ID };
@@ -42,7 +47,8 @@ namespace AbstractPixel.Settings
 
             for (int i = 0; i < KNOWN_IDS.Length; i++)
             {
-                if (registered.Contains(KNOWN_IDS[i]))
+                bool strippedStp = KNOWN_IDS[i] == STP_ID && stpCanRun == false;
+                if (registered.Contains(KNOWN_IDS[i]) && strippedStp == false)
                 {
                     ids.Add(KNOWN_IDS[i]);
                     names.Add(KNOWN_NAMES[i]);
