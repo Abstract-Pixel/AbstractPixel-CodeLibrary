@@ -1,0 +1,115 @@
+{
+ "name": "s07b_graphics_scroll",
+ "start": "mainMenu",
+ "timeoutSeconds": 120,
+ "useThrowawaySave": true,
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 1280,
+   "y": 800
+  },
+  {
+   "do": "wait",
+   "seconds": 8
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_SETTINGS"
+   },
+   "timeout": 3
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.5
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_top"
+  },
+  {
+   "do": "repeat",
+   "count": 9,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadDown"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.35
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_bottom_by_pad"
+  },
+  {
+   "do": "repeat",
+   "count": 9,
+   "steps": [
+    {
+     "do": "press",
+     "button": "DpadUp"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "screenshot",
+   "name": "graphics_back_top_by_pad"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "noNewErrors"
+   }
+  }
+ ]
+}

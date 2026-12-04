@@ -1,0 +1,33 @@
+var path = "Assets/[1]Project/ProjectServices/Settings/SettingsMenu.prefab";
+var root = UnityEditor.PrefabUtility.LoadPrefabContents(path);
+var panel = root.transform.Find("Settings UI Holder/All Setting Pannels/GraphicSettingsPanel");
+var log = new System.Text.StringBuilder();
+if (panel.Find("Upscaling") != null) { UnityEditor.PrefabUtility.UnloadPrefabContents(root); return "already done"; }
+var aaHeading = panel.Find("Anti Aliasing Settings");
+var upscalerRow = panel.Find("[UpscalerSetting]");
+var renderScaleRow = panel.Find("[RenderScaleSetting]");
+var terrainRow = panel.Find("[TerrainQualitySetting]");
+
+var heading = UnityEngine.Object.Instantiate(aaHeading.gameObject, panel);
+heading.name = "Upscaling";
+heading.GetComponent<TMPro.TextMeshProUGUI>().text = "Upscaling";
+log.AppendLine("old heading text: " + aaHeading.GetComponent<TMPro.TextMeshProUGUI>().text);
+
+var qualityRow = UnityEngine.Object.Instantiate(upscalerRow.gameObject, panel);
+qualityRow.name = "[UpscalerQualitySetting]";
+var ui = qualityRow.GetComponent("DropdownSettingUI");
+var so = new UnityEditor.SerializedObject(ui);
+var it = so.GetIterator();
+while (it.NextVisible(true)) { if (it.propertyType == UnityEditor.SerializedPropertyType.String && it.stringValue.Contains("UpscalerSetting")) { log.AppendLine(it.propertyPath + " = " + it.stringValue); it.stringValue = it.stringValue.Replace("UpscalerSetting", "UpscalerQualitySetting"); } }
+so.ApplyModifiedPropertiesWithoutUndo();
+
+int at = terrainRow.GetSiblingIndex() + 1;
+heading.transform.SetSiblingIndex(at);
+upscalerRow.SetSiblingIndex(at + 1);
+qualityRow.transform.SetSiblingIndex(at + 2);
+renderScaleRow.SetSiblingIndex(at + 3);
+
+UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, path);
+foreach (UnityEngine.Transform c in panel) log.AppendLine(c.name);
+UnityEditor.PrefabUtility.UnloadPrefabContents(root);
+return log.ToString();

@@ -1,0 +1,439 @@
+{
+ "name": "s07b_scroll_clip",
+ "start": "mainMenu",
+ "timeoutSeconds": 240,
+ "useThrowawaySave": true,
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 1280,
+   "y": 800
+  },
+  {
+   "do": "wait",
+   "seconds": 8
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "menu",
+    "equals": "level select"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 3
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 45
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "TransitionActions",
+    "member": "ScreenState",
+    "equals": "Visible"
+   },
+   "timeout": 30
+  },
+  {
+   "do": "wait",
+   "seconds": 2
+  },
+  {
+   "do": "press",
+   "button": "Start"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.5
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "recordStart",
+   "name": "scroll"
+  },
+  {
+   "do": "mouseMove",
+   "x": 0.25,
+   "y": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "wheel_down"
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "wheel_up"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.62,
+   "value": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "screenshot",
+   "name": "bar_dragged_down"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.35,
+   "value": 0.75
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "screenshot",
+   "name": "pad_bottom"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 1
+  },
+  {
+   "do": "recordStop"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "playMode",
+    "equals": "playing"
+   }
+  }
+ ]
+}

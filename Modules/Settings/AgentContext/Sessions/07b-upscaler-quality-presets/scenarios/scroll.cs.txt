@@ -1,0 +1,39 @@
+var path = "Assets/[1]Project/ProjectServices/Settings/SettingsMenu.prefab";
+var root = UnityEditor.PrefabUtility.LoadPrefabContents(path);
+var holder = (UnityEngine.RectTransform)root.transform.Find("Settings UI Holder/All Setting Pannels");
+if (holder.GetComponent<UnityEngine.UI.ScrollRect>() != null) { UnityEditor.PrefabUtility.UnloadPrefabContents(root); return "already done"; }
+var hit = holder.gameObject.AddComponent<UnityEngine.UI.Image>();
+hit.color = new UnityEngine.Color(0, 0, 0, 0);
+var mask = holder.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
+mask.padding = new UnityEngine.Vector4(-80, 0, -40, 0);
+var scroll = holder.gameObject.AddComponent<UnityEngine.UI.ScrollRect>();
+scroll.horizontal = false;
+scroll.vertical = true;
+scroll.movementType = UnityEngine.UI.ScrollRect.MovementType.Clamped;
+scroll.scrollSensitivity = 40f;
+scroll.viewport = holder;
+scroll.content = (UnityEngine.RectTransform)holder.Find("DisplaySettingsPanel");
+holder.gameObject.AddComponent<AbstractPixel.Core.ScrollSelectionIntoView>();
+
+var barObject = UnityEngine.UI.DefaultControls.CreateScrollbar(new UnityEngine.UI.DefaultControls.Resources());
+barObject.name = "Scrollbar";
+var barRect = (UnityEngine.RectTransform)barObject.transform;
+barRect.SetParent(holder.parent, false);
+barRect.SetSiblingIndex(holder.GetSiblingIndex() + 1);
+barRect.anchorMin = holder.anchorMin;
+barRect.anchorMax = holder.anchorMax;
+barRect.pivot = new UnityEngine.Vector2(0f, 0.5f);
+barRect.sizeDelta = new UnityEngine.Vector2(12f, holder.sizeDelta.y);
+barRect.anchoredPosition = new UnityEngine.Vector2(holder.anchoredPosition.x + holder.sizeDelta.x * 0.5f + 8f, holder.anchoredPosition.y);
+var bar = barObject.GetComponent<UnityEngine.UI.Scrollbar>();
+bar.direction = UnityEngine.UI.Scrollbar.Direction.BottomToTop;
+barObject.GetComponent<UnityEngine.UI.Image>().color = new UnityEngine.Color(1f, 1f, 1f, 0.15f);
+bar.handleRect.GetComponent<UnityEngine.UI.Image>().color = new UnityEngine.Color(1f, 1f, 1f, 0.8f);
+var nav = bar.navigation; nav.mode = UnityEngine.UI.Navigation.Mode.None; bar.navigation = nav;
+barObject.AddComponent<AbstractPixel.Core.ScrollbarMinimumHandleSize>();
+scroll.verticalScrollbar = bar;
+scroll.verticalScrollbarVisibility = UnityEngine.UI.ScrollRect.ScrollbarVisibility.AutoHide;
+
+UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, path);
+UnityEditor.PrefabUtility.UnloadPrefabContents(root);
+return "saved";

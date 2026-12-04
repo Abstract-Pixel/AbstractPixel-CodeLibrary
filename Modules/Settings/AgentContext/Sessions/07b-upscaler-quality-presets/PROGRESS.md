@@ -48,3 +48,36 @@ Start size 102k. 5-hour plan window already at 82% (resets 09:30 UTC, in 1h36m).
 two prefabs, scroll view, Rally Play checks, two owner clips) need Editor work and a Rally player, far more than the
 18% left. Window guard: started no row, nothing changed. Next builder: start after the reset, from the row
 "MH1/3 assets" above; the handover above still holds.
+
+## Builder 2b (2026-12-04, after the window reset)
+
+Start size 89k. Start commit 768c73f9.
+- [x] MH1/3 assets: Upscaler Quality in template (38413a96) and Rally registry (uncommitted, see below); AA per preset — ctx 120k
+- [x] MH7 Rally Graphics tab: "Upscaling" heading, Upscaler, Upscaler Quality, Render Scale (Rally SettingsMenu.prefab) — ctx 150k
+- [x] MH8 scroll: library code 376849ee + 56aa19b8; Rally SettingsMenu.prefab scroll area + bar — ctx 175k
+- [x] MH5/6 Rally PLAY + clips (videos/), stills (stills/) — ctx 210k
+- [ ] MH7/8 in the library template prefabs: BLOCKED, see Handover 2
+- [ ] GmStrangerTest 6.7 DLSS row; B1 in a Rally dev player; older 07 bugs; Lab registry
+
+## Handover 2
+
+Stopped at ctx 210k (WRAP_AT 250k) with the rows below still open.
+Next rows, in order:
+1. Library template prefabs (`Runtime/Prefabs/BaseSettingsMenu.prefab`, `GraphicSettingsPanel.prefab`): every row
+   in them is a nested prefab whose source (guids 27c95c21..., 5d25eafe...) only exists in Rally
+   (`Assets/[1]Project/ProjectServices/Settings/IndividualPrefabs/UiDropdownSetting.prefab`, `UiSliderSetting.prefab`).
+   Outside Rally they load as "Missing Prefab". Commit 4a901173 "Removed base prefabs of the settings" did it.
+   Adding rows there needs the placeholder row prefabs from tickets 18/09 first. Owner clip 3 (GmStrangerTest) waits too.
+   Copy the Rally layout when they exist: scroll recipe = `scroll.cs` below.
+2. GmStrangerTest (6.7) DLSS chosen on this NVIDIA card. Rally 6.3 offers only Off / FSR 1 / STP, so Rally picks FSR 1.
+3. B1 in a Rally dev player (Master 0.5 -> BroAudio mixer -6 dB after a fresh launch). NEEDS BUILD.
+4. Older from 07: FOV 64%, Reset text over Sensitivity, Low + VSync -> Medium.
+5. Lab registry (`Assets/SaveSystemLab/Settings/LabSettingsRegistry.asset`) has no Upscaler rows at all; left alone.
+
+How the Rally menu was changed (Editor C# run through `unity command eval_file`, Rally's old pipeline names):
+- Graphics tab order: Visual heading, Preset, Lighting, Shadow, Texture, Terrain, "UpSCaLinG" heading (same mixed case
+  as the other headings), Upscaler, Upscaler Quality (copy of the Upscaler row, target type swapped), Render Scale,
+  AA heading, Software AA, Hardware AA, Post Processing heading, Motion Blur, Reset.
+- `All Setting Pannels` got Image (clear, for wheel hits), RectMask2D (padding -80 left, -40 right: panels sit left
+  of the holder), ScrollRect (vertical, clamped, sensitivity 40, viewport = itself), ScrollSelectionIntoView.
+  A Scrollbar sibling right of it (12 px, auto hide, no navigation so the pad never lands on it, minimum handle size).

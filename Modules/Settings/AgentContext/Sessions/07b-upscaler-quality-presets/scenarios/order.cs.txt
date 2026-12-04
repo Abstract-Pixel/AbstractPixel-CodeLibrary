@@ -1,0 +1,11 @@
+var path = "Assets/[1]Project/ProjectServices/Settings/SettingsMenu.prefab";
+var root = UnityEditor.PrefabUtility.LoadPrefabContents(path);
+var panel = root.transform.Find("Settings UI Holder/All Setting Pannels/GraphicSettingsPanel");
+string[] order = { "Visual Settings", "[GraphicsPresetSetting]", "[LightingQualitySetting]", "[ShadowQualitySetting]", "[TextureQualitySetting]", "[TerrainQualitySetting]", "Upscaling", "[UpscalerSetting]", "[UpscalerQualitySetting]", "[RenderScaleSetting]", "Anti Aliasing Settings", "[SoftwareAntiAliasingSetting]", "[HardwareAntiAliasingSetting]", "Post Processing Settings", "[MotionBlurSetting]", "Reset To Defaults" };
+for (int i = 0; i < order.Length; i++) panel.Find(order[i]).SetSiblingIndex(i);
+panel.Find("Upscaling").GetComponent<TMPro.TextMeshProUGUI>().text = "UpSCaLinG";
+UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, path);
+var sb = new System.Text.StringBuilder();
+foreach (UnityEngine.Transform c in panel) sb.Append(c.name + " | ");
+UnityEditor.PrefabUtility.UnloadPrefabContents(root);
+return sb.ToString();
