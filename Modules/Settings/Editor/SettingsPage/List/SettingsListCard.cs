@@ -21,7 +21,7 @@ namespace AbstractPixel.Settings.Editor
 
         private readonly SettingsRegistry registry;
         private readonly Action registryChanged;
-        private readonly VisualElement filledPart = new VisualElement();
+        private readonly VisualElement tabsAndRows = new VisualElement();
 
         public SettingsListCard(SettingsRegistry registry, Action registryChanged)
         {
@@ -46,7 +46,7 @@ namespace AbstractPixel.Settings.Editor
                 Fill();
             });
             card.Add(search);
-            card.Add(filledPart);
+            card.Add(tabsAndRows);
             Fill();
             card.Add(Footer());
             return section;
@@ -54,12 +54,12 @@ namespace AbstractPixel.Settings.Editor
 
         private void Fill()
         {
-            filledPart.Clear();
+            tabsAndRows.Clear();
             bool isSearching = !string.IsNullOrWhiteSpace(searchText);
             int allCount = SettingsSearch.CountMatches(registry, searchText);
-            filledPart.Add(CategoryTabBar.Create(registry, openCategory, allCount, OpenTab));
-            filledPart.Add(PageParts.Hint(CountHint(isSearching, allCount)));
-            filledPart.Add(SettingColumns.HeaderLine());
+            tabsAndRows.Add(CategoryTabBar.Create(registry, openCategory, allCount, OpenTab));
+            tabsAndRows.Add(PageParts.Hint(CountHint(isSearching, allCount)));
+            tabsAndRows.Add(SettingColumns.HeaderLine());
             SettingRowDrag drag = new SettingRowDrag(MoveRow);
             for (int groupIndex = 0; groupIndex < registry.AllSettingsList.Count; groupIndex++)
             {
@@ -88,7 +88,7 @@ namespace AbstractPixel.Settings.Editor
                 int rowSetting = settingIndex;
                 row.EnabledChanged += _isEnabled => SetEnabled(rowGroup, rowSetting, _isEnabled);
                 drag.Register(row);
-                filledPart.Add(row);
+                tabsAndRows.Add(row);
             }
         }
 
