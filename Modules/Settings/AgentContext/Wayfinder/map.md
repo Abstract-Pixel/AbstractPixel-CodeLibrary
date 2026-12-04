@@ -76,6 +76,7 @@ Rules that keep the switch safe:
 | 07b | [Upscaler Quality presets that follow the Graphics Preset and the graphics card](tickets/07b-upscaler-quality-presets.md) | implement | 07 | M3 | done (library template rows of must-haves 7/8 and the GmStrangerTest scroll clip moved to tickets 18/09) |
 | 08a | [Settings Page: setup card and the Settings list](tickets/08a-settings-page-list.md) | implement | 07b | M4 | done |
 | 08b | [The opened Setting, Add Setting and the Preset table](tickets/08b-opened-setting-and-presets.md) | implement | 08a | M4 | open |
+| 07c | [Ultra Graphics Preset that every Setting and onboarding knows](tickets/07c-ultra-preset.md) | implement | 08b | M4 | open |
 | 09 | [Create Settings, Game Copy, Fill Rows and the game management hook](tickets/09-create-settings.md) | implement | 08b | M7 | open |
 | 17 | [Keyboard and controller navigation that sets itself up](tickets/17-controller-navigation.md) | implement | 09 | M7 | open |
 | 19 | [Scene setup: a toolbar button and "set up scenes on save"](tickets/19-scene-setup.md) | implement | 17 | M7 | open |
