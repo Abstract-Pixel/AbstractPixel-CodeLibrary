@@ -24,3 +24,9 @@ Uncommitted: none of mine.
 - Rally Play BLOCKED: runner refuses, MainMenu scene in Rally Editor has unsaved changes (likely from my prefab saves); discarding them was denied by the permission check. Scenario ready: AgentScripts/Probes/Scenarios/s06_walk.json (UI scale small/large, FPS, Upscaler FSR1/STP/Off at render scale 0.5).
 - GmStrangerTest library moved to 061f5540; Editor opened with unity open.
 - 6.7 compile failed then fixed (1b4ab09a); 6.7 PLAY of UrpUpscaler path ok. Lab Editor stuck on save dialog; Rally Play blocked. BLOCKED. ctx ~215k
+
+## Blocked rows (orchestrator 2026-12-04: owner decides)
+- BLOCKED Rally PLAY rows (Upscaler/FPS/Reset in Rally, stills at render scale 0.5) and the on-screen UI Scale clip: Rally MainMenu has unsaved changes; owner decides. Scenario ready: Rally AgentScripts/Probes/Scenarios/s06_walk.json.
+- BLOCKED Lab EditMode tests + Lab compile after 1b4ab09a: Lab Editor modal "Scene(s) Have Been Modified" (owner's Minimal Game) ignores automated Cancel.
+- NOT POSSIBLE 6.7b4 DLSS / FSR 2-4 and the Off/FSR/DLSS clip: URP 17.7 in 6000.7.0b4 compiles the upscaler framework out (ENABLE_UPSCALER_FRAMEWORK undefined), so packages cannot register. Packages not installed. Retry on a 6.7 build whose URP has the framework.
+- Done: Rally Registry + menu rows, Rally 6.3 compile, 6.7 compile + PLAY of FSR1/STP path, lint 0.
