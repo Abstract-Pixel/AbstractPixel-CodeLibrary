@@ -63,6 +63,8 @@ with a search box. The Graphics Preset row opens a Preset table: one row per con
 | 8 | Debug actions in the ⋯ menu; `SettingDebugToolbarDrawer` deleted | PLAY | still of the menu |
 | 9 | Polymorphic drawer: either untouched, or changed with every module's tests passing; the reason written in BUILD-NOTES | TEST | test run of all EditMode assemblies |
 | 10 | Code quality: beginner-readable names, zero new warnings, no file over 400 lines | REVIEW | checker B's table |
+| 11 | Owner request 2026-12-04: Add Setting sits ABOVE the list in card 2, right below the card's small hint text, then a full-width separator (try a grey tint and the page's purple tint; pick what fits the approved look, say which in BUILD-NOTES), then search, tabs and rows. Never buried at the bottom of a long list. Removing a Setting (⋯ menu) asks first and Undo brings it back | LOOK + PLAY | stills 760: card 2 top; Rally: add one Setting, remove it, Undo |
+| 12 | Owner screenshots and clip: still of card 2 top (Add Setting + separator), still of an opened Setting, low-res clip (480p, under 2 MB, inside Unity) of adding and then removing a Setting | OWNER | files in stills/ and videos/ |
 
 Angles: Rally's real Registry; a long description; 480 px width.
 
