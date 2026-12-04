@@ -20,3 +20,9 @@ if the project itself does not have Ultra, that you add Ultra to it" (project qu
 | 5 | Hand change after a preset still sets Custom; saved preset values from older saves load (3-tier save still valid) | TEST | test names |
 | 6 | Owner clip: Rally Graphics Preset Low to Ultra, all driven rows changing (480p, under 2 MB, inside Unity) | OWNER | videos/ |
 | 7 | Code quality: readable names, zero new warnings, files under 400 lines, 6.3 and 6.7 compile | REVIEW | checker table |
+
+## From ticket 08b (orchestrator, seen in stills/fixes/a3)
+- Slider Defaults show 0-1 numbers: Render Scale "1" and every volume "1" (batch 1 stills showed 100). Show the value
+  as the player sees it (100%), on the row and in the opened Setting. Fix first in this ticket (small).
+- The picker offers "Upscaler Quality Setting" to Rally, which already has that row since 07b: check it lists only
+  missing types against the shown Registry.
