@@ -6,12 +6,15 @@ namespace AbstractPixel.Settings
 {
     [Serializable]
 #pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
-    public class GraphicsPresetSetting : OptionsSetting<QualityPresetTier>
+    public partial class GraphicsPresetSetting : OptionsSetting<QualityPresetTier>
 #pragma warning restore UAC1002
     {
         [Header("Preset Configuration")]
         [Tooltip("The index in the OptionValues array that represents 'Custom'.")]
         [SerializeField] private int customTierIndex = -1;
+
+        // Where the Add Ultra action put Ultra. Old saves hold a list position from before it, so they are shifted.
+        [SerializeField, HideInInspector] private int ultraAddedAtIndex = -1;
 
         // Locks to prevent infinite loops between the Preset and its child settings.
         private bool isPushingPresetToChildren = false;

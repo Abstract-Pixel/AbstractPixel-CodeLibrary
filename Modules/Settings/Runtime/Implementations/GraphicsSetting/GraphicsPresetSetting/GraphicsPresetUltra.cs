@@ -26,6 +26,7 @@ namespace AbstractPixel.Settings
             tiers.Insert(highestIndex + 1, UltraTier.From(tiers[highestIndex], unityQualityIndex));
             bool hasCustom = preset.CustomTierIndex >= 0;
             preset.ReplaceTiers(tiers.ToArray(), hasCustom ? highestIndex + 2 : -1);
+            preset.MarkUltraAddedAt(highestIndex + 1);
             return true;
         }
     }
