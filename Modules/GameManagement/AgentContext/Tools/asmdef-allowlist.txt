@@ -11,7 +11,7 @@ guid 4307f53044263cf4b835bd812fc161a4 = Unity.Cinemachine
 
 # Settings
 AbstractPixel.Settings: AbstractPixel.Core, AbstractPixel.SaveSystem, Unity.TextMeshPro, BroAudio, Unity.InputSystem, Unity.RenderPipelines.Universal.Runtime, Unity.RenderPipelines.Core.Runtime, Unity.Cinemachine
-AbstractPixel.Settings.Editor: AbstractPixel.Settings, AbstractPixel.SaveSystem, AbstractPixel.Core, AbstractPixel.EditorModules.Onboarding
+AbstractPixel.Settings.Editor: AbstractPixel.Settings, AbstractPixel.SaveSystem, AbstractPixel.Core
 AbstractPixel.Settings.Tests: AbstractPixel.Settings, AbstractPixel.Settings.Editor, AbstractPixel.Core, UnityEngine.UI, UnityEngine.TestRunner, UnityEditor.TestRunner
 AbstractPixel.Settings.PlayModeTests: AbstractPixel.Settings, AbstractPixel.SaveSystem, AbstractPixel.Core, UnityEngine.TestRunner, UnityEditor.TestRunner
 

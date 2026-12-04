@@ -48,10 +48,6 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 container.Add(TextMeshProWarningCard(tmpWarning));
             }
-            foreach (string note in result.AlsoAdded)
-            {
-                container.Add(PlainCard(note));
-            }
             foreach (string note in result.Renamed)
             {
                 container.Add(OnboardingWarningRow.Create(note));
