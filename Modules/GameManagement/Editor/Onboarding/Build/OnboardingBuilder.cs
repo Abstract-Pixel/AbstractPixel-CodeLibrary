@@ -59,7 +59,9 @@ namespace AbstractPixel.GameManagement.Editor
 
             bool copiesAny = _choices.NewMenus().Exists(_menu => !_menu.UseOwnMenu) || (_choices.MakesSettingsMenu && !_choices.UseOwnSettingsMenu);
             string menuFolder = copiesAny ? MakeFolder(folder + "/" + OnboardingMenuInfo.MenuFolderName, _result) : null;
-            MakeMenus(_choices, menuFolder, menuStates, play, settingsState, settings.Catalog, _result);
+            OnboardingMenuMaker maker = new OnboardingMenuMaker(menuFolder, _result);
+            MakeMenus(_choices, maker, menuStates, SharedWiring(menuStates, play, settingsState));
+            MakeSettingsMenu(_choices, maker, menuFolder, settingsState);
 
             _result.ToDo.AddRange(OnboardingPlan.ToDoItems(_choices));
             EditorUtility.SetDirty(settings);
@@ -153,10 +155,8 @@ namespace AbstractPixel.GameManagement.Editor
             }
         }
 
-        private static void MakeMenus(OnboardingChoices _choices, string _menuFolder, Dictionary<OnboardingMenuKind, StateSO> _menuStates, StateSO _play, StateSO _settingsState, GameStateCatalog _catalog, OnboardingResult _result)
+        private static void MakeMenus(OnboardingChoices _choices, OnboardingMenuMaker _maker, Dictionary<OnboardingMenuKind, StateSO> _menuStates, OnboardingMenuWiring _shared)
         {
-            OnboardingMenuMaker maker = new OnboardingMenuMaker(_menuFolder, _result);
-            StateSO mainMenu = _menuStates.ContainsKey(OnboardingMenuKind.MainMenu) ? _menuStates[OnboardingMenuKind.MainMenu] : null;
             foreach (OnboardingMenuChoice menu in _choices.NewMenus())
             {
                 StateSO state = _menuStates[menu.Kind];
@@ -164,19 +164,33 @@ namespace AbstractPixel.GameManagement.Editor
                 {
                     if (menu.OwnPrefab != null)
                     {
-                        maker.AddReactorToOwn(menu.OwnPrefab, state);
+                        _maker.AddReactorToOwn(menu.OwnPrefab, state);
                     }
                     continue;
                 }
                 OnboardingMenuWiring wiring = new OnboardingMenuWiring();
                 wiring.Kind = menu.Kind;
                 wiring.State = state;
-                wiring.Play = _play;
-                wiring.MainMenu = mainMenu;
-                wiring.Settings = _settingsState;
+                wiring.Play = _shared.Play;
+                wiring.MainMenu = _shared.MainMenu;
+                wiring.Settings = _shared.Settings;
                 wiring.HasSettingsButton = menu.WantsSettings;
-                maker.Copy(OnboardingMenuInfo.LibraryPrefabPath(menu.Kind), wiring);
+                _maker.Copy(OnboardingMenuInfo.LibraryPrefabPath(menu.Kind), wiring);
             }
+        }
+
+        // The states every copied menu can point its buttons at.
+        private static OnboardingMenuWiring SharedWiring(Dictionary<OnboardingMenuKind, StateSO> _menuStates, StateSO _play, StateSO _settingsState)
+        {
+            OnboardingMenuWiring shared = new OnboardingMenuWiring();
+            shared.Play = _play;
+            shared.MainMenu = _menuStates.ContainsKey(OnboardingMenuKind.MainMenu) ? _menuStates[OnboardingMenuKind.MainMenu] : null;
+            shared.Settings = _settingsState;
+            return shared;
+        }
+
+        private static void MakeSettingsMenu(OnboardingChoices _choices, OnboardingMenuMaker _maker, string _menuFolder, StateSO _settingsState)
+        {
             if (!_choices.MakesSettingsMenu)
             {
                 return;
@@ -185,7 +199,7 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 if (_choices.OwnSettingsPrefab != null)
                 {
-                    maker.AddReactorToOwn(_choices.OwnSettingsPrefab, _settingsState);
+                    _maker.AddReactorToOwn(_choices.OwnSettingsPrefab, _settingsState);
                 }
                 return;
             }
@@ -193,13 +207,13 @@ namespace AbstractPixel.GameManagement.Editor
             if (screenMaker != null)
             {
                 // The Settings module makes (or finds) its own menu; onboarding only hands it to the Settings state.
-                maker.UseSettingsScreen(screenMaker.MakeSettingsScreen(_menuFolder), _settingsState);
+                _maker.UseSettingsScreen(screenMaker.MakeSettingsScreen(_menuFolder), _settingsState);
                 return;
             }
             OnboardingMenuWiring settingsWiring = new OnboardingMenuWiring();
             settingsWiring.IsSettingsMenu = true;
             settingsWiring.State = _settingsState;
-            maker.Copy(OnboardingMenuInfo.LibrarySettingsPrefabPath, settingsWiring);
+            _maker.Copy(OnboardingMenuInfo.LibrarySettingsPrefabPath, settingsWiring);
         }
 
         private static void RemoveEverythingMade(OnboardingResult _result)
