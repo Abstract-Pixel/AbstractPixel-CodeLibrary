@@ -62,6 +62,21 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
+        public void OldUltraTierMovesUp()
+        {
+            QualityPresetTier oldUltra = Tier("Ultra", Mapping<ShadowQualitySetting>(2, 0f), Mapping<TerrainQualitySetting>(2, 0f), Mapping<MotionBlurSetting>(1, 0f));
+            GraphicsPresetSetting preset = new GraphicsPresetSetting();
+            SetTiers(preset, Tier("High"), oldUltra, Tier("Custom"));
+
+            Assert.IsTrue(GraphicsPresetUltra.PickUltraOptions(preset));
+
+            Assert.AreEqual(UltraOptions.ULTRA_OPTION, IntFor<ShadowQualitySetting>(oldUltra));
+            Assert.AreEqual(UltraOptions.ULTRA_OPTION, IntFor<TerrainQualitySetting>(oldUltra));
+            Assert.AreEqual(1, IntFor<MotionBlurSetting>(oldUltra), "Motion Blur untouched");
+            Assert.IsFalse(GraphicsPresetUltra.PickUltraOptions(preset), "nothing left to change");
+        }
+
+        [Test]
         public void UltraUpscalesNative()
         {
             Assert.AreEqual(UpscalerQualityModes.NATIVE, UpscalerQualityModes.ForPresetLevel(3, 4));

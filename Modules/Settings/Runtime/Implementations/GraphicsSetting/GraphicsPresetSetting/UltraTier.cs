@@ -36,11 +36,17 @@ namespace AbstractPixel.Settings
             return ultra;
         }
 
+        internal static bool HasUltraOption(SettingOverrideMapping mapping)
+        {
+            Type target = mapping.TargetSettingType != null ? mapping.TargetSettingType.TBaseType : null;
+            return target == typeof(ShadowQualitySetting) || target == typeof(LightingQualitySetting) || target == typeof(TerrainQualitySetting);
+        }
+
         private static SettingOverrideMapping Raised(SettingOverrideMapping highMapping)
         {
             SettingOverrideMapping ultraMapping = highMapping;
             Type target = highMapping.TargetSettingType != null ? highMapping.TargetSettingType.TBaseType : null;
-            if (target == typeof(ShadowQualitySetting) || target == typeof(LightingQualitySetting) || target == typeof(TerrainQualitySetting))
+            if (HasUltraOption(highMapping))
             {
                 ultraMapping.IntValue = Mathf.Max(highMapping.IntValue, UltraOptions.ULTRA_OPTION);
             }

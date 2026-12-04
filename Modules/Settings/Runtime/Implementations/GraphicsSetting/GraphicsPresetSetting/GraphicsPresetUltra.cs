@@ -29,5 +29,30 @@ namespace AbstractPixel.Settings
             preset.MarkUltraAddedAt(highestIndex + 1);
             return true;
         }
+
+        /// <summary>
+        /// Points an Ultra tier made before Shadow, Lighting and Terrain had an Ultra option at that option. Returns
+        /// false when there is no Ultra tier or nothing changed.
+        /// </summary>
+        internal static bool PickUltraOptions(GraphicsPresetSetting preset)
+        {
+            QualityPresetTier ultra = Array.Find(preset.OptionValues, _tier => _tier != null && _tier.TierName == UltraTier.NAME);
+            if (ultra == null)
+            {
+                return false;
+            }
+            bool changed = false;
+            for (int i = 0; i < ultra.Mappings.Count; i++)
+            {
+                SettingOverrideMapping mapping = ultra.Mappings[i];
+                if (UltraTier.HasUltraOption(mapping) && mapping.IntValue < UltraOptions.ULTRA_OPTION)
+                {
+                    mapping.IntValue = UltraOptions.ULTRA_OPTION;
+                    ultra.Mappings[i] = mapping;
+                    changed = true;
+                }
+            }
+            return changed;
+        }
     }
 }
