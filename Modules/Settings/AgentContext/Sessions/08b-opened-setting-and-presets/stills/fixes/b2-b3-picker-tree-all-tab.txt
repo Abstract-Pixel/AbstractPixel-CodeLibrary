@@ -1,0 +1,32 @@
+Add Setting
+  Camera Shake Setting
+    Camera Shake Setting into Display
+    Camera Shake Setting into Graphics
+    Camera Shake Setting into Audio
+    Camera Shake Setting into Gameplay
+    Camera Shake Setting into Controls
+  Fps Counter Setting
+    Fps Counter Setting into Display
+    Fps Counter Setting into Graphics
+    Fps Counter Setting into Audio
+    Fps Counter Setting into Gameplay
+    Fps Counter Setting into Controls
+  UI Scale Setting
+    UI Scale Setting into Display
+    UI Scale Setting into Graphics
+    UI Scale Setting into Audio
+    UI Scale Setting into Gameplay
+    UI Scale Setting into Controls
+  Upscaler Quality Setting
+    Upscaler Quality Setting into Display
+    Upscaler Quality Setting into Graphics
+    Upscaler Quality Setting into Audio
+    Upscaler Quality Setting into Gameplay
+    Upscaler Quality Setting into Controls
+  Upscaler Setting
+    Upscaler Setting into Display
+    Upscaler Setting into Graphics
+    Upscaler Setting into Audio
+    Upscaler Setting into Gameplay
+    Upscaler Setting into Controls
+

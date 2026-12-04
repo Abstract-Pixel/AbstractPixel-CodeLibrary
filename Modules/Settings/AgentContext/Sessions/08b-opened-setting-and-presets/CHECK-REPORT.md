@@ -67,4 +67,21 @@
 - The Rally settings walk and build walk: NEEDS BUILD (runtime changes are renames only; Rally compiles clean).
 - Owner items: 08a row 6b, a real-mouse Add / Remove / Undo, the Firewall prompt itself.
 
+## Stills per fix (owner request; Rally Editor at 760 px, taken from inside Unity, each checked by me)
+All in `stills/fixes/`. My first set showed the 6.7 project's setup window instead of the page; I minimized it and
+took them again.
+| File | Fix | What I checked in it |
+|---|---|---|
+| a1-opened-setting-shows-kind-fields.png | Opened Setting shows its kind's own fields (A) | Master Volume: display range, Target Mixer Groups, Navigation Step all editable |
+| a2-row-default-matches-marker.png | Row Default matches the marker (A) | Field Of View row says 70; marker says "Default 70" |
+| a3-category-titles-on-all-tab.png | Category titles on mixed lists (A) | All tab: purple Graphics / Display / Audio titles between groups |
+| a4-card1-hint-only-without-registry.png | Card 1 hint only without a Registry (A) | Registry set, two green lines, no "No Registry yet?" hint |
+| a5-slider-header-plain-words.png | Slider display range header in plain words (A) | Game Brightness: "Number the player sees in the menu" above Display Min / Max |
+| b1-list-fields-full-height.png | List fields full height (B1, mine) | Screen Mode: Option Values shows all 3 items and the + / - buttons |
+| b2-b3-picker-tree-all-tab.txt | Picker: each type once (B2, mine; replaces A's labels) and no test type (B3, mine) | Text, not a still: 5 types each once, no Test Toggle Setting |
+
+No picker still: the picker is a popup window, and the Windows Firewall prompt's dim layer still sits over the whole
+screen (checked again after the stills), so neither a real click nor a scripted open could show it. The text file is the
+picker's own item tree, read from Rally.
+
 VERDICT: PASS
