@@ -14,12 +14,6 @@ namespace AbstractPixel.Settings
         [field: SerializeField]
         public bool IsEnabled { get; protected set; } = true;
 
-#if UNITY_EDITOR
-        [Header("Editor Debug Controls")]
-        [SerializeField, SettingDebugToolbar]
-        private bool editorDebugToolbar;
-#endif
-
         [field: Header("Saved/Current Data")]
         [field: SerializeField, ReadOnly(true)]
         public TValue CurrentValue { get; protected set; }
@@ -191,7 +185,7 @@ namespace AbstractPixel.Settings
             Apply();
         }
 
-        public void ApplySettingLogicInstantly()
+        public void ApplyLogicInstantly()
         {
             if (IsEnabled == false || IsAvailable == false)
             {
@@ -218,7 +212,7 @@ namespace AbstractPixel.Settings
                 return;
             }
 
-            ApplySettingLogicInstantly();
+            ApplyLogicInstantly();
         }
 
         public bool EvaluateDependencies()
@@ -262,14 +256,14 @@ namespace AbstractPixel.Settings
             BoxedValueChanged = delegate { };
         }
 
-        public void SaveToDataTransferObject(SettingsDTO dataTransferObject)
+        public void SaveToSaveData(SettingsDTO dataTransferObject)
         {
             // Old names are dropped so a converted value is not read again from its old key.
-            RemoveFromDataTransferObject(dataTransferObject);
+            RemoveFromSaveData(dataTransferObject);
             SettingsSaveFormat.Write(dataTransferObject, SaveKey, ValueForSave());
         }
 
-        public void LoadFromDataTransferObject(SettingsDTO dataTransferObject)
+        public void LoadFromSaveData(SettingsDTO dataTransferObject)
         {
             foreach (string saveKey in SettingsSaveFormat.KeysToRead(GetType()))
             {
@@ -289,7 +283,7 @@ namespace AbstractPixel.Settings
             RaiseValueChanged();
         }
 
-        public void RemoveFromDataTransferObject(SettingsDTO dataTransferObject)
+        public void RemoveFromSaveData(SettingsDTO dataTransferObject)
         {
             foreach (string saveKey in SettingsSaveFormat.KeysToRead(GetType()))
             {

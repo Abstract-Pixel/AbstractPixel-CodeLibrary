@@ -41,6 +41,8 @@ namespace AbstractPixel.Settings.Editor
                 card.Add(PageParts.Hint("No Registry yet. Create one in card 1 to see its Settings here."));
                 return section;
             }
+            card.Add(AddSettingLine());
+            card.Add(Separator());
             ToolbarSearchField search = new ToolbarSearchField();
             search.value = searchText;
             search.AddToClassList("settings-search");
@@ -97,6 +99,7 @@ namespace AbstractPixel.Settings.Editor
             SettingRowView row = new SettingRowView(setting, groupIndex, settingIndex, new RowLook(isSearching, isOpen));
             row.EnabledChanged += _isEnabled => SetEnabled(groupIndex, settingIndex, _isEnabled);
             row.OpenClicked += () => ToggleOpen(setting.SaveKey);
+            row.MoreClicked += _button => SettingMoreMenu.Show(_button, row, registry, registryChanged);
             drag.Register(row);
             tabsAndRows.Add(row);
             if (isOpen)
@@ -151,6 +154,38 @@ namespace AbstractPixel.Settings.Editor
             registryChanged();
         }
 
+        // Add Setting sits above the list (owner), so it is never buried under a long list of rows.
+        private VisualElement AddSettingLine()
+        {
+            VisualElement line = PageParts.Row("settings-add-line");
+            Button add = new Button();
+            add.clicked += () => ShowPicker(add);
+            add.text = "+ Add Setting";
+            add.tooltip = "Pick a Setting this game does not have yet. On a Category tab it goes into that Category.";
+            add.AddToClassList("settings-add-button");
+            line.Add(add);
+            return line;
+        }
+
+        private static VisualElement Separator()
+        {
+            VisualElement separator = new VisualElement();
+            separator.AddToClassList("settings-add-separator");
+            return separator;
+        }
+
+        private void ShowPicker(Button add)
+        {
+            AddSettingPicker picker = new AddSettingPicker(AddSettingChoices.ForRegistry(registry), openCategory, AddPicked);
+            picker.Show(add.worldBound);
+        }
+
+        private void AddPicked(SettingCategory category, Type settingType)
+        {
+            SettingsListEdit.Add(registry, category, settingType);
+            registryChanged();
+        }
+
         private static VisualElement Footer()
         {
             VisualElement footer = PageParts.Row("gm-list-footer");
@@ -158,12 +193,6 @@ namespace AbstractPixel.Settings.Editor
             hint.tooltip = hint.text;
             hint.AddToClassList("gm-drop-hint");
             footer.Add(hint);
-            Button add = new Button();
-            add.text = "+";
-            add.tooltip = "Add Setting: comes in a later ticket.";
-            add.SetEnabled(false);
-            add.AddToClassList("gm-small-button");
-            footer.Add(add);
             return footer;
         }
     }

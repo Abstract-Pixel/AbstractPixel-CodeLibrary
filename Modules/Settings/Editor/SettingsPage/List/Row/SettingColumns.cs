@@ -1,3 +1,4 @@
+using System;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.Settings.Editor
@@ -5,13 +6,13 @@ namespace AbstractPixel.Settings.Editor
     /// <summary>The joined box of a Setting row and the header line above the rows share these columns.</summary>
     internal static class SettingColumns
     {
-        internal static VisualElement Body(string name, string kind, string defaultValue, string needs)
+        internal static VisualElement Body(string[] cells, Action<Button> moreClicked)
         {
-            VisualElement body = Columns("settings-row-body", new[] { name, kind, defaultValue, needs });
+            VisualElement body = Columns("settings-row-body", cells);
             Button more = new Button();
             more.text = "⋯";
-            more.tooltip = "Copy or reset this Setting: comes in a later ticket.";
-            more.SetEnabled(false);
+            more.tooltip = "Test this Setting (apply, save, reset, wipe its saved value) or remove it from the game.";
+            more.clicked += () => moreClicked(more);
             more.AddToClassList("settings-col-more");
             body.Add(more);
             return body;

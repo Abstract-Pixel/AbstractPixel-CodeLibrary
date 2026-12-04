@@ -30,6 +30,12 @@ namespace AbstractPixel.Settings.Editor
             }
             Add(PlayerSeesBox());
             Add(ValueBox());
+            if (backend is GraphicsPresetSetting)
+            {
+                VisualElement presetBox = BoxedFoldout.Create("Preset table", true, out VisualElement presetContent);
+                presetContent.Add(new PresetTableView(setting, registry, registryChanged).Create());
+                Add(presetBox);
+            }
             Add(SavingFoldout.Create(backend));
             Add(RulesBox());
             Add(InScenesBox());

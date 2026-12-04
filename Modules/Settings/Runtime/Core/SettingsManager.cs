@@ -101,7 +101,7 @@ namespace AbstractPixel.Settings
             SettingsDTO dataTransferObject = new SettingsDTO();
             foreach (ISettingBackend setting in catalog.All)
             {
-                setting.SaveToDataTransferObject(dataTransferObject);
+                setting.SaveToSaveData(dataTransferObject);
             }
             return dataTransferObject;
         }
@@ -119,8 +119,8 @@ namespace AbstractPixel.Settings
             {
                 foreach (ISettingBackend setting in catalog.All)
                 {
-                    setting.LoadFromDataTransferObject(loadedData);
-                    setting.ApplySettingLogicInstantly();
+                    setting.LoadFromSaveData(loadedData);
+                    setting.ApplyLogicInstantly();
                 }
             }
             finally

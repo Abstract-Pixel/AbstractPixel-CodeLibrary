@@ -6,12 +6,13 @@ using NUnit.Framework;
 namespace AbstractPixel.Settings.Tests
 {
     // Loads a copy of the settings file Rally players have today. If a Save Key changes, a value here comes back wrong.
+    [System.Serializable]
     public class ShippedSaveTests
     {
-        const string ShippedSavePath = "Packages/com.abstractpixel.library/Modules/Settings/Tests/EditMode/Data/RallyShippedSettingsProfile.json";
+        private const string SHIPPED_SAVE_PATH = "Packages/com.abstractpixel.library/Modules/Settings/Tests/EditMode/Data/RallyShippedSettingsProfile.json";
 
         // The resolution is left out on purpose: its old list position is converted, see ResolutionSaveTests.
-        static IEnumerable<ISettingBackend> LibrarySettingsInTheShippedSave()
+        private static IEnumerable<ISettingBackend> ShippedLibrarySettings()
         {
             yield return new GraphicsPresetSetting();
             yield return new LightingQualitySetting();
@@ -42,13 +43,13 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void EveryLibrarySettingInTheShippedSaveComesBackUnchanged()
+        public void ShippedSettingsLoadSame()
         {
             SettingsDTO shippedData = ReadShippedSettings();
 
-            foreach (ISettingBackend setting in LibrarySettingsInTheShippedSave())
+            foreach (ISettingBackend setting in ShippedLibrarySettings())
             {
-                setting.LoadFromDataTransferObject(shippedData);
+                setting.LoadFromSaveData(shippedData);
 
                 object expectedValue = FindSavedValue(shippedData, setting.SaveKey);
                 Assert.IsNotNull(expectedValue, $"{setting.SaveKey} is not in the shipped save, so its Save Key changed.");
@@ -57,30 +58,30 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void SavingAgainWritesTheSameKeysAndValues()
+        public void SavingAgainWritesSame()
         {
             SettingsDTO shippedData = ReadShippedSettings();
             SettingsDTO savedAgain = new SettingsDTO();
 
-            foreach (ISettingBackend setting in LibrarySettingsInTheShippedSave())
+            foreach (ISettingBackend setting in ShippedLibrarySettings())
             {
-                setting.LoadFromDataTransferObject(shippedData);
-                setting.SaveToDataTransferObject(savedAgain);
+                setting.LoadFromSaveData(shippedData);
+                setting.SaveToSaveData(savedAgain);
 
                 Assert.AreEqual(FindSavedValue(shippedData, setting.SaveKey), FindSavedValue(savedAgain, setting.SaveKey), setting.SaveKey);
             }
         }
 
-        static SettingsDTO ReadShippedSettings()
+        private static SettingsDTO ReadShippedSettings()
         {
-            JObject file = JObject.Parse(File.ReadAllText(Path.GetFullPath(ShippedSavePath)));
+            JObject file = JObject.Parse(File.ReadAllText(Path.GetFullPath(SHIPPED_SAVE_PATH)));
             JObject dataMap = (JObject)file["DataMap"];
             JObject bridge = (JObject)((JProperty)dataMap.First).Value;
             JObject settings = (JObject)((JProperty)bridge.First).Value;
             return settings.ToObject<SettingsDTO>();
         }
 
-        static object FindSavedValue(SettingsDTO data, string saveKey)
+        private static object FindSavedValue(SettingsDTO data, string saveKey)
         {
             if (data.IntegerSettings.TryGetValue(saveKey, out int integerValue))
             {

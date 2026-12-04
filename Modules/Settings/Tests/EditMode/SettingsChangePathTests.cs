@@ -6,13 +6,14 @@ using UnityEngine;
 namespace AbstractPixel.Settings.Tests
 {
     // Set is the one way to change a Setting: these check what it does and in which order.
+    [System.Serializable]
     public class SettingsChangePathTests
     {
-        SettingsRegistry registry;
-        List<string> steps;
-        StepRecordingToggleSetting recordingSetting;
-        TestToggleSetting audioToggle;
-        int saveRequestCount;
+        private SettingsRegistry registry;
+        private List<string> steps;
+        private StepRecordingToggleSetting recordingSetting;
+        private TestToggleSetting audioToggle;
+        private int saveRequestCount;
 
         [SetUp]
         public void SetUp()
@@ -37,7 +38,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void GetBeforeLoadedReturnsTheSettingWithItsDefaultAndNoError()
+        public void GetBeforeLoadGivesDefault()
         {
             Assert.IsFalse(SettingsActions.HasLoaded);
 
@@ -48,7 +49,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void SetStoresAppliesRechecksRulesRaisesChangedThenAsksToSave()
+        public void SetRunsTheWholeChangePath()
         {
             SettingsStartup.Current.FinishLoadingWithDefaults();
             recordingSetting.Steps = steps;
@@ -67,7 +68,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void SetWithTheWrongValueTypeChangesNothingAndNamesTheType()
+        public void WrongTypeChangesNothing()
         {
             UnityEngine.TestTools.LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex("TestToggleSetting.*Boolean"));
 
@@ -78,7 +79,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void ResetToDefaultsOfOneCategoryLeavesOtherCategoriesAlone()
+        public void ResetOneCategoryOnly()
         {
             SettingsActions.Set<TestToggleSetting>(true);
             SettingsActions.Set<StepRecordingToggleSetting>(true);
@@ -90,7 +91,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void ResetToDefaultsResetsEverySetting()
+        public void ResetResetsEverySetting()
         {
             SettingsActions.Set<TestToggleSetting>(true);
             SettingsActions.Set<StepRecordingToggleSetting>(true);
@@ -102,10 +103,10 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void RestoringFromTheSaveDoesNotAskToSaveAgain()
+        public void RestoreDoesNotSaveAgain()
         {
             SettingsDTO saved = new SettingsDTO();
-            audioToggle.SaveToDataTransferObject(saved);
+            audioToggle.SaveToSaveData(saved);
 
             SettingsStartup.Current.RestoreData(saved);
 
@@ -113,17 +114,17 @@ namespace AbstractPixel.Settings.Tests
             Assert.IsTrue(SettingsActions.HasLoaded);
         }
 
-        void RecordAnySettingChanged(ISettingBackend setting)
+        private void RecordAnySettingChanged(ISettingBackend setting)
         {
             steps.Add("any");
         }
 
-        void CountSaveRequest()
+        private void CountSaveRequest()
         {
             saveRequestCount++;
         }
 
-        SettingsCategoryGroup AddGroup(SettingCategory category)
+        private SettingsCategoryGroup AddGroup(SettingCategory category)
         {
             SettingsCategoryGroup group = new SettingsCategoryGroup();
             group.Category = category;
@@ -131,7 +132,7 @@ namespace AbstractPixel.Settings.Tests
             return group;
         }
 
-        static void AddRule(BoolSetting setting, ISettingDependencyRule rule)
+        private static void AddRule(BoolSetting setting, ISettingDependencyRule rule)
         {
             FieldInfo rulesField = typeof(BaseSetting<bool>).GetField("dependencyRulesList", BindingFlags.Instance | BindingFlags.NonPublic);
             List<ISettingDependencyRule> rules = (List<ISettingDependencyRule>)rulesField.GetValue(setting);

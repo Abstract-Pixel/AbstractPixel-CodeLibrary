@@ -11,6 +11,7 @@ namespace AbstractPixel.Settings.Editor
     {
         public event Action<bool> EnabledChanged;
         public event Action OpenClicked;
+        public event Action<Button> MoreClicked;
 
         public VisualElement Handle { get; }
         public int GroupIndex { get; }
@@ -50,7 +51,8 @@ namespace AbstractPixel.Settings.Editor
             badge.AddToClassList("gm-rank");
             Add(badge);
 
-            Add(SettingColumns.Body(SettingRowText.Name(setting), SettingRowText.Kind(setting), SettingRowText.DefaultValue(setting), SettingRowText.NeedsInScene(setting)));
+            string[] cells = { SettingRowText.Name(setting), SettingRowText.Kind(setting), SettingRowText.DefaultValue(setting), SettingRowText.NeedsInScene(setting) };
+            Add(SettingColumns.Body(cells, _button => MoreClicked?.Invoke(_button)));
         }
 
         // Fades the row at once: the page only rebuilds on the next Editor tick, which feels like a missed click.

@@ -52,3 +52,15 @@
 .settings-range-track { position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background-color: rgba(255, 255, 255, 0.15); }
 .settings-range-marker { position: absolute; top: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; border-width: 2px; border-color: rgb(32, 32, 32); background-color: rgb(167, 139, 250); }
 .settings-range-label { position: absolute; top: -17px; width: 90px; margin-left: -45px; -unity-text-align: middle-center; font-size: 10px; color: rgb(196, 181, 253); padding: 0; }
+/* Add Setting above the list, then a full-width separator (owner, 08b row 11). */
+.settings-add-line { margin-top: 4px; margin-bottom: 6px; }
+.settings-add-button { margin-left: 0; padding-left: 10px; padding-right: 10px; }
+.settings-add-separator { height: 1px; margin-bottom: 8px; background-color: rgba(167, 139, 250, 0.35); }
+/* Preset table: one row per controlled Setting, one column per tier (08b row 7). */
+.settings-preset-head, .settings-preset-row { flex-direction: row; align-items: center; margin-bottom: 2px; }
+.settings-preset-head { -unity-font-style: bold; font-size: 11px; color: rgba(255, 255, 255, 0.7); }
+.settings-preset-name { width: 30%; min-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-preset-cell { flex-grow: 1; flex-basis: 0; min-width: 40px; margin-left: 2px; margin-right: 2px; white-space: normal; }
+.settings-preset-cell .unity-base-field__label { display: none; }
+.settings-preset-remove { width: 20px; margin-left: 2px; }
+.settings-preset-table > .unity-button { align-self: flex-start; margin-top: 4px; }

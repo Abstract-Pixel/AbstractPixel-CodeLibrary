@@ -33,12 +33,12 @@ namespace AbstractPixel.Settings
         /// <summary>Drops every listener this Setting holds, so a stopped Setting never reacts to the next start.</summary>
         void Deconstruct();
         void ApplySettingLogic();
-        void ApplySettingLogicInstantly();
+        void ApplyLogicInstantly();
         void ApplyDefaultWithoutSave();
         bool EvaluateDependencies();
 
-        void SaveToDataTransferObject(SettingsDTO dataTransferObject);
-        void LoadFromDataTransferObject(SettingsDTO dataTransferObject);
-        void RemoveFromDataTransferObject(SettingsDTO dataTransferObject);
+        void SaveToSaveData(SettingsDTO dataTransferObject);
+        void LoadFromSaveData(SettingsDTO dataTransferObject);
+        void RemoveFromSaveData(SettingsDTO dataTransferObject);
     }
 }
