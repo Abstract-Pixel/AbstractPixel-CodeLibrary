@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem; // ADD THIS
+using UnityEngine.InputSystem;
 
 namespace AbstractPixel.Settings
 {
@@ -18,18 +18,21 @@ namespace AbstractPixel.Settings
         [Tooltip("Configure the binding for the Previous Tab (e.g., <Gamepad>/leftShoulder)")]
         [SerializeField] private InputActionReference previousTabControllerAction;
         [SerializeField] private InputActionReference nextTabControllerAction;
-        bool isInitialized;
+        private bool isInitialized;
         private TabData pendingTabData;
         private Coroutine pendingSwitchRoutine;
         private void OnEnable()
         {
-            previousTabControllerAction.action.Enable();
-            nextTabControllerAction.action.Enable();
+            ListenTo(previousTabControllerAction, HandlePreviousTab);
+            ListenTo(nextTabControllerAction, HandleNextTab);
 
-            previousTabControllerAction.action.performed += HandlePreviousTab;
-            nextTabControllerAction.action.performed += HandleNextTab;
+            if (allTabsList.Count == 0)
 
-            if (allTabsList.Count == 0) return;
+            {
+
+                return;
+
+            }
 
             foreach (TabData tab in allTabsList)
             {
@@ -51,8 +54,8 @@ namespace AbstractPixel.Settings
 
         private void OnDisable()
         {
-            previousTabControllerAction.action.performed -= HandlePreviousTab;
-            nextTabControllerAction.action.performed -= HandleNextTab;
+            StopListening(previousTabControllerAction, HandlePreviousTab);
+            StopListening(nextTabControllerAction, HandleNextTab);
 
             // A switch still waiting for its frame is dropped with the menu.
             pendingSwitchRoutine = null;
@@ -67,7 +70,10 @@ namespace AbstractPixel.Settings
         /// </summary>
         public void OnTabSelected(TabData _selectedTabData)
         {
-            if (_selectedTabData == currentTabData && pendingTabData == null) return;
+            if (_selectedTabData == currentTabData && pendingTabData == null)
+            {
+                return;
+            }
 
             pendingTabData = _selectedTabData;
             if (pendingSwitchRoutine == null)
@@ -87,7 +93,10 @@ namespace AbstractPixel.Settings
 
         private void SwitchTab(TabData _selectedTabData)
         {
-            if (_selectedTabData == null || _selectedTabData == currentTabData) return;
+            if (_selectedTabData == null || _selectedTabData == currentTabData)
+            {
+                return;
+            }
 
             if (currentTabData != null)
             {
@@ -101,13 +110,36 @@ namespace AbstractPixel.Settings
             currentTabData.TabButton.SetVisualState(true);
         }
 
+        // The tab actions are optional: a menu copied into a game without them still works with mouse and D-pad.
+        private static void ListenTo(InputActionReference actionReference, Action<InputAction.CallbackContext> handler)
+        {
+            if (actionReference == null || actionReference.action == null)
+            {
+                return;
+            }
+            actionReference.action.Enable();
+            actionReference.action.performed += handler;
+        }
+
+        private static void StopListening(InputActionReference actionReference, Action<InputAction.CallbackContext> handler)
+        {
+            if (actionReference == null || actionReference.action == null)
+            {
+                return;
+            }
+            actionReference.action.performed -= handler;
+        }
+
         // =========================================================
         // INPUT ACTION CALLBACKS
         // =========================================================
 
         private void HandlePreviousTab(InputAction.CallbackContext context)
         {
-            if (allTabsList.Count <= 1) return;
+            if (allTabsList.Count <= 1)
+            {
+                return;
+            }
 
             int currentIndex = allTabsList.IndexOf(currentTabData);
             int newIndex = currentIndex - 1;
@@ -123,7 +155,10 @@ namespace AbstractPixel.Settings
 
         private void HandleNextTab(InputAction.CallbackContext context)
         {
-            if (allTabsList.Count <= 1) return;
+            if (allTabsList.Count <= 1)
+            {
+                return;
+            }
 
             int currentIndex = allTabsList.IndexOf(currentTabData);
             int newIndex = currentIndex + 1;

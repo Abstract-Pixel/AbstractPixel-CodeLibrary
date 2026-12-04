@@ -25,7 +25,8 @@ namespace AbstractPixel.Settings
 #if UNITY_EDITOR
             if (PrefabStageUtility.GetCurrentPrefabStage() == null)
             {
-                if (targetSetting.TBaseType != null && renameAutomatically)
+                // A Row added by script has no target yet until Unity first serializes it.
+                if (targetSetting != null && targetSetting.TBaseType != null && renameAutomatically)
                 {
                     gameObject.name = $"[{targetSetting.TClassName}]";
                 }

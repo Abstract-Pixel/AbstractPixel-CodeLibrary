@@ -1,0 +1,267 @@
+// One-time builder (ticket 09): makes the int slider and toggle Row prefabs and repairs BaseSettingsMenu into the
+// Root > Content shape (DESIGN.md 11.1). Run in the Lab: unity command script run --file <this file copied to .cs> --entry LibraryMenuBuilder.Build
+using System.Collections.Generic;
+using AbstractPixel.Core.UI;
+using AbstractPixel.Settings;
+using TMPro;
+using UnityEditor;
+using UnityEditor.Events;
+using UnityEngine;
+using UnityEngine.UI;
+
+public static class LibraryMenuBuilder
+{
+    const string P = "Packages/com.abstractpixel.library/Modules/Settings/Runtime/Prefabs/";
+    const string I = P + "IndividualPrefabs/";
+    static readonly List<string> log = new List<string>();
+
+    public static string Build()
+    {
+        log.Clear();
+        MakeIntSlider();
+        MakeToggle();
+        RepairMenu();
+        AssetDatabase.SaveAssets();
+        return string.Join("\n", log);
+    }
+
+    static void MakeIntSlider()
+    {
+        string path = I + "BaseUiIntSliderSetting.prefab";
+        AssetDatabase.CopyAsset(I + "BaseUiSliderSetting.prefab", path);
+        GameObject root = PrefabUtility.LoadPrefabContents(path);
+        FloatSettingUISlider old = root.GetComponent<FloatSettingUISlider>();
+        SerializedObject oldData = new SerializedObject(old);
+        Object label = oldData.FindProperty("settingTextName").objectReferenceValue;
+        Object slider = oldData.FindProperty("targetSlider").objectReferenceValue;
+        Object value = oldData.FindProperty("settingValueText").objectReferenceValue;
+        Object.DestroyImmediate(old);
+        IntSettingUISlider row = root.AddComponent<IntSettingUISlider>();
+        SerializedObject data = new SerializedObject(row);
+        data.FindProperty("settingTextName").objectReferenceValue = label;
+        data.FindProperty("targetSlider").objectReferenceValue = slider;
+        data.FindProperty("settingValueText").objectReferenceValue = value;
+        data.ApplyModifiedPropertiesWithoutUndo();
+        ((Slider)slider).wholeNumbers = true;
+        root.name = "Int Slider Row";
+        PrefabUtility.SaveAsPrefabAsset(root, path);
+        PrefabUtility.UnloadPrefabContents(root);
+        log.Add("int slider row: " + path);
+    }
+
+    static void MakeToggle()
+    {
+        string path = I + "BaseUiToggleSetting.prefab";
+        AssetDatabase.CopyAsset(I + "BaseUiSliderSetting.prefab", path);
+        GameObject root = PrefabUtility.LoadPrefabContents(path);
+        FloatSettingUISlider old = root.GetComponent<FloatSettingUISlider>();
+        Object label = new SerializedObject(old).FindProperty("settingTextName").objectReferenceValue;
+        Transform holder = root.transform.Find("SliderHolder");
+        Object.DestroyImmediate(old);
+        foreach (Transform child in new List<Transform>(holder.Cast()))
+        {
+            Object.DestroyImmediate(child.gameObject);
+        }
+        Toggle toggle = MakeToggleControl(holder);
+        BoolSettingUI row = root.AddComponent<BoolSettingUI>();
+        SerializedObject data = new SerializedObject(row);
+        data.FindProperty("settingTextName").objectReferenceValue = label;
+        data.FindProperty("targetToggle").objectReferenceValue = toggle;
+        data.ApplyModifiedPropertiesWithoutUndo();
+        root.name = "Toggle Row";
+        PrefabUtility.SaveAsPrefabAsset(root, path);
+        PrefabUtility.UnloadPrefabContents(root);
+        log.Add("toggle row: " + path);
+    }
+
+    static IEnumerable<Transform> Cast(this Transform parent)
+    {
+        foreach (Transform child in parent)
+        {
+            yield return child;
+        }
+    }
+
+    static Toggle MakeToggleControl(Transform parent)
+    {
+        GameObject box = new GameObject("Toggle", typeof(RectTransform), typeof(Image), typeof(Toggle), typeof(LayoutElement));
+        box.transform.SetParent(parent, false);
+        LayoutElement size = box.GetComponent<LayoutElement>();
+        size.preferredWidth = 48;
+        size.preferredHeight = 48;
+        Image background = box.GetComponent<Image>();
+        background.color = new Color(0.2f, 0.2f, 0.2f, 1f);
+        GameObject mark = new GameObject("Checkmark", typeof(RectTransform), typeof(Image));
+        mark.transform.SetParent(box.transform, false);
+        RectTransform markRect = (RectTransform)mark.transform;
+        markRect.anchorMin = Vector2.zero;
+        markRect.anchorMax = Vector2.one;
+        markRect.offsetMin = new Vector2(8, 8);
+        markRect.offsetMax = new Vector2(-8, -8);
+        mark.GetComponent<Image>().color = Color.white;
+        Toggle toggle = box.GetComponent<Toggle>();
+        toggle.targetGraphic = background;
+        toggle.graphic = mark.GetComponent<Image>();
+        return toggle;
+    }
+
+    static void RepairMenu()
+    {
+        string path = P + "BaseSettingsMenu.prefab";
+        GameObject root = PrefabUtility.LoadPrefabContents(path);
+        root.SetActive(true);
+        Transform holder = root.transform.Find("Settings UI Holder");
+        Transform header = holder.Find("Header");
+        Transform panels = holder.Find("All Setting Pannels");
+
+        // Remove every missing nested prefab (they pointed at one game's own Rows) and the old sub-headings.
+        foreach (Transform panel in panels.Cast())
+        {
+            foreach (Transform child in new List<Transform>(panel.Cast()))
+            {
+                if (child.GetComponent<ResetCategoryButton>() == null)
+                {
+                    Object.DestroyImmediate(child.gameObject);
+                }
+            }
+        }
+        int tabsIndex = ReplaceMissing(header, "TabButtons", I + "BaseTabButtons.prefab");
+        ReplaceMissing(holder, "Description Pannel", I + "BaseDescriptionPanel.prefab");
+        TabController tabs = header.GetChild(tabsIndex).GetComponent<TabController>();
+        GameObjectUtility.RemoveMonoBehavioursWithMissingScript(tabs.gameObject);
+        foreach (Transform button in tabs.transform.Cast())
+        {
+            GameObjectUtility.RemoveMonoBehavioursWithMissingScript(button.gameObject);
+        }
+
+        TabPanel gameplay = Object.Instantiate(panels.Find("AudioSettingPanel").gameObject, panels).GetComponent<TabPanel>();
+        gameplay.name = "GameplaySettingsPanel";
+        Transform gameplayButton = Object.Instantiate(tabs.transform.Find("AudioTabButton").gameObject, tabs.transform).transform;
+        gameplayButton.name = "GameplayTabButton";
+        gameplayButton.GetComponentInChildren<TMP_Text>().text = "Gameplay";
+
+        SetCategory(panels.Find("DisplaySettingsPanel"), SettingCategory.Display);
+        SetCategory(panels.Find("GraphicSettingsPanel"), SettingCategory.Graphics);
+        SetCategory(panels.Find("AudioSettingPanel"), SettingCategory.Audio);
+        SetCategory(gameplay.transform, SettingCategory.Gameplay);
+        WireTabs(tabs, panels);
+
+        Transform content = WrapInContent(root);
+        AddBackButton(content);
+        content.gameObject.AddComponent<AutoSpatialNavigation>();
+        AddRowSlots(root);
+        root.name = "BaseSettingsMenu";
+        PrefabUtility.SaveAsPrefabAsset(root, path);
+        PrefabUtility.UnloadPrefabContents(root);
+        log.Add("menu repaired: " + path);
+    }
+
+    static int ReplaceMissing(Transform parent, string nameStart, string prefabPath)
+    {
+        Transform old = null;
+        foreach (Transform child in parent.Cast())
+        {
+            if (child.name.StartsWith(nameStart))
+            {
+                old = child;
+            }
+        }
+        int index = old.GetSiblingIndex();
+        RectTransform oldRect = (RectTransform)old;
+        GameObject made = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath), parent);
+        PrefabUtility.UnpackPrefabInstance(made, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+        RectTransform rect = (RectTransform)made.transform;
+        rect.anchorMin = oldRect.anchorMin;
+        rect.anchorMax = oldRect.anchorMax;
+        rect.pivot = oldRect.pivot;
+        rect.anchoredPosition = oldRect.anchoredPosition;
+        rect.sizeDelta = oldRect.sizeDelta;
+        made.name = nameStart;
+        Object.DestroyImmediate(old.gameObject);
+        made.transform.SetSiblingIndex(index);
+        log.Add("replaced " + nameStart + " with " + prefabPath);
+        return index;
+    }
+
+    static void SetCategory(Transform panel, SettingCategory category)
+    {
+        SerializedObject data = new SerializedObject(panel.GetComponent<TabPanel>());
+        data.FindProperty("category").enumValueIndex = (int)category;
+        data.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static void WireTabs(TabController tabs, Transform panels)
+    {
+        string[] buttons = { "DisplayTabButton", "GraphicsTabButton", "AudioTabButton", "GameplayTabButton" };
+        string[] panelNames = { "DisplaySettingsPanel", "GraphicSettingsPanel", "AudioSettingPanel", "GameplaySettingsPanel" };
+        SerializedObject data = new SerializedObject(tabs);
+        SerializedProperty list = data.FindProperty("allTabsList");
+        list.arraySize = buttons.Length;
+        for (int index = 0; index < buttons.Length; index++)
+        {
+            SerializedProperty entry = list.GetArrayElementAtIndex(index);
+            entry.FindPropertyRelative("name").stringValue = panelNames[index].Replace("SettingsPanel", "").Replace("SettingPanel", "");
+            entry.FindPropertyRelative("TabButton").objectReferenceValue = tabs.transform.Find(buttons[index]).GetComponent<TabButton>();
+            entry.FindPropertyRelative("TabPanel").objectReferenceValue = panels.Find(panelNames[index]).GetComponent<TabPanel>();
+        }
+        data.FindProperty("previousTabControllerAction").objectReferenceValue = null;
+        data.FindProperty("nextTabControllerAction").objectReferenceValue = null;
+        data.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static Transform WrapInContent(GameObject root)
+    {
+        GameObject made = new GameObject("Content", typeof(RectTransform));
+        RectTransform content = (RectTransform)made.transform;
+        content.SetParent(root.transform, false);
+        content.anchorMin = Vector2.zero;
+        content.anchorMax = Vector2.one;
+        content.offsetMin = Vector2.zero;
+        content.offsetMax = Vector2.zero;
+        foreach (Transform child in new List<Transform>(root.transform.Cast()))
+        {
+            if (child != content)
+            {
+                child.SetParent(content, false);
+            }
+        }
+        return content;
+    }
+
+    static void AddBackButton(Transform content)
+    {
+        Transform resetSource = content.GetComponentInChildren<ResetCategoryButton>(true).transform;
+        GameObject back = Object.Instantiate(resetSource.gameObject, content);
+        back.name = "Back Button";
+        Object.DestroyImmediate(back.GetComponent<ResetCategoryButton>());
+        Object.DestroyImmediate(back.GetComponent<LayoutElement>());
+        Button button = back.GetComponent<Button>();
+        while (button.onClick.GetPersistentEventCount() > 0)
+        {
+            UnityEventTools.RemovePersistentListener(button.onClick, 0);
+        }
+        back.GetComponentInChildren<TMP_Text>().text = "Back";
+        RectTransform rect = (RectTransform)back.transform;
+        rect.anchorMin = new Vector2(0, 0);
+        rect.anchorMax = new Vector2(0, 0);
+        rect.pivot = new Vector2(0, 0);
+        rect.anchoredPosition = new Vector2(40, 40);
+        rect.sizeDelta = new Vector2(240, 70);
+    }
+
+    static void AddRowSlots(GameObject root)
+    {
+        SettingsMenuRows rows = root.AddComponent<SettingsMenuRows>();
+        SerializedObject data = new SerializedObject(rows);
+        data.FindProperty("floatSliderRow").objectReferenceValue = Load<FloatSettingUISlider>("BaseUiSliderSetting");
+        data.FindProperty("intSliderRow").objectReferenceValue = Load<IntSettingUISlider>("BaseUiIntSliderSetting");
+        data.FindProperty("dropdownRow").objectReferenceValue = Load<DropdownSettingUI>("BaseUiDropDownSetting");
+        data.FindProperty("toggleRow").objectReferenceValue = Load<BoolSettingUI>("BaseUiToggleSetting");
+        data.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static T Load<T>(string name) where T : Component
+    {
+        return AssetDatabase.LoadAssetAtPath<GameObject>(I + name + ".prefab").GetComponent<T>();
+    }
+}

@@ -10,6 +10,10 @@ namespace AbstractPixel.Settings
     public class TabPanel : MonoBehaviour
     {
         [SerializeField, ReadOnly(true)] private CanvasGroup panelCanvasGroup;
+        [Tooltip("The Category whose Settings this tab shows. Fill Rows makes one Row per Enabled Setting of it.")]
+        [SerializeField] private SettingCategory category;
+
+        public SettingCategory Category => category;
 
         [Header("Tab Panel Feedbacks")]
         [SerializeField] private float fadeDuration = 0.25f;

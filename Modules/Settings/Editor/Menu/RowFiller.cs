@@ -1,0 +1,139 @@
+using System.Collections.Generic;
+using AbstractPixel.Core.UI;
+using UnityEditor;
+using UnityEngine;
+
+namespace AbstractPixel.Settings.Editor
+{
+    /// <summary>
+    /// Fill Rows: makes one Row per Enabled Setting of a tab's Category, from the menu's Row slots, in Registry order.
+    /// Rows already there (by Setting) are kept, so running it again only adds what is missing.
+    /// </summary>
+    internal static class RowFiller
+    {
+        private const string TARGET_TYPE_PATH = "targetSetting.selectedClassAssemblyQualifiedName";
+        private const string TARGET_NAME_PATH = "targetSetting.selectedClassName";
+
+        /// <summary>Returns how many Rows were added. A Setting with no matching Row slot is skipped and reported.</summary>
+        internal static int Fill(TabPanel panel, SettingsRegistry registry, SettingsMenuRows rows)
+        {
+            HashSet<string> shownTypes = ShownSettingTypes(panel.transform);
+            int added = 0;
+            foreach (ISettingBackend setting in EnabledSettingsOf(registry, panel.Category))
+            {
+                string typeName = setting.GetType().AssemblyQualifiedName;
+                if (shownTypes.Contains(typeName))
+                {
+                    continue;
+                }
+                MonoBehaviour row = RowFor(setting, rows);
+                if (row == null)
+                {
+                    Debug.LogWarning($"[Settings] Fill Rows skipped {setting.GetType().Name}: the menu's Row slots have no Row for it. Set the matching slot on the menu's Settings Menu Rows.", rows);
+                    continue;
+                }
+                AddRow(panel.transform, row, setting);
+                shownTypes.Add(typeName);
+                added++;
+            }
+            RebuildNavigation(panel);
+            return added;
+        }
+
+        /// <summary>The Row slot for a Setting's type: slider for float and int, dropdown for a list, toggle for on/off.</summary>
+        internal static MonoBehaviour RowFor(ISettingBackend setting, SettingsMenuRows rows)
+        {
+            if (setting is FloatSliderSetting)
+            {
+                return rows.FloatSliderRow;
+            }
+            if (setting is IntSliderSetting)
+            {
+                return rows.IntSliderRow;
+            }
+            if (setting is IOptionsSetting)
+            {
+                return rows.DropdownRow;
+            }
+            if (setting is BaseSetting<bool>)
+            {
+                return rows.ToggleRow;
+            }
+            return null;
+        }
+
+        private static IEnumerable<ISettingBackend> EnabledSettingsOf(SettingsRegistry registry, SettingCategory category)
+        {
+            foreach (SettingsCategoryGroup group in registry.AllSettingsList)
+            {
+                if (group == null || group.Category != category)
+                {
+                    continue;
+                }
+                foreach (ISettingBackend setting in group.Settings)
+                {
+                    if (setting != null && setting.IsEnabled)
+                    {
+                        yield return setting;
+                    }
+                }
+            }
+        }
+
+        private static HashSet<string> ShownSettingTypes(Transform panel)
+        {
+            HashSet<string> shownTypes = new HashSet<string>();
+            foreach (ISettingUIBinding binding in panel.GetComponentsInChildren<ISettingUIBinding>(true))
+            {
+                SerializedProperty target = new SerializedObject((MonoBehaviour)binding).FindProperty(TARGET_TYPE_PATH);
+                if (target != null && string.IsNullOrEmpty(target.stringValue) == false)
+                {
+                    shownTypes.Add(target.stringValue);
+                }
+            }
+            return shownTypes;
+        }
+
+        private static void AddRow(Transform panel, MonoBehaviour template, ISettingBackend setting)
+        {
+            GameObject rowObject = InstantiateRow(template.gameObject, panel);
+            Undo.RegisterCreatedObjectUndo(rowObject, "Fill Rows");
+            rowObject.name = "[" + setting.GetType().Name + "]";
+            rowObject.transform.SetSiblingIndex(InsertIndex(panel));
+            MonoBehaviour row = (MonoBehaviour)rowObject.GetComponent(template.GetType());
+            SerializedObject rowData = new SerializedObject(row);
+            rowData.FindProperty(TARGET_TYPE_PATH).stringValue = setting.GetType().AssemblyQualifiedName;
+            rowData.FindProperty(TARGET_NAME_PATH).stringValue = setting.GetType().Name;
+            rowData.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static GameObject InstantiateRow(GameObject template, Transform panel)
+        {
+            if (PrefabUtility.IsPartOfPrefabAsset(template))
+            {
+                return (GameObject)PrefabUtility.InstantiatePrefab(template, panel);
+            }
+            return Object.Instantiate(template, panel);
+        }
+
+        // New Rows go above the tab's Reset to Defaults button, which stays last.
+        private static int InsertIndex(Transform panel)
+        {
+            ResetCategoryButton reset = panel.GetComponentInChildren<ResetCategoryButton>(true);
+            if (reset != null && reset.transform.parent == panel)
+            {
+                return reset.transform.GetSiblingIndex();
+            }
+            return panel.childCount - 1;
+        }
+
+        private static void RebuildNavigation(TabPanel panel)
+        {
+            AutoVerticalNavigation navigation = panel.GetComponent<AutoVerticalNavigation>();
+            if (navigation != null)
+            {
+                navigation.BuildNavigation();
+            }
+        }
+    }
+}

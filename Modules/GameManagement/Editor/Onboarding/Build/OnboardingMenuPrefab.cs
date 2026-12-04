@@ -93,6 +93,24 @@ namespace AbstractPixel.GameManagement.Editor
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>A Settings screen from the Settings module already has Content and gamepad navigation: add the reactor and Back.</summary>
+        internal static void WireSettingsScreen(GameObject _root, StateSO _state)
+        {
+            _root.SetActive(true);
+            Transform content = _root.transform.Find("Content");
+            if (content == null)
+            {
+                throw new System.InvalidOperationException("The Settings menu '" + _root.name + "' has no child named Content. Press Create Settings again, or give the menu one Content child holding everything visible.");
+            }
+            Button back = content.GetComponentsInChildren<Button>(true).FirstOrDefault(_button => _button.name == "Back Button");
+            if (back == null)
+            {
+                throw new System.InvalidOperationException("The Settings menu '" + _root.name + "' has no button named 'Back Button' under Content. Add one so the player can leave Settings.");
+            }
+            WireSettingsMenu(_root, back.transform.parent, _state);
+            SetReactor(_root.AddComponent<StateMenuReactor>(), _state, content.gameObject);
+        }
+
         private static void WireSettingsMenu(GameObject _root, Transform _buttons, StateSO _state)
         {
             BackRequester back = _root.AddComponent<BackRequester>();

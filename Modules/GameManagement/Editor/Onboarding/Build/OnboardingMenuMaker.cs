@@ -42,6 +42,26 @@ namespace AbstractPixel.GameManagement.Editor
             }
         }
 
+        /// <summary>Hands a Settings screen made by another module to the Settings state: reactor on Content, Back wired.</summary>
+        internal void UseSettingsScreen(string _menuPath, StateSO _state)
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(_menuPath);
+            try
+            {
+                if (root.GetComponent<StateMenuReactor>() != null)
+                {
+                    result.Skipped.Add("'" + root.name + "' already has a State Menu Reactor, so the Settings menu was left as it is.");
+                    return;
+                }
+                OnboardingMenuPrefab.WireSettingsScreen(root, _state);
+                PrefabUtility.SaveAsPrefabAsset(root, _menuPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
         /// <summary>Adds the reactor to the developer's prefab. A prefab outside Assets is not touched and the reason is reported.</summary>
         internal void AddReactorToOwn(GameObject _prefab, StateSO _state)
         {

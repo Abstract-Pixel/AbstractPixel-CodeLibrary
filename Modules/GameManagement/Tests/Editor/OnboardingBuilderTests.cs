@@ -128,6 +128,19 @@ namespace AbstractPixel.GameManagement.Tests
             }
         }
 
+        // The Settings module's menu wires its tab and Reset buttons from a script on the button at run time.
+        private static bool HasOwnScript(Button _button)
+        {
+            foreach (MonoBehaviour script in _button.GetComponents<MonoBehaviour>())
+            {
+                if (script != null && script.GetType().Namespace != null && script.GetType().Namespace.StartsWith("AbstractPixel"))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         [Test]
         public void CopiedMenus_HaveEveryButtonDoingSomething()
         {
@@ -140,7 +153,7 @@ namespace AbstractPixel.GameManagement.Tests
                 Assert.Greater(buttons.Length, 0, path + " has no buttons left.");
                 foreach (Button button in buttons)
                 {
-                    Assert.Greater(button.onClick.GetPersistentEventCount(), 0, button.name + " in " + path + " does nothing when clicked.");
+                    Assert.IsTrue(button.onClick.GetPersistentEventCount() > 0 || HasOwnScript(button), button.name + " in " + path + " does nothing when clicked.");
                 }
             }
         }

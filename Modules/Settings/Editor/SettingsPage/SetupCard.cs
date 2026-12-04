@@ -36,7 +36,10 @@ namespace AbstractPixel.Settings.Editor
             }
 
             VisualElement buttons = PageParts.ButtonLine();
-            buttons.Add(PageParts.LaterButton("Create Settings"));
+            Button create = PageParts.LeftButton("Create Settings", CreateSettings.AskForFolderAndMake);
+            create.tooltip = "Copies the starting Registry, the menu, its Rows and the description panel into a folder you pick, and adds an Ultra quality level if missing.";
+            create.SetEnabled(registry == null);
+            buttons.Add(create);
             Button select = PageParts.LeftButton("Select the Registry", () => Selection.activeObject = registry);
             select.SetEnabled(registry != null);
             buttons.Add(select);

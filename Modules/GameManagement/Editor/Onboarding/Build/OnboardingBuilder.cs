@@ -1,3 +1,4 @@
+using AbstractPixel.Core.Editor;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -186,6 +187,13 @@ namespace AbstractPixel.GameManagement.Editor
                 {
                     maker.AddReactorToOwn(_choices.OwnSettingsPrefab, _settingsState);
                 }
+                return;
+            }
+            ISettingsScreenMaker screenMaker = SettingsScreenHook.Find();
+            if (screenMaker != null)
+            {
+                // The Settings module makes (or finds) its own menu; onboarding only hands it to the Settings state.
+                maker.UseSettingsScreen(screenMaker.MakeSettingsScreen(_menuFolder), _settingsState);
                 return;
             }
             OnboardingMenuWiring settingsWiring = new OnboardingMenuWiring();
