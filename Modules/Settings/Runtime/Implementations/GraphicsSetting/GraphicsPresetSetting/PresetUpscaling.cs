@@ -42,9 +42,9 @@ namespace AbstractPixel.Settings
             return quality.CurrentValue == UpscalerQualityModes.ForPresetLevel(presetLevel, presetCount);
         }
 
-        // The Upscaler rows are optional for a game with a Graphics Preset, so a Registry without them is not an
-        // error. SettingsActions.Get would log one on every preset change.
-        private static TSetting ListedSetting<TSetting>() where TSetting : class, ISettingBackend
+        // The Upscaler rows are optional for a game with a Graphics Preset, and the Preset is optional for a game
+        // with an Upscaler, so a Registry without one of them is not an error. SettingsActions.Get would log one.
+        internal static TSetting ListedSetting<TSetting>() where TSetting : class, ISettingBackend
         {
             SettingsManager manager = SettingsStartup.Current;
             if (manager == null)

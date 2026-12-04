@@ -55,3 +55,8 @@ Checks to add (details in `Sessions/07-optional-packages/BUILD-WALK.md`, section
   -6 dB on BroAudio's mixer after a fresh launch, in a Rally dev player.
 - Older, seen in 07: Field of View shows "64%" for FOV 70; Gameplay tab "Reset to Defaults" text drawn over Horizontal
   Sensitivity; preset Low then VSync change switches quality Low to Medium (CHECK-REPORT.md "Seen").
+
+## Closed (2026-12-04)
+Done, checked in Rally. Deferred by the orchestrator to the placeholder-prefab tickets 18 and 09: must-haves 7 and 8 in
+the library template prefabs (the Upscaling group and scroll bars), and owner clip 3 (GmStrangerTest scroll). Rally has
+both. Open owner items: image sharpness at each render scale (OWNER), B1 BroAudio volume in a Rally dev player (NEEDS BUILD).

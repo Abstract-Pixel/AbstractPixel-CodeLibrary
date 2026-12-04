@@ -1,0 +1,1576 @@
+{
+ "name": "c07b2_recheck",
+ "start": "mainMenu",
+ "timeoutSeconds": 300,
+ "useThrowawaySave": true,
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 1280,
+   "y": 800
+  },
+  {
+   "do": "wait",
+   "seconds": 8
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_SETTINGS"
+   },
+   "timeout": 3
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_display_top"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_display_down10"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_display_down14"
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "press",
+   "button": "South"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_graphics_low"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_graphics_down6_upscaler_quality"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_graphics_down7"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_graphics_down11"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_audio_down8"
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_gameplay_down8"
+  },
+  {
+   "do": "press",
+   "button": "RightShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_controls_top"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_controls_down4_pause"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_controls_down5"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_controls_back_movement"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_controls_up_from_movement"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_controls_up2"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "p_controls_up3"
+  },
+  {
+   "do": "mouseMove",
+   "x": 0.25,
+   "y": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_controls_wheel_down"
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_controls_wheel_up"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.62,
+   "value": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_controls_bar_drag"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.35,
+   "value": 0.75
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "LeftShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "mouseMove",
+   "x": 0.25,
+   "y": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_gameplay_wheel_down"
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_gameplay_wheel_up"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.62,
+   "value": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_gameplay_bar_drag"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.35,
+   "value": 0.75
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "LeftShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "mouseMove",
+   "x": 0.25,
+   "y": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_audio_wheel_down"
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_audio_wheel_up"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.62,
+   "value": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_audio_bar_drag"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.35,
+   "value": 0.75
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "LeftShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "mouseMove",
+   "x": 0.25,
+   "y": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_graphics_wheel_down"
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_graphics_wheel_up"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.62,
+   "value": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_graphics_bar_drag"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.35,
+   "value": 0.75
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "press",
+   "button": "LeftShoulder"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "mouseMove",
+   "x": 0.25,
+   "y": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": -120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_display_wheel_down"
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "mouseScroll",
+   "x": 0.25,
+   "y": 0.5,
+   "value": 120
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_display_wheel_up"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.62,
+   "value": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "screenshot",
+   "name": "m_display_bar_drag"
+  },
+  {
+   "do": "mouseDrag",
+   "x": 0.473,
+   "y": 0.35,
+   "value": 0.75
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "noNewErrors"
+   }
+  }
+ ]
+}

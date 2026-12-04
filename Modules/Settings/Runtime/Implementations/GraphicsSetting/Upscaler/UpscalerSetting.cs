@@ -144,7 +144,7 @@ namespace AbstractPixel.Settings
             {
                 return;
             }
-            GraphicsPresetSetting preset = SettingsActions.Get<GraphicsPresetSetting>();
+            GraphicsPresetSetting preset = PresetUpscaling.ListedSetting<GraphicsPresetSetting>();
             if (preset != null)
             {
                 preset.ApplyUpscalingOnly();

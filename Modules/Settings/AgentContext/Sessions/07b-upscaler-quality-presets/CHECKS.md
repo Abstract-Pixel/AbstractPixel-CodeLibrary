@@ -11,10 +11,11 @@
 | MH3 preset sets rows | PLAY | PASS | 189d0b76 | Low/Medium/High child rows and Upscaler, grid row 1 | GraphicsPresetSetting/ |
 | MH4 hand change -> Custom | PLAY | PASS | 189d0b76 | `g_hand_texture_custom` | GraphicsPresetSetting/ |
 | MH7 Rally Upscaling group, Quality greyed while Off | PLAY | PASS | 189d0b76 | `g_upscaler_off`, `g_down_from_upscaler_off` (pad skips Quality and Render Scale) | SettingsMenu.prefab (Rally) |
-| MH8 Rally every tab scrolls | PLAY | FAIL | 189d0b76 | `stills/c07b_scroll_grid.jpg`: Display, Graphics scroll; Audio, Gameplay fit; Controls does not scroll (B07b-1) | TabPanel.cs, SettingsMenu.prefab |
+| MH8 Rally every tab scrolls | PLAY | PASS (checker B) | 089ec7e2 | `stills/c07b2_pad_grid.jpg`, `c07b2_mouse_grid.jpg`, `c07b2_bar_drag.jpg`, `c07b2_controls_vibration_pad.jpg`: Display, Graphics, Controls scroll by wheel, bar and pad; Audio, Gameplay fit | TabPanel.cs, SettingsMenu.prefab |
 | MH7/8 library template prefabs | OWNER | OWNER-deferred to tickets 18/09 (orchestrator) | | PROGRESS Handover 2 | |
 | MH6 clips | LOOK | PASS | | three clips show what their names say (frames checked) | videos/ |
 | Owner clip 3 GmStrangerTest | OWNER | OWNER-deferred to tickets 18/09 | | | |
 | B1 BroAudio volume after restart | BUILD | NEEDS BUILD | f26b9950 | Rally dev player: Master 0.5 -> BroAudio mixer -6 dB after fresh launch | AudioVolumeSetting.cs |
 | Image at each render scale | OWNER | UNVERIFIED | | clips are 480p | |
-| Review | - | not started | | | |
+| B07b-2 pad reveal whole row | PLAY | PASS (checker B) | 089ec7e2 | `stills/c07b2_pad_grid.jpg` (graphics down6, down7) | ScrollSelectionIntoView.cs |
+| Review | - | PASS (checker B), one small fix B07b-4 | see BUG-LIST | | |

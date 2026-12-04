@@ -30,3 +30,39 @@ State (compile, lint, tests), Lab PlayMode, Rally Play walk of the Graphics tab,
   byte. `QualitySettings.asset` (my churn) was restored.
 
 VERDICT: FAIL (open bug B07b-1)
+
+# Part B (checker B, re-check after the bug round)
+
+## Passes
+Rally Play from the main menu, pad steps before mouse steps (scenario `c07b2_recheck`, then `c07b2_bar`, `c07b2_bar2`,
+`c07b2_vib`); the new clip's frames; lint once (13 files, 0/0); code review; EditMode 72/72 and PlayMode 6/6 after my fix.
+
+## Results
+- B07b-1 verified: the Controls tab scrolls by wheel, bar drag and pad. Every tab: Display, Graphics, Controls scroll;
+  Audio and Gameplay fit on screen.
+- B07b-2 verified: the selected row is fully in view after the pad scrolls (Upscaler Quality, Render Scale).
+- B07b-3 not reproduced: pad Down from Pause reaches Controller Vibration, then Adaptive Triggers, then wraps to Movement,
+  and the list follows. Closed.
+- `rally_pause_settings_scroll.mp4` (24 s, 768x480, 0.35 MB): Controls tab scrolling by pad, wheel and bar in the pause
+  menu. Matches its name.
+
+## Found and fixed
+- B07b-4: a Registry with an Upscaler row but no Graphics Preset row logged "GraphicsPresetSetting is not in Registry"
+  on first start. `UpscalerSetting` now uses the quiet `PresetUpscaling.ListedSetting` lookup.
+
+## Review
+Subscribe and unsubscribe are paired (GraphicsPresetSetting and UpscalerQualitySetting: Deconstruct). TabPanel only
+moves the shared ScrollRect's content; ScrollSelectionIntoView checks for a null selection and content. The vendor rule and
+mode table have tests that fail without the code. Note only: `UpscalerQualitySetting` asks `SettingsActions.Get` for
+Render Scale, so a Registry with Upscaler Quality but no Render Scale logs an error. Its summary already says it needs
+Render Scale, so it stays.
+
+## Seen, not proven
+One long run: the bar drag after 5 wheel notches did not move any tab. Two focused runs worked every time. Runner timing
+suspected; not a 07b bug as far as shown.
+
+## Repo notes
+Rally library clone moved to 089ec7e2 (its uncommitted line-ending-only copy of ScrollSelectionIntoView.cs dropped).
+Owner font and skybox assets backed up before Play; none changed. Steam stayed closed.
+
+VERDICT: PASS

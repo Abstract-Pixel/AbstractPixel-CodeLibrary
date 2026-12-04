@@ -20,3 +20,9 @@ Left for the next checker: B07b-2 (small), the code review (TabPanel, ScrollRect
 UpscalerQualitySetting, PresetUpscaling, GraphicsPresetSetting AnySettingChanged unsubscribe), B1 NEEDS BUILD,
 map row 07b close with the OWNER deferral of MH7/8 template prefabs and clip 3 to tickets 18/09.
 Before the next Rally Play: back up the owner's font assets and skybox materials, restore after.
+
+## Checker B
+- [x] Rally re-check B07b-1, B07b-2 (pad first, then mouse), every tab — ctx 190k
+- [x] B07b-3: not reproduced (navigation dump plus Play), closed — ctx 205k
+- [x] Review, B07b-4 fixed, lint once, tests 72/72 and 6/6 — ctx 225k
+- [x] Close: map row 07b done with the deferral note
