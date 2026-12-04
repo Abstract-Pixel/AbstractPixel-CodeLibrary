@@ -1,0 +1,67 @@
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditorInternal;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public static class PageStill
+{
+    const BindingFlags Statics = BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
+
+    static EditorWindow Window()
+    {
+        foreach (EditorWindow window in Resources.FindObjectsOfTypeAll<EditorWindow>())
+        {
+            if (window.GetType().Name == "ProjectSettingsWindow") return window;
+        }
+        return null;
+    }
+
+    public static string Open(int x, int width, int height)
+    {
+        SettingsService.OpenProjectSettings("Project/Abstract Pixel/Settings");
+        EditorWindow window = Window();
+        window.position = new Rect(x, 60, width, height);
+        return "open " + window.position;
+    }
+
+    // search: text for the list's search box; openKey: Save Key of the Setting to open ("" closes all).
+    public static string Show(string search, string openKey)
+    {
+        System.Type card = System.Type.GetType("AbstractPixel.Settings.Editor.SettingsListCard, AbstractPixel.Settings.Editor");
+        card.GetField("searchText", Statics).SetValue(null, search);
+        card.GetField("openSettingKey", Statics).SetValue(null, openKey);
+        // Selecting another page and back makes the Settings Page build its elements again.
+        SettingsService.OpenProjectSettings("Project/Abstract Pixel/Game Management");
+        SettingsService.OpenProjectSettings("Project/Abstract Pixel/Settings");
+        Window().Repaint();
+        return "shown";
+    }
+
+    public static string Scroll(float y)
+    {
+        EditorWindow window = Window();
+        int count = 0;
+        window.rootVisualElement.Query<ScrollView>().ForEach(view => { view.scrollOffset = new Vector2(0, y); count++; });
+        window.Repaint();
+        return "scrolled " + count;
+    }
+
+    public static string Grab(string outPath, int offsetX)
+    {
+        EditorWindow window = Window();
+        window.Focus();
+        float scale = EditorGUIUtility.pixelsPerPoint;
+        Rect rect = window.position;
+        int width = Mathf.RoundToInt(rect.width * scale);
+        int height = Mathf.RoundToInt(rect.height * scale);
+        Color[] pixels = InternalEditorUtility.ReadScreenPixel(new Vector2(offsetX + rect.x * scale, rect.y * scale), width, height);
+        Texture2D texture = new Texture2D(width, height, TextureFormat.RGB24, false);
+        texture.SetPixels(pixels);
+        texture.Apply();
+        File.WriteAllBytes(outPath, texture.EncodeToPNG());
+        Object.DestroyImmediate(texture);
+        return "screen " + Screen.currentResolution.width + "x" + Screen.currentResolution.height + " scale " + scale + " saved " + outPath + " " + width + "x" + height;
+    }
+}
