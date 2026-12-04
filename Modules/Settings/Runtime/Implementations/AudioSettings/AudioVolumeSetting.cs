@@ -85,6 +85,11 @@ namespace AbstractPixel.Settings
         {
             // 1. Send the linear value directly to BroAudio, which accepts values above 1 as a boost
 #if ABSTRACTPIXEL_BROAUDIO
+            // Settings load before BroAudio starts itself, and BroAudio drops a volume sent before then.
+            if (Application.isPlaying && Ami.BroAudio.Runtime.SoundManager.HasInstance == false)
+            {
+                Ami.BroAudio.Runtime.SoundManager.Init();
+            }
             BroAudio.SetVolume(targetBroAudioType, linearVolume, _fadeSeconds);
 #else
             MissingPackageReport.ReportOnce(GetType().Name, MissingPackageReport.BROAUDIO_PACKAGE, "Volume Settings still set the Unity Audio Mixer Groups listed on them.");
