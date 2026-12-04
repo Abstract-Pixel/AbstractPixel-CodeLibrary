@@ -39,3 +39,20 @@
 - Restored from the save's own backup (written one step earlier), with Upscaler back to Off: Graphics Preset 2,
   Render Scale 1.1, Upscaler off, every other value as loaded. The old file (1717 bytes, 2026-12-03 22:16) cannot be
   rebuilt byte for byte. Copy of the changed files: scratchpad `realsave-after-mistake`.
+
+## B4 STP throws every frame in a Rally player build - OPEN (found in the build walk, checker C)
+- What: picking STP in the dev player sets the URP filter to STP (read back), but every frame logs
+  "Render Graph Execution error" + `NullReferenceException` at `STP.Execute` (core `Runtime/STP/STP.cs:1111`,
+  `runtimeResources.setupCS` is null). 554 in about 6 s. Off or FSR 1 stops it. The Editor never shows it.
+- Why: Unity strips STP's compute shaders from a build when no URP asset in the build has STP picked
+  (`Editor/STP/STPResourceStripper.cs` reads `UniversalRenderPipelineAsset.isStpUsed`). Rally's URP assets all use
+  Auto, so the build has no STP resources, yet the Upscaler still lists STP.
+- Steps: build with `scenarios/checker-c/BuildSettingsDogfood06C.cs.txt`, launch, Settings > Graphics > Upscaler STP,
+  read `Player.log`. Expected: STP upscales (or is not offered). Actual: errors every frame.
+- Fix (not small: library code + a game choice):
+  1. Library: offer STP only when its resources are in this build
+     (`GraphicsSettings.TryGetRenderPipelineSettings<STP.RuntimeResources>`), so a saved STP falls back to Off with
+     the existing log line. Also check the 6.7 `availableUpscalerIds` path the same way.
+  2. Docs/README: "To offer STP in a build, set the Upscaling Filter of one URP asset in the build to STP."
+  3. Owner: does Rally want STP? If yes, one of Rally's URP assets (quality levels) must pick STP.
+- Rows to rerun: build-walk (STP row), stp stills in the player.

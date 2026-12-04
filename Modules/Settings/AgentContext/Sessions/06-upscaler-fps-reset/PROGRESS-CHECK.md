@@ -6,7 +6,7 @@ Tier: medium (sections 1 to 6 in one session). Builder commits a0544b28..512445d
 - [x] 1 State: repo status, Rally hashes before, lint, Lab compile, Lab EditMode + PlayMode tests, Rally compile. ctx 163k
 - [~] 2 (part: FPS counter PASS, row labels fixed; Upscaler/Reset not reached) ctx 215k, then WRAP_AT: handover in CHECK-REPORT.md
 - [x] 2 Rally PLAY (checker B): B1 fixed; Upscaler list, Off/FSR 1/STP read back from the URP asset, STP forces MSAA off and Off restores it, Render Scale unavailable while Off (fixed B3), stills at about 0.5, Reset on Display. ctx 250k: WRAP_AT, handover in CHECK-REPORT.md
-- [ ] 3 Rally build walk (PIPELINE.md) + ticket rows (URP asset read-back, FPS vs frame count over 5 s, Reset survives restart)
+- [x] 3 Rally build walk (checker C): BUILD-WALK.md. All rows PASS except STP in a build: B4 OPEN (errors every frame, STP shaders stripped). Owner save and files restored, hashes match. ctx ~230k: WRAP_AT, handover in CHECK-REPORT.md
 - [ ] 4 Owner clip: UI Scale on on-screen runtime UI (OWNER-REQUESTS item 2)
 - [ ] 5 FSR 2/3/4 on NVIDIA in GmStrangerTest (6.7)
 - [ ] 6 Review + report + close

@@ -82,3 +82,35 @@ module (a new optional dependency). Owner choice:
   `componentValue` (static members work).
 - Review notes so far: B3 shows Registry Settings carry non-saved state between Plays; other non-saved fields
   (`UpscalerSetting.savedIdWaiting`, `listIsFinal`) are worth the same look in pass 6.
+
+# Checker C (CONTINUE at WRAP_AT, ctx ~230k)
+
+## Passes
+- Pass 3 Rally build walk: BUILD-WALK.md. In the player: Upscaler Off / FSR 1 / STP each read back from the URP asset,
+  MSAA forced off by STP and back with Off, Render Scale unavailable while Off; FPS counter 90 vs my count 89.7;
+  Reset to Defaults (real click) on Display put every Display value back and survived a restart; FSR 1, render
+  scale, master volume back after the game's own Quit. No `[Settings]` error or warning, no Steam write.
+
+## Found
+6. B4 (OPEN, not small): STP in a player build throws `NullReferenceException` in `STP.Execute` every frame.
+   Unity strips STP's shaders when no URP asset in the build picks STP, and the Upscaler still offers it. Fix plan
+   and the owner's choice in BUG-LIST.md.
+
+## Review notes for pass 6 (read, not acted on)
+- `UpscalerSetting.listIsFinal` and `savedIdWaiting` are not reset in `OnInitialize`. With domain reload off they
+  live on to the next Play: a Play stopped before the first frame on 6.7 leaves `savedIdWaiting` set, and the next
+  Play's `ValueForSave` would save that old id. Low risk; 2-line fix (reset both at the start of `OnInitialize`).
+- `FpsCounterOverlay`: static reset, no allocation per frame (`SetCharArray`), `Deconstruct` removes it. TMP label
+  has no font set, so it uses TMP Settings' default font (fine in Rally; a game without TMP Settings shows nothing).
+- `ResetCategoryButton`: subscribes in Awake, unsubscribes in OnDestroy. Fine.
+
+## Handover (next checker)
+- Left: B4 fix (library, test first where it can be: a pure check of "offer STP only when its resources exist"),
+  then rebuild and rerun only the STP row in the player (script `scenarios/checker-c/BuildSettingsDogfood06C.cs.txt`;
+  back up Rally fonts and the owner save first, my backup: Lab `Logs/mega-07-09/save-backup/s06chkC-20261204-093037`).
+  Pass 4 (UI Scale clip, OWNER-REQUESTS item 2). Pass 6 (review with the notes above, then close). Pass 5 stays OWNER.
+- Driving the player: `unity command --runtime-path <Builds/SettingsDogfood/Dev folder> eval|eval_file|simulate_pointer`.
+  eval has no reference to the Settings, URP or TMP assemblies: use reflection (find types through
+  `AppDomain.CurrentDomain.GetAssemblies()`). `--runtime RallyShift` fails (it also finds the crash handler).
+  Keyboard `simulate_key` did not move menu focus; mouse clicks work. Main menu at 1280x800: Settings (240, 300),
+  Quit icon at 1920x1080 (205, 272), y from the bottom; the dev console can cover the Quit icon.
