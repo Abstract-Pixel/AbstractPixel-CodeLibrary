@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.Reflection;
 using UnityEditor;
+using UnityEngine;
 
 namespace AbstractPixel.Settings.Editor
 {
@@ -27,13 +28,17 @@ namespace AbstractPixel.Settings.Editor
             return ObjectNames.NicifyVariableName(setting.GetType().Name);
         }
 
-        // The Default as the opened Setting edits it: the option's name, or the stored number. A slider's menu number
-        // (its display range) is not used, so the row and the opened Setting's "Default" marker always agree.
+        // The Default as the player sees it: the option's name, or a slider's menu number (Render Scale 100, not 1).
+        // The opened Setting's "Default" marker uses the same SliderDisplayText, so the two always agree.
         internal static string DefaultValue(ISettingBackend setting)
         {
             if (setting is IOptionsSetting options)
             {
                 return OptionName(options, setting);
+            }
+            if (setting is FloatSliderSetting slider)
+            {
+                return SliderDisplayText.For(new Vector2(slider.MinValue, slider.MaxValue), new Vector2(slider.DisplayMinValue, slider.DisplayMaxValue), slider.DefaultValue);
             }
             PropertyInfo defaultProperty = setting.GetType().GetProperty("DefaultValue", BindingFlags.Public | BindingFlags.Instance);
             object value = defaultProperty != null ? defaultProperty.GetValue(setting) : null;

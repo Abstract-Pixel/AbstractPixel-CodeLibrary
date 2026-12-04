@@ -27,6 +27,9 @@ namespace AbstractPixel.Settings.Editor
         private RangeWithDefault range;
         private bool isDragging;
 
+        /// <summary>Turns a stored Default into the words the marker shows. Null shows the stored number.</summary>
+        public Func<float, string> DefaultText { get; set; }
+
         public RangeWithDefault Range
         {
             get
@@ -158,10 +161,20 @@ namespace AbstractPixel.Settings.Editor
             Length place = Length.Percent(range.DefaultShare * 100f);
             marker.style.left = place;
             markerLabel.style.left = place;
-            markerLabel.text = "Default " + NumberText(range.Default);
+            markerLabel.text = "Default " + DefaultWords(range.Default);
             bool isMoved = range.DefaultWasMoved;
-            movedHint.text = isMoved ? "The Default moved to " + NumberText(range.Default) + " to stay inside the range." : "";
+            movedHint.text = isMoved ? "The Default moved to " + DefaultWords(range.Default) + " to stay inside the range." : "";
             movedHint.style.display = isMoved ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        public void ShowDefaultAgain()
+        {
+            ShowRange();
+        }
+
+        private string DefaultWords(float value)
+        {
+            return DefaultText != null ? DefaultText(value) : NumberText(value);
         }
 
         private string NumberText(float value)

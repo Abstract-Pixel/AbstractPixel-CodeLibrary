@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.Settings.Editor
@@ -39,8 +40,16 @@ namespace AbstractPixel.Settings.Editor
             Button select = PageParts.LeftButton("Select the Registry", () => Selection.activeObject = registry);
             select.SetEnabled(registry != null);
             buttons.Add(select);
+            Button ultra = PageParts.LeftButton("Add Ultra", () => ShowUltraResult(UltraQualityLevel.AddWhereMissing(registry)));
+            ultra.tooltip = "Adds an Ultra Unity quality level (copied from the highest) and an Ultra Graphics Preset tier, if missing.";
+            buttons.Add(ultra);
             card.Add(buttons);
             return section;
+        }
+
+        private static void ShowUltraResult(string result)
+        {
+            Debug.Log("[Settings] " + (result ?? "Ultra was already in the quality levels and the Graphics Preset."));
         }
     }
 }

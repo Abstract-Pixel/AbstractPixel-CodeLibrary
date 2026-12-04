@@ -115,6 +115,14 @@ namespace AbstractPixel.Settings.Editor
             SerializedProperty defaultValue = SettingProperties.Field(setting, "DefaultValue");
             RangeWithDefault start = new RangeWithDefault(Read(lowest), Read(highest), Read(defaultValue), isWholeNumbers);
             RangeWithDefaultField field = new RangeWithDefaultField(start);
+            SerializedProperty displayLowest = SettingProperties.Field(setting, "DisplayMinValue");
+            SerializedProperty displayHighest = SettingProperties.Field(setting, "DisplayMaxValue");
+            if (displayLowest != null && displayHighest != null)
+            {
+                // The player sees the menu number (Render Scale 100), not the stored 0-1 value.
+                field.DefaultText = _default => SliderDisplayText.For(new Vector2(field.Range.Lowest, field.Range.Highest), new Vector2(Read(displayLowest), Read(displayHighest)), _default);
+                field.ShowDefaultAgain();
+            }
             field.Changed += _range => Save(_range, lowest, highest, defaultValue);
             field.ChangeFinished += () =>
             {

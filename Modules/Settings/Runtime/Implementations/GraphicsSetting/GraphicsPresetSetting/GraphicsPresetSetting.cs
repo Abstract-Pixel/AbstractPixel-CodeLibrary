@@ -215,8 +215,23 @@ namespace AbstractPixel.Settings
             isPushingPresetToChildren = false;
         }
 
+        internal int CustomTierIndex
+        {
+            get
+            {
+                return customTierIndex;
+            }
+        }
+
+        internal void ReplaceTiers(QualityPresetTier[] tiers, int newCustomTierIndex)
+        {
+            OptionValues = tiers;
+            customTierIndex = newCustomTierIndex;
+            SyncDisplayNames();
+        }
+
         // Every tier but Custom.
-        private int PresetCount
+        internal int PresetCount
         {
             get
             {
