@@ -81,12 +81,20 @@ namespace AbstractPixel.Settings
             OnVolumeApplied?.Invoke();
         }
 
+#if ABSTRACTPIXEL_BROAUDIO
+        private static bool BroAudioPrefabExists()
+        {
+            return Resources.Load<GameObject>(nameof(Ami.BroAudio.Runtime.SoundManager)) != null;
+        }
+#endif
+
         private void SetVolumeForAllGroups(float linearVolume, float _fadeSeconds)
         {
             // 1. Send the linear value directly to BroAudio, which accepts values above 1 as a boost
 #if ABSTRACTPIXEL_BROAUDIO
             // Settings load before BroAudio starts itself, and BroAudio drops a volume sent before then.
-            if (Application.isPlaying && Ami.BroAudio.Runtime.SoundManager.HasInstance == false)
+            // Without BroAudio's prefab, Init only logs an error, so a game that has not set BroAudio up is left alone.
+            if (Application.isPlaying && Ami.BroAudio.Runtime.SoundManager.HasInstance == false && BroAudioPrefabExists())
             {
                 Ami.BroAudio.Runtime.SoundManager.Init();
             }
