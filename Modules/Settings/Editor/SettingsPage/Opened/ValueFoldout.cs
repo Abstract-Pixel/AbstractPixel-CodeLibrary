@@ -12,7 +12,16 @@ namespace AbstractPixel.Settings.Editor
     /// </summary>
     internal static class ValueFoldout
     {
+        // Fields another part of the opened Setting already shows (or the runtime owns, like CurrentValue).
+        private static readonly string[] SHOWN_ELSEWHERE = { "IsEnabled", "CurrentValue", "Metadata", "DefaultValue", "MinValue", "MaxValue", "OptionDisplayNames", "dependencyRulesList" };
+
         internal static void Fill(VisualElement content, SerializedProperty setting, ISettingBackend backend, Action changeFinished)
+        {
+            AddDefault(content, setting, backend, changeFinished);
+            AddKindFields(content, setting, backend);
+        }
+
+        private static void AddDefault(VisualElement content, SerializedProperty setting, ISettingBackend backend, Action changeFinished)
         {
             if (backend is FloatSliderSetting)
             {
@@ -32,6 +41,35 @@ namespace AbstractPixel.Settings.Editor
             PropertyField defaultField = new PropertyField(SettingProperties.Field(setting, "DefaultValue"), "Default");
             defaultField.tooltip = "The value a new player starts with, and the one Reset to Default goes back to.";
             content.Add(defaultField);
+        }
+
+        // Fields only one kind of Setting has (an audio Setting's mixer groups, the slider's display range, the FPS
+        // counter's corner) are shown as they are, so the page never hides something a developer could set before.
+        private static void AddKindFields(VisualElement content, SerializedProperty setting, ISettingBackend backend)
+        {
+            SerializedProperty child = setting.Copy();
+            SerializedProperty end = setting.GetEndProperty();
+            bool isFirst = true;
+            while (child.NextVisible(isFirst) && !SerializedProperty.EqualContents(child, end))
+            {
+                isFirst = false;
+                if (IsShownElsewhere(child.name, backend))
+                {
+                    continue;
+                }
+                content.Add(new PropertyField(child.Copy()));
+            }
+        }
+
+        private static bool IsShownElsewhere(string fieldName, ISettingBackend backend)
+        {
+            string propertyName = fieldName.Replace("k__BackingField", "").Trim('<', '>');
+            if (propertyName == "OptionValues")
+            {
+                // The Graphics Preset's tiers live in its Preset table.
+                return backend is GraphicsPresetSetting;
+            }
+            return Array.IndexOf(SHOWN_ELSEWHERE, propertyName) >= 0;
         }
 
         private static VisualElement Range(SerializedProperty setting, bool isWholeNumbers, Action changeFinished)

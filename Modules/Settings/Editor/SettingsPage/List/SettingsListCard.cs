@@ -82,12 +82,21 @@ namespace AbstractPixel.Settings.Editor
             {
                 return;
             }
+            // Numbers restart in each Category (as in the menu), so a list of several Categories names each one.
+            bool isTitleNeeded = openCategory != group.Category;
             for (int settingIndex = 0; settingIndex < group.Settings.Count; settingIndex++)
             {
                 ISettingBackend setting = group.Settings[settingIndex];
                 if (setting == null || !SettingsSearch.Matches(searchText, setting, group.Category))
                 {
                     continue;
+                }
+                if (isTitleNeeded)
+                {
+                    Label title = new Label(group.Category.ToString());
+                    title.AddToClassList("settings-group-title");
+                    tabsAndRows.Add(title);
+                    isTitleNeeded = false;
                 }
                 AddRow(setting, groupIndex, settingIndex);
             }

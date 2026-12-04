@@ -27,16 +27,13 @@ namespace AbstractPixel.Settings.Editor
             return ObjectNames.NicifyVariableName(setting.GetType().Name);
         }
 
-        // The Default as the player sees it in the menu: the option's name, or the slider's shown number.
+        // The Default as the opened Setting edits it: the option's name, or the stored number. A slider's menu number
+        // (its display range) is not used, so the row and the opened Setting's "Default" marker always agree.
         internal static string DefaultValue(ISettingBackend setting)
         {
             if (setting is IOptionsSetting options)
             {
                 return OptionName(options, setting);
-            }
-            if (setting is FloatSliderSetting floatSlider)
-            {
-                return floatSlider.DisplayValueFor(floatSlider.DefaultValue).ToString("0", CultureInfo.InvariantCulture);
             }
             PropertyInfo defaultProperty = setting.GetType().GetProperty("DefaultValue", BindingFlags.Public | BindingFlags.Instance);
             object value = defaultProperty != null ? defaultProperty.GetValue(setting) : null;

@@ -55,9 +55,11 @@ namespace AbstractPixel.Settings.Editor
 
         private void AddChoices(AdvancedDropdownItem parent, SettingCategory category)
         {
+            // Search on the All tab lists every folder's entries together, so each one says where it goes.
+            string where = openCategory == SettingCategory.None ? " (into " + category + ")" : "";
             foreach (Type choice in choices)
             {
-                parent.AddChild(new AddSettingItem(ObjectNames.NicifyVariableName(choice.Name), category, choice));
+                parent.AddChild(new AddSettingItem(ObjectNames.NicifyVariableName(choice.Name) + where, category, choice));
             }
         }
     }

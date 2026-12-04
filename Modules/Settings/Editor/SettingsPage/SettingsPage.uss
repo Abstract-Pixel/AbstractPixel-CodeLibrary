@@ -22,6 +22,7 @@
 .settings-head-number { min-width: 22px; padding: 0 4px; -unity-text-align: middle-center; flex-shrink: 0; }
 .settings-head-body { flex-grow: 1; min-width: 0; padding: 0 0 0 5px; }
 .settings-head-body .settings-separated { border-left-color: rgba(0, 0, 0, 0); }
+.settings-group-title { font-size: 11px; -unity-font-style: bold; color: rgba(167, 139, 250, 0.9); margin: 8px 0 1px 40px; }
 .settings-row { min-height: 20px; margin: 2px 0; border-radius: 3px; }
 .settings-row:hover { background-color: rgba(167, 139, 250, 0.07); }
 .settings-row-off { opacity: 0.5; }
