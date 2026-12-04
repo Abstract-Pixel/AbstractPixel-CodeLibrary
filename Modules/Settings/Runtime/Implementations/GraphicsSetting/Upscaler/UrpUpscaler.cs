@@ -60,7 +60,8 @@ namespace AbstractPixel.Settings
 #else
         internal static bool TryReadRegistered(out IReadOnlyList<string> registeredIds)
         {
-            registeredIds = UpscalerChoices.ForOldUnity().Ids;
+            // STP is removed later by UpscalerChoices when its shaders are not in this build.
+            registeredIds = UpscalerChoices.ForOldUnity(true).Ids;
             return true;
         }
 
