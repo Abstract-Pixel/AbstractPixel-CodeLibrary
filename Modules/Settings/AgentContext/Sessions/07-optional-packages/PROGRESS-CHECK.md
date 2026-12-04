@@ -22,3 +22,9 @@ Nothing visible changed except Render Scale 10-150: no clips (prompt).
 - [~] 5 Review: read the 07 diff, notes in CHECK-REPORT; not finished.
 - Stopped at ctx ~235k (WRAP_AT 250k): build walk, walk step 5, review finish and close left. Handover in CHECK-REPORT.md.
 
+## Checker C
+- [x] 2 Rally settings walk step 5 (throwaway save, no settings file): PASS. ctx 125k
+- [x] 3 Rally build walk: PASS (BUILD-WALK.md); found older bug B1 (BroAudio volume at start). ctx 200k
+- [x] 5 Review: finished, no new finding. ctx 205k
+- [x] 6 Close: Lab compile FRESH 0 errors, EditMode 61/61, PlayMode 6/6, owner files Lab and Rally match, owner save 20/20. ctx 225k
+

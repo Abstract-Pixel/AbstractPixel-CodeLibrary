@@ -44,3 +44,14 @@ Owner request (2026-12-04): players know Quality / Balanced / Performance, not r
    into view. This is placeholder UI until the Settings copy and duplicate work (tickets 18 and 09) adds more rows.
    Rally PLAY row: a tab with more rows than the screen (add test rows in a throwaway save or use UI Scale large)
    scrolls by wheel, bar and controller.
+
+## From ticket 07
+
+Checks to add (details in `Sessions/07-optional-packages/BUILD-WALK.md`, section B1):
+- B1 (older than 07, player-visible): after a restart the saved master volume never reaches BroAudio.
+  `AudioVolumeSetting` calls `BroAudio.SetVolume` while Settings load, before BroAudio's `SoundManager` exists, and
+  BroAudio drops the call (`Manager?.SetVolume`). Rally dev player: Master Volume 0.5, BroAudio mixer Master 0 dB.
+  Fix: re-apply the volume Settings once BroAudio's manager exists (or create it first); test that a saved 0.5 gives
+  -6 dB on BroAudio's mixer after a fresh launch, in a Rally dev player.
+- Older, seen in 07: Field of View shows "64%" for FOV 70; Gameplay tab "Reset to Defaults" text drawn over Horizontal
+  Sensitivity; preset Low then VSync change switches quality Low to Medium (CHECK-REPORT.md "Seen").

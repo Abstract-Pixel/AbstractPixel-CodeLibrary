@@ -72,7 +72,7 @@ Rules that keep the switch safe:
 | 04 | [Settings Volume: brightness, motion blur and anti-aliasing with no per-level setup](tickets/04-settings-volume.md) | implement | 03 | M2 | done |
 | 05 | [Appliers know their Setting; Camera Shake and UI Scale with zero setup](tickets/05-appliers-shake-ui-scale.md) | implement | 04 | M2 | done |
 | 06 | [Upscaler, FPS counter and Reset to Defaults](tickets/06-upscaler-fps-reset.md) | implement | 05 | M3 | done |
-| 07 | [Optional packages and Unity 6.7](tickets/07-optional-packages.md) | implement | 06 | M3 | open |
+| 07 | [Optional packages and Unity 6.7](tickets/07-optional-packages.md) | implement | 06 | M3 | done |
 | 07b | [Upscaler Quality presets that follow the Graphics Preset and the graphics card](tickets/07b-upscaler-quality-presets.md) | implement | 07 | M3 | open |
 | 08a | [Settings Page: setup card and the Settings list](tickets/08a-settings-page-list.md) | implement | 07b | M4 | open |
 | 08b | [The opened Setting, Add Setting and the Preset table](tickets/08b-opened-setting-and-presets.md) | implement | 08a | M4 | open |

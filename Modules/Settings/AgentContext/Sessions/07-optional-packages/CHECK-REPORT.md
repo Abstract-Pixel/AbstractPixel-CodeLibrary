@@ -1,4 +1,4 @@
-# 07 Optional packages: check report (checkers A and B, CONTINUE, no verdict)
+# 07 Optional packages: check report (checkers A, B and C)
 
 ## Passes done
 - State: Lab and Rally compile, lint once, EditMode 61/61, PlayMode 6/6, owner hashes (check/). (A)
@@ -17,7 +17,11 @@
   Not rechecked: switching tabs with the shoulder buttons (same method, should also land on the first row now).
 
 ## Still open
-- No bug list. UNVERIFIED in CHECKS.md: walk step 5, Rally build walk. Review (section 5) started, not finished.
+- None for 07. Every row in CHECKS.md is PASS.
+- B1, older than 07 (carried to ticket 07b as "From ticket 07"): after a restart the saved master volume never reaches
+  BroAudio, because Settings apply before BroAudio's `SoundManager` exists and `BroAudio.SetVolume` drops the call.
+  Proven in the Rally dev player (BUILD-WALK.md). The player hears BroAudio sounds at full volume until they move a
+  volume slider. 07 did not cause it: it only put that line behind the BroAudio guard.
 
 ## Seen, older than 07 (not this ticket's bugs; for the owner walk or a later ticket)
 - Field of View row shows "64%" for FOV 70: its display range maps to a percent. Same maths before 07.
@@ -38,20 +42,19 @@
   the applier.
 - `RenderScaleDisplayTests` fail without the 10-150 change (builder saw it fail first). No test for the missing-package
   path; it is covered by the builder's scratch-project compile.
-- Left: names against the glossary, null/destroyed objects, events.
+- Names: `ShowBackendValue`, `ShowDisplayValue`, `DisplayValueFor`, `MissingPackageReport` read plainly; the error's
+  "disable this Setting on the Settings page" matches the glossary's Enabled / Settings Page. No duplicate: errors go
+  through the existing `SettingsLog`. Events: `AbstractSettingUI` adds and removes the same three handlers.
+  Null: `FOVSettingApplier` falls back to the Unity Camera with `TryGetComponent`. Every file that names
+  `Unity.Cinemachine` or `Ami.BroAudio` is guarded (grep). No finding. (C)
 
 ## Surprises
 - none from 07 beyond BUILD-NOTES. The Reset to Defaults selection above is a player-visible fix.
 
-## Handover (next checker)
-- Library main `aa4480ee` (+ this notes commit). Rally's clone and GmStrangerTest's clone are both checked out on
-  `aa4480ee`; Rally compile FRESH. Lab Editor has not recompiled `TabPanel.cs`: run the Lab compile and the Settings
-  EditMode + PlayMode suite once before close.
-- Owner save: restored, 20/20 match (backup Lab `Logs/mega-07-09/save-backup/s07chk-20261204-110152`). Rally owner files
-  31/31 match; the 3 Play-changed ones were copied back from
-  `%TEMP%/claude/s/731971681263/scratchpad/rally-backup-20261204-100659` (same hashes).
-- Walk scenarios: `scenarios/make_walk.py` (mouse clicks at 1280x800; points read off stills). Walk 5: move
-  `Global/Settings.json` aside (back up the save first), run `c05_walk_fresh` from Rally's Scenarios, check defaults on
-  screen and no `[Settings]` error, restore.
-- Left: walk step 5, Rally build walk (BUILD-WALK.md; script `../06-upscaler-fps-reset/scenarios/checker-c/`; back up
-  Rally's font and material files and the owner save first), finish review, close (map row 07 done, push).
+## Checker C
+- Walk step 5 PASS (stills/c07_walk5_fresh_display.png). Rally build walk PASS (BUILD-WALK.md) with B1 above.
+- Close: Lab compile FRESH (0 errors, only ticket 05's CS0618), EditMode 61/61, PlayMode 6/6. Rally 31/31 and Lab
+  owner files match; owner save 20/20. A Lab test run reset the owner's Lab `QualitySettings.asset` antiAliasing 4 to
+  0; rebuilt byte for byte (hash match) and restored; trap added to TRAPS.md.
+
+VERDICT: PASS
