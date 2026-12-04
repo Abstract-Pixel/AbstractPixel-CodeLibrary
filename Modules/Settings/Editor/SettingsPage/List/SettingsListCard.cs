@@ -9,6 +9,10 @@ namespace AbstractPixel.Settings.Editor
     /// Card 2 "Settings in this game": search box, Category tabs, one row per Setting and the footer.
     /// Typing refills only the tabs and rows, so the search box keeps its focus.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    // The search and open tab are meant to survive Play, so the developer comes back to the same view.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal class SettingsListCard
     {
         // Kept between page rebuilds (Undo, project change), so the developer stays where they were.

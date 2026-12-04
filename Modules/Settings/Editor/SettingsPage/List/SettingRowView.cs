@@ -29,7 +29,7 @@ namespace AbstractPixel.Settings.Editor
             inGame.value = setting.IsEnabled;
             inGame.tooltip = "In this game. Untick to leave this Setting out: it is never applied or shown.";
             inGame.AddToClassList("settings-col-toggle");
-            inGame.RegisterValueChangedCallback(_change => EnabledChanged?.Invoke(_change.newValue));
+            inGame.RegisterValueChangedCallback(_change => ShowEnabled(_change.newValue));
             Add(inGame);
 
             Label arrow = new Label("▶");
@@ -48,6 +48,13 @@ namespace AbstractPixel.Settings.Editor
             Add(badge);
 
             Add(SettingColumns.Body(SettingRowText.Name(setting), SettingRowText.Kind(setting), SettingRowText.DefaultValue(setting), SettingRowText.NeedsInScene(setting)));
+        }
+
+        // Fades the row at once: the page only rebuilds on the next Editor tick, which feels like a missed click.
+        private void ShowEnabled(bool isEnabled)
+        {
+            EnableInClassList("settings-row-off", !isEnabled);
+            EnabledChanged?.Invoke(isEnabled);
         }
     }
 }

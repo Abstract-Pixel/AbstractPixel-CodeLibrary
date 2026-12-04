@@ -11,27 +11,20 @@ namespace AbstractPixel.Settings.Editor
     internal static class SettingsRegistryLookup
     {
         [InitializeOnLoadMethod]
-        static void RegisterLookup()
+        private static void RegisterLookup()
         {
             SettingsRegistrySource.EditorLookup = Find;
         }
 
         internal static SettingsRegistry Find()
         {
-            foreach (Object preloaded in PlayerSettings.GetPreloadedAssets())
+            SettingsRegistry registryInPreloadedAssets = FindPreloaded();
+            if (registryInPreloadedAssets != null)
             {
-                if (preloaded is SettingsRegistry registryInPreloadedAssets)
-                {
-                    return registryInPreloadedAssets;
-                }
+                return registryInPreloadedAssets;
             }
 
-            List<string> registryPaths = new List<string>();
-            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(SettingsRegistry), new[] { "Assets" }))
-            {
-                registryPaths.Add(AssetDatabase.GUIDToAssetPath(guid));
-            }
-
+            List<string> registryPaths = RegistryPathsInAssets();
             if (registryPaths.Count == 0)
             {
                 return null;
@@ -41,6 +34,28 @@ namespace AbstractPixel.Settings.Editor
                 Debug.LogWarning($"[Settings] The project has {registryPaths.Count} Settings Registries ({string.Join(", ", registryPaths)}) and none is in Preloaded Assets. Play uses '{registryPaths[0]}'. Put the game's Registry in Project Settings > Player > Preloaded Assets to choose.");
             }
             return AssetDatabase.LoadAssetAtPath<SettingsRegistry>(registryPaths[0]);
+        }
+
+        internal static SettingsRegistry FindPreloaded()
+        {
+            foreach (Object preloaded in PlayerSettings.GetPreloadedAssets())
+            {
+                if (preloaded is SettingsRegistry registryInPreloadedAssets)
+                {
+                    return registryInPreloadedAssets;
+                }
+            }
+            return null;
+        }
+
+        internal static List<string> RegistryPathsInAssets()
+        {
+            List<string> registryPaths = new List<string>();
+            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(SettingsRegistry), new[] { "Assets" }))
+            {
+                registryPaths.Add(AssetDatabase.GUIDToAssetPath(guid));
+            }
+            return registryPaths;
         }
     }
 }
