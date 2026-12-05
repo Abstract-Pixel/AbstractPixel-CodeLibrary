@@ -47,4 +47,39 @@ BUG-LIST.md: B1 (last page stale next steps), B2 (rail text cut off), B3 (tests 
 - Lab and Rally Editors were minimized, not otherwise touched. Rally not checked (no Rally row in my part).
 - B1 and B2 look like SMALL_BUG fixes; B3 needs a decision (skip with a clear message vs. a temp-folder-only finder).
 
-VERDICT: pending (checker A has no verdict; checker B closes)
+# Checker B (2026-12-05, GmStrangerTest 6000.7.0b4, fix and close)
+
+Brief: fix B1-B3, compile, tests, lint, LOOK stills, readability review, verdict. Rows 1-7 PASSED by checker A and
+were not redone. The Lab Editor was blocked (owner) and left alone; all work in GmStrangerTest.
+
+| Check | Result | Evidence |
+|---|---|---|
+| B1 last page stale next steps | FIXED c77699c8 | Order B project: last page says "already set up, by game management onboarding ... Game management already uses this menu as its Settings screen", no Fill Rows, no Canvas line (`stills/cb-allset-820.png`). Order A (new copy + Fill Rows) covered by test `FilledRowsNotAskedAgain` |
+| B2 rail text cut off | FIXED c77699c8 | Rail wraps and shows paths one folder per line at 480, 760, 1200 wide (`stills/cb-rail-folder-*.png`, `cb-made-*.png`, `cb-fillrows-*.png`) |
+| B3 tests need an empty project | FIXED c77699c8 | Settings EditMode 154/154 with game management's copy in `Assets/GameManagement/Menus` (same project state where 146/152 failed) |
+| Compile | PASS | 0 errors after c77699c8 |
+| Lint | PASS | 25 files, 0 errors, 0 warnings (since e09a88d3) |
+| Clip | NOT RE-RECORDED | Not quick (needs a clean project to Play). `videos/09d-settings-setup-clean-to-play.mp4` still shows the old rail (cut text) and the old last page text; the flow is the same |
+
+## Readability review (09d diff e09a88d3..c77699c8): PASS
+- Names follow the glossary (Registry, Game Copy, Fill Rows, Row, Create Settings). The old `AskForFolderAndMake`
+  dialog is gone, not left as dead code. Two stale comments fixed (CreateSettings, CreateSettingsSummaryTests).
+- Logic is reused, not copied: the window calls `CreateSettings.Make`, `RowFiller.FillEveryTabOfPrefab`,
+  `UltraQualityLevel`; the Settings Page's Fill Rows now uses the same `FillEveryTabOfPrefab`.
+- Small duplication (note, not a fail): `Note`, `PreviewLine`, `PreviewPath`, `ButtonRow` exist in both
+  `SaveOnboardingPage` and `SettingsOnboardingPage`. They could move to the shared `OnboardingPage` base later; the
+  rail styling fix (B2) would then help every module (Save has the same USS-never-reaches-rail setup).
+- Null safety: pages 2-6 read `context.Result`, set by the folder step or by a run again. Reaching page 2 without it
+  needs Next on the welcome screen, which has no Next button (my still helper did that once by mistake: it ran the
+  folder step; I deleted the stray copy and put Preloaded Assets back).
+- Events: callbacks sit only on page-owned elements that are rebuilt per page; nothing to unsubscribe.
+- Tests: the new summary tests fail without the `rowsFilled` and made-by branches. `SearchFolders` is reset in every
+  TearDown, so a failing test cannot leave the finder narrowed.
+
+## Clean-up
+- GmStrangerTest restored from `GmStrangerTest-09d-backup` (Assets/GameManagement, Assets/GameSettings,
+  Assets/Settings, InputSystem_Actions, ProjectSettings Project+Quality+Graphics); `Packages/manifest.json` back to its
+  hash from before (testables removed). Editor closed and reopened by CLI.
+- Not checked by me: Rally (no Rally row in checker B's brief; the change is Editor-only).
+
+VERDICT: PASS

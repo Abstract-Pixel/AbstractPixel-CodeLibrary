@@ -16,3 +16,7 @@ Log:
   a Windows Security layer, not touched). Stills ca-r1-*, ca-r4a-*; clip videos/09d-settings-setup-clean-to-play.mp4.
   Found: rail text cut off; last page says "press Fill Rows" after Fill Rows was done. ctx 221k
 - pass 4 (order B) and 6 done; report, bug list B1-B3, CHECKS.md written. ctx ~250k: stopped at WRAP_AT, handover in CHECK-REPORT.
+
+## Checker B
+- B1-B3 fixed (c77699c8), compile 0 errors, tests 154/154 with a copy present, lint 0/0, LOOK stills cb-*, review
+  PASS, project restored, VERDICT PASS.
