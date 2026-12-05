@@ -22,12 +22,12 @@ namespace AbstractPixel.GameManagement
             CreateWatch();
             if (content == null)
             {
-                Debug.LogWarning(RefusalText.MenuHasNoContent(name), this);
+                Debug.unityLogger.Log(LogType.Warning, (object)RefusalText.MenuHasNoContent(name), this);
                 return;
             }
             if (content == gameObject)
             {
-                Debug.LogWarning($"[Game management] The State Menu on '{name}' uses its own object as the content, so hiding it would switch the menu itself off for good. Put the menu content on a child object and assign that child as the content. The menu stays as it is.", this);
+                Debug.unityLogger.Log(LogType.Warning, (object)$"[Game management] The State Menu on '{name}' uses its own object as the content, so hiding it would switch the menu itself off for good. Put the menu content on a child object and assign that child as the content. The menu stays as it is.", this);
                 return;
             }
             Hide();

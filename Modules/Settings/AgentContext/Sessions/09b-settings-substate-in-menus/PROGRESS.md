@@ -12,3 +12,8 @@ ctx ~200k
 - Editor unblocked: moved Temp/__Backupscenes/0.backup to Assets/_Recovery/backup-2026-12-05-1.unity (what Keep Backups does), removed the empty folder, reopened. Lab compiles; GM EditMode 588/588 pass.
 - Lint: GameManagement 2 old ERRORs in StateMenuReactor.cs (Debug.LogWarning 25, 30; no lint-clean warning logger exists). Orchestrator decides.
 - Next rows: 3 PLAY (keys + pad in GmStrangerTest), 2 PLAY both paths, 1 PLAY fresh onboarding, 5 asmdef check + debugger still, 6 Rally compile, 7 owner clip.
+
+## Handover (batch 2)
+- Lint ERRORs fixed (unityLogger). Lint 0/0, Lab compile clean.
+- Row 5 asmdef PASS, debugger still left. Row 6 PASS by review.
+- Next (checker): PLAY rows 1, 2, 3, 4, 7 and the row 5 debugger still.
