@@ -62,12 +62,21 @@ namespace AbstractPixel.GameManagement.Editor
             }
             if (IsMissing(OnboardingInputDefaults.ReferencesOf(_asset)))
             {
-                Undo.RegisterCompleteObjectUndo(_asset, "Add Pause action");
-                InputActionMap map = _asset.FindActionMap(MapName, false) ?? _asset.AddActionMap(MapName);
-                InputAction action = map.AddAction(ActionName, InputActionType.Button);
-                action.AddBinding("<Keyboard>/escape");
-                action.AddBinding("<Gamepad>/start");
-                Save(_asset, path);
+                // Project-wide actions are switched on in the Editor, and the Input System refuses to edit a switched-on asset.
+                bool wasOn = _asset.enabled;
+                _asset.Disable();
+                try
+                {
+                    AddPause(_asset);
+                    Save(_asset, path);
+                }
+                finally
+                {
+                    if (wasOn)
+                    {
+                        _asset.Enable();
+                    }
+                }
                 lastEdited = _asset;
                 Listen();
             }
@@ -91,6 +100,15 @@ namespace AbstractPixel.GameManagement.Editor
             Undo.RecordObject(_state, "Add Pause action to " + _state.name);
             _state.ToggleActions.Add(_action);
             EditorUtility.SetDirty(_state);
+        }
+
+        private static void AddPause(InputActionAsset _asset)
+        {
+            Undo.RegisterCompleteObjectUndo(_asset, "Add Pause action");
+            InputActionMap map = _asset.FindActionMap(MapName, false) ?? _asset.AddActionMap(MapName);
+            InputAction action = map.AddAction(ActionName, InputActionType.Button);
+            action.AddBinding("<Keyboard>/escape");
+            action.AddBinding("<Gamepad>/start");
         }
 
         private static void Save(InputActionAsset _asset, string _path)

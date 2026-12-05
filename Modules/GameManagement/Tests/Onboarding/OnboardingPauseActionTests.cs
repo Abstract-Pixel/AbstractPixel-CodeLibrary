@@ -59,6 +59,20 @@ namespace AbstractPixel.GameManagement.Tests
             StringAssert.Contains("GameManagement", File.ReadAllText(AssetPath));
         }
 
+        // Project-wide actions are switched on in the Editor; the Input System refuses edits to a switched-on asset.
+        [Test]
+        public void AddsWhileActionsAreOn()
+        {
+            asset.Enable();
+
+            InputActionReference added = OnboardingPauseAction.AddTo(asset);
+
+            Assert.IsNotNull(added);
+            Assert.AreEqual("Pause", added.action.name);
+            Assert.IsTrue(asset.FindActionMap("Player", false).enabled, "the asset is switched on again afterwards");
+            asset.Disable();
+        }
+
         [Test]
         public void AddingTwiceKeepsOneAction()
         {
