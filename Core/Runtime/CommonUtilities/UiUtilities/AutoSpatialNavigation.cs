@@ -765,6 +765,7 @@ namespace AbstractPixel.Core.UI
                 customNavigation.selectOnUp = FindBestCandidate(current, Vector2.up, elementInfos, maxConeTangent);
                 customNavigation.selectOnDown = FindBestCandidate(current, Vector2.down, elementInfos, maxConeTangent);
                 KeepSideAxisForSliderValue(current.selectable, ref customNavigation);
+                KeepSideMovesInLine(current, elementInfos, ref customNavigation);
                 EnterListsAtEnds(ref customNavigation, listOfMember);
 
                 current.selectable.navigation = customNavigation;
@@ -792,6 +793,43 @@ namespace AbstractPixel.Core.UI
 
             _navigation.selectOnLeft = null;
             _navigation.selectOnRight = null;
+        }
+
+        // A button marked StayInLineOnLeftRight drops a Left/Right target that is not on its own line.
+        private void KeepSideMovesInLine(UIElementInfo _source, List<UIElementInfo> _elementInfos, ref Navigation _navigation)
+        {
+            if (_source.selectable.GetComponent<StayInLineOnLeftRight>() == null)
+            {
+                return;
+            }
+
+            if (IsOnSameLine(_source, _navigation.selectOnLeft, _elementInfos) == false)
+            {
+                _navigation.selectOnLeft = null;
+            }
+
+            if (IsOnSameLine(_source, _navigation.selectOnRight, _elementInfos) == false)
+            {
+                _navigation.selectOnRight = null;
+            }
+        }
+
+        private bool IsOnSameLine(UIElementInfo _source, Selectable _target, List<UIElementInfo> _elementInfos)
+        {
+            if (_target == null)
+            {
+                return true;
+            }
+
+            for (int index = 0; index < _elementInfos.Count; ++index)
+            {
+                if (_elementInfos[index].selectable == _target)
+                {
+                    return IsSameRow(_source.screenRect, _elementInfos[index].screenRect);
+                }
+            }
+
+            return false;
         }
 
         // Links the buttons as one ordered list on a single axis. Staggered or diagonal layouts still step

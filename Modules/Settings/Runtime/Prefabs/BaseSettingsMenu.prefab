@@ -1550,6 +1550,7 @@ GameObject:
   - component: {fileID: 7708721235720856342}
   - component: {fileID: 6624209787172927831}
   - component: {fileID: 5716295063576946877}
+  - component: {fileID: 8886464974075597738}
   m_Layer: 0
   m_Name: Back Button
   m_TagString: Untagged
@@ -1660,6 +1661,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8886464974075597738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3046256111629514336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9a92cb97277c0a4e835808223695b5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AbstractPixel.Core::AbstractPixel.Core.UI.StayInLineOnLeftRight
 --- !u!1 &3152523975252697706
 GameObject:
   m_ObjectHideFlags: 0
@@ -4678,7 +4691,7 @@ MonoBehaviour:
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 8610032235027193454}
   m_HorizontalScrollbarVisibility: 0
-  m_VerticalScrollbarVisibility: 1
+  m_VerticalScrollbarVisibility: 0
   m_HorizontalScrollbarSpacing: 0
   m_VerticalScrollbarSpacing: 0
   m_OnValueChanged:

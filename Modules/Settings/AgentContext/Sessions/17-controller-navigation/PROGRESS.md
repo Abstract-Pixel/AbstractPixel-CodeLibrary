@@ -4,7 +4,9 @@ Start commit 0a538115. Start size about 60k (not read at step 0; first reading 1
 
 - [x] Restore GmStrangerTest from the 09c backup (Editor closed first) ctx 139k
 - [x] B5 keyboard leaves non-Display tabs + arrows start a selection + keyboard selects on open (TEST pass; PLAY partial) ctx 190k
-- [ ] Right from Back jumps to Audio (09c)
+- [x] Right from Back jumps to Audio (09c) (batch 2)
+- [x] Owner: scroll bar always visible (batch 2)
+- [x] Owner: Row background hover/selected/pressed (batch 2)
 - [ ] Row 1 keyboard reach
 - [ ] Row 2 virtual gamepad
 - [ ] Row 3 sliders/dropdowns
@@ -19,3 +21,8 @@ Start commit 0a538115. Start size about 60k (not read at step 0; first reading 1
 - Next: real-key PLAY walk of B5 (GmStrangerTest RollABall, Settings, click Graphics, Down). Then Right-from-Back (09c), rows 1-3, 6, 8 (split AutoSpatialNavigation, 1190 lines), then 4-5 (Rally).
 - Open: queued Input System events do not drive UI while the Editor lacks focus; use real input with Game view focus.
 - GmStrangerTest library clone is detached at 0a538115 with this batch's files copied in (uncommitted there, on purpose for testing).
+
+## Handover (batch 2)
+- Done: Right from Back (marker `StayInLineOnLeftRight`), Permanent scroll bar, Row background on four Row prefabs. Notes: BUILD-NOTES-batch2.md.
+- Next: checker PLAY/LOOK of these three (real keys, virtual pad, mouse, clip); then rows 1-3, 6, 8, then 4-5 (Rally).
+- Not done: row 4+ (no room: weekly usage high). ctx not measured (get_usage not loaded).
