@@ -289,3 +289,29 @@ place from checker B2 (not mine, its restore steps above still apply once nobody
 ticket says; decide whether B5 (ticket 17) blocks 09. B1 is still OPEN.
 
 VERDICT: FAIL (B4 closed; B1 open; B5 new, owned by ticket 17)
+
+
+## Checker B4 (re-check of B1 after bug round 4, 2026-12-05)
+
+State: library main 001848b8 (B1 fix). GmStrangerTest (6.7.0b4, Editor pid 19188) library clone moved 93e78bc3 -> 001848b8;
+compile clean, 0 console errors. Lint and tests not rerun (builder B4: Settings 146/146, lint 0).
+Real input: one real mouse click through the scratchpad helper that refuses unless the window under the point belongs to
+the GmStrangerTest Unity process. Nothing else on screen touched.
+
+| Row | Result | Evidence |
+|---|---|---|
+| 1. Card 5 field shows the Game Copy menu | PASS | Project Settings > Abstract Pixel > Settings, card 5: field = `Assets/CheckerB2/Settings Menu.prefab` |
+| 2. Another menu in the field | PASS (set by script, not a real drag) | Copied the library BaseSettingsMenu to `Assets/CheckerB4/Other Menu.prefab` and set the field to it (same change event a drag sends); field kept it. Still `stills/cb4-b1-01-card5-other-menu.png` |
+| 3. Fill Rows on every tab, real click | PASS | Real click on the button: Console "added 32 Row(s) to 'Assets/CheckerB4/Other Menu.prefab'". Prefab now Display 9, Graphics 11, Audio 5, Gameplay 7 (library base: 0 each). Game Copy menu not changed (file time unchanged) |
+| 4. Field after the picked menu is deleted | PASS | Deleted `Assets/CheckerB4`; page rebuilt, field back on the Game Copy menu |
+| 5. Copy the menu / Copy a Row type | greyed, as planned | Ticket 18 owns them |
+
+Not checked: a real drag from the Project window into the field (set by script instead); Undo after Fill (a prefab save,
+builder notes say Ctrl+Z does not take Rows out, same as editing a prefab file).
+
+## Handover
+GmStrangerTest Editor open, Play stopped, library clone at 001848b8. `Assets/CheckerB4` removed. Still in place from
+checker B2 (restore steps above): `Assets/CheckerB2`, `Builds/CheckerB2`, Ultra level, Preloaded Assets entry,
+ProjectSettings changes. B1 CLOSED. B5 is open but belongs to ticket 17 and does not block 09.
+
+VERDICT: PASS (B1 closed; B2, B3, B4 closed; B5 open, owned by ticket 17, does not block)
