@@ -33,3 +33,6 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-05T07:01:15Z	checker	09b checker A
 2026-12-05T07:15:30Z	checker	09b checker A session 2
 2026-12-05T07:31:28Z	checker	09b checker B
+2026-12-05T07:41:23Z	builder	09d batch 1 start e09a88d3
+2026-12-05T08:03:54Z	checker	09d checker A (Lab Editor blocked by save-scene box, left for owner)
+2026-12-05T08:24:55Z	checker	09d checker B (fix B1-B3)
