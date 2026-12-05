@@ -34,3 +34,10 @@ Start ctx ~60k. GmStrangerTest (6.7.0b4) library clone moved 1b0bd50c -> d11564e
 - [x] B2 PASS ctx 195k: under a default game Canvas and as its own Canvas, 1280x800 and 1920x1080, Display + Graphics (stills cb2-b2-*)
 - [~] B4: Editor Play gets no OS input (Keyboard.lastUpdateTime stays 0.17 s); building a dev player of OwnCanvas.unity + B2Probe for real keys. ctx 202k
 - [x] B4 FAIL ctx ~240k (scroll follows; Down jumps to the Display tab button). Clip not recorded. Handover in CHECK-REPORT.md "Checker B2".
+
+## Checker B3 (re-check after bug round 3, 2026-12-05)
+Start ctx ~60k. GmStrangerTest clone d11564e0 -> ff3144a9, compile clean.
+- [x] B4 real keys: PASS for the walk (Graphics + Display), entry by script (B5 new) ctx ~200k
+- [x] F1 found and fixed on the way (template names for Upscaler, FPS Counter) 93e78bc3
+- [x] Create Settings clip recorded (Display tab, real keys + wheel) ctx ~235k
+- [x] B4 CLOSED, B5 added, CHECK-REPORT VERDICT line ctx 240k

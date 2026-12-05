@@ -1,0 +1,74 @@
+start screen 1280x800
+10.46 key leftAlt
+=== CLIP 2
+12.71 key downArrow
+12.84   now DisplayTabButton (frame 386)
+12.94 sel DisplayTabButton; tab DisplaySettingsPanel pos 1.00
+14.48 key downArrow
+14.48   now Dropdown (frame 435)
+14.58 sel Dropdown row 0 [ResolutionSetting] inside; tab DisplaySettingsPanel pos 1.00
+15.88 key downArrow
+15.88   now Dropdown (frame 477)
+15.98 sel Dropdown row 1 [ScreenModeSetting] inside; tab DisplaySettingsPanel pos 1.00
+17.25 key downArrow
+17.25   now Dropdown (frame 518)
+17.35 sel Dropdown row 2 [DisplayOutputSetting] inside; tab DisplaySettingsPanel pos 1.00
+18.68 key downArrow
+18.68   now Dropdown (frame 561)
+18.78 sel Dropdown row 3 [FrameRateLimitSetting] inside; tab DisplaySettingsPanel pos 1.00
+20.07 key downArrow
+20.07   now Dropdown (frame 599)
+20.17 sel Dropdown row 4 [VSyncSetting] inside; tab DisplaySettingsPanel pos 1.00
+21.51 key downArrow
+21.51   now Slider (frame 642)
+21.61 sel Slider row 5 [FOVSetting] inside; tab DisplaySettingsPanel pos 1.00
+23.02 key downArrow
+23.02   now Slider (frame 687)
+23.12 sel Slider row 6 [BrightnessSetting] inside; tab DisplaySettingsPanel pos 1.00
+24.58 key downArrow
+24.58   now Slider (frame 734)
+24.68 sel Slider row 7 [UIScaleSetting] inside; tab DisplaySettingsPanel pos 1.00
+26.02 key downArrow
+26.02   now Dropdown (frame 777)
+26.12 sel Dropdown row 8 [FpsCounterSetting] inside; tab DisplaySettingsPanel pos 1.00
+27.42 key downArrow
+27.42   now Reset To Defaults (frame 819)
+27.52 sel Reset To Defaults row 9 Reset To Defaults inside; tab DisplaySettingsPanel pos 0.00
+28.82 key downArrow
+28.82   now Back Button (frame 861)
+28.92 sel Back Button; tab DisplaySettingsPanel pos 0.00
+31.06 key upArrow
+31.06   now Reset To Defaults (frame 928)
+31.17 sel Reset To Defaults row 9 Reset To Defaults inside; tab DisplaySettingsPanel pos 0.00
+32.47 key upArrow
+32.47   now Dropdown (frame 970)
+32.57 sel Dropdown row 8 [FpsCounterSetting] inside; tab DisplaySettingsPanel pos 0.00
+33.87 key upArrow
+33.87   now Slider (frame 1012)
+33.97 sel Slider row 7 [UIScaleSetting] inside; tab DisplaySettingsPanel pos 0.00
+35.27 key upArrow
+35.27   now Slider (frame 1054)
+35.37 sel Slider row 6 [BrightnessSetting] inside; tab DisplaySettingsPanel pos 0.00
+36.64 key upArrow
+36.64   now Slider (frame 1095)
+36.74 sel Slider row 5 [FOVSetting] inside; tab DisplaySettingsPanel pos 0.00
+38.14 key upArrow
+38.14   now Dropdown (frame 1140)
+38.24 sel Dropdown row 4 [VSyncSetting] inside; tab DisplaySettingsPanel pos 0.00
+39.55 key upArrow
+39.55   now Dropdown (frame 1182)
+39.65 sel Dropdown row 3 [FrameRateLimitSetting] inside; tab DisplaySettingsPanel pos 0.00
+40.95 key upArrow
+40.95   now Dropdown (frame 1224)
+41.05 sel Dropdown row 2 [DisplayOutputSetting] inside; tab DisplaySettingsPanel pos 0.00
+42.35 key upArrow
+42.35   now Dropdown (frame 1266)
+42.45 sel Dropdown row 1 [ScreenModeSetting] inside; tab DisplaySettingsPanel pos 0.18
+43.82 key upArrow
+43.82   now Dropdown (frame 1310)
+43.92 sel Dropdown row 0 [ResolutionSetting] inside; tab DisplaySettingsPanel pos 1.00
+45.35 key upArrow
+45.35   now DisplayTabButton (frame 1356)
+45.45 sel DisplayTabButton; tab DisplaySettingsPanel pos 1.00
+47.89   now none (frame 1432)
+47.99 sel none; tab DisplaySettingsPanel pos 0.00

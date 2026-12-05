@@ -250,3 +250,42 @@ delete `Assets/CheckerB2` and `Builds/CheckerB2`, `git checkout -- ProjectSettin
 with real Graphics Settings only (no copied Rows), then the clip.
 
 VERDICT: FAIL (B4 reopened; B1 and older open items unchanged)
+
+
+## Checker B3 (re-check after bug round 3, 2026-12-05)
+
+State: library main ff3144a9 (B4 fix). GmStrangerTest (6.7.0b4) library clone moved d11564e0 -> ff3144a9, then 93e78bc3;
+compile clean. Lint and tests not rerun (builder B3: Core 11/11, Settings 145/145; my only change is asset data).
+Scene `Assets/CheckerB2/UnderGameCanvasRealRows.unity` (menu under a default game Canvas; Graphics has 11 real Rows plus
+6 copied Rows, the only way to make it longer than the view at 1280x800). Game view 1280x800 (Unity shows it at 0.55 scale).
+
+Real input: scratchpad helper that refuses unless the front window (and the window under a click) is the GmStrangerTest
+Editor. Keys now reach the Input System in Play: the earlier tool sent arrows without their scan code and extended flag.
+A floating Project Settings window covered the Game view; I closed it (Editor UI only). Windows Security windows untouched.
+
+| Row | Result | Evidence |
+|---|---|---|
+| 1. B4 walk with real keys | PASS (walk); entry by script, see B5 | Graphics: script selected the first Row (keyboard can't get in: B5), then real Down x19: Rows 0,1,2,3,5,6,7,8,9,11,12,13,14,16 (4, 10, 15 are greyed: Render Scale, Upscaler Quality), Reset to Defaults, Back; scroll 1.00 -> 0.89 -> 0.47 -> 0.00, every Row inside the view. Real Up from Reset: same Rows back, scroll 0.00 -> 1.00, first Row Up -> GraphicsTabButton. Display tab (real Rows only, scrolls) fully by real keys from the tab button: Down to Back, Up back, first Row Up -> DisplayTabButton. Stills `cb3-b4-*`, log `stills/cb3-b4-walk-log.txt` |
+| 2. Create Settings clip | DONE | `videos/create_settings_menu_display_tab_keyboard_and_wheel.mp4` (44 s, 640x400, 10 fps, 117 KB): menu from Create Settings + Fill Rows, Display tab walked by real arrow keys to Back and up again, then the real mouse wheel; scroll bar moves. Display tab only, so the copied Graphics Rows stay out of the clip. Frames checked (2, 14, 25, 30, 40 s) |
+| 3. B4 state | CLOSED | BUG-LIST B4 |
+
+Found and fixed:
+- F1 (fixed, 93e78bc3): the registry template had no name or description for Upscaler and FPS Counter, so those two Rows
+  showed the Row prefab's placeholder text "Screen Space Ambient Occlusion" (in every game made with Create Settings since
+  ticket 06) and an empty description. Template now says "Upscaler" and "FPS Counter" with one-line descriptions. Checked:
+  Unity reads the new names from the package template; Play shows "FPS Counter" (still `cb3-fps-counter-label-fixed.png`).
+  A Game Copy made before the fix keeps the empty names (Make reuses an existing copy); I patched the CheckerB2 copy by
+  hand for the clip. Worth a later EditMode test: every enabled template setting has a name.
+
+Found, not fixed:
+- B5 (bug list): keyboard can't stay on any tab but Display (Core `AutoSelectUIOnEnable` clears the selection for anything
+  but a gamepad; `SelectOnKeyboardNavigation` then picks the Display tab button). Ticket 17 owns it.
+- Small: Down from Back goes to the Display tab button (switching tabs) even from the Graphics tab. Spatial wrap; ticket 17.
+
+## Handover for checker B
+GmStrangerTest Editor open, Play stopped, library clone at 93e78bc3. My temporary logger and folder are removed. Still in
+place from checker B2 (not mine, its restore steps above still apply once nobody needs them): `Assets/CheckerB2`,
+`Builds/CheckerB2`, Ultra level and Preloaded Assets entry, ProjectSettings changes. Next: code review and close as the
+ticket says; decide whether B5 (ticket 17) blocks 09. B1 is still OPEN.
+
+VERDICT: FAIL (B4 closed; B1 open; B5 new, owned by ticket 17)
