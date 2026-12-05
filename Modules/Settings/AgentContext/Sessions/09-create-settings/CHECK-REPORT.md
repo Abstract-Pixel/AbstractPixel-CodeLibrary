@@ -171,3 +171,47 @@ and new Assets/GameManagement files, and reset the library clone's F7 copy. Open
 (after B2), F7's EditMode test.
 
 VERDICT: pending (checker A done with its rows; open bug list B1-B3 blocks a PASS)
+
+---
+
+# Checker B (2026-12-05)
+
+State: library main 1b0bd50c (bug round). GmStrangerTest's library clone moved from 427671a1 to 1b0bd50c (its local
+AutoVerticalNavigation change was the same code as main, line endings only). 6.7 compile clean (0 errors). Lint since
+51786cbf: 2 files, 0 errors, 0 warnings. Test suite not rerun (bug round's 144/144 stands; nothing changed since).
+GmStrangerTest restored first (checker A's copy was older than the B2 fix), then a fresh Game Copy made from 1b0bd50c
+(`GameCopyMaker.Make` + `UltraQualityLevel.AddWhereMissing` by eval: Create Settings' own button flow already PASSED in
+order 7), Fill Rows on all four tabs (+9, +11, +5, +7). Game view set to fixed 1280x800 / 1920x1080; Editor kept ticking.
+
+## Rows
+
+| Row | Kind | Result | Evidence |
+|---|---|---|---|
+| B2 re-check | PLAY | FAIL under the game's Canvas, PASS as its own Canvas | Menu under a new default Canvas (DESIGN 11.2 step 2): at 1280x800 the menu's own Canvas Scaler is ignored (nested Canvas), Display panel runs to y 69 over Back, dropdowns overlap the description title, slider numbers wrap (`cb-b2-1280-under-game-canvas.png`). Same menu moved to the scene root: Display and Graphics (11 Rows, longest) fit at 1280x800 and 1920x1080, no overlap (`cb-b2-1280-owncanvas*.png`, `cb-b2-1920-owncanvas-graphics.png`). Tabs switched by invoking the tab button (layout check only). |
+| B3 re-check | LOOK + real input | PASS | Temp `IntSliderSetting` class added to Gameplay, class deleted, page reopened: "Missing script" + Remove at the end of Gameplay (`cb-b3-1`). Real mouse click on Remove (guarded clicker, Unity reported the button hovered first): Gameplay 8 to 7, row gone (`cb-b3-2`). Real Ctrl+Z: back to 8 with the null entry, row back (`cb-b3-3`). |
+| Create Settings clip | - | NOT RECORDED | prompt: only after B2 passes. Also no scroll bar exists to show (B4). |
+
+## Review (part B, bug-round code only)
+
+- `SettingsListCard.MissingScriptRow`: clear names, tooltips say what to do. Nit: in the all-Categories view, a null
+  entry first in its group shows before that group's title is added, so it sits under the previous group's title.
+- Test `RemoveMissingScriptUndoes` would pass without the new code: it checks the old `SettingsListEdit.Remove` with a
+  null entry. The new part (the row) is a LOOK item and is now covered by the real-input check above.
+- `BaseSettingsMenu.prefab`: anchors stretch as described; root Canvas Scaler Scale With Screen Size, 1920x1080, match
+  0.5. Works only when the prefab root is a root Canvas (see B2).
+
+## Bugs
+
+- B1 OPEN (not in my rows). B2 REOPENED. B3 CLOSED. B4 OPEN (new: no scroll view). H1, F1, F2, F8 still open from
+  checker A.
+- My own slip: a `unity command editor quit` ran from inside the library folder and closed the **Lab** Editor (7000.0.0a16;
+  nothing unsaved; it crashed at quit as TRAPS says). Bug reporter closed without sending, Lab reopened, ready.
+
+## Repo state
+
+GmStrangerTest: Editor CLOSED, project restored (Assets/GameSettings, Assets/CheckerB, PC_RPAsset Ultra deleted;
+ProjectSettings.asset and QualitySettings checked out). Left as before: BroAudio, manifest, MultiplayerManager,
+SAMPLES-CHECKS.md. Its library clone is at 1b0bd50c. Two custom Game view sizes ("checker 1280x800/1920x1080") were added
+to its Game view size list (Editor prefs only). Reopen: `unity projects open . --args "-force-d3d11" --until-ready`.
+
+VERDICT: FAIL (B1, B2, B4 open)
