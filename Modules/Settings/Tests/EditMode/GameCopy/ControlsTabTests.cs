@@ -1,4 +1,5 @@
 using System.IO;
+using AbstractPixel.Core;
 using AbstractPixel.Settings.Editor;
 using NUnit.Framework;
 using UnityEditor;
@@ -39,6 +40,20 @@ namespace AbstractPixel.Settings.Tests
             Assert.IsNotNull(panel.GetComponent<LayoutGroup>());
             Assert.IsNotNull(panel.transform.Find(CONTROLS_CONTENT));
             Assert.AreEqual(0, panel.GetComponentsInChildren<ISettingUIBinding>(true).Length);
+        }
+
+        // Every panel clears the selection when it turns on, then selects its first option for a controller. The empty
+        // Controls panel has no option, so it must hand the selection back to its own tab button instead of to nothing.
+        [Test]
+        public void PadSelectionStaysOnTab()
+        {
+            GameObject menu = AssetDatabase.LoadAssetAtPath<GameObject>(MENU_PATH);
+            TabPanel panel = ControlsPanel(menu);
+            AutoSelectUIOnEnable autoSelect = panel.GetComponent<AutoSelectUIOnEnable>();
+            Object selected = new SerializedObject(autoSelect).FindProperty("selectableToSelect").objectReferenceValue;
+
+            Assert.IsNotNull(selected, "The Controls panel selects nothing for a controller, so the selection is lost.");
+            Assert.AreEqual("ControlsTabButton", selected.name);
         }
 
         [Test]

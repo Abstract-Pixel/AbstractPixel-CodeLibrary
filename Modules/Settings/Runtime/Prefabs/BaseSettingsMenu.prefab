@@ -299,7 +299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04a82d66810045d4794c9c338189d05a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AbstractPixel.Core::AbstractPixel.Core.AutoSelectUIOnEnable
-  selectableToSelect: {fileID: 0}
+  selectableToSelect: {fileID: 2640895824675031525}
   waitUntilInteractable: 0
 --- !u!1 &1398747167075513256
 GameObject:
