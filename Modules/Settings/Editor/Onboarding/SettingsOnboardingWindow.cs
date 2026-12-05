@@ -48,7 +48,7 @@ namespace AbstractPixel.Settings.Editor
             SettingsOnboardingContext context = new SettingsOnboardingContext();
             GameCopy existing = GameCopyMaker.FindAnywhere();
             context.RunAgain = existing != null;
-            context.Folder = existing == null ? DEFAULT_FOLDER : System.IO.Path.GetDirectoryName(existing.MENU_PATH).Replace('\\', '/');
+            context.Folder = existing == null ? DEFAULT_FOLDER : System.IO.Path.GetDirectoryName(existing.MenuPath).Replace('\\', '/');
             if (existing != null)
             {
                 // Ultra is checked again on the Ultra step, so a run again changes nothing just by opening.
