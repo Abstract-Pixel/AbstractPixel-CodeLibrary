@@ -20,6 +20,7 @@ namespace AbstractPixel.GameManagement
         private void Awake()
         {
             CreateWatch();
+            // The (object) cast picks the Log(type, message, context) overload, not Log(type, tag, message).
             if (content == null)
             {
                 Debug.unityLogger.Log(LogType.Warning, (object)RefusalText.MenuHasNoContent(name), this);

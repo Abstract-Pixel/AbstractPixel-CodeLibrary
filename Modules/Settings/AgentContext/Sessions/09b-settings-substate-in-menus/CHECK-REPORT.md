@@ -96,3 +96,45 @@ Gamepad ("CheckerPad") pressed for 6 frames then released.
   `ActiveProjects/GmStrangerTest-09b-backup` if wanted. Editor open, Play stopped.
 
 VERDICT: pending (checker A done: rows 1 to 5 and 7 checked, all PASS; F-A, F-B, F-C, F-D open for checker B to judge; STATUS TESTED)
+
+# 09b check report (checker B, 2026-12-05)
+
+Library main at start d59e29a5. Trusted checker A's PASS rows (2, 3, 4, 5, 7 Play/clip, row 1 setup); none redone.
+
+## Passes
+
+| Row | Kind | Result | Evidence |
+|---|---|---|---|
+| Lint (once, --since 2fab8175, GM Runtime/Editor/Tests + Core SelectionMemory; Settings module) | - | PASS after fix | 11 errors found, all old names in the two files checker A touched; fixed (below); rerun 0 errors, 0 warnings. Settings: no scripts changed |
+| Code review: readability and stability of the 09b diff | REVIEW | PASS | see "Review" below |
+| GM EditMode suite after my changes (Lab, 7000.0.0a16) | TEST | PASS | 589/589 (588 + checker A's new test), 0 failed; compile clean (0 console errors) |
+| 6 Rally untouched | TEST | PASS (still valid) | Rally pointer not moved by 09b; checker B touched only GM editor/test names and one comment |
+| GmStrangerTest scratch cleanup | - | DONE | see "Cleanup" |
+
+## Review (what I judged; lint covers the rest)
+
+- `SelectionMemory` (Core): generic, no game names, null and destroyed objects handled (Unity `== null`, `activeInHierarchy`, `IsInteractable`), forgets after one use so a later open starts fresh. No existing helper does the same (`AutoSelectUIOnEnable`, `SelectOnKeyboardNavigation`, `CanvasGroupModifier` select first/hovered, none remember a covered menu). Its tests would fail without the code (4 cases). Its tests sit in GM's test assembly, not Core's: fine, Core's test asmdef has no UGUI reference and the tests describe the reactor's use.
+- `StateMenuReactor`: remembers before Hide and restores after Show, only when `hideWhileCovered`; no new events, nothing to unsubscribe. The `(object)` casts on `Debug.unityLogger.Log` were unexplained; they are needed (they pick the message+context overload, not tag+message). Added a why comment.
+- `OnboardingPauseAction`: switches the asset off for the edit and back on in `finally`, so a failed edit never leaves project-wide actions off. Test `AddsWhileActionsAreOn` fails without it.
+- `OnboardingBuilder`: `MakeStates` split into `FindOrMakePlay`, `MakeStates`, `MakeSettingsState`; same results, no `out` parameters. The call `AddReactorToOwn(..., true)` read as a bare flag; now `_addBack: true`.
+- `OnboardingMenuPrefab`: `AddBackRequester` reuses an existing Back Requester, so running onboarding twice on an own menu does not add a second. `AddMainMenuButton` now finds the requester with `GetComponentInParent` instead of a parameter (to stay at 4 parameters); it is added to the menu root just before, so it is always found.
+- Names match GLOSSARY words (state, sub-state, Back Requester, Settings state). Coupling: no new cross-module reference (checker A's row 5 still valid).
+- Not checked: Ctrl+Z of "Add a Pause action" while project-wide actions are on (the undo test runs on a switched-off asset). No sign of a problem; noted, not a finding.
+
+## Found and fixed (checker B)
+
+- Lint: `OnboardingPauseAction` consts `ActionName`, `MapName` -> `ACTION_NAME`, `MAP_NAME` (and the one use in `OnboardingPauseButton`); `OnboardingPauseActionTests` consts -> `FOLDER`, `ASSET_PATH`, `[System.Serializable]` added, 6 test names shortened (for example `TheSkippedNoteForPauseSaysWhatToDoInOneLine` -> `PauseNoteIsOneLine`).
+- Readability: why comment on the logger casts in `StateMenuReactor`; named argument `_addBack: true` in `OnboardingBuilder`.
+
+## Checker A's open notes, judged
+
+- F-A ("All set" still lists the Pause key step): real, moved to ticket 13. Fix spans 3 files that carry 19 old lint errors, past SMALL_BUG.
+- F-B ("All set" says no menu needs work while Settings tabs are empty until Fill Rows): real (ticket 09 F1), moved to ticket 13 with a pointer to 09d's last page.
+- F-C (keyboard opens Settings with nothing selected): moved to ticket 17 (owns keyboard selection and B5); row 3 stays PASS because the controller part is what the Settings module's rule promises, and the keyboard path in and out works.
+- F-D (Main Menu and Pause open with nothing selected by keyboard): old, same rule, moved to ticket 17 next to F-C.
+
+## Cleanup (GmStrangerTest)
+
+Editor closed (was pid 19188). Deleted `Assets/Checker09b` (scene and own-menu prefab), the onboarding's `Menus/Rows` and `Menus/Settings Registry.asset`; `git checkout` of `Assets/GameManagement` and `Assets/InputSystem_Actions.inputactions`; `Assets/GameSettings`, `ProjectSettings.asset` and `QualitySettings.asset` put back from `ActiveProjects/GmStrangerTest-09b-backup` (Preloaded Assets back to the 09 state). Older changes from other sessions (BroAudio, URP assets, manifest) left alone. Library clone moved to the checker B commit, Editor reopened for a 6.7 compile check (result below).
+
+VERDICT: PASS

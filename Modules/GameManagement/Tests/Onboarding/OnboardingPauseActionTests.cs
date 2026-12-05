@@ -9,40 +9,41 @@ using UnityEngine.InputSystem;
 namespace AbstractPixel.GameManagement.Tests
 {
     /// <summary>The one button that adds a Pause action to the input asset, and the Back fallback to the UI Cancel action.</summary>
+    [System.Serializable]
     public class OnboardingPauseActionTests
     {
-        private const string Folder = "Assets/GmTempPauseActionTests";
-        private const string AssetPath = Folder + "/Temp Input.inputactions";
+        private const string FOLDER = "Assets/GmTempPauseActionTests";
+        private const string ASSET_PATH = FOLDER + "/Temp Input.inputactions";
         private InputActionAsset asset;
 
         [SetUp]
         public void SetUp()
         {
-            Directory.CreateDirectory(Folder);
+            Directory.CreateDirectory(FOLDER);
             InputActionAsset made = ScriptableObject.CreateInstance<InputActionAsset>();
             made.AddActionMap("Player").AddAction("Jump");
             made.AddActionMap("UI").AddAction("Cancel");
-            File.WriteAllText(AssetPath, made.ToJson());
+            File.WriteAllText(ASSET_PATH, made.ToJson());
             Object.DestroyImmediate(made);
-            AssetDatabase.ImportAsset(AssetPath, ImportAssetOptions.ForceSynchronousImport);
-            asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(AssetPath);
+            AssetDatabase.ImportAsset(ASSET_PATH, ImportAssetOptions.ForceSynchronousImport);
+            asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ASSET_PATH);
         }
 
         [TearDown]
         public void TearDown()
         {
-            AssetDatabase.DeleteAsset(Folder);
+            AssetDatabase.DeleteAsset(FOLDER);
             AssetDatabase.Refresh();
         }
 
         [Test]
-        public void ThereIsNoPauseActionUntilItIsAdded()
+        public void NoPauseUntilAdded()
         {
             Assert.IsTrue(OnboardingPauseAction.IsMissing(OnboardingInputDefaults.ReferencesOf(asset)));
         }
 
         [Test]
-        public void AddingMakesPauseInTheGameManagementMapWithEscAndStart()
+        public void AddsPauseWithEscAndStart()
         {
             InputActionReference added = OnboardingPauseAction.AddTo(asset);
 
@@ -56,7 +57,7 @@ namespace AbstractPixel.GameManagement.Tests
             }
             CollectionAssert.AreEquivalent(new[] { "<Keyboard>/escape", "<Gamepad>/start" }, paths);
             Assert.IsFalse(OnboardingPauseAction.IsMissing(OnboardingInputDefaults.ReferencesOf(asset)));
-            StringAssert.Contains("GameManagement", File.ReadAllText(AssetPath));
+            StringAssert.Contains("GameManagement", File.ReadAllText(ASSET_PATH));
         }
 
         // Project-wide actions are switched on in the Editor; the Input System refuses edits to a switched-on asset.
@@ -104,12 +105,12 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void AnExistingGameManagementMapIsUsed()
+        public void ReusesExistingMap()
         {
             asset.AddActionMap("GameManagement").AddAction("Other");
-            File.WriteAllText(AssetPath, asset.ToJson());
-            AssetDatabase.ImportAsset(AssetPath, ImportAssetOptions.ForceSynchronousImport);
-            asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(AssetPath);
+            File.WriteAllText(ASSET_PATH, asset.ToJson());
+            AssetDatabase.ImportAsset(ASSET_PATH, ImportAssetOptions.ForceSynchronousImport);
+            asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ASSET_PATH);
 
             OnboardingPauseAction.AddTo(asset);
 
@@ -119,7 +120,7 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void FillingThePauseStateAddsTheActionOnce()
+        public void FillsPauseStateOnce()
         {
             InputActionReference added = OnboardingPauseAction.AddTo(asset);
             StateSO pause = ScriptableObject.CreateInstance<StateSO>();
@@ -144,14 +145,14 @@ namespace AbstractPixel.GameManagement.Tests
             OnboardingPauseAction.AddTo(asset);
 
             Undo.PerformUndo();
-            asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(AssetPath);
+            asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ASSET_PATH);
 
             Assert.IsTrue(OnboardingPauseAction.IsMissing(OnboardingInputDefaults.ReferencesOf(asset)));
-            StringAssert.DoesNotContain("\"Pause\"", File.ReadAllText(AssetPath));
+            StringAssert.DoesNotContain("\"Pause\"", File.ReadAllText(ASSET_PATH));
         }
 
         [Test]
-        public void BackFallsBackToTheUiCancelAction()
+        public void BackFallsBackToCancel()
         {
             List<InputActionReference> references = OnboardingInputDefaults.ReferencesOf(asset);
             StateSO state = ScriptableObject.CreateInstance<StateSO>();
@@ -166,7 +167,7 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void TheSkippedNoteForPauseSaysWhatToDoInOneLine()
+        public void PauseNoteIsOneLine()
         {
             StateSO state = ScriptableObject.CreateInstance<StateSO>();
             List<string> notes = new List<string>();

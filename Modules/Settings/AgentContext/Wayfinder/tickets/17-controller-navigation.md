@@ -74,3 +74,7 @@ LIB/Core/Runtime/CommonUtilities/UiUtilities LIB/Modules/Settings/Runtime/Prefab
 ## Carried from ticket 09 checks (2026-12-05)
 - B5: keyboard can't stay in any tab but Display. Core `AutoSelectUIOnEnable` clears the selection for anything but a gamepad (on enable and on device change); Core `SelectOnKeyboardNavigation` then picks the Display tab button on arrow release, switching the tab back. Repro: GmStrangerTest `Assets/CheckerB2/UnderGameCanvasRealRows.unity`, Play 1280x800, click Graphics tab, press Down. Full row in `Sessions/09-create-settings/BUG-LIST.md`.
 - Keyboard arrows never start a selection (only a gamepad does), so a keyboard-only player can't enter the list.
+
+## Carried from 09b checks (2026-12-05)
+- Keyboard: Enter on the Settings Button opens Settings with nothing selected; the first arrow selects the Display tab, the next the first Row (`TabPanel.SetFirstElementSelected` selects for a controller only). 09b row 3 ("first row selected on open") is met for the pad only: decide with the owner whether keyboard selects too, then fix with B5.
+- Same rule on game management's Main Menu and Pause: they open with nothing selected by keyboard; the first arrow selects. Fix together with the line above.

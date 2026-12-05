@@ -44,7 +44,7 @@ namespace AbstractPixel.GameManagement.Editor
                     return;
                 }
                 button.style.display = DisplayStyle.None;
-                text.text = "Added a Pause action (Esc and gamepad Start) to " + _asset.name + " in the map " + OnboardingPauseAction.MapName + ". Undo (Ctrl+Z) removes it.";
+                text.text = "Added a Pause action (Esc and gamepad Start) to " + _asset.name + " in the map " + OnboardingPauseAction.MAP_NAME + ". Undo (Ctrl+Z) removes it.";
                 _added?.Invoke(added);
             };
             body.Add(button);

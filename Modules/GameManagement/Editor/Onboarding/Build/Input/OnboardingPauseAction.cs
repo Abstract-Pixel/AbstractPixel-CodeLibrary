@@ -14,8 +14,8 @@ namespace AbstractPixel.GameManagement.Editor
     /// </summary>
     internal static class OnboardingPauseAction
     {
-        internal const string ActionName = "Pause";
-        internal const string MapName = "GameManagement";
+        internal const string ACTION_NAME = "Pause";
+        internal const string MAP_NAME = "GameManagement";
         private static InputActionAsset lastEdited;
         private static bool listening;
 
@@ -24,7 +24,7 @@ namespace AbstractPixel.GameManagement.Editor
         {
             foreach (InputActionReference reference in _references)
             {
-                if (reference != null && reference.action != null && string.Equals(reference.action.name, ActionName, System.StringComparison.OrdinalIgnoreCase))
+                if (reference != null && reference.action != null && string.Equals(reference.action.name, ACTION_NAME, System.StringComparison.OrdinalIgnoreCase))
                 {
                     return false;
                 }
@@ -82,7 +82,7 @@ namespace AbstractPixel.GameManagement.Editor
             }
             foreach (InputActionReference reference in OnboardingInputDefaults.ReferencesOf(_asset))
             {
-                if (reference.action.name == ActionName)
+                if (reference.action.name == ACTION_NAME)
                 {
                     return reference;
                 }
@@ -105,8 +105,8 @@ namespace AbstractPixel.GameManagement.Editor
         private static void AddPause(InputActionAsset _asset)
         {
             Undo.RegisterCompleteObjectUndo(_asset, "Add Pause action");
-            InputActionMap map = _asset.FindActionMap(MapName, false) ?? _asset.AddActionMap(MapName);
-            InputAction action = map.AddAction(ActionName, InputActionType.Button);
+            InputActionMap map = _asset.FindActionMap(MAP_NAME, false) ?? _asset.AddActionMap(MAP_NAME);
+            InputAction action = map.AddAction(ACTION_NAME, InputActionType.Button);
             action.AddBinding("<Keyboard>/escape");
             action.AddBinding("<Gamepad>/start");
         }

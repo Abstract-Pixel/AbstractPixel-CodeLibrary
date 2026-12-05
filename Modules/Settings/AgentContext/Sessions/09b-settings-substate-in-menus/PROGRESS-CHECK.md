@@ -9,3 +9,9 @@ Start: library main cf14a5c5. Passes:
 ## Handover: CHECK-REPORT.md "Handover for the next checker A". CONTINUE (context 228k, near WRAP_AT).
 
 Session 2 done: TESTED, hand to checker B (CHECK-REPORT.md session 2).
+
+## Checker B (2026-12-05)
+- Lint once: 11 old-name errors fixed, rerun 0.
+- Review pass: PASS, 2 small readability fixes. GM suite 589/589.
+- Notes F-A, F-B -> ticket 13; F-C, F-D -> ticket 17.
+- GmStrangerTest restored.

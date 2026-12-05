@@ -211,7 +211,7 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 if (_choices.OwnSettingsPrefab != null)
                 {
-                    _maker.AddReactorToOwn(_choices.OwnSettingsPrefab, _settingsState, true);
+                    _maker.AddReactorToOwn(_choices.OwnSettingsPrefab, _settingsState, _addBack: true);
                 }
                 return;
             }
