@@ -13,7 +13,7 @@ namespace AbstractPixel.Core.UI
     // are already in place when the EventSystem processes this frame's D-pad press.
     [DefaultExecutionOrder(-1100)]
     [DisallowMultipleComponent]
-    public class AutoSpatialNavigation : MonoBehaviour
+    public partial class AutoSpatialNavigation : MonoBehaviour
     {
         [Header("Auto Selection")]
         [Tooltip("If true, selects the first button on enable while a controller is the last used device. " +
@@ -743,10 +743,15 @@ namespace AbstractPixel.Core.UI
             }
 
             float maxConeTangent = Mathf.Tan(directionalConeAngle * Mathf.Deg2Rad);
+            Dictionary<Selectable, NestedList> listOfMember = CollectNestedLists();
 
             for (int index = 0; index < elementInfos.Count; ++index)
             {
                 UIElementInfo current = elementInfos[index];
+                if (listOfMember.ContainsKey(current.selectable))
+                {
+                    continue;
+                }
 
                 Navigation customNavigation = new Navigation();
                 customNavigation.mode = Navigation.Mode.Explicit;
@@ -756,9 +761,12 @@ namespace AbstractPixel.Core.UI
                 customNavigation.selectOnUp = FindBestCandidate(current, Vector2.up, elementInfos, maxConeTangent);
                 customNavigation.selectOnDown = FindBestCandidate(current, Vector2.down, elementInfos, maxConeTangent);
                 KeepSideAxisForSliderValue(current.selectable, ref customNavigation);
+                EnterListsAtEnds(ref customNavigation, listOfMember);
 
                 current.selectable.navigation = customNavigation;
             }
+
+            LinkNestedListExits(listOfMember, elementInfos);
         }
 
         // A Unity slider only changes its value on Left/Right when it has no neighbour on that side.

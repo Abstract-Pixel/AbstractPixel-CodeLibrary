@@ -20,6 +20,12 @@ namespace AbstractPixel.Core.UI
 
         private Coroutine evaluationCoroutine;
 
+        // Where Up from the first item and Down from the last item go. A chosen exit (SetUpExit) wins over the one a
+        // parent AutoSpatialNavigation finds; either wins over looping.
+        private Selectable chosenUpExit;
+        private Selectable foundUpExit;
+        private Selectable foundDownExit;
+
         private void OnEnable()
         {
             InitializeStateTracking();
@@ -89,7 +95,22 @@ namespace AbstractPixel.Core.UI
             }
         }
 
-        public void BuildNavigation()
+        /// <summary>Up from the first item goes here (for example the tab button of the shown tab). Null to let the parent menu decide.</summary>
+        public void SetUpExit(Selectable _upExit)
+        {
+            chosenUpExit = _upExit;
+            BuildNavigation();
+        }
+
+        /// <summary>A parent AutoSpatialNavigation hands over the buttons it found above and below the list.</summary>
+        internal void SetFoundExits(Selectable _upExit, Selectable _downExit)
+        {
+            foundUpExit = _upExit;
+            foundDownExit = _downExit;
+        }
+
+        /// <summary>Links the usable items top to bottom and returns them in that order.</summary>
+        public List<Selectable> BuildNavigation()
         {
             List<Selectable> validSelectables = new List<Selectable>();
             // Editor tools (Fill Rows) call this outside Play mode, before OnEnable has read the children.
@@ -106,7 +127,9 @@ namespace AbstractPixel.Core.UI
                 }
             }
 
-            if (validSelectables.Count <= 1) return;
+            if (validSelectables.Count == 0) return validSelectables;
+
+            Selectable upExit = chosenUpExit != null ? chosenUpExit : foundUpExit;
 
             for (int i = 0; i < validSelectables.Count; i++)
             {
@@ -120,6 +143,10 @@ namespace AbstractPixel.Core.UI
                 {
                     customNav.selectOnUp = validSelectables[i - 1];
                 }
+                else if (upExit != null)
+                {
+                    customNav.selectOnUp = upExit;
+                }
                 else if (loopNavigation == true)
                 {
                     customNav.selectOnUp = validSelectables[validSelectables.Count - 1];
@@ -130,6 +157,10 @@ namespace AbstractPixel.Core.UI
                 {
                     customNav.selectOnDown = validSelectables[i + 1];
                 }
+                else if (foundDownExit != null)
+                {
+                    customNav.selectOnDown = foundDownExit;
+                }
                 else if (loopNavigation == true)
                 {
                     customNav.selectOnDown = validSelectables[0];
@@ -137,6 +168,7 @@ namespace AbstractPixel.Core.UI
 
                 currentItem.navigation = customNav;
             }
+            return validSelectables;
         }
     }
 }

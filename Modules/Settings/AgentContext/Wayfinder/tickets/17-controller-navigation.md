@@ -65,3 +65,8 @@ Angles: keyboard, virtual gamepad, mouse after gamepad (switching devices mid-me
 LIB/Core/Runtime/CommonUtilities/UiUtilities LIB/Modules/Settings/Runtime/Prefabs LIB/Modules/Settings/Editor
 
 ## From ticket NN
+
+## From ticket 09 (bug round 3, B4)
+- Keyboard arrows never start a selection (only a gamepad does), so a keyboard-only player cannot enter the menu's lists.
+- In Play (Settings Lab, Input System keyboard events), the first Down after selecting a Row cleared the selection, and the next Down selected a Display tab Row: check `AutoSpatialNavigation`'s deselect paths with a keyboard.
+- Nested lists: `AutoSpatialNavigation` now leaves the Rows of a child `AutoVerticalNavigation` to that list (Core, ticket 09 B4).

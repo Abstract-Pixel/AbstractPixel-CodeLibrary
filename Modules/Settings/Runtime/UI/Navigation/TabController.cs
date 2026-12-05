@@ -2,7 +2,9 @@ using AbstractPixel.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using AbstractPixel.Core.UI;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 namespace AbstractPixel.Settings
@@ -49,6 +51,7 @@ namespace AbstractPixel.Settings
             currentTabData = allTabsList[startTabIndex];
             currentTabData.TabPanel.ShowPanel();
             currentTabData.TabButton.SetVisualState(true);
+            LeaveListUpToTabButton(currentTabData);
             isInitialized = true;
         }
 
@@ -108,6 +111,18 @@ namespace AbstractPixel.Settings
             currentTabData = _selectedTabData;
             currentTabData.TabPanel.ShowPanel();
             currentTabData.TabButton.SetVisualState(true);
+            LeaveListUpToTabButton(currentTabData);
+        }
+
+        // Up from the first Row goes back to the shown tab's button, not to whichever tab button sits above it.
+        private static void LeaveListUpToTabButton(TabData _tabData)
+        {
+            AutoVerticalNavigation rowList = _tabData.TabPanel.GetComponent<AutoVerticalNavigation>();
+            Selectable tabButton = _tabData.TabButton.GetComponent<Selectable>();
+            if (rowList != null)
+            {
+                rowList.SetUpExit(tabButton);
+            }
         }
 
         // The tab actions are optional: a menu copied into a game without them still works with mouse and D-pad.
