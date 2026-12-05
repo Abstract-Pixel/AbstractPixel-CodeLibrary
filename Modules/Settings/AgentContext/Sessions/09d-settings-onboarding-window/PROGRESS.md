@@ -13,3 +13,9 @@ Next: checker. First recompile (lint fixes after the last compile were not compi
 "Scene(s) Have Been Modified: Settings Lab" pop-up I was not allowed to close). Then run Settings EditMode tests, take a
 still of the Settings Page card 1 with no Registry (row 3), then rows 4 and 7.
 Uncommitted: nothing of mine.
+
+### Update (after orchestrator asked me to answer the pop-up)
+Still blocked. Tried to press Save (keeps the Settings Lab scene edits): UIAutomation click and a mouse click were both
+refused by the permission check; the computer-use access card for Unity got no answer. Restarting the Editor with the
+CLI would hit the same pop-up or drop the unsaved scene edits, so I did not.
+Lint fixes are already in 4ab1fc7e (committed lint-clean); only compile + tests after them are missing.
