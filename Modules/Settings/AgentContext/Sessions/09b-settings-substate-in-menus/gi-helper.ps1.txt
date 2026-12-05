@@ -1,0 +1,104 @@
+# Real input for the GmStrangerTest Unity Editor only. Refuses unless the window in front (keys) or under the point
+# (clicks) belongs to the GmStrangerTest Unity process. Keys carry their scan code (and extended flag for arrows),
+# which the Input System needs.
+param(
+    [Parameter(Mandatory = $true)][string]$Action,
+    [int]$X = 0, [int]$Y = 0,
+    [string]$Keys = ""
+)
+
+Add-Type @'
+using System;
+using System.Runtime.InteropServices;
+public static class GI
+{
+    [StructLayout(LayoutKind.Sequential)] public struct KEYBDINPUT { public ushort wVk; public ushort wScan; public uint dwFlags; public uint time; public IntPtr dwExtraInfo; }
+    [StructLayout(LayoutKind.Sequential)] public struct MOUSEINPUT { public int dx; public int dy; public uint mouseData; public uint dwFlags; public uint time; public IntPtr dwExtraInfo; }
+    [StructLayout(LayoutKind.Explicit)] public struct INPUTUNION { [FieldOffset(0)] public MOUSEINPUT mi; [FieldOffset(0)] public KEYBDINPUT ki; }
+    [StructLayout(LayoutKind.Sequential)] public struct INPUT { public uint type; public INPUTUNION u; }
+    [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X; public int Y; }
+    [DllImport("user32.dll")] public static extern uint SendInput(uint n, INPUT[] inputs, int size);
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr w, out uint pid);
+    [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT p);
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint code, uint mapType);
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr w);
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr w, int c);
+    [DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, uint flags, IntPtr extra);
+    public static void Key(ushort vk, bool up)
+    {
+        INPUT[] input = new INPUT[1];
+        input[0].type = 1;
+        ushort scan = (ushort)MapVirtualKey(vk, 0);
+        uint flags = 0x0008; // scan code
+        if (vk >= 0x21 && vk <= 0x2E) { flags |= 0x0001; } // extended: arrows, page, home, end, insert, delete
+        if (up) { flags |= 0x0002; }
+        input[0].u.ki.wVk = vk; input[0].u.ki.wScan = scan; input[0].u.ki.dwFlags = flags;
+        SendInput(1, input, Marshal.SizeOf(typeof(INPUT)));
+    }
+    public static void Mouse(uint flags)
+    {
+        INPUT[] input = new INPUT[1];
+        input[0].type = 0;
+        input[0].u.mi.dwFlags = flags;
+        SendInput(1, input, Marshal.SizeOf(typeof(INPUT)));
+    }
+}
+'@
+
+$target = Get-Process -Name Unity -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "GmStrangerTest*" } | Select-Object -First 1
+if ($null -eq $target) {
+    # A popup menu can take over the main window title; find the Editor by its project path instead.
+    $cim = Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object { $_.CommandLine -like "*GmStrangerTest*" -and $_.CommandLine -notlike "*-batchmode*" -and $_.CommandLine -notlike "*AssetImportWorker*" } | Select-Object -First 1
+    if ($null -ne $cim) { $target = Get-Process -Id $cim.ProcessId }
+}
+if ($null -eq $target) { throw "REFUSED: no GmStrangerTest Unity window." }
+$targetPid = [uint32]$target.Id
+
+function Assert-FrontIsTarget {
+    $pidFront = [uint32]0
+    [GI]::GetWindowThreadProcessId([GI]::GetForegroundWindow(), [ref]$pidFront) | Out-Null
+    if ($pidFront -ne $targetPid) { throw "REFUSED: window in front is process $pidFront, not GmStrangerTest ($targetPid)." }
+}
+
+function Assert-PointIsTarget([int]$px, [int]$py) {
+    $point = New-Object GI+POINT
+    $point.X = $px; $point.Y = $py
+    $pidUnder = [uint32]0
+    [GI]::GetWindowThreadProcessId([GI]::WindowFromPoint($point), [ref]$pidUnder) | Out-Null
+    if ($pidUnder -ne $targetPid) { throw "REFUSED: window under ($px,$py) is process $pidUnder, not GmStrangerTest ($targetPid)." }
+}
+
+$names = @{ up = 0x26; down = 0x28; left = 0x25; right = 0x27; enter = 0x0D; esc = 0x1B; space = 0x20; tab = 0x09; p = 0x50 }
+
+switch ($Action) {
+    "focus" {
+        [GI]::keybd_event(0x12, 0, 0, [IntPtr]::Zero)
+        [GI]::keybd_event(0x12, 0, 2, [IntPtr]::Zero)
+        [GI]::ShowWindow($target.MainWindowHandle, 9) | Out-Null
+        [GI]::SetForegroundWindow($target.MainWindowHandle) | Out-Null
+        Start-Sleep -Milliseconds 300
+        Assert-FrontIsTarget
+        "focused $targetPid"
+    }
+    "keys" {
+        foreach ($name in $Keys.Split(",")) {
+            Assert-FrontIsTarget
+            $code = $names[$name.Trim().ToLower()]
+            if ($null -eq $code) { throw "Unknown key '$name'." }
+            [GI]::Key([uint16]$code, $false); Start-Sleep -Milliseconds 70
+            [GI]::Key([uint16]$code, $true); Start-Sleep -Milliseconds 450
+        }
+        "sent $Keys"
+    }
+    "click" {
+        Assert-PointIsTarget $X $Y
+        [GI]::SetCursorPos($X, $Y) | Out-Null; Start-Sleep -Milliseconds 80
+        Assert-PointIsTarget $X $Y
+        [GI]::Mouse(0x0002); Start-Sleep -Milliseconds 60
+        [GI]::Mouse(0x0004)
+        "clicked $X,$Y"
+    }
+    default { throw "Use focus, keys or click." }
+}
