@@ -18,3 +18,13 @@ Real input only through scratchpad helpers that refuse unless the window under t
 - [~] Int slider Row PLAY partial (F7 fixed on the way) ctx 215k
 - [ ] Create Settings clip NOT STARTED
 ## Handover: see CHECK-REPORT.md "Checker A, session 2". CONTINUE.
+
+## Checker A, session 3 (2026-12-05)
+Start ctx 111k. GmStrangerTest Editor open (pid 70432), Play stopped.
+- [x] Int slider Row PLAY ctx ~150k: PASS through Input System device events (stills c3-int-01..04). OS-injected keys and mouse moves never reach the 6.7 Editor's Input System (keyboard never updates; mouse buttons do, position never moves), so the drag was queued as Input System mouse states.
+- [x] Hand-over path (must-have 6) PASS (stills c3-hand-01..06), manual steps listed in CHECK-REPORT
+- [ ] Create Settings clip
+- [ ] 08b missing-script row, VERDICT line
+- [-] Create Settings clip: not recorded (menu not finished: B2)
+- [-] 08b missing-script row: bug list B3
+## Handover: CHECK-REPORT.md "Checker A, session 3". ctx 225k.

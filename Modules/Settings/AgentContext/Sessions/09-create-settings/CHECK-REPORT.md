@@ -118,3 +118,56 @@ Helpers used (scratchpad, not kept): a key sender and a clicker that first check
 controls read with UI Automation (read-only).
 
 VERDICT: pending (checker A, CONTINUE: int slider real input, hand-over path and clip still open; bug list B1 open)
+
+---
+
+# Checker A, session 3 (2026-12-05)
+
+GmStrangerTest Editor open (pid 70432), library clone as left by session 2. Real OS input only through scratchpad
+helpers that refuse unless the GmStrangerTest Unity process owns the window in front / under the point. Windows
+Security (PickerHost, still open on the desktop) never touched.
+
+## Passes
+
+| Row | Kind | Result | Evidence |
+|---|---|---|---|
+| Int slider Row (must-have 2) | PLAY | PASS (Input System device events) | stills c3-int-01..04. IntCheck.unity, Play, Gameplay tab, Difficulty (`IntSliderSetting` 1..10). Drag of the handle: values 6, 5, 10 (past the end), back to 1; whole numbers only, the label matched each time, the Setting's `CurrentValue` followed (1 at the end). See "Input note". |
+| Hand-over path (must-have 6) | PLAY | PASS, manual steps below | stills c3-hand-01..06. Real clicks through game management's setup: Main Menu and Pause with "Include a Settings screen", Settings card "Use my own", prefab picked with the real object picker (typed "settings menu", Enter). Ready line 4: "Settings menu: your prefab gets a menu reactor on its root. It opens over Main Menu and Pause". Result: `StateMenuReactor` on the menu root, State = Settings, Content = `Content` (the right part); no copy made (one Settings Menu in Assets); Main Menu's Settings Button → `StateButtonRequester.Enter`. Play (HandOver.unity): Main Menu shows, Settings Button opens Settings (Main Menu hides), Back Button returns, a Down key selects the first control (Display tab, the tabs have no Rows yet). Console: no game errors. |
+| Create Settings clip | - | NOT RECORDED | the menu is not finished UI yet: B2 (off screen at 1280x800) and empty tabs until Fill Rows. Owner rule: clips of finished, working UI only. Record after B2. |
+| 08b missing-script row | - | BUG LIST B3 | needs a new row kind + Remove with Undo + a check with a deleted class; did not fit before my context limit |
+
+## Manual steps the hand-over needed (DESIGN 11.3; game management's own-menu path NOT changed)
+
+1. Menu prefab already in Assets (the Game Copy is): nothing.
+2. Setup window step 4, Settings: "Use my own" + pick the prefab (the object field is empty by default even though the
+   window already knows the Game Copy's path).
+3. Remove the game's own open/close (none in my scene).
+4. Opening button: already wired, because Main Menu was a library copy with "Include a Settings screen".
+5. Add a **Back Requester** (State = Settings) to the menu root and point the Back Button's On Click at
+   `BackRequester.Back` (gap 1, as DESIGN says; "All set" page names it only as "wire your buttons").
+6. **Escape does nothing** until the Back Requester's **Back Action** is set by hand: onboarding never sets it (not even
+   on its own copies). DESIGN 11.3 step 6 expects Escape to leave: add this to the steps or to the gaps list.
+
+## Found
+
+- H1 (small, game management window): with "Use my own" chosen on the Settings card, the line "Use your existing
+  Settings menu as the Settings sub-state? ... Nothing new is copied." still shows under the radio buttons
+  (still c3-hand-01/03). It should show only for the first choice. `OnboardingPathsPage.cs` near line 98.
+- B2, B3: bug list.
+- Input note (pipeline): in this 6.7 Editor, OS-injected input does not reach the Input System in Play mode: keyboard
+  never updates, mouse buttons arrive but the position never moves (also with `AllDeviceInputAlwaysGoesToGameView`).
+  Real clicks and keys work on Editor windows (setup window, object picker). Play-mode rows were driven with
+  `InputSystem.QueueStateEvent` (mouse and keyboard states), which runs the real EventSystem, input module, slider
+  drag and button code. OWNER (1 minute, optional): in IntCheck.unity drag the Difficulty slider with your own mouse.
+- F1, F2, F6 (B1), F8 from sessions 1-2 still open.
+
+## Handover for checker B
+
+GmStrangerTest Editor OPEN (pid 70432), Play stopped, scene HandOver.unity. Project state: Assets/gamesettings (Game
+Copy, now with StateMenuReactor + BackRequester from the hand-over), Assets/GameManagement made by my setup run,
+Assets/CheckerScripts (DifficultySetting.cs, IntCheck.unity, HandOver.unity). Restore when done:
+`git checkout -- Assets/GameManagement ProjectSettings`, delete the untracked Assets/gamesettings, Assets/CheckerScripts
+and new Assets/GameManagement files, and reset the library clone's F7 copy. Open: B1, B2, B3, H1, F1, F2, F8, the clip
+(after B2), F7's EditMode test.
+
+VERDICT: pending (checker A done with its rows; open bug list B1-B3 blocks a PASS)
