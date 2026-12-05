@@ -135,6 +135,6 @@ Library main at start d59e29a5. Trusted checker A's PASS rows (2, 3, 4, 5, 7 Pla
 
 ## Cleanup (GmStrangerTest)
 
-Editor closed (was pid 19188). Deleted `Assets/Checker09b` (scene and own-menu prefab), the onboarding's `Menus/Rows` and `Menus/Settings Registry.asset`; `git checkout` of `Assets/GameManagement` and `Assets/InputSystem_Actions.inputactions`; `Assets/GameSettings`, `ProjectSettings.asset` and `QualitySettings.asset` put back from `ActiveProjects/GmStrangerTest-09b-backup` (Preloaded Assets back to the 09 state). Older changes from other sessions (BroAudio, URP assets, manifest) left alone. Library clone moved to the checker B commit, Editor reopened for a 6.7 compile check (result below).
+Editor closed (was pid 19188). Deleted `Assets/Checker09b` (scene and own-menu prefab), the onboarding's `Menus/Rows` and `Menus/Settings Registry.asset`; `git checkout` of `Assets/GameManagement` and `Assets/InputSystem_Actions.inputactions`; `Assets/GameSettings`, `ProjectSettings.asset` and `QualitySettings.asset` put back from `ActiveProjects/GmStrangerTest-09b-backup` (Preloaded Assets back to the 09 state). Older changes from other sessions (BroAudio, URP assets, manifest) left alone. Library clone moved to the checker B commit, Editor reopened for a 6.7 compile check: GmStrangerTest 6000.7.0b4 at library 6dd942e4, 0 errors, 8 warnings, all old (UAC0009, SerializeReference parent, one video import note); `ProjectSettings.asset` still matches the backup after the reopen.
 
 VERDICT: PASS
