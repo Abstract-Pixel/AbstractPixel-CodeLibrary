@@ -1,0 +1,31 @@
+--- run 15:35:27 : state
+state => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+END
+--- run 15:35:36 : click:209,117;w:20;state;k:DownArrow;k:DownArrow;k:DownArrow;k:RightArrow;k:LeftArrow;shot:b5-graphics-keys;click:316,117;w:20;k:DownArrow;k:DownArrow;k:DownArrow;click:424,117;w:20;k:DownArrow;k:DownArrow;click:531,117;w:20;k:DownArrow;k:DownArrow;k:UpArrow
+click:209,117 => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+state => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:RightArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:LeftArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+shot:b5-graphics-keys => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+click:316,117 => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+click:424,117 => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+click:531,117 => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+k:UpArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+END
+--- run 15:36:03 : k:DownArrow;click:209,117
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+click:209,117 => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=0.00 bar=True lit[[ResolutionSetting]=0.14 ]
+END
+--- run 15:37:35 : state
+state => sel=GraphicSettingsPanel/[GraphicsPresetSetting]/Dropdown content=GraphicSettingsPanel v=0.00 bar=True lit[[GraphicsPresetSetting]=0.14 [LightingQualitySetting]=0.14 ]
+END

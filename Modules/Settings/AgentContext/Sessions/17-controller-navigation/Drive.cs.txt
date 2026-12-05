@@ -1,0 +1,170 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.UI;
+
+// Drives the Settings menu through Unity's own Input System events (keyboard, mouse, virtual gamepad) in Play mode.
+// Steps, separated by ';':  k:Down  pad:DpadDown  stick:0,-1  move:x,y  click:x,y  down:x,y  up  w:frames  shot:name
+// state  clip:start / clip:stop  (x,y are Game view pixels from the top left, 1280x800 or the current size).
+public static class Drive
+{
+    private static readonly Stack<IEnumerator> running = new Stack<IEnumerator>();
+    private static Gamepad pad;
+    private static string folder;
+    private static string logPath;
+    private static bool clipOn;
+    private static int clipFrame;
+    private static int frameCount;
+    private static Vector2 mousePos = new Vector2(10, 10);
+    private static bool mouseDown;
+
+    public static string Run(string steps, string outFolder)
+    {
+        folder = outFolder;
+        Directory.CreateDirectory(folder);
+        logPath = Path.Combine(folder, "drive-log.txt");
+        InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        foreach (InputDevice device in InputSystem.devices)
+        {
+            if (device.enabled == false) InputSystem.EnableDevice(device);
+        }
+        pad = Gamepad.all.Count > 0 ? Gamepad.all[0] : InputSystem.AddDevice<Gamepad>("VirtualPad");
+        running.Clear();
+        running.Push(Steps(steps.Split(';')));
+        EditorApplication.update -= Step;
+        EditorApplication.update += Step;
+        File.AppendAllText(logPath, "--- run " + DateTime.Now.ToString("HH:mm:ss") + " : " + steps + "\n");
+        return "started";
+    }
+
+    public static string Done()
+    {
+        return running.Count == 0 ? "done" : "running";
+    }
+
+    private static void Step()
+    {
+        if (EditorApplication.isPlaying == false) { running.Clear(); EditorApplication.update -= Step; return; }
+        frameCount++;
+        if (clipOn && frameCount % 3 == 0)
+        {
+            ScreenCapture.CaptureScreenshot(Path.Combine(folder, "clip", "f" + (clipFrame++).ToString("00000") + ".png"));
+        }
+        if (running.Count == 0) { EditorApplication.update -= Step; return; }
+        IEnumerator top = running.Peek();
+        bool more;
+        try { more = top.MoveNext(); }
+        catch (Exception e) { Log("EXCEPTION " + e.Message); running.Clear(); EditorApplication.update -= Step; return; }
+        if (!more) { running.Pop(); return; }
+        if (top.Current is IEnumerator inner) running.Push(inner);
+    }
+
+    private static IEnumerator Frames(int n) { for (int i = 0; i < n; i++) yield return null; }
+
+    private static IEnumerator Steps(string[] steps)
+    {
+        foreach (string raw in steps)
+        {
+            string s = raw.Trim();
+            if (s.Length == 0) continue;
+            int colon = s.IndexOf(':');
+            string verb = colon < 0 ? s : s.Substring(0, colon);
+            string arg = colon < 0 ? "" : s.Substring(colon + 1);
+            if (verb == "k") yield return Key((Key)Enum.Parse(typeof(Key), arg));
+            else if (verb == "pad") yield return PadButton((GamepadButton)Enum.Parse(typeof(GamepadButton), arg));
+            else if (verb == "stick") yield return Stick(ParseVector(arg));
+            else if (verb == "move") yield return Mouse(ParseVector(arg), mouseDown, 6);
+            else if (verb == "click") { yield return Mouse(ParseVector(arg), false, 6); yield return Mouse(ParseVector(arg), true, 8); yield return Mouse(ParseVector(arg), false, 10); }
+            else if (verb == "down") yield return Mouse(ParseVector(arg), true, 8);
+            else if (verb == "up") yield return Mouse(mousePos, false, 8);
+            else if (verb == "w") yield return Frames(int.Parse(arg));
+            else if (verb == "shot") { ScreenCapture.CaptureScreenshot(Path.Combine(folder, arg + ".png")); yield return Frames(3); }
+            else if (verb == "clip") { Directory.CreateDirectory(Path.Combine(folder, "clip")); clipOn = arg == "start"; }
+            if (verb != "w" && verb != "clip") Log(s + " => " + State());
+        }
+        clipOn = false;
+        Log("END");
+    }
+
+    private static Vector2 ParseVector(string arg)
+    {
+        string[] parts = arg.Split(',');
+        return new Vector2(float.Parse(parts[0]), float.Parse(parts[1]));
+    }
+
+    private static IEnumerator Key(Key key)
+    {
+        InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(key));
+        yield return Frames(4);
+        InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+        yield return Frames(12);
+    }
+
+    private static IEnumerator PadButton(GamepadButton button)
+    {
+        InputSystem.QueueStateEvent(pad, new GamepadState(button));
+        yield return Frames(4);
+        InputSystem.QueueStateEvent(pad, new GamepadState());
+        yield return Frames(12);
+    }
+
+    private static IEnumerator Stick(Vector2 direction)
+    {
+        InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = direction });
+        yield return Frames(4);
+        InputSystem.QueueStateEvent(pad, new GamepadState());
+        yield return Frames(12);
+    }
+
+    private static IEnumerator Mouse(Vector2 topLeft, bool pressed, int frames)
+    {
+        mousePos = topLeft;
+        mouseDown = pressed;
+        Vector2 screen = new Vector2(topLeft.x, Screen.height - topLeft.y);
+        MouseState state = new MouseState { position = screen };
+        if (pressed) state = state.WithButton(MouseButton.Left);
+        InputSystem.QueueStateEvent(UnityEngine.InputSystem.Mouse.current, state);
+        yield return Frames(frames);
+    }
+
+    public static string State()
+    {
+        EventSystem eventSystem = EventSystem.current;
+        GameObject selected = eventSystem == null ? null : eventSystem.currentSelectedGameObject;
+        string path = "none";
+        if (selected != null)
+        {
+            path = selected.name;
+            Transform parent = selected.transform.parent;
+            for (int i = 0; i < 2 && parent != null; i++) { path = parent.name + "/" + path; parent = parent.parent; }
+        }
+        string scroll = "";
+        foreach (ScrollRect rect in UnityEngine.Object.FindObjectsByType<ScrollRect>(FindObjectsSortMode.None))
+        {
+            if (rect.isActiveAndEnabled == false) continue;
+            scroll += " content=" + (rect.content != null ? rect.content.name : "-") + " v=" + rect.verticalNormalizedPosition.ToString("0.00");
+            scroll += " bar=" + (rect.verticalScrollbar != null && rect.verticalScrollbar.gameObject.activeInHierarchy);
+        }
+        string lit = "";
+        foreach (Image image in UnityEngine.Object.FindObjectsByType<Image>(FindObjectsSortMode.None))
+        {
+            if (image.name != "Row Background" || image.isActiveAndEnabled == false) continue;
+            float alpha = image.canvasRenderer.GetColor().a * image.color.a;
+            if (alpha > 0.05f) lit += image.transform.parent.name + "=" + alpha.ToString("0.00") + " ";
+        }
+        return "sel=" + path + scroll + " lit[" + lit + "]";
+    }
+
+    private static void Log(string line)
+    {
+        Debug.Log("DRIVE " + line);
+        File.AppendAllText(logPath, line + "\n");
+    }
+}
