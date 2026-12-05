@@ -80,7 +80,7 @@ Rules that keep the switch safe:
 | 09 | [Create Settings, Game Copy, Fill Rows and the game management hook](tickets/09-create-settings.md) | implement | 08b | M7 | done |
 | 09b | [Settings as a sub-state of the Main Menu and Pause menu](tickets/09b-settings-substate-in-menus.md) | implement | 09 | M7 | done |
 | 09d | [Settings onboarding in its own window, like Save, Scene and game management](tickets/09d-settings-onboarding-window.md) | implement | 09 | M7 | done |
-| 09c | [An empty Controls tab, fully set up, ready for rebinding UI](tickets/09c-controls-tab.md) | implement | 09 | M7 | open |
+| 09c | [An empty Controls tab, fully set up, ready for rebinding UI](tickets/09c-controls-tab.md) | implement | 09 | M7 | done |
 | 17 | [Keyboard and controller navigation that sets itself up](tickets/17-controller-navigation.md) | implement | 09 | M7 | open |
 | 19 | [Scene setup: a toolbar button and "set up scenes on save"](tickets/19-scene-setup.md) | implement | 17 | M7 | open |
 | 18 | [Make a copy: menu, Row types, Settings and the Registry](tickets/18-copy-window.md) | implement | 19 | M8 | open |
@@ -124,6 +124,7 @@ Anything a later ticket needs goes into that ticket's file under `## From ticket
 - Ticket 09 (2026-12-05): Create Settings, Game Copy and Fill Rows; the library Settings menu lays out in proportions under any Canvas (fits 1280x800) and tabs scroll with keyboard selection; card 5 on the Settings Page works. Keyboard tab bug B5 moved to ticket 17.
 - Ticket 09b (2026-12-05): Settings opens as a sub-state over the Main Menu and Pause menu, in and out by keyboard and controller, selection returns to the button you came from; Settings and game management meet through one Core interface plus Inspector-visible parts (DECISIONS.md).
 - Ticket 09d (2026-12-05): Settings setup now runs in its own onboarding window on the shared base (like Save and game management), reusing ticket 09's Create Settings code; the Settings Page opens it and stays the place to edit Settings.
+- Ticket 09c (2026-12-05): the Settings menu has an empty Controls tab after Gameplay, with its scroll panel and a named spot for a game's rebinding UI; Fill Rows leaves it empty; keyboard and controller keep the selection on its tab button.
 
 ## Not yet specified
 

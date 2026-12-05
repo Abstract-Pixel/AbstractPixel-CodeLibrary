@@ -36,3 +36,6 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-05T07:41:23Z	builder	09d batch 1 start e09a88d3
 2026-12-05T08:03:54Z	checker	09d checker A (Lab Editor blocked by save-scene box, left for owner)
 2026-12-05T08:24:55Z	checker	09d checker B (fix B1-B3)
+2026-12-05T08:36:51Z	builder	09c start 0ffeba97
+2026-12-05T08:58:38Z	waited	5h at 85%, 09c checker after reset 10:30Z
+2026-12-05T10:33:13Z	checker	09c checker
