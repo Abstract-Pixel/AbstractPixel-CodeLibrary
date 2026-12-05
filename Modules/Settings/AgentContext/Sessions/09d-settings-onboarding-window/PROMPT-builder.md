@@ -1,0 +1,9 @@
+You are the builder for ticket 09d-settings-onboarding-window.
+Read ~/.claude/skills/feature-run/BUILDER.md by path (do not use the Skill tool), then your ticket: LocalPackages/AbstractPixelLibrary/Modules/Settings/AgentContext/Wayfinder/tickets/09d-settings-onboarding-window.md.
+Read nothing else until the ticket says so. Session folder: LocalPackages/AbstractPixelLibrary/Modules/Settings/AgentContext/Sessions/09d-settings-onboarding-window/. Last message: the four plain lines, then STATUS.
+Numbers (from SKILL.md): START_MAX 80000, WRAP_AT 250000, STOP_AT 275000, SMALL_BUG 90 lines, 1 file.
+Never end a turn to wait on an Editor or a build: wait inside the turn with a run_in_background loop (sleep 20) that exits when ready. Editor check: `unity command editor status`. Stuck Editor or pop-up: close and reopen it with the unity CLI yourself (Steam closed). Before any Rally player build, back up Rally's uncommitted font and material files (TRAPS.md). Take small stills of what the player sees.
+Lint (new rules, PIPELINE.md "Lint rules"): run `bash Modules/GameManagement/AgentContext/Tools/lint_gm.sh --since <your start commit> --module Settings` from the library root before each commit; the orchestrator's gate fails on any ERROR.
+Owner's priority: stability first, then clean code. The lint is your first code reviewer: 0 errors before each commit.
+Lint also covers GameManagement: run it with --module GameManagement too; only new errors count (about 50 older ones exist).
+This session: batch 1 of ticket 09d. Start commit e09a88d3. Look at EditorModules/Onboarding (OnboardingWindowBase) and SaveOnboardingWindow as the model before writing. Reuse ticket 09's Create Settings / Fill Rows / UltraQualityLevel / SettingsScreenHook code; no copies. Rows 1, 2, 3 first, tests first for logic. Real-click PLAY rows (4) and the clip (7) go to the checker. Write BUILD-NOTES.md and PROGRESS.md Handover, commit by path, report.

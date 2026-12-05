@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="SettingsOnboarding.uss" />
+    <ui:VisualElement class="settings-ob-root">
+        <ui:ScrollView horizontal-scroller-visibility="Hidden" class="settings-ob-scroll">
+            <ui:VisualElement class="settings-ob-logo-row"><ui:Image name="logo" class="settings-ob-logo" /></ui:VisualElement>
+            <ui:VisualElement class="settings-ob-pill-row" name="pillHost" />
+            <ui:VisualElement class="settings-ob-separator" />
+            <ui:VisualElement class="settings-ob-inner">
+                <ui:VisualElement name="headerHost" />
+                <ui:Label name="pageTitle" class="settings-ob-title" />
+                <ui:Label name="pageLine" class="settings-ob-line" />
+                <ui:VisualElement name="pageBody" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+        <ui:VisualElement class="settings-ob-footer">
+            <ui:Button text="Back" name="backButton" class="settings-ob-footer-button" />
+            <ui:Label name="stepLabel" class="settings-ob-step" />
+            <ui:Button text="Next" name="nextButton" class="settings-ob-footer-button settings-ob-primary" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

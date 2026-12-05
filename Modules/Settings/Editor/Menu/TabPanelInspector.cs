@@ -30,7 +30,7 @@ namespace AbstractPixel.Settings.Editor
             SettingsRegistry registry = SettingsRegistryLookup.Find();
             if (registry == null)
             {
-                Debug.LogError("[Settings] Fill Rows found no Settings Registry. Press Create Settings on Project Settings > Abstract Pixel > Settings first.", panel);
+                Debug.LogError("[Settings] Fill Rows found no Settings Registry. Run Tools > External Project Tools > Settings > Set Up Settings first.", panel);
                 return;
             }
             if (panel.Category == SettingCategory.None)

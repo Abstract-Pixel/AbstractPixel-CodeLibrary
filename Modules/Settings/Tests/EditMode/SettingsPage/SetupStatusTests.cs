@@ -9,14 +9,14 @@ namespace AbstractPixel.Settings.Tests
     public class SetupStatusTests
     {
         [Test]
-        public void NoRegistryOffersCreate()
+        public void NoRegistryOffersSetup()
         {
             List<SetupStatusLine> lines = SetupStatus.Describe(null, new List<string>());
 
             Assert.AreEqual(1, lines.Count);
             Assert.IsFalse(lines[0].IsFine);
             StringAssert.Contains("No Registry yet", lines[0].Text);
-            StringAssert.Contains("Create Settings", lines[0].Text);
+            StringAssert.Contains("Settings setup window", lines[0].Text);
         }
 
         [Test]

@@ -21,7 +21,7 @@ namespace AbstractPixel.Settings.Editor
             }
             else if (registryPathsInAssets.Count == 0)
             {
-                lines.Add(new SetupStatusLine(false, "No Registry yet. Create Settings makes one for this game."));
+                lines.Add(new SetupStatusLine(false, "No Registry yet. The Settings setup window makes one for this game."));
                 return lines;
             }
             else

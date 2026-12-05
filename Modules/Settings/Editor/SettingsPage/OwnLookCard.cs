@@ -22,7 +22,7 @@ namespace AbstractPixel.Settings.Editor
             ObjectField menuField = new ObjectField("Settings Menu");
             menuField.objectType = typeof(GameObject);
             menuField.allowSceneObjects = false;
-            menuField.tooltip = "Your Settings Menu prefab. Create Settings fills this in for you.";
+            menuField.tooltip = "Your Settings Menu prefab. The Settings setup fills this in for you.";
             menuField.value = MenuOrGameCopy();
             menuField.RegisterValueChangedCallback(change => pickedMenu = change.newValue as GameObject);
             card.Add(menuField);
@@ -62,33 +62,23 @@ namespace AbstractPixel.Settings.Editor
         {
             if (menu == null)
             {
-                Debug.LogError("[Settings] Fill Rows on every tab has no Settings Menu. Press Create Settings on card 1, or drag your menu prefab into the Settings Menu field on card 5.");
+                Debug.LogError("[Settings] Fill Rows on every tab has no Settings Menu. Run the Settings setup (Open Settings setup on card 1), or drag your menu prefab into the Settings Menu field on card 5.");
                 return;
             }
             SettingsRegistry registry = SettingsRegistryLookup.Find();
             if (registry == null)
             {
-                Debug.LogError("[Settings] Fill Rows on every tab found no Settings Registry. Press Create Settings on card 1 first.");
+                Debug.LogError("[Settings] Fill Rows on every tab found no Settings Registry. Run the Settings setup first (Open Settings setup on card 1).");
                 return;
             }
             string path = AssetDatabase.GetAssetPath(menu);
-            GameObject contents = PrefabUtility.LoadPrefabContents(path);
-            try
+            int added = RowFiller.FillEveryTabOfPrefab(path, registry);
+            if (added < 0)
             {
-                SettingsMenuRows rows = contents.GetComponentInChildren<SettingsMenuRows>(true);
-                if (rows == null)
-                {
-                    Debug.LogError($"[Settings] '{path}' has no Settings Menu Rows, so it is not a Settings Menu. Pick the menu prefab Create Settings made.", menu);
-                    return;
-                }
-                int added = RowFiller.FillEveryTab(rows, registry);
-                PrefabUtility.SaveAsPrefabAsset(contents, path);
-                Debug.Log($"[Settings] Fill Rows on every tab added {added} Row(s) to '{path}'.", menu);
+                Debug.LogError($"[Settings] '{path}' has no Settings Menu Rows, so it is not a Settings Menu. Pick the menu prefab the Settings setup made.", menu);
+                return;
             }
-            finally
-            {
-                PrefabUtility.UnloadPrefabContents(contents);
-            }
+            Debug.Log($"[Settings] Fill Rows on every tab added {added} Row(s) to '{path}'.", menu);
         }
     }
 }

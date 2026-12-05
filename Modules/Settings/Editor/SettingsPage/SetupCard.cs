@@ -11,13 +11,7 @@ namespace AbstractPixel.Settings.Editor
         internal static VisualElement Create(SettingsRegistry registry)
         {
             VisualElement section = PageParts.Section("1. Setup", "The game's Registry: the list of every Setting this game offers.", out VisualElement card);
-            ObjectField registryField = new ObjectField("Game Registry");
-            registryField.objectType = typeof(SettingsRegistry);
-            registryField.allowSceneObjects = false;
-            registryField.value = registry;
-            registryField.tooltip = "The Registry this game uses: the one in Preloaded Assets, otherwise the only one in Assets.";
-            registryField.SetEnabled(false);
-            card.Add(registryField);
+            card.Add(RegistryField(registry));
 
             SettingsRegistry preloadedRegistry = SettingsRegistryLookup.FindPreloaded();
             string preloadedRegistryPath = preloadedRegistry == null ? null : AssetDatabase.GetAssetPath(preloadedRegistry);
@@ -32,23 +26,36 @@ namespace AbstractPixel.Settings.Editor
             }
             else
             {
-                card.Add(PageParts.Hint("No Registry yet? Create Settings copies the starting Registry, the menu and its Rows into a folder you pick."));
+                card.Add(PageParts.Hint("No Registry yet? The Settings setup window copies the starting Registry, the menu and its Rows into a folder you pick."));
             }
 
             VisualElement buttons = PageParts.ButtonLine();
-            Button create = PageParts.LeftButton("Create Settings", CreateSettings.AskForFolderAndMake);
-            create.tooltip = "Copies the starting Registry, the menu, its Rows and the description panel into a folder you pick, and adds an Ultra quality level if missing.";
-            // Also on when a Game Copy exists (maybe made by game management's onboarding): the press then says so.
-            create.SetEnabled(registry == null || GameCopyMaker.FindAnywhere() != null);
-            buttons.Add(create);
-            Button select = PageParts.LeftButton("Select the Registry", () => Selection.activeObject = registry);
-            select.SetEnabled(registry != null);
-            buttons.Add(select);
+            if (registry == null)
+            {
+                Button setup = PageParts.LeftButton("Open Settings setup", SettingsOnboardingWindow.Open);
+                setup.tooltip = "Opens the Settings setup window: it copies the starting Registry, the menu and its Rows into a folder you pick.";
+                buttons.Add(setup);
+                card.Add(buttons);
+                return section;
+            }
+            buttons.Add(PageParts.LeftButton("Select the Registry", () => Selection.activeObject = registry));
             Button ultra = PageParts.LeftButton("Add Ultra", () => ShowUltraResult(UltraQualityLevel.AddWhereMissing(registry)));
             ultra.tooltip = "Adds an Ultra Unity quality level (copied from the highest) and an Ultra Graphics Preset tier, if missing.";
             buttons.Add(ultra);
+            buttons.Add(PageParts.LeftButton("Run Settings setup again", SettingsOnboardingWindow.Open));
             card.Add(buttons);
             return section;
+        }
+
+        private static ObjectField RegistryField(SettingsRegistry registry)
+        {
+            ObjectField registryField = new ObjectField("Game Registry");
+            registryField.objectType = typeof(SettingsRegistry);
+            registryField.allowSceneObjects = false;
+            registryField.value = registry;
+            registryField.tooltip = "The Registry this game uses: the one in Preloaded Assets, otherwise the only one in Assets.";
+            registryField.SetEnabled(false);
+            return registryField;
         }
 
         private static void ShowUltraResult(string result)

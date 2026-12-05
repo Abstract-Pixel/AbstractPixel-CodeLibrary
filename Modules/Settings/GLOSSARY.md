@@ -104,8 +104,13 @@ The page in Project Settings where a developer adds, finds and configures the Se
 including the Preset table.
 _Avoid_: settings window, registry editor
 
+**Settings setup**:
+The onboarding window (Tools > External Project Tools > Settings > Set Up Settings) that makes the Game Copy, adds
+Ultra and walks Fill Rows. Built on the shared onboarding window, like the save and game management setups.
+_Avoid_: Settings wizard, Create Settings dialog
+
 **Game Copy**:
-The game's own copies of the library's plain settings menu, Rows and description panel, made by "Create Settings" into
-a folder the developer picks, or by hand (plain copies or Prefab Variants). The game restyles its Game Copy; the
+The game's own copies of the library's plain settings menu, Rows and description panel, made by the Settings setup
+window ("Create Settings", its first step) into a folder the developer picks, or by hand (plain copies or Prefab Variants). The game restyles its Game Copy; the
 library's originals never change.
 _Avoid_: template prefabs

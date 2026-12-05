@@ -1,0 +1,72 @@
+using System.Collections.Generic;
+using AbstractPixel.EditorModules.Onboarding;
+using UnityEditor;
+
+namespace AbstractPixel.Settings.Editor
+{
+    /// <summary>
+    /// The Settings setup window: pick the folder (Create Settings), what was made, Ultra, the menu and Fill Rows, where the
+    /// menu goes, and a last page. Once a Game Copy exists (made by this window or by game management's) it is a run again:
+    /// the folder step shows ticked and locked.
+    /// </summary>
+    public class SettingsOnboardingWindow : OnboardingWindowBase<SettingsOnboardingContext>
+    {
+        /// <summary>The menu item that opens the setup window.</summary>
+        public const string MENU_PATH = "Tools/External Project Tools/Settings/Set Up Settings";
+
+        internal const string TEMPLATE_FOLDER = "Packages/com.abstractpixel.library/Modules/Settings/Editor/Onboarding/Pages/";
+        internal const string DEFAULT_FOLDER = "Assets/Settings";
+
+        [MenuItem(MENU_PATH)]
+        public static void Open()
+        {
+            ShowWindow<SettingsOnboardingWindow>("Set up Settings");
+        }
+
+        protected override string ModuleName
+        {
+            get { return "Settings"; }
+        }
+
+        protected override string PageFolder
+        {
+            get { return TEMPLATE_FOLDER; }
+        }
+
+        protected override bool UseStepsRail
+        {
+            get { return true; }
+        }
+
+        protected override OnboardingWelcome CreateWelcome()
+        {
+            return new OnboardingWelcome("Give your game a Settings menu (graphics, audio, controls) in a few clicks.");
+        }
+
+        protected override SettingsOnboardingContext CreateContext()
+        {
+            SettingsOnboardingContext context = new SettingsOnboardingContext();
+            GameCopy existing = GameCopyMaker.FindAnywhere();
+            context.RunAgain = existing != null;
+            context.Folder = existing == null ? DEFAULT_FOLDER : System.IO.Path.GetDirectoryName(existing.MENU_PATH).Replace('\\', '/');
+            if (existing != null)
+            {
+                // Ultra is checked again on the Ultra step, so a run again changes nothing just by opening.
+                context.Result = new CreateSettingsResult(existing, null);
+            }
+            return context;
+        }
+
+        protected override List<OnboardingPage<SettingsOnboardingContext>> CreatePages()
+        {
+            List<OnboardingPage<SettingsOnboardingContext>> pages = new List<OnboardingPage<SettingsOnboardingContext>>();
+            pages.Add(new SettingsFolderPage());
+            pages.Add(new SettingsMadePage());
+            pages.Add(new SettingsUltraPage());
+            pages.Add(new SettingsFillRowsPage());
+            pages.Add(new SettingsScenePage());
+            pages.Add(new SettingsAllSetPage());
+            return pages;
+        }
+    }
+}

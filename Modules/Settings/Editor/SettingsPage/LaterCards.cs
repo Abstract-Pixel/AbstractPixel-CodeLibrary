@@ -13,7 +13,7 @@ namespace AbstractPixel.Settings.Editor
         {
             VisualElement section = PageParts.Section("3. Menus with keyboard and controller", "Checks that every Settings menu can be used without a mouse.", out VisualElement card);
             card.Add(PageParts.Hint("Comes in a later ticket: one line per menu that moves with arrows, D-pad and stick, and a Fix navigation button for menus that don't."));
-            card.Add(PageParts.Hint("Create Settings and Fill Rows add navigation for you. This only catches menus made by hand."));
+            card.Add(PageParts.Hint("The Settings setup and Fill Rows add navigation for you. This only catches menus made by hand."));
             return section;
         }
 

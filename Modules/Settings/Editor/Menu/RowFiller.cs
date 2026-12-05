@@ -55,6 +55,30 @@ namespace AbstractPixel.Settings.Editor
             return added;
         }
 
+        /// <summary>
+        /// Fill Rows on every tab of a menu prefab, saved back to the prefab. Returns Rows added, or -1 when the prefab has
+        /// no Settings Menu Rows (so it is not a Settings Menu).
+        /// </summary>
+        internal static int FillEveryTabOfPrefab(string menuPath, SettingsRegistry registry)
+        {
+            GameObject contents = PrefabUtility.LoadPrefabContents(menuPath);
+            try
+            {
+                SettingsMenuRows rows = contents.GetComponentInChildren<SettingsMenuRows>(true);
+                if (rows == null)
+                {
+                    return -1;
+                }
+                int added = FillEveryTab(rows, registry);
+                PrefabUtility.SaveAsPrefabAsset(contents, menuPath);
+                return added;
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(contents);
+            }
+        }
+
         /// <summary>The Row slot for a Setting's type: slider for float and int, dropdown for a list, toggle for on/off.</summary>
         internal static MonoBehaviour RowFor(ISettingBackend setting, SettingsMenuRows rows)
         {
