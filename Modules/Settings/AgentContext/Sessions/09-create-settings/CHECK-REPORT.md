@@ -239,7 +239,7 @@ Found:
   (it keeps the root Canvas's anchors). Dragging it straight onto the Canvas works. Worth one line in DESIGN 11.2 / README.
 - Look: the plain menu has no backdrop; light labels are hard to read over a bright sky (Field Of View, VSync rows).
 
-OWNER (2 minutes, once the Windows Security window is closed): GmStrangerTest, open `Assets/CheckerB2/UnderGameCanvasRealRows.unity`,
+OWNER (2 minutes, once the Windows Security window is closed): GmStrangerTest, open `Assets/CheckerB2/UnderGameCanvas.unity` (it still has the 6 copied Graphics Rows),
 Play at 1280x800, click Graphics, click the first dropdown's frame (not the arrow) then press Down repeatedly. Expect
 each Row in turn, the list scrolling with it, never the tab buttons.
 
