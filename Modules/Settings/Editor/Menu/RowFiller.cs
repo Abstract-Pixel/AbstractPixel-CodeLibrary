@@ -40,6 +40,21 @@ namespace AbstractPixel.Settings.Editor
             return added;
         }
 
+        /// <summary>Fill Rows on every tab panel under the menu. Panels with no Category are skipped. Returns Rows added.</summary>
+        internal static int FillEveryTab(SettingsMenuRows rows, SettingsRegistry registry)
+        {
+            int added = 0;
+            foreach (TabPanel panel in rows.GetComponentsInChildren<TabPanel>(true))
+            {
+                if (panel.Category == SettingCategory.None)
+                {
+                    continue;
+                }
+                added += Fill(panel, registry, rows);
+            }
+            return added;
+        }
+
         /// <summary>The Row slot for a Setting's type: slider for float and int, dropdown for a list, toggle for on/off.</summary>
         internal static MonoBehaviour RowFor(ISettingBackend setting, SettingsMenuRows rows)
         {

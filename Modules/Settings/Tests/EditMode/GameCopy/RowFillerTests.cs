@@ -124,6 +124,28 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(1, viewport.transform.childCount);
         }
 
+        // Card 5 of the Settings Page fills every tab of the menu at once; a tab with no Category is left alone.
+        [Test]
+        public void FillsEveryTab()
+        {
+            GameObject audioObject = Make("Audio Panel");
+            audioObject.transform.SetParent(rows.transform);
+            TabPanel audioPanel = audioObject.AddComponent<TabPanel>();
+            SerializedObject audioData = new SerializedObject(audioPanel);
+            audioData.FindProperty("category").enumValueIndex = (int)SettingCategory.Audio;
+            audioData.ApplyModifiedPropertiesWithoutUndo();
+            GameObject emptyObject = Make("No Category Panel");
+            emptyObject.transform.SetParent(rows.transform);
+            emptyObject.AddComponent<TabPanel>();
+
+            int added = RowFiller.FillEveryTab(rows, registry);
+
+            Assert.AreEqual(4, added);
+            Assert.AreEqual(4, ChildNames().Count);
+            Assert.AreEqual("[MasterVolumeSetting]", audioObject.transform.GetChild(0).name);
+            Assert.AreEqual(0, emptyObject.transform.childCount);
+        }
+
         private List<string> ChildNames()
         {
             List<string> names = new List<string>();

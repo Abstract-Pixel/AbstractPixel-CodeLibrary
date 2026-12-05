@@ -93,7 +93,7 @@ namespace AbstractPixel.Settings.Editor
             page.Add(new SettingsListCard(registry, QueueRebuild).Create());
             page.Add(LaterCards.MenusCard());
             page.Add(LaterCards.ScenesCard());
-            page.Add(LaterCards.OwnLookCard());
+            page.Add(OwnLookCard.Create());
             page.schedule.Execute(() => page.scrollOffset = new Vector2(0, scrollTop));
         }
 
