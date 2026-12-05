@@ -92,6 +92,11 @@ namespace AbstractPixel.Core.UI
         public void BuildNavigation()
         {
             List<Selectable> validSelectables = new List<Selectable>();
+            // Editor tools (Fill Rows) call this outside Play mode, before OnEnable has read the children.
+            if (allSelectables == null)
+            {
+                InitializeStateTracking();
+            }
 
             foreach (Selectable selectableItem in allSelectables)
             {

@@ -56,3 +56,63 @@ Click tips: window positions from eval (`EditorWindow.position`); move a floatin
 Editor is on the second screen). For a button, use its `worldBound` (eval) plus the window position: the
 `capture editor_window` still crops the tab strip. The GM setup window's still matched its position exactly.
 `unity command editor status` prints the text of an open DisplayDialog (useful), but hangs on a native folder picker.
+
+---
+
+# Checker A, session 2 (2026-12-05)
+
+GmStrangerTest had crashed (Unity Bug Reporter from 1:26 AM still open, left alone); reopened with the unity CLI. Its
+library clone was moved to library main 427671a1, plus the fix below copied in. Real input went only through two
+scratchpad helpers that refuse unless the window in front / under the mouse belongs to the GmStrangerTest Unity process.
+The Windows Security window (PickerHost) was never focused, clicked or typed into.
+
+## Passes
+
+| Row | Kind | Result | Evidence |
+|---|---|---|---|
+| 7 Order: Create Settings first, then GM onboarding | PLAY | PASS | stills c2-o7-01..11. Real click Create Settings -> native folder picker (real clicks: Up, New folder, typed "gamesettings", Select Folder) -> last page: "Made your Settings ... in Assets/gamesettings. / The Registry is in Preloaded Assets ... / Added Ultra ... / Next: put the Settings Menu under your Canvas and press Fill Rows on each tab panel. / Game management's setup can use this menu ...". Quality Mobile,PC,Ultra. Menu's 4 Row slots point at the copied Rows. Then (Assets/GameManagement removed first, as the first checker did, so GM onboarding runs fresh) GM onboarding by real clicks: Settings card = "Use your existing Settings menu" with "Use your existing Settings menu as the Settings sub-state? Assets/gamesettings/Settings Menu.prefab. Nothing new is copied."; Ready line 4 names the path. After Set up: 1 Settings menu, 1 Registry, no copy in Assets/GameManagement/Menus; StateMenuReactor (Settings state, content = Content) and BackRequester on the menu, Back Button -> BackRequester.Back. Real click Create Settings again: "Settings is already set up, by Create Settings: Assets/gamesettings/Settings Menu.prefab / Nothing new was copied. / Ultra was already a quality level." [Select, Close]; real Enter = Select works. Console 0 errors (6 warnings = F3) |
+| Int slider Row | PLAY | PARTIAL, CONTINUE | A game script `DifficultySetting : IntSliderSetting` (1..10) added through the Settings Page by real input (+ Add Setting, typed "difficulty", Down x3, Enter = "Difficulty Setting into Gameplay"). Fill Rows made an Int Slider Row for it (after fix F7). In Play: slider wholeNumbers=True, min 1, max 10. NOT done: changing it with real input. Real Right arrow x3 (Game view focused by eval, Editor in front) did not move it: unknown if the keys reached the Game view. Still c2-int-02 |
+| Hand-over path (must-have 6) | PLAY | NOT STARTED | out of context |
+| Create Settings clip | - | NOT STARTED | out of context |
+
+## Found and fixed
+
+- F7 (fixed, library main, see commit): **Fill Rows throws a NullReferenceException** on any tab panel that has
+  `AutoVerticalNavigation` (all four tabs of the Game Copy menu) outside Play mode: `RowFiller.RebuildNavigation` ->
+  `AutoVerticalNavigation.BuildNavigation` loops `allSelectables`, which only `OnEnable` fills. The Rows were added,
+  then the throw skipped `MarkChanged` and the log line. Fix: `BuildNavigation` reads the children first when the list
+  is null (3 lines, `Core/Runtime/CommonUtilities/UiUtilities/AutoVerticalNavigation.cs`). Rechecked: Fill Rows on all
+  4 tabs, no error (Display +9, Graphics +11, Audio +5, Gameplay +8). No EditMode test added yet: checker B, please add
+  one (AutoVerticalNavigation with two Buttons, BuildNavigation in Edit mode, no throw, Up/Down linked).
+
+## Found, not fixed
+
+- F6 (must-have from planning, BUG-LIST B1): card 5's "Fill Rows on every tab" (and its Settings Menu field, Copy the
+  menu, Copy a Row type) are still disabled placeholders (`SettingsPage/LaterCards.cs`). The ticket says "Fill Rows on
+  every tab is also a button on card 5. Wire both".
+- F8: Add Setting gives the new int Setting Default 0 while its Min is 1, and an empty display name. In Play the Row's
+  label shows "0" while the slider sits at 1. Partly my test class (no default), but the page could clamp the Default
+  into the range. Also the Add picker offers "into Controls", a Category with no tab in the menu.
+- F1 confirmed in order 7 too: GM's "All set" page says "Every menu you picked is copied from the library, so no menu
+  needs work" although the Settings menu was the existing one and its tabs are empty until Fill Rows.
+- NOT SURE: in my bare test scene (new Canvas, default Canvas Scaler) at 1280x720 the menu sits off the left edge and
+  Back overlaps Reset to Defaults (still c2-int-02). May be my Canvas, not the menu; check in a game Canvas.
+
+## Handover for the next checker A
+
+GmStrangerTest Editor is OPEN (pid 70432), state = after order 7: Assets/gamesettings (Game Copy, Difficulty added,
+Registry saved), Assets/GameManagement made by GM onboarding (the tracked one was deleted first: restore with
+`git checkout -- Assets/GameManagement ProjectSettings` + delete the new untracked files), Assets/CheckerScripts
+(DifficultySetting.cs, IntCheck.unity: Canvas + menu instance with Content on, StateMenuReactor and BackRequester
+switched off). Its library clone has the F7 fix copied in (uncommitted there; same as library main after my commit).
+Still to do:
+1. Int slider with real input: open IntCheck.unity, Play, menu Content on, Gameplay tab; drag the Difficulty slider's
+   handle with the real mouse (Game view: map slider rect from RectTransform corners, Screen 1280x800) or real arrow
+   keys with the Game view truly focused (click into the Game view first). Expect whole numbers 1..10 and the label to
+   match.
+2. Hand-over path (must-have 6): fresh project state, Create Settings, then GM onboarding with "Use my own" + the menu
+   copy; record each manual step (DESIGN 11.3).
+3. Create Settings clip (480p, under 2 MB, from inside Unity, videos/ here), finished UI only.
+4. Then restore GmStrangerTest (git checkout + remove gamesettings, CheckerScripts, the clone's change).
+Helpers used (scratchpad, not kept): a key sender and a clicker that first check the window's process id; folder picker
+controls read with UI Automation (read-only).

@@ -9,3 +9,12 @@ Start: library HEAD d3c2c277, ctx 125k at start (system prompt, tools, memory, r
 - [ ] 5 Int slider Row PLAY
 - [ ] 6 Owner clip
 - [ ] 7 08b leftovers (missing-script row), orchestrator notes, CHECK-REPORT.md
+
+## Checker A, session 2 (2026-12-05)
+Start ctx ~125k. GmStrangerTest Editor had crashed (Bug Reporter 1:26 AM, left open); reopened via unity CLI. Its library clone moved to 427671a1.
+Real input only through scratchpad helpers that refuse unless the window under the mouse / in front belongs to the GmStrangerTest Unity process (pid 70432). Windows Security (PickerHost) never touched.
+- [x] Order 7 PASS ctx 184k (stills c2-o7-01..11)
+- [ ] Hand-over path (must-have 6) NOT STARTED
+- [~] Int slider Row PLAY partial (F7 fixed on the way) ctx 215k
+- [ ] Create Settings clip NOT STARTED
+## Handover: see CHECK-REPORT.md "Checker A, session 2". CONTINUE.
