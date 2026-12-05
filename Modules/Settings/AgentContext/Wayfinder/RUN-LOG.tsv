@@ -13,3 +13,16 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-04T01:38:42+04:00	06	orchestrator		waited			74		5-hour window at 74 (>=70): wait for reset at 22:40Z before builder part 2
 2026-12-04T01:51:42+04:00	05	orchestrator		owner_decision					Rally UI at 130% overflow: ignore (UI Scale ships for future games, Rally will not use it). Owner asleep: run autonomously.
 2026-12-04T07:53:52Z	waited	07b	5h at 82%, resume after reset 09:30Z
+2026-12-04T11:58:44Z	waited	08a	5h at 61%, checker B needs ~12%, resume after reset 14:30Z
+2026-12-04T16:10:36Z	waited	08b	5h at 65%, checker B after reset 19:30Z
+2026-12-04T22:05:40Z	waited	09	5h at 73%; checker A stopped (Windows Security box; possible stray Enter); resume after reset 00:30Z
+2026-12-05T00:33:30Z	resumed	09 checker B2 started after reset
+2026-12-05T00:47:26Z	checker	09 checker A session 3 started
+2026-12-05T01:01:50Z	builder	09 bug round B2 B3
+2026-12-05T01:07:34Z	checker	09 checker B
+2026-12-05T01:21:27Z	builder	09 bug round 2 B2 B4 (orchestrator: core of ticket)
+2026-12-05T01:29:23Z	checker	09 re-check after bug round 2
+2026-12-05T01:49:27Z	builder	09 bug round 3 B4 keyboard walk
+2026-12-05T02:04:31Z	checker	09 re-check after bug round 3
+2026-12-05T02:24:52Z	builder	09 bug round 4 B1 card 5
+2026-12-05T02:33:50Z	checker	09 re-check B1

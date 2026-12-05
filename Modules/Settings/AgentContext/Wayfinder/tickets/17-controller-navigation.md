@@ -70,3 +70,7 @@ LIB/Core/Runtime/CommonUtilities/UiUtilities LIB/Modules/Settings/Runtime/Prefab
 - Keyboard arrows never start a selection (only a gamepad does), so a keyboard-only player cannot enter the menu's lists.
 - In Play (Settings Lab, Input System keyboard events), the first Down after selecting a Row cleared the selection, and the next Down selected a Display tab Row: check `AutoSpatialNavigation`'s deselect paths with a keyboard.
 - Nested lists: `AutoSpatialNavigation` now leaves the Rows of a child `AutoVerticalNavigation` to that list (Core, ticket 09 B4).
+
+## Carried from ticket 09 checks (2026-12-05)
+- B5: keyboard can't stay in any tab but Display. Core `AutoSelectUIOnEnable` clears the selection for anything but a gamepad (on enable and on device change); Core `SelectOnKeyboardNavigation` then picks the Display tab button on arrow release, switching the tab back. Repro: GmStrangerTest `Assets/CheckerB2/UnderGameCanvasRealRows.unity`, Play 1280x800, click Graphics tab, press Down. Full row in `Sessions/09-create-settings/BUG-LIST.md`.
+- Keyboard arrows never start a selection (only a gamepad does), so a keyboard-only player can't enter the list.
