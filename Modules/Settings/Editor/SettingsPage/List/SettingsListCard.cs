@@ -87,6 +87,11 @@ namespace AbstractPixel.Settings.Editor
             for (int settingIndex = 0; settingIndex < group.Settings.Count; settingIndex++)
             {
                 ISettingBackend setting = group.Settings[settingIndex];
+                if (setting == null && !isSearching)
+                {
+                    tabsAndRows.Add(MissingScriptRow(groupIndex, settingIndex));
+                    continue;
+                }
                 if (setting == null || !SettingsSearch.Matches(searchText, setting, group.Category))
                 {
                     continue;
@@ -115,6 +120,26 @@ namespace AbstractPixel.Settings.Editor
             {
                 tabsAndRows.Add(new OpenedSettingView(registry, groupIndex, settingIndex, registryChanged));
             }
+        }
+
+        // A Setting whose class was deleted loads as null. Shown so it can be seen and removed (like the preset table).
+        private VisualElement MissingScriptRow(int groupIndex, int settingIndex)
+        {
+            VisualElement line = PageParts.Row("settings-missing-row");
+            Label name = new Label("Missing script");
+            name.tooltip = "This Setting's class was deleted or renamed, so it does nothing in the game. Remove it, or bring the class back.";
+            line.Add(name);
+            Button remove = new Button(() => RemoveMissing(groupIndex, settingIndex));
+            remove.text = "Remove";
+            remove.tooltip = "Take this missing Setting out of the Registry. Undo works.";
+            line.Add(remove);
+            return line;
+        }
+
+        private void RemoveMissing(int groupIndex, int settingIndex)
+        {
+            SettingsListEdit.Remove(registry, groupIndex, settingIndex);
+            registryChanged();
         }
 
         private void ToggleOpen(string saveKey)
