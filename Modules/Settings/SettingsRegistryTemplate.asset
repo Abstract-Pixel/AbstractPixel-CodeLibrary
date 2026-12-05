@@ -188,8 +188,8 @@ MonoBehaviour:
         editorDebugToolbar: 0
         <CurrentValue>k__BackingField: 0
         <Metadata>k__BackingField:
-          DisplayName: 
-          Description: 
+          DisplayName: Upscaler
+          Description: Draws the game at a lower resolution, then sharpens it back up, so it runs faster. Off draws every pixel at full size.
         <DefaultValue>k__BackingField: 0
         dependencyRulesList: []
         <OptionValues>k__BackingField:
@@ -227,8 +227,8 @@ MonoBehaviour:
         editorDebugToolbar: 0
         <CurrentValue>k__BackingField: 0
         <Metadata>k__BackingField:
-          DisplayName: 
-          Description: 
+          DisplayName: FPS Counter
+          Description: Shows the frame rate in a corner of the screen. FPS and frame time also shows how long each frame takes.
         <DefaultValue>k__BackingField: 0
         dependencyRulesList: []
         <OptionValues>k__BackingField: 000000000100000002000000i
