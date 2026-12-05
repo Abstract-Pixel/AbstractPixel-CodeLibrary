@@ -215,3 +215,38 @@ SAMPLES-CHECKS.md. Its library clone is at 1b0bd50c. Two custom Game view sizes 
 to its Game view size list (Editor prefs only). Reopen: `unity projects open . --args "-force-d3d11" --until-ready`.
 
 VERDICT: FAIL (B1, B2, B4 open)
+
+---
+
+## Checker B2 (re-check after bug round 2, 2026-12-05)
+
+State: library main d11564e0. GmStrangerTest (6.7.0b4) library clone moved 1b0bd50c -> d11564e0, compile clean. Lint since
+a5367c54: 0 errors, 0 warnings. Tests not rerun (builder's 145/145, no code change since). Fresh Game Copy in
+`Assets/CheckerB2` (`GameCopyMaker.Make` + Ultra added), Fill Rows on all tabs (+9, +11, +5, +7). Scenes:
+`UnderGameCanvas.unity` (menu prefab dragged onto a default Canvas: Screen Space Overlay, Constant Pixel Size) and
+`OwnCanvas.unity` (menu at the scene root). Both scenes have 6 extra copied Graphics Rows (17 Rows) to force scrolling.
+
+| Row | Result | Evidence |
+|---|---|---|
+| 1. B2 fit | PASS | Play, Game view truly 1280x800 and 1920x1080 (both Game view tabs set), Display + Graphics, both setups: every part on screen, no overlap, no one-letter wrapping ("Screen Space Ambient Occlusion" wraps by word at 1280 under the game Canvas). Stills `cb2-b2-{1280,1920}-{game,own}-canvas-{Display,Graphics}.png` |
+| 2. B4 scroll + real keys | FAIL (scroll follows: yes; keyboard walk: no) | See BUG-LIST B4. Real OS keys reach nothing: the 6.7 Editor's Input System never updates in Play (Keyboard.lastUpdateTime stays at 0.17 s), and a dev player built from the scene (`Builds/CheckerB2`) logged no key either while it was in front. A Windows Security (PickerHost) window is open and covers the left of the screen, likely holding the keyboard; not touched (owner rule). Rows driven by `InputSystem.QueueStateEvent` keyboard states (same Event System path) |
+| 3. Create Settings clip | NOT RECORDED | needs rows 1 and 2 to pass |
+
+Found:
+- B4 keyboard walk (above). Plus: keyboard arrows never start a selection in the menu; only a gamepad does (Core
+  `AutoSpatialNavigation`, by design today). A keyboard-only player can't enter the list. Ticket 17 area.
+- Trap, not a bug: dropping the menu prefab at the scene root and then moving it under a Canvas gives it zero size
+  (it keeps the root Canvas's anchors). Dragging it straight onto the Canvas works. Worth one line in DESIGN 11.2 / README.
+- Look: the plain menu has no backdrop; light labels are hard to read over a bright sky (Field Of View, VSync rows).
+
+OWNER (2 minutes, once the Windows Security window is closed): GmStrangerTest, open `Assets/CheckerB2/UnderGameCanvasRealRows.unity`,
+Play at 1280x800, click Graphics, click the first dropdown's frame (not the arrow) then press Down repeatedly. Expect
+each Row in turn, the list scrolling with it, never the tab buttons.
+
+## Handover for the next checker
+GmStrangerTest Editor OPEN, Play stopped. Left in place for the B4 re-check: `Assets/CheckerB2` (Game Copy, scenes,
+`B2Probe.cs`), `Builds/CheckerB2`, Ultra quality level and Preloaded Assets entry from the Game Copy. Restore when done:
+delete `Assets/CheckerB2` and `Builds/CheckerB2`, `git checkout -- ProjectSettings`. Next: after a B4 fix, rerun row 2
+with real Graphics Settings only (no copied Rows), then the clip.
+
+VERDICT: FAIL (B4 reopened; B1 and older open items unchanged)

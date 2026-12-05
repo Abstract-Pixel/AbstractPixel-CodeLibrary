@@ -28,3 +28,9 @@ Start ctx 111k. GmStrangerTest Editor open (pid 70432), Play stopped.
 - [-] Create Settings clip: not recorded (menu not finished: B2)
 - [-] 08b missing-script row: bug list B3
 ## Handover: CHECK-REPORT.md "Checker A, session 3". ctx 225k.
+
+## Checker B2 (re-check after bug round 2, 2026-12-05)
+Start ctx ~60k. GmStrangerTest (6.7.0b4) library clone moved 1b0bd50c -> d11564e0. Lint since a5367c54: 0/0. Fresh Game Copy in Assets/CheckerB2 (GameCopyMaker.Make + Ultra), Fill Rows all tabs (+9 +11 +5 +7), Graphics +6 copied Rows in the scenes.
+- [x] B2 PASS ctx 195k: under a default game Canvas and as its own Canvas, 1280x800 and 1920x1080, Display + Graphics (stills cb2-b2-*)
+- [~] B4: Editor Play gets no OS input (Keyboard.lastUpdateTime stays 0.17 s); building a dev player of OwnCanvas.unity + B2Probe for real keys. ctx 202k
+- [x] B4 FAIL ctx ~240k (scroll follows; Down jumps to the Display tab button). Clip not recorded. Handover in CHECK-REPORT.md "Checker B2".
