@@ -93,7 +93,7 @@ namespace AbstractPixel.Core.UI
             // Leaving it would block the first selection and send the first D-pad presses to a hidden button.
             ClearSelection();
 
-            isWaitingForControllerNavigation = !InputDeviceTracker.IsLastUsedDeviceGamepadOrJoystick();
+            isWaitingForControllerNavigation = !InputDeviceTracker.IsMenuNavigationDevice();
 
             isInitialSelectionPending = false;
             if (autoSelectOnEnable)
@@ -185,7 +185,7 @@ namespace AbstractPixel.Core.UI
                 return;
             }
 
-            bool isControllerInUse = InputDeviceTracker.IsLastUsedDeviceGamepadOrJoystick();
+            bool isControllerInUse = InputDeviceTracker.IsMenuNavigationDevice();
             if (!isControllerInUse || isWaitingForControllerNavigation)
             {
                 // Stay pending: if the player picks up the controller during the entrance, the first button is still chosen.
@@ -591,6 +591,10 @@ namespace AbstractPixel.Core.UI
                 {
                     SelectClosestButtonToLastPointerPosition();
                 }
+            }
+            else if (_device is Keyboard)
+            {
+                SelectAfterKeyboardPress();
             }
             else if (_device is Mouse)
             {

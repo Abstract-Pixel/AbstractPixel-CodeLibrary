@@ -6,6 +6,10 @@ using UnityEngine.UI;
 
 namespace AbstractPixel.Core
 {
+    /// <summary>
+    /// Selects a button when its screen opens for a gamepad or keyboard player, and again when the player switches to one.
+    /// A mouse player gets no selection, so no button shows a highlight they did not ask for.
+    /// </summary>
     public class AutoSelectUIOnEnable : MonoBehaviour
     {
         [SerializeField] private Selectable selectableToSelect;
@@ -26,12 +30,12 @@ namespace AbstractPixel.Core
                 ApplySelectionForCurrentDevice();
             }
 
-            InputDeviceTracker.OnCurrentInputDeviceChanged += SelectSelectableOnDeviceChangedToController;
+            InputDeviceTracker.OnCurrentInputDeviceChanged += SelectOnDeviceChanged;
         }
 
         private void OnDisable()
         {
-            InputDeviceTracker.OnCurrentInputDeviceChanged -= SelectSelectableOnDeviceChangedToController;
+            InputDeviceTracker.OnCurrentInputDeviceChanged -= SelectOnDeviceChanged;
             if (waitForInteractableCoroutine != null)
             {
                 StopCoroutine(waitForInteractableCoroutine);
@@ -41,7 +45,7 @@ namespace AbstractPixel.Core
 
         private void ApplySelectionForCurrentDevice()
         {
-            if(InputDeviceTracker.IsLastUsedDeviceGamepadOrJoystick())
+            if (InputDeviceTracker.IsMenuNavigationDevice())
             {
                 EventSystem.current?.SetSelectedGameObject(selectableToSelect?.gameObject);
             }
@@ -71,36 +75,54 @@ namespace AbstractPixel.Core
             ApplySelectionForCurrentDevice();
         }
 
-        void SelectSelectableOnDeviceChangedToController(InputDevice _device)
+        private void SelectOnDeviceChanged(InputDevice _device)
         {
-            if (_device is Gamepad || _device is Joystick)
-            {
-                // The input that switched the device is also processed as UI navigation this frame.
-                // Selecting at the end of the frame stops that first press from moving off the first selectable.
-                if (waitForInteractableCoroutine != null)
-                {
-                    // Still waiting for the entrance: that coroutine selects for the gamepad when ready.
-                    return;
-                }
-                StopAllCoroutines();
-
-                // A button under the mouse is where the controller takes over. Selecting it now, before the
-                // EventSystem updates, lets the press that switched the device navigate from that button.
-                Selectable hoveredSelectable = MouseHoverSelectableFinder.FindUsableSelectable();
-                if (hoveredSelectable != null)
-                {
-                    EventSystem.current.SetSelectedGameObject(hoveredSelectable.gameObject);
-                    return;
-                }
-
-                StartCoroutine(SelectSelectableAtEndOfFrame());
-            }
-            else
+            if (_device is Mouse)
             {
                 EventSystem.current?.SetSelectedGameObject(null);
+                return;
             }
+            if (waitForInteractableCoroutine != null)
+            {
+                // Still waiting for the entrance: that coroutine selects when ready.
+                return;
+            }
+            if (HasUsableSelection())
+            {
+                // The player already stands on a button (for example a tab they clicked). Keep it, so the
+                // first arrow or D-pad press moves from there instead of jumping back to the first button.
+                return;
+            }
+            StopAllCoroutines();
+
+            // A button under the mouse is where the controller takes over. Selecting it now, before the
+            // EventSystem updates, lets the press that switched the device navigate from that button.
+            Selectable hoveredSelectable = MouseHoverSelectableFinder.FindUsableSelectable();
+            if (hoveredSelectable != null)
+            {
+                EventSystem.current.SetSelectedGameObject(hoveredSelectable.gameObject);
+                return;
+            }
+
+            // The input that switched the device is also processed as UI navigation this frame.
+            // Selecting at the end of the frame stops that first press from moving off the first selectable.
+            StartCoroutine(SelectSelectableAtEndOfFrame());
         }
 
+        private static bool HasUsableSelection()
+        {
+            EventSystem eventSystem = EventSystem.current;
+            if (eventSystem == null || eventSystem.currentSelectedGameObject == null)
+            {
+                return false;
+            }
+            Selectable selected = eventSystem.currentSelectedGameObject.GetComponent<Selectable>();
+            if (selected == null)
+            {
+                return eventSystem.currentSelectedGameObject.activeInHierarchy;
+            }
+            return selected.IsInteractable() && selected.gameObject.activeInHierarchy;
+        }
 
         private IEnumerator SelectSelectableAtEndOfFrame()
         {
@@ -110,10 +132,10 @@ namespace AbstractPixel.Core
             }
             yield return endOfFrameWait;
 
-            bool isControllerStillInControl = InputDeviceTracker.IsLastUsedDeviceGamepadOrJoystick();
-            if (isControllerStillInControl && EventSystem.current != null)
+            bool isNavigationDeviceStillInUse = InputDeviceTracker.IsMenuNavigationDevice();
+            if (isNavigationDeviceStillInUse && EventSystem.current != null && !HasUsableSelection())
             {
-                EventSystem.current?.SetSelectedGameObject(selectableToSelect?.gameObject);
+                EventSystem.current.SetSelectedGameObject(selectableToSelect?.gameObject);
             }
         }
     }

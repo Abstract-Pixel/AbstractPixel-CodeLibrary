@@ -212,6 +212,19 @@ namespace AbstractPixel.Core
             return CurrentDeviceFamily != DeviceFamily.KeyboardMouse && CurrentDeviceFamily != DeviceFamily.Unknown;
         }
 
+        /// <summary>
+        /// True for the devices that move through a menu one button at a time: a gamepad, a joystick or the keyboard's
+        /// arrow keys. Menus keep a button selected for these. Only the mouse leaves a menu with nothing selected.
+        /// </summary>
+        public static bool IsMenuNavigationDevice()
+        {
+            if (LastUsedDevice is Keyboard)
+            {
+                return true;
+            }
+            return IsLastUsedDeviceGamepadOrJoystick();
+        }
+
         public static bool IsLastUsedDeviceOnlyGamepad()
         {
             return LastUsedDevice is Gamepad;

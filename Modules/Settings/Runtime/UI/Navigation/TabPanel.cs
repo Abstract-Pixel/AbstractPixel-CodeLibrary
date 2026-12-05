@@ -103,12 +103,12 @@ namespace AbstractPixel.Settings
         }
 
         /// <summary>
-        /// Controller only: selects the panel's first option (the top-most, then left-most usable selectable).
+        /// Gamepad or keyboard only: selects the panel's first option (the top-most, then left-most usable selectable).
         /// With the mouse nothing is selected, so no option shows a stale highlight.
         /// </summary>
         public void SetFirstElementSelected()
         {
-            bool isControllerInUse = InputDeviceTracker.IsLastUsedDeviceGamepadOrJoystick();
+            bool isControllerInUse = InputDeviceTracker.IsMenuNavigationDevice();
             if (isControllerInUse == false)
             {
                 return;

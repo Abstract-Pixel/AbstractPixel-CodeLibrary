@@ -45,5 +45,45 @@ namespace AbstractPixel.Core.Tests
 
             Assert.That(InputDeviceTracker.CurrentDeviceFamily, Is.EqualTo(DeviceFamily.Unknown),"A new Play session must start with no device family.");
         }
+
+        [Test]
+        public void IsMenuNavigationDevice_IsTrueForTheKeyboard()
+        {
+            InputDeviceTracker.SetActiveDevice(testKeyboard);
+
+            Assert.That(InputDeviceTracker.IsMenuNavigationDevice(), Is.True, "Arrow keys move through a menu, so the keyboard must count as a menu navigation device.");
+        }
+
+        [Test]
+        public void IsMenuNavigationDevice_IsFalseForTheMouse()
+        {
+            Mouse testMouse = InputSystem.AddDevice<Mouse>("TrackerTestMouse");
+            try
+            {
+                InputDeviceTracker.SetActiveDevice(testMouse);
+
+                Assert.That(InputDeviceTracker.IsMenuNavigationDevice(), Is.False, "A mouse player points at buttons, so menus must not select for the mouse.");
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(testMouse);
+            }
+        }
+
+        [Test]
+        public void IsMenuNavigationDevice_IsTrueForAGamepad()
+        {
+            Gamepad testGamepad = InputSystem.AddDevice<Gamepad>("TrackerTestGamepad");
+            try
+            {
+                InputDeviceTracker.SetActiveDevice(testGamepad);
+
+                Assert.That(InputDeviceTracker.IsMenuNavigationDevice(), Is.True, "A gamepad moves through a menu with the D-pad and stick.");
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(testGamepad);
+            }
+        }
     }
 }
