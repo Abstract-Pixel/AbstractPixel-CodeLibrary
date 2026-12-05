@@ -1,3 +1,4 @@
+using AbstractPixel.Core.UI;
 using UnityEngine;
 
 namespace AbstractPixel.GameManagement
@@ -13,6 +14,8 @@ namespace AbstractPixel.GameManagement
         [SerializeField] private bool hideWhileCovered = true;
 
         private StateWatch watch;
+        // Back from Settings lands on the Settings button, not on the first button.
+        private readonly SelectionMemory coveredSelection = new SelectionMemory();
 
         private void Awake()
         {
@@ -75,6 +78,7 @@ namespace AbstractPixel.GameManagement
         {
             if (hideWhileCovered)
             {
+                coveredSelection.RememberSelection(content);
                 Hide();
             }
         }
@@ -84,6 +88,7 @@ namespace AbstractPixel.GameManagement
             if (hideWhileCovered)
             {
                 Show();
+                coveredSelection.RestoreSelection();
             }
         }
 

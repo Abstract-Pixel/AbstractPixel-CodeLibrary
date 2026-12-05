@@ -14,8 +14,9 @@ namespace AbstractPixel.GameManagement.Editor
     /// <summary>Edits one open menu prefab: puts its parts under a Content object the reactor can switch, and points each button at a state.</summary>
     internal static class OnboardingMenuPrefab
     {
-        private const float TopButtonY = 83f;
-        private const float ButtonSpacing = 140f;
+        private const float TOP_BUTTON_Y = 83f;
+        private const float BUTTON_SPACING = 140f;
+        private const string MAIN_MENU_BUTTON = "Main Menu Button";
 
         /// <summary>Adds a State Menu Reactor to the root of the developer's own prefab, showing its first child.</summary>
         internal static void AddReactor(GameObject _root, StateSO _state)
@@ -111,12 +112,23 @@ namespace AbstractPixel.GameManagement.Editor
             SetReactor(_root.AddComponent<StateMenuReactor>(), _state, content.gameObject);
         }
 
-        private static void WireSettingsMenu(GameObject _root, Transform _buttons, StateSO _state)
+        /// <summary>Adds a Back Requester for the state to the root, or reuses the one already there.</summary>
+        internal static BackRequester AddBackRequester(GameObject _root, StateSO _state)
         {
-            BackRequester back = _root.AddComponent<BackRequester>();
+            BackRequester back = _root.GetComponent<BackRequester>();
+            if (back == null)
+            {
+                back = _root.AddComponent<BackRequester>();
+            }
             SerializedObject data = new SerializedObject(back);
             data.FindProperty("state").objectReferenceValue = _state;
             data.ApplyModifiedPropertiesWithoutUndo();
+            return back;
+        }
+
+        private static void WireSettingsMenu(GameObject _root, Transform _buttons, StateSO _state)
+        {
+            BackRequester back = AddBackRequester(_root, _state);
             Button button = Find(_buttons, "Back Button");
             UnityEventTools.AddPersistentListener(button.onClick, new UnityAction(back.Back));
         }
@@ -141,7 +153,7 @@ namespace AbstractPixel.GameManagement.Editor
                     order.Insert(0, resume);
                     RemoveButton(_buttons, "NextScene Button");
                     RemoveButton(_buttons, "RestartButton");
-                    AddMainMenuButton(_buttons, "Main Menu Button", requester, _wiring, order, _wiring.State, _wiring.Play);
+                    AddMainMenuButton(_buttons, _wiring, order, _wiring.State, _wiring.Play);
                     break;
                 default:
                     // Game Over and Game Win outrank Play and Main Menu, so a request for either is refused until they leave.
@@ -149,7 +161,7 @@ namespace AbstractPixel.GameManagement.Editor
                     LeaveOnClick(restart, requester, _wiring.State);
                     EnterOnClick(restart, requester, _wiring.Play);
                     order.Add(restart);
-                    AddMainMenuButton(_buttons, "Main Menu Button", requester, _wiring, order, _wiring.State);
+                    AddMainMenuButton(_buttons, _wiring, order, _wiring.State);
                     break;
             }
             Button quit = Find(_buttons, "Quit Game");
@@ -177,19 +189,20 @@ namespace AbstractPixel.GameManagement.Editor
         }
 
         // Main Menu sits below Play, Pause and the end states, so the button leaves those first, then enters Main Menu.
-        private static void AddMainMenuButton(Transform _buttons, string _name, StateButtonRequester _requester, OnboardingMenuWiring _wiring, List<Button> _order, params StateSO[] _leaveFirst)
+        private static void AddMainMenuButton(Transform _buttons, OnboardingMenuWiring _wiring, List<Button> _order, params StateSO[] _leaveFirst)
         {
+            StateButtonRequester requester = _buttons.GetComponentInParent<StateButtonRequester>(true);
             if (_wiring.MainMenu == null)
             {
-                RemoveButton(_buttons, _name);
+                RemoveButton(_buttons, MAIN_MENU_BUTTON);
                 return;
             }
-            Button button = Find(_buttons, _name);
+            Button button = Find(_buttons, MAIN_MENU_BUTTON);
             foreach (StateSO state in _leaveFirst)
             {
-                LeaveOnClick(button, _requester, state);
+                LeaveOnClick(button, requester, state);
             }
-            EnterOnClick(button, _requester, _wiring.MainMenu);
+            EnterOnClick(button, requester, _wiring.MainMenu);
             _order.Add(button);
         }
 
@@ -228,7 +241,7 @@ namespace AbstractPixel.GameManagement.Editor
             for (int index = 0; index < _order.Count; index++)
             {
                 RectTransform rect = (RectTransform)_order[index].transform;
-                rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, TopButtonY - ButtonSpacing * index);
+                rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, TOP_BUTTON_Y - BUTTON_SPACING * index);
             }
         }
     }

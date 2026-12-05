@@ -55,7 +55,9 @@ namespace AbstractPixel.GameManagement.Editor
 
             string stateFolder = MakeFolder(folder + "/" + OnboardingMenuInfo.StateFolderName, _result);
             OnboardingStateMaker states = new OnboardingStateMaker(stateFolder, settings.Catalog, _result, InputSourceFactory.ProjectAssetOf(settings));
-            Dictionary<OnboardingMenuKind, StateSO> menuStates = MakeStates(_choices, settings.Catalog, states, out StateSO play, out StateSO settingsState);
+            StateSO play = FindOrMakePlay(settings.Catalog, states);
+            Dictionary<OnboardingMenuKind, StateSO> menuStates = MakeStates(_choices, settings.Catalog, states, play);
+            StateSO settingsState = MakeSettingsState(_choices, settings.Catalog, states, menuStates);
 
             bool copiesAny = _choices.NewMenus().Exists(_menu => !_menu.UseOwnMenu) || (_choices.MakesSettingsMenu && !_choices.UseOwnSettingsMenu);
             string menuFolder = copiesAny ? MakeFolder(folder + "/" + OnboardingMenuInfo.MenuFolderName, _result) : null;
@@ -99,13 +101,18 @@ namespace AbstractPixel.GameManagement.Editor
             return _folder;
         }
 
-        private static Dictionary<OnboardingMenuKind, StateSO> MakeStates(OnboardingChoices _choices, GameStateCatalog _catalog, OnboardingStateMaker _states, out StateSO _play, out StateSO _settingsState)
+        private static StateSO FindOrMakePlay(GameStateCatalog _catalog, OnboardingStateMaker _states)
         {
-            _play = OnboardingStateMaker.FindListed(_catalog, OnboardingMenuInfo.PlayStateName);
-            if (_play == null)
+            StateSO play = OnboardingStateMaker.FindListed(_catalog, OnboardingMenuInfo.PlayStateName);
+            if (play == null)
             {
-                _play = _states.Make(OnboardingMenuInfo.PlayStateName, new List<StateSO>());
+                play = _states.Make(OnboardingMenuInfo.PlayStateName, new List<StateSO>());
             }
+            return play;
+        }
+
+        private static Dictionary<OnboardingMenuKind, StateSO> MakeStates(OnboardingChoices _choices, GameStateCatalog _catalog, OnboardingStateMaker _states, StateSO _play)
+        {
             Dictionary<OnboardingMenuKind, StateSO> menuStates = new Dictionary<OnboardingMenuKind, StateSO>();
             foreach (OnboardingMenuChoice menu in _choices.TickedMenus())
             {
@@ -128,18 +135,23 @@ namespace AbstractPixel.GameManagement.Editor
                 }
                 menuStates[menu.Kind] = _states.Make(name, parents);
             }
-
-            _settingsState = OnboardingStateMaker.FindListed(_catalog, OnboardingMenuInfo.SettingsStateName);
-            List<StateSO> settingsParents = _choices.SettingsParents().ConvertAll(_menu => menuStates[_menu.Kind]);
-            if (_settingsState == null && settingsParents.Count > 0)
-            {
-                _settingsState = _states.Make(OnboardingMenuInfo.SettingsStateName, settingsParents);
-            }
-            else if (_settingsState != null)
-            {
-                AddMissingParents(_settingsState, settingsParents);
-            }
             return menuStates;
+        }
+
+        // Settings is a sub-state: its parents are the menus that asked for a Settings button (Main Menu, Pause).
+        private static StateSO MakeSettingsState(OnboardingChoices _choices, GameStateCatalog _catalog, OnboardingStateMaker _states, Dictionary<OnboardingMenuKind, StateSO> _menuStates)
+        {
+            StateSO settingsState = OnboardingStateMaker.FindListed(_catalog, OnboardingMenuInfo.SettingsStateName);
+            List<StateSO> settingsParents = _choices.SettingsParents().ConvertAll(_menu => _menuStates[_menu.Kind]);
+            if (settingsState == null && settingsParents.Count > 0)
+            {
+                return _states.Make(OnboardingMenuInfo.SettingsStateName, settingsParents);
+            }
+            if (settingsState != null)
+            {
+                AddMissingParents(settingsState, settingsParents);
+            }
+            return settingsState;
         }
 
         private static void AddMissingParents(StateSO _state, List<StateSO> _parents)
@@ -199,7 +211,7 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 if (_choices.OwnSettingsPrefab != null)
                 {
-                    _maker.AddReactorToOwn(_choices.OwnSettingsPrefab, _settingsState);
+                    _maker.AddReactorToOwn(_choices.OwnSettingsPrefab, _settingsState, true);
                 }
                 return;
             }

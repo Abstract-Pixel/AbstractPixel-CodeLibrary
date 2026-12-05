@@ -65,6 +65,12 @@ namespace AbstractPixel.GameManagement.Editor
         /// <summary>Adds the reactor to the developer's prefab. A prefab outside Assets is not touched and the reason is reported.</summary>
         internal void AddReactorToOwn(GameObject _prefab, StateSO _state)
         {
+            AddReactorToOwn(_prefab, _state, false);
+        }
+
+        /// <summary>Same, and a Back Requester for the state when <paramref name="_addBack"/> (a sub-state such as Settings).</summary>
+        internal void AddReactorToOwn(GameObject _prefab, StateSO _state, bool _addBack)
+        {
             string path = AssetDatabase.GetAssetPath(_prefab);
             if (!GameManagementSettingsAssets.IsProjectPath(path))
             {
@@ -84,6 +90,11 @@ namespace AbstractPixel.GameManagement.Editor
                     result.Skipped.Add("The top object of '" + _prefab.name + "' is switched off, so its State Menu Reactor cannot run. Switch it on; the reactor shows and hides the menu's first child.");
                 }
                 OnboardingMenuPrefab.AddReactor(root, _state);
+                if (_addBack)
+                {
+                    OnboardingMenuPrefab.AddBackRequester(root, _state);
+                    result.Skipped.Add("'" + _prefab.name + "' got a Back Requester for " + _state.name + ": Esc and the pad's East button already close it. Point your Back button's On Click at Back Requester > Back.");
+                }
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally
