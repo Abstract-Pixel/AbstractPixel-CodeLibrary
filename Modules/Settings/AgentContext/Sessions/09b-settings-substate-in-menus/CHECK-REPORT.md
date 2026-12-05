@@ -60,4 +60,39 @@ Still to do, in order:
    `git checkout -- Assets/GameManagement Assets/InputSystem_Actions.inputactions ProjectSettings/ProjectSettings.asset`,
    put back `Assets/GameSettings` and the Preloaded Assets entry from the backup folder if wanted.
 
-VERDICT: pending (checker A, CONTINUE)
+# 09b check report (checker A, session 2, 2026-12-05)
+
+Library main unchanged by me (no code fixes this session). All in GmStrangerTest (6000.7.0b4), scene
+`Assets/Checker09b/Menus09b.unity`, Play mode, real mouse and keys through the guarded helper; controller = a virtual
+Gamepad ("CheckerPad") pressed for 6 frames then released.
+
+## Passes
+
+| Row | Kind | Result | Evidence |
+|---|---|---|---|
+| 2 Settings is a sub-state of Main Menu and Pause | PLAY | PASS | Real click on Settings: Top = Settings, Main Menu hidden (stills/ca2-r2-01). Back click and Esc both return to Main Menu. Start > Esc > Pause > Settings click: Settings over Pause (ca2-r2-02); Back click and Esc both return to Pause, Pause still active underneath (ca2-r2-03). Esc in Settings over Pause leaves only Settings, not Pause. |
+| 3 Keyboard and controller in and out | PLAY | PASS (see note) | Controller, both paths: A on Settings opens it with the first row selected (`[ResolutionSetting]/Dropdown`, ca2-r3-01); D-pad moves row to row; B returns with the Settings Button selected. Start (pause) while in Settings over Pause: ignored, stack Play > Pause > Settings stays; over Main Menu: refused with a journal line, no change. Keyboard, both paths: Enter opens Settings, Esc returns with the Settings Button selected. |
+| 4 Own menu gets its Back Requester | TEST (builder) + PLAY | PASS | Made a stranger-style own menu (canvas > Content > Close, nothing from game management), ran onboarding's own-menu step (`OnboardingMenuMaker.AddReactorToOwn(prefab, Settings, true)`): it added StateMenuReactor + BackRequester and the to-do line "Point your Back button's On Click at Back Requester > Back". Wired Close as told, Play: Settings click opens the own menu (ca2-r4-01); Close click, Esc and pad B each return to Main Menu with the Settings Button selected. |
+| 5 Coupling (DECISIONS.md shape) | REVIEW | PASS | `ISettingsScreenMaker` in `Core/Editor/ModuleHooks`, found with `TypeCache` in `SettingsScreenHook`; none of the 16 GM and Settings asmdefs name the other module; no `AbstractPixel.Settings` in GM code and no `AbstractPixel.GameManagement` in Settings code. Runtime links are Inspector parts. State debugger still (ca2-r5): requesters show by name ("StartMenu State Button" opens Settings, "Leave State input actions" closes it). |
+| 7 Owner clip | OWNER | DONE | `videos/09b-settings-in-and-out-keys.mp4` (480p, 85 KB, 29 s, frames taken inside Unity): Main Menu > Settings > down, down > Esc; Start > Esc (Pause) > Settings > down, down > Esc back to Pause. Frames checked on a contact sheet. Keys only (owner's ask this session); the ticket row also names controller: controller proof is the row 3 log above. |
+
+## Found, not fixed (for checker B to judge)
+
+- F-C (design note, not a bug in my view): by keyboard, Settings opens with nothing selected; the first arrow press
+  selects the Display tab, the next the first row. This is the Settings module's own rule (`TabPanel.SetFirstElementSelected`
+  selects only for a controller, so a mouse player sees no stale highlight). Row 3's "opens with the first row
+  selected" is met for the controller only. Owner may want the keyboard to select too.
+- F-D (old, not 09b): Main Menu and Pause open with nothing selected; the first arrow selects. Same rule as above.
+- Tool note (not the game): in the Editor, real clicks reach the game only after the Game view *gains* focus while in
+  Play (click another Editor panel, then the Game view). Pad presses sent from separate commands stay held about 1 s and
+  make the menu repeat; release them inside the game loop.
+
+## Left in GmStrangerTest (cleanup is checker B's, at close)
+
+- `Assets/Checker09b/My Own Settings.prefab` (row 4 own menu). Scene reopened clean (Settings Menu on, not dirty).
+- Session 1's handover step 5 (restore GmStrangerTest) still applies: delete `Assets/Checker09b` and the new
+  `Assets/GameManagement`, `git checkout -- Assets/GameManagement Assets/InputSystem_Actions.inputactions
+  ProjectSettings/ProjectSettings.asset`, put back `Assets/GameSettings` and its Preloaded Assets entry from
+  `ActiveProjects/GmStrangerTest-09b-backup` if wanted. Editor open, Play stopped.
+
+VERDICT: pending (checker A done: rows 1 to 5 and 7 checked, all PASS; F-A, F-B, F-C, F-D open for checker B to judge; STATUS TESTED)
