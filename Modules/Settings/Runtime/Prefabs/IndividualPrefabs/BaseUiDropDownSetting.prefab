@@ -26,6 +26,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 245433692342824675}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -115,6 +116,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 958884387579745494}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -190,6 +192,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2088544927119777849}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -232,8 +235,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Option A
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 40a9ed5c3a3a5d8448a85917f1bb69d9, type: 2}
+  m_sharedMaterial: {fileID: -5383520179746041342, guid: 40a9ed5c3a3a5d8448a85917f1bb69d9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -280,11 +283,12 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -327,6 +331,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2281776338937190589}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -402,6 +407,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3134314457724924503}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -492,11 +498,12 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -539,6 +546,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4144259369201264633}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -616,6 +624,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4151289610193389898}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -746,13 +755,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 260
+  m_MinWidth: 120
   m_MinHeight: 30
   m_PreferredWidth: 260
   m_PreferredHeight: -1
-  m_FlexibleWidth: -1
+  m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &4525111358046167473
 GameObject:
   m_ObjectHideFlags: 0
@@ -779,6 +790,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4525111358046167473}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -808,33 +820,20 @@ MonoBehaviour:
   renameAutomatically: 1
   targetSetting:
     selectedClassName: ResolutionSetting
-    selectedClassAssemblyQualifiedName: AbstractPixel.Settings.ResolutionSetting,
-      AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    selectedClassAssemblyQualifiedName: AbstractPixel.Settings.ResolutionSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     compatibleClassAssemblyQualifiedNames:
-    - AbstractPixel.Settings.DisplayOutputSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.FrameRateLimitSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.GraphicsPresetSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.HardwareAntiAliasingSetting, AbstractPixel.Settings,
-      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.LightingQualitySetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.ResolutionSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.ScreenModeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.ShadowQualitySetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.SoftwareAntiAliasingSetting, AbstractPixel.Settings,
-      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.TerrainQualitySetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.TextureQualitySetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.VSyncSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.DisplayOutputSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.FrameRateLimitSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.GraphicsPresetSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.HardwareAntiAliasingSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.LightingQualitySetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.ResolutionSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.ScreenModeSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.ShadowQualitySetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.SoftwareAntiAliasingSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.TerrainQualitySetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.TextureQualitySetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.VSyncSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   settingTextName: {fileID: 7562547809515090821}
   targetDropDown: {fileID: 1523825258234138299}
 --- !u!114 &2350841616836622818
@@ -898,6 +897,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5097909209483303001}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -934,6 +934,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5633569060837649035}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -973,6 +974,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6623604425395346151}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1079,6 +1081,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8147697698622390920}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1167,6 +1170,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8431013247792378383}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1243,6 +1247,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8486346192232193779}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1369,6 +1374,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9099142314282765562}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1411,8 +1417,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Screen Space Ambient Occlusion
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 40a9ed5c3a3a5d8448a85917f1bb69d9, type: 2}
+  m_sharedMaterial: {fileID: -5383520179746041342, guid: 40a9ed5c3a3a5d8448a85917f1bb69d9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1439,9 +1445,9 @@ MonoBehaviour:
   m_fontSize: 22.6
   m_fontSizeBase: 22.6
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 22.6
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
@@ -1459,11 +1465,12 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -1494,10 +1501,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 375
+  m_MinWidth: 120
   m_MinHeight: 30
   m_PreferredWidth: 375
   m_PreferredHeight: -1
-  m_FlexibleWidth: -1
+  m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3187529429252804451}
   - component: {fileID: 5228969970210595504}
   - component: {fileID: 66479786871055594}
+  - component: {fileID: 7100872698500367851}
   m_Layer: 5
   m_Name: SliderPercentage
   m_TagString: Untagged
@@ -25,6 +26,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 39593410731520826}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -67,8 +69,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 100%
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 40a9ed5c3a3a5d8448a85917f1bb69d9, type: 2}
+  m_sharedMaterial: {fileID: -5383520179746041342, guid: 40a9ed5c3a3a5d8448a85917f1bb69d9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -109,17 +111,18 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -137,6 +140,28 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7100872698500367851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39593410731520826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: 56
+  m_MinHeight: -1
+  m_PreferredWidth: 64
+  m_PreferredHeight: -1
+  m_FlexibleWidth: 0
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &810943631015063358
 GameObject:
   m_ObjectHideFlags: 0
@@ -163,6 +188,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 810943631015063358}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -218,27 +244,17 @@ MonoBehaviour:
   renameAutomatically: 1
   targetSetting:
     selectedClassName: BrightnessSetting
-    selectedClassAssemblyQualifiedName: AbstractPixel.Settings.BrightnessSetting,
-      AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    selectedClassAssemblyQualifiedName: AbstractPixel.Settings.BrightnessSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     compatibleClassAssemblyQualifiedNames:
-    - AbstractPixel.Settings.AmbienceVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.BrightnessSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.FOVSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.MasterVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.MotionBlurSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.MusicVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.RenderScaleSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.SFXVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
-    - AbstractPixel.Settings.UIVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.AmbienceVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.BrightnessSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.FOVSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.MasterVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.MotionBlurSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.MusicVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.RenderScaleSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.SFXVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - AbstractPixel.Settings.UIVolumeSetting, AbstractPixel.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   settingTextName: {fileID: 6919708278036705817}
   targetSlider: {fileID: 3926492024860457769}
   settingValueText: {fileID: 66479786871055594}
@@ -281,6 +297,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1172692941260173398}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -354,6 +371,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2386384656358809136}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -390,6 +408,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3736746187911883041}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -428,6 +447,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3783338565771557041}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -503,6 +523,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4519237375742195927}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -582,13 +603,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 191.7
+  m_MinWidth: 80
   m_MinHeight: 22.1
   m_PreferredWidth: -1
   m_PreferredHeight: -1
-  m_FlexibleWidth: -1
+  m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &5119517437502810878
 GameObject:
   m_ObjectHideFlags: 0
@@ -599,6 +622,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2041977231791735942}
   - component: {fileID: 1343317592042043019}
+  - component: {fileID: 502663891400617725}
   m_Layer: 5
   m_Name: SliderHolder
   m_TagString: Untagged
@@ -613,6 +637,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5119517437502810878}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -646,13 +671,35 @@ MonoBehaviour:
     m_Bottom: 0
   m_ChildAlignment: 3
   m_Spacing: 6
-  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 1
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &502663891400617725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5119517437502810878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: 100
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: 1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &8809527841304846032
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,6 +726,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8809527841304846032}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -721,8 +769,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: MasterVolume
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 40a9ed5c3a3a5d8448a85917f1bb69d9, type: 2}
+  m_sharedMaterial: {fileID: -5383520179746041342, guid: 40a9ed5c3a3a5d8448a85917f1bb69d9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -749,9 +797,9 @@ MonoBehaviour:
   m_fontSize: 22
   m_fontSizeBase: 22
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 22
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -769,11 +817,12 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -804,13 +853,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 375
+  m_MinWidth: 120
   m_MinHeight: 30
   m_PreferredWidth: 375
   m_PreferredHeight: -1
-  m_FlexibleWidth: -1
+  m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &8906274693145306360
 GameObject:
   m_ObjectHideFlags: 0
@@ -836,6 +887,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8906274693145306360}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}

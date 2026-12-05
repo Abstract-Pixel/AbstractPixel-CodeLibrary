@@ -107,6 +107,23 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(rows.DropdownRow, RowFiller.RowFor(new VSyncSetting(), rows));
         }
 
+        // The menu's tab panels sit inside a scroll view; Rows must still land in the panel, which is the scrolled content.
+        [Test]
+        public void FillsInsideScrollView()
+        {
+            GameObject viewport = Make("All Setting Pannels");
+            viewport.AddComponent<RectTransform>();
+            UnityEngine.UI.ScrollRect scrollRect = viewport.AddComponent<UnityEngine.UI.ScrollRect>();
+            viewport.transform.SetParent(rows.transform);
+            displayPanel.transform.SetParent(viewport.transform);
+            scrollRect.content = displayPanel.gameObject.AddComponent<RectTransform>();
+
+            RowFiller.Fill(displayPanel, registry, rows);
+
+            Assert.AreEqual(new List<string> { "[FOVSetting]", "[TestToggleSetting]", "[VSyncSetting]", "Reset To Defaults" }, ChildNames());
+            Assert.AreEqual(1, viewport.transform.childCount);
+        }
+
         private List<string> ChildNames()
         {
             List<string> names = new List<string>();
