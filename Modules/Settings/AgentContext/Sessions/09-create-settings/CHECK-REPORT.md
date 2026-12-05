@@ -116,3 +116,5 @@ Still to do:
 4. Then restore GmStrangerTest (git checkout + remove gamesettings, CheckerScripts, the clone's change).
 Helpers used (scratchpad, not kept): a key sender and a clicker that first check the window's process id; folder picker
 controls read with UI Automation (read-only).
+
+VERDICT: pending (checker A, CONTINUE: int slider real input, hand-over path and clip still open; bug list B1 open)
