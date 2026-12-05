@@ -13,8 +13,8 @@ Start commit 0a538115. Start size about 60k (not read at step 0; first reading 1
 - [ ] Row 4 Rally on spatial (checker)
 - [ ] Row 5 Rally build walk (checker)
 - [ ] Row 6 card 3 + Fix navigation
-- [ ] Row 7 AutoVerticalNavigation to Deprecated
-- [ ] Row 8 split AutoSpatialNavigation
+- [x] Row 7 AutoVerticalNavigation to Deprecated (batch 3; tests not run)
+- [x] Row 8 split AutoSpatialNavigation (batch 3; lint on old names open)
 
 ## Handover
 - Done: B5 fix, arrow keys start a selection, keyboard selects on open (code + tests). Commit below.
@@ -26,3 +26,9 @@ Start commit 0a538115. Start size about 60k (not read at step 0; first reading 1
 - Done: Right from Back (marker `StayInLineOnLeftRight`), Permanent scroll bar, Row background on four Row prefabs. Notes: BUILD-NOTES-batch2.md.
 - Next: checker PLAY/LOOK of these three (real keys, virtual pad, mouse, clip); then rows 1-3, 6, 8, then 4-5 (Rally).
 - Not done: row 4+ (no room: weekly usage high). ctx not measured (get_usage not loaded).
+
+## Handover (batch 3)
+- Done: rows 7 and 8 (code only, compile clean in GmStrangerTest). Notes: BUILD-NOTES-batch3.md.
+- Blocked: EditMode tests, because GmStrangerTest shows a save dialog for MenuUnderCanvas (discard refused by permission check).
+- Next: clear that dialog, run Core + Settings EditMode tests; row 6 (card 3 + Fix navigation); then rows 1-5 PLAY.
+- GmStrangerTest clone has these files copied in (uncommitted there, on purpose).

@@ -1,3 +1,5 @@
+// Still reads the retired AutoVerticalNavigation so menus that keep it go on working.
+#pragma warning disable CS0618
 using AbstractPixel.Core;
 using System;
 using System.Collections;

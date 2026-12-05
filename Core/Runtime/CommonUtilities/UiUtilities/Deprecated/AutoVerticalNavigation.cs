@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +6,8 @@ using UnityEngine.UI;
 
 namespace AbstractPixel.Core.UI
 {
+    [Obsolete("Use AutoSpatialNavigation. It moves in every direction, into the tab bar and between columns. "
+        + "Add it to the menu root and remove this component; scenes that still use this one keep working.")]
     public class AutoVerticalNavigation : MonoBehaviour
     {
         [Tooltip("If true, pressing UP on the first setting loops to the bottom. If false, it stays at the top.")]
