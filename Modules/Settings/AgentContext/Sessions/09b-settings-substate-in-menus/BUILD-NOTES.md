@@ -6,11 +6,11 @@ Built
 - Onboarding "use my own Settings menu": adds a Back Requester (state Settings) to the prefab root, plus a note to wire the Back button.
 - Lint cleanups in touched files: consts UPPER_SNAKE, MakeStates split (FindOrMakePlay, MakeSettingsState), AddMainMenuButton 4 params.
 Checked
-- TEST row 4: OnboardingOwnSettingsTests.OwnSettingsGetsBack failed before the code (expected). Pass UNVERIFIED (Editor blocked).
-- TEST row 3: SelectionMemoryTests (4) UNVERIFIED (Editor blocked).
+- TEST row 4: OnboardingOwnSettingsTests.OwnSettingsGetsBack failed before the code (expected). PASS (GM EditMode 588/588).
+- TEST row 3: SelectionMemoryTests 4/4 PASS.
 - Lint: Settings clean; GameManagement 2 old ERRORs in StateMenuReactor.cs (see PROGRESS Handover); Core folder clean.
 Not checked
-- Compile (UNVERIFIED), whole GM suite, every PLAY row, Rally compile, owner clip.
+- Every PLAY row, Rally compile, owner clip.
 Surprises
 - Every menu with a State Menu Reactor now reselects the button that was selected when another state covered it (all
   covered/uncovered menus, not only Settings). Before, it started with no selection (keyboard) or the first button (pad).
