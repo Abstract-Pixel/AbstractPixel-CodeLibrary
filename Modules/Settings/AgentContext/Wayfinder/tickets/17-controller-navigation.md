@@ -78,3 +78,13 @@ LIB/Core/Runtime/CommonUtilities/UiUtilities LIB/Modules/Settings/Runtime/Prefab
 ## Carried from 09b checks (2026-12-05)
 - Keyboard: Enter on the Settings Button opens Settings with nothing selected; the first arrow selects the Display tab, the next the first Row (`TabPanel.SetFirstElementSelected` selects for a controller only). 09b row 3 ("first row selected on open") is met for the pad only: decide with the owner whether keyboard selects too, then fix with B5.
 - Same rule on game management's Main Menu and Pause: they open with nothing selected by keyboard; the first arrow selects. Fix together with the line above.
+
+## Owner request (2026-12-05): scroll bar always present
+The scroll bar was missing in the GmStrangerTest menus (most likely the ScrollRect hides it when a tab's Rows fit). In the library Settings menu prefab and every tab panel (Controls included), the vertical Scrollbar must be visible by default, even when the content fits, so the owner can style it. Keep it working with keyboard/controller scrolling. LOOK at 1280x800 and 1920x1080, short tab and long tab.
+
+## Owner request (2026-12-05): a background on every Setting Row, with hover, selected and pressed feedback
+Like Project Rally Shift's Settings Rows (look at how Rally's Row prefabs do it; do not copy Rally art or reference Rally assets). Every library Row type (dropdown, slider, int slider, toggle, and any other) gets a background Image behind the whole Row. It reacts to:
+- hover (mouse over the Row): highlighted,
+- selected (keyboard/controller selection on the Row or its control): highlighted, the same as hover or a clear variant,
+- pressed/clicked: a short visible press feedback.
+Use Unity's built-in Selectable transitions (Color Tint or Sprite Swap) on one clearly named background object, so a game restyles it by changing one sprite and four colours in the prefab, no code. Fill Rows and Game Copy keep it. Must work with the scroll view (selection highlight visible while scrolling). LOOK stills of all states + PLAY with mouse, keys and controller. Clip: mouse hover and click, then keys walking Rows.

@@ -39,3 +39,12 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-05T08:36:51Z	builder	09c start 0ffeba97
 2026-12-05T08:58:38Z	waited	5h at 85%, 09c checker after reset 10:30Z
 2026-12-05T10:33:13Z	checker	09c checker
+2026-12-05T10:54:32Z	builder	17 batch 1 start 0a538115 (weekly 91%)
+2026-12-05T11:11:26Z	note	owner: scroll bar always visible, added to ticket 17 (batch 2)
+2026-12-05T11:12:34Z	note	owner: Row background with hover/selected/pressed feedback, added to ticket 17
+2026-12-05T11:18:32Z	builder	17 batch 2 (owner: scroll bar, Row backgrounds)
+2026-12-05T11:25:40Z	checker	17 checker A on batches 1-2 (weekly 93%)
+2026-12-05T11:39:20Z	builder	17 batch 3 code-only (real input blocked by Windows Security, owner)
+2026-12-05T11:45:12Z	note	owner away until tomorrow evening; Windows Security stays; real-input checks of 17 wait (OWNER), code-only work continues
+2026-12-05T11:58:12Z	builder	17 batch 3 tests after GmStrangerTest restart
+2026-12-05T11:58:31Z	paused	weekly 94%; 17 blocked on owner (Windows Security, GmStrangerTest and Lab save-scene boxes)
