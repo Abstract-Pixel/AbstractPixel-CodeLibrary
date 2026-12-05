@@ -17,11 +17,13 @@ namespace AbstractPixel.Settings.Tests
             preloadedBefore = PlayerSettings.GetPreloadedAssets();
             AssetDatabase.DeleteAsset(FOLDER);
             AssetDatabase.CreateFolder("Assets", "__SettingsOnboardingTest");
+            GameCopyMaker.SearchFolders = new[] { FOLDER };
         }
 
         [TearDown]
         public void TearDown()
         {
+            GameCopyMaker.SearchFolders = GameCopyMaker.WHOLE_PROJECT;
             PlayerSettings.SetPreloadedAssets(preloadedBefore);
             AssetDatabase.DeleteAsset(FOLDER);
         }

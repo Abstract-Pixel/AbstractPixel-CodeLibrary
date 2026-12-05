@@ -20,11 +20,13 @@ namespace AbstractPixel.Settings.Tests
             AssetDatabase.DeleteAsset(SECOND);
             AssetDatabase.CreateFolder("Assets", "__GameCopyFinderFirst");
             AssetDatabase.CreateFolder("Assets", "__GameCopyFinderSecond");
+            GameCopyMaker.SearchFolders = new[] { FIRST, SECOND };
         }
 
         [TearDown]
         public void TearDown()
         {
+            GameCopyMaker.SearchFolders = GameCopyMaker.WHOLE_PROJECT;
             PlayerSettings.SetPreloadedAssets(preloadedBefore);
             AssetDatabase.DeleteAsset(FIRST);
             AssetDatabase.DeleteAsset(SECOND);

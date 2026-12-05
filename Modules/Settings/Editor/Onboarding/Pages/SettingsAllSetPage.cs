@@ -23,7 +23,7 @@ namespace AbstractPixel.Settings.Editor
 
         protected override void BuildBody(VisualElement body, SettingsOnboardingContext context)
         {
-            body.Add(Note(CreateSettings.Summary(context.Result)));
+            body.Add(Note(CreateSettings.Summary(context.Result, context.RowsFilled)));
             VisualElement buttons = ButtonRow();
             buttons.Add(ActionButton("Open the Settings Page", "Opens Project Settings at the Settings page", () => SettingsService.OpenProjectSettings(SettingsPageProvider.PAGE_PATH)));
             body.Add(buttons);

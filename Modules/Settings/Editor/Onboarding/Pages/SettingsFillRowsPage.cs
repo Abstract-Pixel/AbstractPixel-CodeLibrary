@@ -20,7 +20,7 @@ namespace AbstractPixel.Settings.Editor
         {
             Label result = new Label();
             result.AddToClassList("settings-ob-note");
-            Button fill = new Button(() => result.text = FillEveryTab(context.Result.Copy));
+            Button fill = new Button(() => result.text = FillEveryTab(context));
             fill.text = "Fill Rows on every tab now";
             fill.tooltip = "Adds the missing Rows to every tab panel of your Settings Menu prefab. Rows already there stay.";
             body.Add(fill);
@@ -31,11 +31,12 @@ namespace AbstractPixel.Settings.Editor
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)
         {
             PreviewLine(preview, "Fills the tabs of:", false);
-            PreviewLine(preview, context.Result.Copy.MenuPath, true);
+            PreviewPath(preview, context.Result.Copy.MenuPath);
         }
 
-        private static string FillEveryTab(GameCopy copy)
+        private static string FillEveryTab(SettingsOnboardingContext context)
         {
+            GameCopy copy = context.Result.Copy;
             SettingsRegistry registry = AssetDatabase.LoadAssetAtPath<SettingsRegistry>(copy.RegistryPath);
             if (registry == null)
             {
@@ -45,6 +46,11 @@ namespace AbstractPixel.Settings.Editor
             if (added < 0)
             {
                 return copy.MenuPath + " has no Settings Menu Rows, so it is not a Settings Menu. Run this setup again.";
+            }
+            context.RowsFilled = true;
+            if (added == 0)
+            {
+                return "Every tab already has its Rows. Nothing was added.";
             }
             return "Added " + added + " Row(s). Open the menu prefab to see them.";
         }

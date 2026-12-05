@@ -6,7 +6,7 @@ namespace AbstractPixel.Settings.Editor
 {
     /// <summary>
     /// Create Settings: makes the Game Copy in a folder (or finds the one already made, by either onboarding) and adds an
-    /// Ultra quality level if missing. The Settings setup window and the Settings Page share it, so both say the same thing.
+    /// Ultra quality level if missing. The Settings setup window runs it; the Settings Page opens that window.
     /// </summary>
     internal static class CreateSettings
     {
@@ -21,8 +21,11 @@ namespace AbstractPixel.Settings.Editor
             return new CreateSettingsResult(copy, ultra);
         }
 
-        /// <summary>What was made and what is left, in plain lines.</summary>
-        internal static string Summary(CreateSettingsResult result)
+        /// <summary>
+        /// What was made and what is left, in plain lines. <paramref name="rowsFilled"/> is true once the setup window's
+        /// Fill Rows step ran, so the next steps never ask for something already done.
+        /// </summary>
+        internal static string Summary(CreateSettingsResult result, bool rowsFilled)
         {
             GameCopy copy = result.Copy;
             List<string> lines = new List<string>();
@@ -39,8 +42,18 @@ namespace AbstractPixel.Settings.Editor
             }
             lines.Add(result.UltraLine ?? "Ultra was already a quality level.");
             lines.Add("");
-            lines.Add("Next: put the Settings Menu under your Canvas and press Fill Rows on each tab panel.");
-            lines.Add("Game management's setup can use this menu as its Settings screen; it will not make a second one.");
+            if (rowsFilled == false)
+            {
+                lines.Add("Next: press Fill Rows on each tab panel of the menu.");
+            }
+            if (copy.MadeByGameManagement)
+            {
+                lines.Add("Game management already uses this menu as its Settings screen, so it is in your scene flow.");
+            }
+            else
+            {
+                lines.Add("Next: put the Settings Menu under your Canvas, or let game management's setup use it as its Settings screen; it will not make a second one.");
+            }
             return string.Join("\n", lines);
         }
     }

@@ -19,6 +19,14 @@ namespace AbstractPixel.Settings.Editor
         // An asset label, so Create Settings can say which onboarding made the copy it found.
         private const string GAME_MANAGEMENT_LABEL = "MadeByGameManagementOnboarding";
 
+        internal static readonly string[] WHOLE_PROJECT = { "Assets" };
+
+        /// <summary>
+        /// Where <see cref="FindAnywhere"/> looks. Always the whole project, except in tests: they narrow it to their own
+        /// temporary folders so a game's real Settings copy does not change their result.
+        /// </summary>
+        internal static string[] SearchFolders = WHOLE_PROJECT;
+
         /// <summary>
         /// Makes the Game Copy in <paramref name="folder"/>, or returns the one already in the project (in any folder),
         /// so the two onboardings never make a second copy.
@@ -66,11 +74,11 @@ namespace AbstractPixel.Settings.Editor
             return existing;
         }
 
-        /// <summary>The first Game Copy anywhere under Assets, or null.</summary>
+        /// <summary>The first Game Copy anywhere under <see cref="SearchFolders"/> (all of Assets), or null.</summary>
         internal static GameCopy FindAnywhere()
         {
             string menuName = System.IO.Path.GetFileNameWithoutExtension(MENU_NAME);
-            foreach (string guid in AssetDatabase.FindAssets("\"" + menuName + "\" t:Prefab", new[] { "Assets" }))
+            foreach (string guid in AssetDatabase.FindAssets("\"" + menuName + "\" t:Prefab", SearchFolders))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 if (System.IO.Path.GetFileName(path) != MENU_NAME)

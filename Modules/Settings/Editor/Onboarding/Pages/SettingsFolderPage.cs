@@ -60,8 +60,9 @@ namespace AbstractPixel.Settings.Editor
 
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)
         {
-            PreviewLine(preview, "Makes in this folder:", false);
-            PreviewLine(preview, context.Folder + "/", true);
+            PreviewLine(preview, "Makes in the folder", false);
+            PreviewPath(preview, context.Folder);
+            PreviewLine(preview, "these files:", false);
             PreviewLine(preview, GameCopyMaker.REGISTRY_NAME, true);
             PreviewLine(preview, GameCopyMaker.MENU_NAME, true);
             PreviewLine(preview, GameCopyMaker.ROWS_FOLDER + "/ (4 Rows, description panel)", true);

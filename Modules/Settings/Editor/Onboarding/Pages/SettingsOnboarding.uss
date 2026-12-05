@@ -19,5 +19,3 @@
 .settings-ob-footer .settings-ob-footer-button { align-self: auto; min-width: 80px; }
 .settings-ob-step { flex-grow: 1; -unity-text-align: middle-center; font-size: 11px; opacity: 0.65; }
 .settings-ob-primary { background-color: rgb(69, 89, 115); border-color: rgb(49, 70, 94); -unity-font-style: bold; }
-.settings-ob-preview-line { font-size: 11px; opacity: 0.85; white-space: normal; margin-bottom: 3px; }
-.settings-ob-preview-code { font-size: 11px; white-space: normal; margin-bottom: 3px; color: rgb(165, 205, 245); }

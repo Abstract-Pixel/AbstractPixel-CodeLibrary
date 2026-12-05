@@ -34,9 +34,9 @@ namespace AbstractPixel.Settings.Editor
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)
         {
             PreviewLine(preview, "Registry:", false);
-            PreviewLine(preview, context.Result.Copy.RegistryPath, true);
+            PreviewPath(preview, context.Result.Copy.RegistryPath);
             PreviewLine(preview, "Menu:", false);
-            PreviewLine(preview, context.Result.Copy.MenuPath, true);
+            PreviewPath(preview, context.Result.Copy.MenuPath);
         }
     }
 }
