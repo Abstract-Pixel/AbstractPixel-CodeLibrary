@@ -54,6 +54,7 @@ namespace AbstractPixel.Settings.Editor
             {
                 lines.Add("Next: put the Settings Menu under your Canvas, or let game management's setup use it as its Settings screen; it will not make a second one.");
             }
+            lines.Add("Rebinding: the menu's Controls tab is left empty. Put your rebinding UI under its \"Controls Content\" object.");
             return string.Join("\n", lines);
         }
     }

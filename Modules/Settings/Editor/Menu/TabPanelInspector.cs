@@ -38,6 +38,11 @@ namespace AbstractPixel.Settings.Editor
                 Debug.LogWarning($"[Settings] '{panel.name}' has no Category, so Fill Rows added nothing. Pick its Category above.", panel);
                 return;
             }
+            if (panel.Category == SettingCategory.Controls)
+            {
+                Debug.Log($"[Settings] '{panel.name}' is the Controls tab, so Fill Rows leaves it empty. Put your rebinding UI under its Controls Content object.", panel);
+                return;
+            }
             int added = RowFiller.Fill(panel, registry, rows);
             MarkChanged(panel);
             Debug.Log($"[Settings] Fill Rows added {added} Row(s) to '{panel.name}' ({panel.Category}).", panel);

@@ -8,6 +8,7 @@ namespace AbstractPixel.Settings.Editor
     /// <summary>
     /// Fill Rows: makes one Row per Enabled Setting of a tab's Category, from the menu's Row slots, in Registry order.
     /// Rows already there (by Setting) are kept, so running it again only adds what is missing.
+    /// The Controls tab is left empty: it holds the game's own rebinding UI, not Rows.
     /// </summary>
     internal static class RowFiller
     {
@@ -17,6 +18,10 @@ namespace AbstractPixel.Settings.Editor
         /// <summary>Returns how many Rows were added. A Setting with no matching Row slot is skipped and reported.</summary>
         internal static int Fill(TabPanel panel, SettingsRegistry registry, SettingsMenuRows rows)
         {
+            if (panel.Category == SettingCategory.Controls)
+            {
+                return 0;
+            }
             HashSet<string> shownTypes = ShownSettingTypes(panel.transform);
             int added = 0;
             foreach (ISettingBackend setting in EnabledSettingsOf(registry, panel.Category))

@@ -77,6 +77,15 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(filesAfterFirst, AssetDatabase.FindAssets("", new[] { FOLDER }).Length);
         }
 
+        [Test]
+        public void CopyHasEmptyControlsTab()
+        {
+            GameCopy copy = GameCopyMaker.Make(FOLDER);
+
+            TabPanel controls = ControlsTabTests.ControlsPanel(AssetDatabase.LoadAssetAtPath<GameObject>(copy.MenuPath));
+            Assert.IsNotNull(controls.transform.Find(ControlsTabTests.CONTROLS_CONTENT));
+        }
+
         private static void AssertInFolder(Component row)
         {
             Assert.IsNotNull(row);

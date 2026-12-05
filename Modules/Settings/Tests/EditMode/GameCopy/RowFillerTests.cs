@@ -146,6 +146,27 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(0, emptyObject.transform.childCount);
         }
 
+        // The Controls tab is for the game's own rebinding UI, so Fill Rows leaves it empty even when Controls has Settings.
+        [Test]
+        public void ControlsTabStaysEmpty()
+        {
+            SettingsCategoryGroup controls = new SettingsCategoryGroup();
+            controls.Category = SettingCategory.Controls;
+            controls.Settings.Add(new TestToggleSetting());
+            registry.AllSettingsList.Add(controls);
+            GameObject controlsObject = Make("Controls Panel");
+            controlsObject.transform.SetParent(rows.transform);
+            TabPanel controlsPanel = controlsObject.AddComponent<TabPanel>();
+            SerializedObject controlsData = new SerializedObject(controlsPanel);
+            controlsData.FindProperty("category").enumValueIndex = (int)SettingCategory.Controls;
+            controlsData.ApplyModifiedPropertiesWithoutUndo();
+
+            int added = RowFiller.Fill(controlsPanel, registry, rows);
+
+            Assert.AreEqual(0, added);
+            Assert.AreEqual(0, controlsObject.transform.childCount);
+        }
+
         private List<string> ChildNames()
         {
             List<string> names = new List<string>();
