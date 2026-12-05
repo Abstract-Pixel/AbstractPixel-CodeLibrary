@@ -78,7 +78,7 @@ Rules that keep the switch safe:
 | 08b | [The opened Setting, Add Setting and the Preset table](tickets/08b-opened-setting-and-presets.md) | implement | 08a | M4 | done |
 | 07c | [Ultra Graphics Preset that every Setting and onboarding knows](tickets/07c-ultra-preset.md) | implement | 08b | M4 | done |
 | 09 | [Create Settings, Game Copy, Fill Rows and the game management hook](tickets/09-create-settings.md) | implement | 08b | M7 | done |
-| 09b | [Settings as a sub-state of the Main Menu and Pause menu](tickets/09b-settings-substate-in-menus.md) | implement | 09 | M7 | open |
+| 09b | [Settings as a sub-state of the Main Menu and Pause menu](tickets/09b-settings-substate-in-menus.md) | implement | 09 | M7 | done |
 | 09d | [Settings onboarding in its own window, like Save, Scene and game management](tickets/09d-settings-onboarding-window.md) | implement | 09 | M7 | open |
 | 09c | [An empty Controls tab, fully set up, ready for rebinding UI](tickets/09c-controls-tab.md) | implement | 09 | M7 | open |
 | 17 | [Keyboard and controller navigation that sets itself up](tickets/17-controller-navigation.md) | implement | 09 | M7 | open |
@@ -122,6 +122,7 @@ Anything a later ticket needs goes into that ticket's file under `## From ticket
 - Ticket 07b: library template rows of must-haves 7/8 and the GmStrangerTest scroll clip moved to tickets 18 and 09.
 - Ticket 07c (2026-12-05): Graphics Preset has a fourth tier, Ultra. Shadow, Lighting and Terrain get an "Ultra" option appended at the end of their lists (old saved numbers keep their meaning); the Settings Page's Add Ultra adds the Unity quality level (with its own URP asset copy), the tier and those options to an older Registry. Onboarding's Ultra step moved to ticket 09 (owner). Rally build walk NEEDS BUILD (ticket 13).
 - Ticket 09 (2026-12-05): Create Settings, Game Copy and Fill Rows; the library Settings menu lays out in proportions under any Canvas (fits 1280x800) and tabs scroll with keyboard selection; card 5 on the Settings Page works. Keyboard tab bug B5 moved to ticket 17.
+- Ticket 09b (2026-12-05): Settings opens as a sub-state over the Main Menu and Pause menu, in and out by keyboard and controller, selection returns to the button you came from; Settings and game management meet through one Core interface plus Inspector-visible parts (DECISIONS.md).
 
 ## Not yet specified
 

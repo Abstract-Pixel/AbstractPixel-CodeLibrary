@@ -26,3 +26,10 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-05T02:04:31Z	checker	09 re-check after bug round 3
 2026-12-05T02:24:52Z	builder	09 bug round 4 B1 card 5
 2026-12-05T02:33:50Z	checker	09 re-check B1
+2026-12-05T02:41:57Z	waited	5h at 68%, next child 09b builder won't fit; resume after reset 05:30Z
+2026-12-05T05:32:38Z	checker	09 owner onboarding clip (owner asked)
+2026-12-05T05:52:32Z	builder	09b batch 1 start 2fab8175
+2026-12-05T06:59:04Z	builder	09b batch 2
+2026-12-05T07:01:15Z	checker	09b checker A
+2026-12-05T07:15:30Z	checker	09b checker A session 2
+2026-12-05T07:31:28Z	checker	09b checker B

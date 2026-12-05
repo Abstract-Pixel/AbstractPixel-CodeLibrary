@@ -68,6 +68,9 @@ LIB/Modules/Settings/Runtime LIB/Modules/Settings/Editor LIB/Modules/Settings/RE
 
 - NEEDS BUILD: Rally build walk for Ultra (Graphics Preset Ultra in the player; quality level "Ultra" and main shadow map 4096 read; quit, relaunch, Ultra still set). Steps: PIPELINE.md, "The Rally build walk". Session: Sessions/07c-ultra-preset/HANDOFF.md.
 
+## Carried from the 09 owner clip session (2026-12-05)
+- Drop offset and three [Serializable] warnings seen while recording the Create Settings onboarding; details in the clip session report (library commit 2fab8175 message and Sessions/09-create-settings).
+
 ## Carried from 09b checks (2026-12-05)
 - Game management "All set" page still lists "Pause key: add your Pause action to Toggle input actions" after setup already filled Pause's Toggle list (`OnboardingPlan.StillYoursSteps` takes no input; the page knows the Pause state). Three files with 19 old lint errors, too big for a checker fix.
 - Game management onboarding with "Include a Settings screen" makes the menu with empty tabs (no Fill Rows), yet "All set" says "no menu needs work" (same as ticket 09 F1). Either `SettingsScreenMaker.MakeSettingsScreen` fills Rows or "All set" lists Fill Rows; align with 09d's last page.
