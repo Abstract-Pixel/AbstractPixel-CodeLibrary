@@ -5,6 +5,20 @@ them as Rows, and values are saved for you. Words used here are in [GLOSSARY.md]
 
 You do not put a manager in any scene. Settings start by themselves before the first scene.
 
+**Documentation:** open it from **Tools > External Project Tools > Settings > Open Settings Documentation**. Pages:
+[Start here](Editor/Documentation/Pages/guide/start-here.md),
+[Daily API](Editor/Documentation/Pages/guide/daily-api.md),
+[Make your own Setting](Editor/Documentation/Pages/guide/make-your-own-setting.md),
+[Appliers](Editor/Documentation/Pages/guide/appliers.md),
+[Picture Settings](Editor/Documentation/Pages/guide/picture-settings.md),
+[Upscaler](Editor/Documentation/Pages/guide/upscaler.md),
+[Settings Page and Settings setup](Editor/Documentation/Pages/guide/settings-page.md),
+[Menu without game management](Editor/Documentation/Pages/guide/menu-without-game-management.md),
+[Moving the menu to game management](Editor/Documentation/Pages/guide/menu-with-game-management.md),
+[Make a copy](Editor/Documentation/Pages/guide/make-a-copy.md),
+[Troubleshooting](Editor/Documentation/Pages/guide/troubleshooting.md).
+**Sample:** [01 Settings Menu](Samples/01%20Settings%20Menu/README.md).
+
 ## 1. What to install
 
 - **Required:** Universal Render Pipeline (URP), Input System, and the library's **Save System** (Settings are saved

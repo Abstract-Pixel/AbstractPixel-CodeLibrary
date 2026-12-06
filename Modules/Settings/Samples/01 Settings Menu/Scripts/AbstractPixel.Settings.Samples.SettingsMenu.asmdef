@@ -1,0 +1,20 @@
+{
+    "name": "AbstractPixel.Settings.Samples.SettingsMenu",
+    "rootNamespace": "",
+    "references": [
+        "AbstractPixel.Settings",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_EDITOR"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
