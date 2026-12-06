@@ -22,3 +22,9 @@ Both SettingsMenu copies react to the same SettingsStateSO: `Managers/GameManagm
 ## Surprises
 - Rally clone now also holds the Settings runtime files above (uncommitted). Rally Editor rewrote SettingsMenu.prefab, 2 skybox materials and a font during Play; restored from backup.
 - Scenarios `pause_settings_probe.json`, `kb_probe.json` added to Rally AgentScripts (untracked). First DpadUp in the main menu now selects QUIT (not PLAY) when the Editor has focus.
+
+## Rally fix applied (owner approved)
+- `MainMenu.unity`: `MainMenuContent/StartSettingsState` switched off (m_IsActive 1 to 0, one-line text edit; a normal scene save also dropped an unused 176-line Custom Mesh block, so I edited the text instead). Not deleted.
+- Click sound: the persistent SettingsState's BackRequester in `GameManagment.prefab` already calls `UIAudioFeedback.PlayClickSound` on wentBack, so nothing was hooked (config read; the sound itself not listened to: UNVERIFIED by ear).
+- Play checks (Rally Editor, probes `kb_probe`, `main_settings_back_probe`, `pause_settings_probe`): Main Menu > Settings: one menu, 0 "Two Settings menus" warnings, Back (gamepad East) returns to the main menu with a selection; Pause > Settings > Back: PASS, 0 warnings. Still: `stills/b6-rally-display-one-menu.png` (labels and Description single, no ghost).
+- Rally files changed by me, uncommitted: MainMenu.unity (the one line), plus the clone's `LocalPackages/AbstractPixelLibrary` copies and new probe files `AgentScripts/Probes/Scenarios/{kb_probe,pause_settings_probe,main_settings_back_probe}.json`. Fonts and materials restored from backup; GameManagment.prefab hash unchanged. `PC_RPAsset.asset` shows modified (a Play run likely rewrote it); I did not revert it because I cannot tell it from your own earlier edits: check `git diff` on it.
