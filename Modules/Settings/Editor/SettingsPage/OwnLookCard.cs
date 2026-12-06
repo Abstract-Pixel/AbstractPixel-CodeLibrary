@@ -7,12 +7,10 @@ namespace AbstractPixel.Settings.Editor
 {
     /// <summary>
     /// Card 5 "Your own look": the game's Settings Menu prefab and Fill Rows on every tab of it.
-    /// The two Copy buttons stay greyed until the copy window ticket (18) lands.
+    /// The two Copy buttons open the Make a copy window.
     /// </summary>
     internal static class OwnLookCard
     {
-        private const string LATER_TOOLTIP = "Comes in the copy window ticket.";
-
         // Remembered while the Editor is open, so a menu picked by hand survives the page rebuilding itself.
         private static GameObject pickedMenu;
 
@@ -28,8 +26,8 @@ namespace AbstractPixel.Settings.Editor
             card.Add(menuField);
             card.Add(PageParts.Hint("Your copy of the menu and its Rows. Restyle them freely: the library never changes your copies."));
             VisualElement buttons = PageParts.ButtonLine();
-            buttons.Add(LaterButton("Copy the menu"));
-            buttons.Add(LaterButton("Copy a Row type"));
+            buttons.Add(CopyButton("Copy the menu", () => OpenCopy(menuField.value as GameObject, CopyKind.Menu)));
+            buttons.Add(CopyButton("Copy a Row type", () => OpenCopy(menuField.value as GameObject, CopyKind.RowType)));
             Button fill = PageParts.LeftButton("Fill Rows on every tab", () => FillEveryTab(menuField.value as GameObject));
             fill.tooltip = "Makes one Row per Enabled Setting on every tab of the menu. Rows already there are kept.";
             buttons.Add(fill);
@@ -37,11 +35,32 @@ namespace AbstractPixel.Settings.Editor
             return section;
         }
 
-        private static Button LaterButton(string text)
+        /// <summary>The menu the page uses from now on, for example the copy that was just made.</summary>
+        internal static void PickMenu(GameObject menu)
         {
-            Button button = PageParts.LaterButton(text);
-            button.tooltip = LATER_TOOLTIP;
+            pickedMenu = menu;
+            SettingsPageProvider.QueueRebuild();
+        }
+
+        private static Button CopyButton(string text, System.Action clicked)
+        {
+            Button button = PageParts.LeftButton(text, clicked);
+            button.tooltip = "Opens the Make a copy window. Your copies are real copies: the library never changes them.";
             return button;
+        }
+
+        private static void OpenCopy(GameObject menu, CopyKind kind)
+        {
+            if (menu == null)
+            {
+                Debug.LogError("[Settings] Make a copy has no Settings Menu. Run the Settings setup (Open Settings setup on card 1), or drag your menu prefab into the Settings Menu field on card 5.");
+                return;
+            }
+            CopyRequest request = new CopyRequest();
+            request.Kind = kind;
+            request.SourcePath = AssetDatabase.GetAssetPath(menu);
+            request.MenuPath = request.SourcePath;
+            MakeCopyWindow.Open(request);
         }
 
         private static GameObject MenuOrGameCopy()
