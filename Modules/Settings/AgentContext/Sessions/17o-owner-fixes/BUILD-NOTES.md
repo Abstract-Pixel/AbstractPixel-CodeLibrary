@@ -5,3 +5,4 @@ Not checked (UNVERIFIED): editor-window stills of list header and preset table a
 Surprises: Rally's and GmStrangerTest's own SettingsMenu prefabs were not changed (still saved all-on; runtime already shows one panel).
 Not tested: the cell-logic regression test (fix is layout only, no testable logic).
 Stills (stills/): list-wide, preset-wide, menu-play pass (one panel, headers readable, preset cells aligned). Not captured: narrow width (Project Settings window is docked, not resized). Display tab shows no rows in the Lab scene: not from this change.
+Round 2 (owner 4.png/5.png): rows now one line (name, equal slots, x); purple header strips; padding; 'Unity: —' when the project has no matching Quality level (Lab has only Mobile and PC; Ultra tier is not in the Lab registry, use Add Ultra). Stills: stills/preset-wide, preset-narrow, list-wide, list-narrow (narrow = page width 760).

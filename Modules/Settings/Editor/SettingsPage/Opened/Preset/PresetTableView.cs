@@ -72,11 +72,14 @@ namespace AbstractPixel.Settings.Editor
             {
                 SerializedProperty tier = tiers.GetArrayElementAtIndex(tierIndex);
                 int qualityIndex = tier.FindPropertyRelative("UnityQualityIndex").intValue;
-                string qualityName = qualityIndex >= 0 && qualityIndex < QualitySettings.names.Length ? QualitySettings.names[qualityIndex] : "missing";
+                bool hasQualityLevel = qualityIndex >= 0 && qualityIndex < QualitySettings.names.Length;
+                string qualityName = hasQualityLevel ? QualitySettings.names[qualityIndex] : "—";
                 Label header = new Label(tier.FindPropertyRelative("TierName").stringValue + "\nUnity: " + qualityName);
-                header.tooltip = "Choosing this tier sets Unity's quality level \"" + qualityName + "\", then the values in this column.";
-                header.AddToClassList("settings-preset-cell");
-                line.Add(header);
+                header.tooltip = hasQualityLevel
+                    ? "Choosing this tier sets Unity's quality level \"" + qualityName + "\", then the values in this column."
+                    : "This project has no Unity quality level number " + qualityIndex + ", so choosing this tier changes only the values in this column. Add a level in Project Settings > Quality to match it.";
+                header.AddToClassList("settings-preset-header-label");
+                line.Add(Slot(header, "settings-preset-header-slot"));
             }
             VisualElement removeSpacer = new VisualElement();
             removeSpacer.AddToClassList("settings-preset-remove");
@@ -210,9 +213,6 @@ namespace AbstractPixel.Settings.Editor
             {
                 slot.AddToClassList(extraClass);
             }
-            content.style.marginLeft = 0;
-            content.style.marginRight = 0;
-            content.style.flexGrow = 1;
             slot.Add(content);
             return slot;
         }

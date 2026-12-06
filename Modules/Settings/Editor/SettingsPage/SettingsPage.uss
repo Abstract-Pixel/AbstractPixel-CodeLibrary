@@ -17,12 +17,8 @@
 .settings-tab-open { background-color: rgba(167, 139, 250, 0.16); -unity-font-style: bold; }
 
 /* header line and Setting rows */
-.settings-head { font-size: 10px; -unity-font-style: bold; color: rgba(255, 255, 255, 0.65); margin: 0; padding: 3px 0; background-color: rgba(0, 0, 0, 0.22); border-bottom-width: 1px; border-bottom-color: rgba(0, 0, 0, 0.55); }
 .settings-head-handle { width: 13px; flex-shrink: 0; }
 .settings-head-number { min-width: 22px; padding: 0 4px; -unity-text-align: middle-center; flex-shrink: 0; }
-.settings-head-body { flex-grow: 1; min-width: 0; padding: 0 0 0 5px; }
-.settings-head-body .settings-separated { border-left-color: rgba(0, 0, 0, 0); }
-.settings-group-title { font-size: 11px; -unity-font-style: bold; color: rgba(255, 255, 255, 0.85); margin: 8px 0 0 0; padding: 3px 8px; background-color: rgba(0, 0, 0, 0.3); border-width: 1px 0 1px 0; border-color: rgba(0, 0, 0, 0.5); }
 .settings-row { min-height: 20px; margin: 2px 0; border-radius: 3px; }
 .settings-row:hover { background-color: rgba(167, 139, 250, 0.07); }
 .settings-row-off { opacity: 0.5; }
@@ -30,7 +26,6 @@
 .settings-arrow { width: 14px; flex-shrink: 0; -unity-text-align: middle-center; opacity: 0.7; }
 .settings-row-body { flex-grow: 1; min-width: 0; height: 18px; padding: 0 0 0 4px; background-color: rgba(255, 255, 255, 0.05); border-width: 1px; border-color: rgba(167, 139, 250, 0.22); border-radius: 0 3px 3px 0; }
 .settings-row-match .settings-row-body { border-color: rgba(167, 139, 250, 0.55); }
-.settings-col { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; -unity-text-align: middle-left; }
 .settings-col-name { width: 150px; flex-shrink: 1; min-width: 60px; }
 .settings-col-kind { width: 80px; flex-shrink: 1; min-width: 40px; }
 .settings-col-default { width: 140px; flex-shrink: 1; min-width: 36px; }
@@ -58,14 +53,21 @@
 .settings-add-button { margin-left: 0; padding-left: 10px; padding-right: 10px; }
 .settings-add-separator { height: 1px; margin-bottom: 8px; background-color: rgba(167, 139, 250, 0.35); }
 /* Preset table: one row per controlled Setting, one column per tier (08b row 7). */
-.settings-preset-head, .settings-preset-row { flex-direction: row; align-items: center; margin-bottom: 2px; }
-.settings-preset-head { -unity-font-style: bold; font-size: 11px; color: rgba(255, 255, 255, 0.7); }
-.settings-preset-name { width: 30%; min-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.settings-preset-slot { flex-grow: 1; flex-basis: 0; min-width: 40px; margin-left: 2px; margin-right: 2px; }
-.settings-preset-head { background-color: rgba(255, 255, 255, 0.06); border-bottom-width: 1px; border-bottom-color: rgba(255, 255, 255, 0.25); border-top-width: 1px; border-top-color: rgba(255, 255, 255, 0.12); padding-top: 2px; padding-bottom: 2px; margin-bottom: 4px; }
-.settings-preset-header-slot { border-left-width: 1px; border-left-color: rgba(255, 255, 255, 0.2); margin-left: 0; margin-right: 0; padding-left: 2px; }
+
+/* List header: a soft purple strip with light text, like the purple of the Category names. */
+.settings-head { font-size: 10px; -unity-font-style: bold; color: rgb(221, 214, 254); margin: 0; padding: 6px 8px 6px 0; background-color: rgba(167, 139, 250, 0.16); border-bottom-width: 1px; border-bottom-color: rgba(167, 139, 250, 0.6); }
+.settings-head-body { flex-grow: 1; min-width: 0; padding: 0 0 0 5px; }
+.settings-head-body .settings-separated { border-left-color: rgba(0, 0, 0, 0); }
+.settings-group-title { font-size: 11px; -unity-font-style: bold; color: rgb(196, 181, 253); margin: 8px 0 0 0; padding: 4px 8px; background-color: rgba(0, 0, 0, 0.3); border-width: 1px 0 1px 0; border-color: rgba(167, 139, 250, 0.3); }
+.settings-col { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; -unity-text-align: middle-left; padding: 0 10px 0 6px; }
+/* Preset table: every row is one line: name, one same-width slot per tier, remove. */
+.settings-preset-head, .settings-preset-row { flex-direction: row; align-items: center; min-height: 22px; margin: 0 0 2px 0; }
+.settings-preset-head { -unity-font-style: bold; font-size: 11px; color: rgb(221, 214, 254); background-color: rgba(167, 139, 250, 0.16); border-bottom-width: 1px; border-bottom-color: rgba(167, 139, 250, 0.6); padding: 4px 0; margin-bottom: 4px; }
+.settings-preset-name { width: 150px; flex-shrink: 0; margin: 0; padding: 0 6px; -unity-text-align: middle-left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-preset-slot { flex-grow: 1; flex-basis: 0; flex-shrink: 1; min-width: 40px; margin: 0 2px; align-self: stretch; justify-content: center; }
+.settings-preset-slot > * { margin: 0; flex-grow: 0; }
+.settings-preset-header-slot { border-left-width: 1px; border-left-color: rgba(167, 139, 250, 0.35); }
 .settings-preset-header-label { -unity-text-align: middle-center; white-space: normal; }
-.settings-preset-cell { flex-grow: 1; flex-basis: 0; min-width: 40px; margin-left: 2px; margin-right: 2px; white-space: normal; }
 .settings-preset-cell .unity-base-field__label { display: none; }
-.settings-preset-remove { width: 20px; margin-left: 2px; }
+.settings-preset-remove { width: 24px; flex-shrink: 0; margin: 0 2px; padding: 0; }
 .settings-preset-table > .unity-button { align-self: flex-start; margin-top: 4px; }
