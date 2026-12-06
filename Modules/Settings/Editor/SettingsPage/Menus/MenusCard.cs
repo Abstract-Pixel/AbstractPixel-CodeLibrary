@@ -1,0 +1,99 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace AbstractPixel.Settings.Editor
+{
+    /// <summary>Card 3 "Menus with keyboard and controller": one line per Settings menu, and Fix navigation for the ones that lack it.</summary>
+    internal static class MenusCard
+    {
+        // The prefab scan loads every prefab, so it runs on a click and the result stays until the next click.
+        private static List<TabController> prefabMenus;
+
+        internal static VisualElement Create(System.Action rebuild)
+        {
+            VisualElement section = PageParts.Section("3. Menus with keyboard and controller", "Checks that every Settings menu can be used without a mouse.", out VisualElement card);
+            List<TabController> menus = SettingsMenuFinder.InOpenScenes();
+            if (prefabMenus != null)
+            {
+                menus.AddRange(prefabMenus);
+            }
+            if (menus.Count == 0)
+            {
+                card.Add(PageParts.Hint("No Settings menu in the open scenes. Open the scene with your menu, or look in the prefabs."));
+            }
+            foreach (TabController menu in menus)
+            {
+                card.Add(MenuLine(menu, rebuild));
+            }
+            VisualElement buttons = PageParts.ButtonLine();
+            Button lookInPrefabs = PageParts.LeftButton("Look in prefabs", () => LookInPrefabs(rebuild));
+            lookInPrefabs.tooltip = "Loads every prefab in Assets to find Settings menus. It can take a moment in a big project.";
+            buttons.Add(lookInPrefabs);
+            card.Add(buttons);
+            card.Add(PageParts.Hint("The Settings setup and Fill Rows add navigation for you. This only catches menus made by hand."));
+            return section;
+        }
+
+        private static VisualElement MenuLine(TabController menu, System.Action rebuild)
+        {
+            string name = MenuName(menu);
+            MenuNavigation navigation = MenuNavigationCheck.Read(menu);
+            if (navigation == MenuNavigation.Spatial)
+            {
+                return PageParts.StatusLine(true, name + " moves with arrows, D-pad and stick.");
+            }
+            string problem = navigation == MenuNavigation.OlderOnly
+                ? name + " uses the retired AutoVerticalNavigation. It still works, but Fix navigation adds the new AutoSpatialNavigation."
+                : name + " has no navigation, so a controller cannot use it.";
+            HelpBox box = new HelpBox(problem, HelpBoxMessageType.Warning);
+            box.AddToClassList("gm-problem");
+            VisualElement actions = new VisualElement();
+            actions.AddToClassList("gm-help-actions");
+            Button fix = new Button(() => FixNavigation(menu, rebuild));
+            fix.text = "Fix navigation";
+            fix.tooltip = "Adds AutoSpatialNavigation to the menu. Undo works. Nothing is removed.";
+            actions.Add(fix);
+            Button show = new Button(() => Show(menu));
+            show.text = "Show";
+            show.tooltip = "Selects the menu so you can see it.";
+            actions.Add(show);
+            box.Add(actions);
+            return box;
+        }
+
+        private static string MenuName(TabController menu)
+        {
+            string place = menu.gameObject.scene.IsValid() ? menu.gameObject.scene.name : AssetDatabase.GetAssetPath(menu.gameObject);
+            return "'" + menu.name + "' (" + place + ")";
+        }
+
+        private static void FixNavigation(TabController menu, System.Action rebuild)
+        {
+            MenuNavigationCheck.Fix(menu);
+            if (menu.gameObject.scene.IsValid() && !EditorUtility.IsPersistent(menu))
+            {
+                EditorSceneManager.MarkSceneDirty(menu.gameObject.scene);
+            }
+            else
+            {
+                AssetDatabase.SaveAssetIfDirty(menu.gameObject);
+            }
+            rebuild();
+        }
+
+        private static void Show(TabController menu)
+        {
+            Selection.activeObject = menu.gameObject;
+            EditorGUIUtility.PingObject(menu.gameObject);
+        }
+
+        private static void LookInPrefabs(System.Action rebuild)
+        {
+            prefabMenus = SettingsMenuFinder.InPrefabs();
+            rebuild();
+        }
+    }
+}

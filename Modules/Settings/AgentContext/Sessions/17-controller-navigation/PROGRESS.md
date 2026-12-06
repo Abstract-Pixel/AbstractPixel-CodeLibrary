@@ -12,7 +12,7 @@ Start commit 0a538115. Start size about 60k (not read at step 0; first reading 1
 - [ ] Row 3 sliders/dropdowns
 - [ ] Row 4 Rally on spatial (checker)
 - [ ] Row 5 Rally build walk (checker)
-- [ ] Row 6 card 3 + Fix navigation
+- [x] Row 6 card 3 + Fix navigation (batch 7)
 - [x] Row 7 AutoVerticalNavigation to Deprecated (batch 3; tests not run)
 - [x] Row 8 split AutoSpatialNavigation (batch 3; lint on old names open)
 
@@ -47,3 +47,7 @@ Start commit 0a538115. Start size about 60k (not read at step 0; first reading 1
 - Done: findings 1 and 2 fixed and checked in Rally Play; 17d confirmed (Main Menu only), owner fix written in BUILD-NOTES-batch6.md.
 - Open: row 6 (card 3 + Fix navigation), Lab rows 1-3, a Rally dev build of today's fixes if the checker wants one.
 - Rally clone has uncommitted copies of Core navigation (batch 5), Settings runtime and today's fixes.
+
+## Handover (batch 7)
+- Done: row 6. Card 3 lists menus, Fix navigation adds AutoSpatialNavigation with Undo, Show selects, Look in prefabs scans prefabs. Notes: BUILD-NOTES-batch7.md. Stills in stills/card3-*.png.
+- Open: Lab rows 1-3 PLAY, a Rally dev build of the fixes if the checker wants one.
