@@ -23,3 +23,10 @@ Not done: clip not re-recorded; Rally unchanged.
 ## B2 changed (controller decision)
 Fix navigation on a prefab file no longer saves the file. It opens the prefab in Prefab Mode, adds AutoSpatialNavigation to the menu with Undo and selects it; the log says "Opened in Prefab Mode: save the prefab to keep the fix." The developer saves the normal way.
 Real click in the Lab (Look in prefabs, then Fix navigation on a temp menu prefab), then the stage saved: IDs did not change; the diff is the new component (3 lines in the component list plus its block) and a few RectTransform/scroll values the Prefab Mode layout recalculated. Temp prefab deleted. Tests: PrefabMode_AddsInStage, PrefabMode_WrongPath. Settings 180/180, lint 0.
+
+## Gameplay tab follow-up
+- Camera Shake: not in the Lab Registry (never was; CameraShakeSetting is only in GmStrangerTest's Settings Registry, where the owner's screenshot came from). So it is data, not a bug: Fill Rows adds a Row for every enabled Setting of the Registry it is given.
+- Reset to Defaults: its Image was white at 15% alpha, unreadable over bright sky once the tab got shorter. Now black at 40% on the four Reset buttons of BaseSettingsMenu.prefab (text edit, IDs kept).
+- Header indent: "Mouse"/"Controller" now has the same 14 px inset as the Row labels.
+- If the selected Row is hidden by a device switch, the toggler selects the closest Row by height next frame (partner in the other pair). Test: ClosestRow_ByHeight. Settings 181/181, lint 0.
+- Dropped presses in the filled menu were NOT the toggler: with the togglers switched off they continued. Cause is my driver: a virtual pad D-pad press (GamepadState with a DpadDown button) is dropped about half the time; the virtual left stick (stick:0,1) registers every time (Vertical>Horizontal>tab button>...>Back>tab button all moved). Walks and the clip use the stick for up/down.

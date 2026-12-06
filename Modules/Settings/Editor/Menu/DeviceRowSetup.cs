@@ -11,6 +11,9 @@ namespace AbstractPixel.Settings.Editor
     /// </summary>
     internal static class DeviceRowSetup
     {
+        // Same inset as the label of a Row (the Row prefabs' left padding), so the header lines up with the labels.
+        private const float HEADER_INSET = 14f;
+
         /// <summary>Families a Row is shown for. Before any input (Unknown) the keyboard and mouse Rows show.</summary>
         internal static List<DeviceFamily> FamiliesFor(bool forGamepad)
         {
@@ -71,6 +74,7 @@ namespace AbstractPixel.Settings.Editor
                 {
                     textProperty.stringValue = text;
                     data.FindProperty("m_fontStyle").intValue = 1;
+                    data.FindProperty("m_margin").vector4Value = new Vector4(HEADER_INSET, 0, 0, 0);
                     data.ApplyModifiedPropertiesWithoutUndo();
                 }
             }

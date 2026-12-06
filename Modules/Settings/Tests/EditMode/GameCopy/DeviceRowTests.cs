@@ -64,5 +64,22 @@ namespace AbstractPixel.Settings.Tests
             DeviceRowSetup.Show(panel.transform, mouseRow, false);
             Assert.AreEqual(2, panel.GetComponents<DeviceFamilyVisibilityToggler>().Length);
         }
+
+        [Test]
+        public void ClosestRow_ByHeight()
+        {
+            UnityEngine.UI.Selectable high = MakeSelectable("High", 300f);
+            UnityEngine.UI.Selectable low = MakeSelectable("Low", 100f);
+            UnityEngine.UI.Selectable result = DeviceFamilyVisibilityToggler.ClosestTo(new Vector3(0f, 120f, 0f), new[] { high, low });
+            Assert.AreSame(low, result);
+        }
+
+        private UnityEngine.UI.Selectable MakeSelectable(string name, float height)
+        {
+            GameObject row = new GameObject(name, typeof(RectTransform), typeof(UnityEngine.UI.Button));
+            row.transform.SetParent(panel.transform);
+            row.transform.position = new Vector3(0f, height, 0f);
+            return row.GetComponent<UnityEngine.UI.Selectable>();
+        }
     }
 }
