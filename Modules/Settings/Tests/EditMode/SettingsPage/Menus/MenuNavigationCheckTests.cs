@@ -5,6 +5,7 @@ using AbstractPixel.Core.UI;
 using AbstractPixel.Settings.Editor;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace AbstractPixel.Settings.Tests
@@ -113,34 +114,50 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void PrefabFix_AddsAndSaves()
+        public void PrefabMode_AddsInStage()
         {
-            TabController prefabMenu = MakePrefabMenu();
+            MakePrefabMenu();
             try
             {
-                bool added = MenuNavigationCheck.FixPrefabFile(TEMP_PREFAB, "Test menu");
+                bool added = MenuNavigationCheck.FixInPrefabMode(TEMP_PREFAB, "Test menu");
 
                 Assert.IsTrue(added);
-                TabController saved = AssetDatabase.LoadAssetAtPath<GameObject>(TEMP_PREFAB).GetComponentInChildren<TabController>(true);
-                Assert.AreEqual(MenuNavigation.Spatial, MenuNavigationCheck.Read(saved));
+                PrefabStage stage = PrefabStageUtility.GetCurrentPrefabStage();
+                TabController inStage = stage.prefabContentsRoot.GetComponentInChildren<TabController>(true);
+                Assert.AreEqual(MenuNavigation.Spatial, MenuNavigationCheck.Read(inStage));
+                TabController onDisk = AssetDatabase.LoadAssetAtPath<GameObject>(TEMP_PREFAB).GetComponentInChildren<TabController>(true);
+                Assert.AreEqual(MenuNavigation.None, MenuNavigationCheck.Read(onDisk));
             }
             finally
             {
+                LeavePrefabMode();
                 AssetDatabase.DeleteAsset(TEMP_PREFAB);
             }
         }
 
         [Test]
-        public void PrefabFix_WrongPath()
+        public void PrefabMode_WrongPath()
         {
             MakePrefabMenu();
             try
             {
-                Assert.IsFalse(MenuNavigationCheck.FixPrefabFile(TEMP_PREFAB, "No such object"));
+                Assert.IsFalse(MenuNavigationCheck.FixInPrefabMode(TEMP_PREFAB, "No such object"));
             }
             finally
             {
+                LeavePrefabMode();
                 AssetDatabase.DeleteAsset(TEMP_PREFAB);
+            }
+        }
+
+        // Drops the change so Unity does not ask to save when the stage closes.
+        private static void LeavePrefabMode()
+        {
+            PrefabStage stage = PrefabStageUtility.GetCurrentPrefabStage();
+            if (stage != null)
+            {
+                stage.ClearDirtiness();
+                StageUtility.GoToMainStage();
             }
         }
     }

@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using AbstractPixel.Core.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace AbstractPixel.Settings.Editor
@@ -25,7 +26,7 @@ namespace AbstractPixel.Settings.Editor
         }
 
         // Adds AutoSpatialNavigation with Undo. Never removes anything. Does nothing if the menu already has it.
-        // For a menu inside a prefab file use FixPrefabFile: Unity does not allow adding to a prefab asset directly.
+        // For a menu inside a prefab file use FixInPrefabMode: Unity does not allow adding to a prefab asset directly.
         internal static void Fix(TabController menu)
         {
             if (Read(menu) == MenuNavigation.Spatial)
@@ -36,27 +37,32 @@ namespace AbstractPixel.Settings.Editor
             EditorUtility.SetDirty(menu.gameObject);
         }
 
-        // Opens the prefab file, adds the script to the menu object at the same place in the hierarchy and saves the file.
-        // Undo does not cover prefab files. Returns false when the menu was not found or already has navigation.
-        internal static bool FixPrefabFile(string prefabPath, string menuPathInPrefab)
+        // Opens the prefab in Prefab Mode and adds the script to the menu object at the same place in the hierarchy, with Undo.
+        // Nothing is written to the prefab file: the developer sees the change and saves the prefab the normal way, so the
+        // file keeps its IDs. Returns false when the menu was not found or already has navigation.
+        internal static bool FixInPrefabMode(string prefabPath, string menuPathInPrefab)
         {
-            GameObject contents = PrefabUtility.LoadPrefabContents(prefabPath);
-            try
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (prefab == null || AssetDatabase.OpenAsset(prefab) == false)
             {
-                Transform menuObject = menuPathInPrefab.Length == 0 ? contents.transform : contents.transform.Find(menuPathInPrefab);
-                TabController menu = menuObject != null ? menuObject.GetComponent<TabController>() : null;
-                if (menu == null || Read(menu) == MenuNavigation.Spatial)
-                {
-                    return false;
-                }
-                menu.gameObject.AddComponent<AutoSpatialNavigation>();
-                PrefabUtility.SaveAsPrefabAsset(contents, prefabPath);
-                return true;
+                return false;
             }
-            finally
+            PrefabStage stage = PrefabStageUtility.GetCurrentPrefabStage();
+            if (stage == null)
             {
-                PrefabUtility.UnloadPrefabContents(contents);
+                return false;
             }
+            Transform root = stage.prefabContentsRoot.transform;
+            Transform menuObject = menuPathInPrefab.Length == 0 ? root : root.Find(menuPathInPrefab);
+            TabController menu = menuObject != null ? menuObject.GetComponent<TabController>() : null;
+            if (menu == null || Read(menu) == MenuNavigation.Spatial)
+            {
+                return false;
+            }
+            Fix(menu);
+            EditorSceneManager.MarkSceneDirty(stage.scene);
+            Selection.activeGameObject = menu.gameObject;
+            return true;
         }
 
         private static bool HasNavigation<T>(TabController menu) where T : Component

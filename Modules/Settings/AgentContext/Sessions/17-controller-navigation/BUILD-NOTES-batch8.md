@@ -19,3 +19,7 @@ Not done: clip not re-recorded; Rally unchanged.
 - Tests: DeviceRowTests (7). Settings 180/180, lint 0.
 - Stills: stills/gameplay-before.png, gameplay-after-mouse.png, gameplay-after-gamepad.png (virtual keyboard / virtual gamepad in Play).
 - RISK for the controller: Fix navigation on a prefab FILE (B2) uses SaveAsPrefabAsset, which on Unity 7 alpha renumbered IDs of an existing prefab. A menu prefab fixed that way could lose references held by other assets. Needs a decision (text edit instead?).
+
+## B2 changed (controller decision)
+Fix navigation on a prefab file no longer saves the file. It opens the prefab in Prefab Mode, adds AutoSpatialNavigation to the menu with Undo and selects it; the log says "Opened in Prefab Mode: save the prefab to keep the fix." The developer saves the normal way.
+Real click in the Lab (Look in prefabs, then Fix navigation on a temp menu prefab), then the stage saved: IDs did not change; the diff is the new component (3 lines in the component list plus its block) and a few RectTransform/scroll values the Prefab Mode layout recalculated. Temp prefab deleted. Tests: PrefabMode_AddsInStage, PrefabMode_WrongPath. Settings 180/180, lint 0.

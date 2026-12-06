@@ -84,7 +84,7 @@ namespace AbstractPixel.Settings.Editor
         {
             if (IsInPrefabFile(menu))
             {
-                FixPrefabFile(menu, rebuild);
+                FixInPrefabMode(menu, rebuild);
                 return;
             }
             MenuNavigationCheck.Fix(menu);
@@ -92,12 +92,12 @@ namespace AbstractPixel.Settings.Editor
             rebuild();
         }
 
-        private static void FixPrefabFile(TabController menu, System.Action rebuild)
+        private static void FixInPrefabMode(TabController menu, System.Action rebuild)
         {
             string prefabPath = AssetDatabase.GetAssetPath(menu.gameObject);
-            bool added = MenuNavigationCheck.FixPrefabFile(prefabPath, PathFromRoot(menu.transform));
+            bool added = MenuNavigationCheck.FixInPrefabMode(prefabPath, PathFromRoot(menu.transform));
             Debug.Log("[Settings] " + (added
-                ? "Added AutoSpatialNavigation to the menu in " + prefabPath + ". Undo does not cover prefab files; use version control to go back."
+                ? "Opened in Prefab Mode: save the prefab to keep the fix. (" + prefabPath + ")"
                 : "Nothing changed in " + prefabPath + ": the menu was not found or already has navigation."));
             prefabMenus = SettingsMenuFinder.InPrefabs();
             rebuild();
