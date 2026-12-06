@@ -56,7 +56,9 @@ to read one of those, stop that step, write "BLOCKED" in the report with what yo
 
 ## Checking your work
 
-Use the `unity-pipeline` skill to drive the Editor. Run the game in Play mode and send real input events (for example
+Before you start, load the `unity-cli` skill and the `unity-pipeline` skill with the Skill tool, and run
+`unity command editor status` to see the Editor answer. Use them for every Editor action: compile, Play mode, input,
+screenshots. These skills are about Unity only, so reading them is allowed. Run the game in Play mode and send real input events (for example
 `InputSystem.QueueStateEvent` on a keyboard and a gamepad device from an editor script), and look at what the player
 sees after every step. Take a few screenshots from inside the Editor (never a capture of the whole desktop) and keep
 them in `Stills/`.
