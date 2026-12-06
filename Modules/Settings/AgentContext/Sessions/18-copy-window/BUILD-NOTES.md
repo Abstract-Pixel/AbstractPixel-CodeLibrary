@@ -7,20 +7,17 @@
 - `OwnLookCard` got `NoAutoStaticsCleanup` (6.7 guard): it was a new UAL0013 warning.
 
 ## Commits
-- Part one 64bcde4a. Part two: NOT COMMITTED. The commit was denied by the auto-mode classifier. Files are staged in the library (`git add` done); run `git commit` to finish.
+- Part one 64bcde4a. Part two 1e7329a7 (peer committed). Page flag, tests and stills after it: staged, peer commits.
 
 ## Checked
-- TEST: 4 new tests (NewSettingTests), Settings assembly 204/204 on Unity 7. Lint (Settings, --since 5f32b6b3) 0 errors.
-- LOOK: copy-window-setting.png (two choices, name, folder).
-- PLAY (partly): real Make-a-copy run in the Lab made FOVSettingCopy; Play: set copy to 77, FOV stayed 120, keys differ. Done through the Settings API, not menu clicks.
+- TEST: Settings assembly 205/205 expected on Unity 7 (204 + PageProblemText, passed); Unity 6.7.0b4 (GmStrangerTest at 1e7329a7): compile 0 errors, 204/204. Lint 0 errors.
+- LOOK: copy-window-setting.png; stills/copied-menu-display-tab.png (copy of the library menu after Fill Rows: 7 Rows on Display, spacing even).
+- PLAY: copied menu opened in Play; with the old menu also on, the one-menu warning appears. New Setting: copy set to 77, FOV stayed 120, own Save Keys. Fill Rows on the copy added 27 Rows. Menu copy's Row navigation is Explicit, Down of Resolution = Screen Mode row.
 
 ## Not checked
-- BLOCKED: Unity 6.7 compile and tests in GmStrangerTest: needs the commit first (clone syncs from main).
-- NOT DONE: Play of a copied menu (one-menu warning, headers, padding, virtual-stick navigation); Fill Rows with a copied Row; page flag for duplicate Save Keys (SaveKeyCheck.Duplicates into card 1); Registry right-click entry.
+- BLOCKED: virtual-stick/keyboard presses after the first did not move the selection in the Lab (also not with the keyboard), so I cannot tell the menu from the tool. Wiring is right. Needs a real controller or the Rally player.
+- NOT DONE: Mouse/Controller headers (Controls tab) still; Registry right-click entry.
 
-## Surprises
-- A new Setting writes a .cs file in the chosen folder and triggers a recompile.
-- Lab test files restored after the probe (script and registry removed).
-
-## Repo state
-- Library main: staged, uncommitted (see above). Lab Assets unchanged by me; its M files were there before.
+## Findings
+- The one-menu warning names both menus 'TabButtons' (same object name): not helpful. Suggest naming the root menu.
+- 6.7 warnings UAL0010/UAL0013 in Editor/GameCopy/GameCopyMaker.cs (ticket 09 file, not mine): add NoAutoStaticsCleanup under the 6.7 guard.

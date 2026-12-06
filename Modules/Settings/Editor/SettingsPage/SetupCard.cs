@@ -23,6 +23,11 @@ namespace AbstractPixel.Settings.Editor
             if (registry != null)
             {
                 card.Add(PageParts.StatusLine(true, "Saved with the save system (v2)."));
+                string keyProblem = SaveKeyCheck.PageProblem(registry);
+                if (keyProblem != null)
+                {
+                    card.Add(PageParts.StatusLine(false, keyProblem));
+                }
             }
             else
             {

@@ -23,6 +23,17 @@ namespace AbstractPixel.Settings.Editor
             return duplicates;
         }
 
+        /// <summary>The plain-words problem the page shows when two Settings share a Save Key, or null when all is fine.</summary>
+        internal static string PageProblem(SettingsRegistry registry)
+        {
+            List<string> duplicates = Duplicates(registry);
+            if (duplicates.Count == 0)
+            {
+                return null;
+            }
+            return "Two Settings share the Save Key '" + string.Join("', '", duplicates) + "'. They overwrite each other's saved value. Give one of them its own class name.";
+        }
+
         /// <summary>False, with the reason in plain words, when the Registry already has a Setting with this Save Key.</summary>
         internal static bool CanAdd(SettingsRegistry registry, ISettingBackend setting, out string why)
         {

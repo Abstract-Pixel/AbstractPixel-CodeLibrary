@@ -150,6 +150,21 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
+        public void PageProblemText()
+        {
+            SettingsRegistry registry = ScriptableObject.CreateInstance<SettingsRegistry>();
+            SettingsCategoryGroup group = new SettingsCategoryGroup();
+            group.Settings.Add(new FOVSetting());
+            registry.AllSettingsList.Add(group);
+            Assert.IsNull(SaveKeyCheck.PageProblem(registry));
+
+            group.Settings.Add(new FOVSetting());
+
+            StringAssert.Contains("FOVSetting", SaveKeyCheck.PageProblem(registry));
+            StringAssert.Contains("overwrite", SaveKeyCheck.PageProblem(registry));
+        }
+
+        [Test]
         public void SameKey_CannotBeAdded()
         {
             SettingsRegistry registry = ScriptableObject.CreateInstance<SettingsRegistry>();
