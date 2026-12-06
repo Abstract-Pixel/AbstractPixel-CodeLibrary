@@ -1,6 +1,7 @@
 // Still reads the retired AutoVerticalNavigation so menus that keep it go on working.
 #pragma warning disable CS0618
 using AbstractPixel.Core;
+using AbstractPixel.Core.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -33,11 +34,15 @@ namespace AbstractPixel.Settings
 
         private bool isInitialized;
         private TabData pendingTabData;
+        private bool pendingMoveIntoPanel = true;
+        private InputAction defaultPreviousTab;
+        private InputAction defaultNextTab;
+        private AutoSpatialNavigation navigation;
         private Coroutine pendingSwitchRoutine;
         private void OnEnable()
         {
-            ListenTo(previousTabControllerAction, HandlePreviousTab);
-            ListenTo(nextTabControllerAction, HandleNextTab);
+            ListenTo(PreviousTabAction(), HandlePreviousTab);
+            ListenTo(NextTabAction(), HandleNextTab);
             WarnIfAnotherMenuIsOpen();
             OpenMenus.Add(this);
 
@@ -54,7 +59,7 @@ namespace AbstractPixel.Settings
                 TabData tabData = tab;
                 if (!isInitialized)
                 {
-                    tab.TabButton.SetTabButtonActionOnSelected(() => OnTabSelected(tabData));
+                    tab.TabButton.SetTabButtonActionOnSelected(() => OnTabSelected(tabData, false));
                 }
 
                 tab.TabPanel.HidePanelImmediate(true);
@@ -69,13 +74,22 @@ namespace AbstractPixel.Settings
             currentTabData.TabPanel.ShowPanel();
             currentTabData.TabButton.SetVisualState(true);
             LeaveListUpToTabButton(currentTabData);
+            ListenForNavigationBuilt();
+            SendBackDownToShownTab();
             isInitialized = true;
         }
 
         private void OnDisable()
         {
-            StopListening(previousTabControllerAction, HandlePreviousTab);
-            StopListening(nextTabControllerAction, HandleNextTab);
+            StopListening(PreviousTabAction(), HandlePreviousTab);
+            StopListening(NextTabAction(), HandleNextTab);
+            defaultPreviousTab?.Disable();
+            defaultNextTab?.Disable();
+            if (navigation != null)
+            {
+                navigation.NavigationBuilt -= SendBackDownToShownTab;
+                navigation = null;
+            }
             OpenMenus.Remove(this);
 
             // A switch still waiting for its frame is dropped with the menu.
@@ -102,7 +116,9 @@ namespace AbstractPixel.Settings
         /// makes its navigation scripts select from inside that callback, which Unity rejects
         /// ("Attempting to select ... while already selecting an object").
         /// </summary>
-        public void OnTabSelected(TabData _selectedTabData)
+        /// <param name="_moveIntoPanel">True (the shoulder buttons) selects the new tab's first Row. False (a tab button was
+        /// selected) keeps the selection on the tab bar, so Left and Right only walk the tab buttons.</param>
+        public void OnTabSelected(TabData _selectedTabData, bool _moveIntoPanel = true)
         {
             if (_selectedTabData == currentTabData && pendingTabData == null)
             {
@@ -110,6 +126,7 @@ namespace AbstractPixel.Settings
             }
 
             pendingTabData = _selectedTabData;
+            pendingMoveIntoPanel = _moveIntoPanel;
             if (pendingSwitchRoutine == null)
             {
                 pendingSwitchRoutine = StartCoroutine(SwitchTabNextFrame());
@@ -122,10 +139,10 @@ namespace AbstractPixel.Settings
             pendingSwitchRoutine = null;
             TabData targetTabData = pendingTabData;
             pendingTabData = null;
-            SwitchTab(targetTabData);
+            SwitchTab(targetTabData, pendingMoveIntoPanel);
         }
 
-        private void SwitchTab(TabData _selectedTabData)
+        private void SwitchTab(TabData _selectedTabData, bool _moveIntoPanel)
         {
             if (_selectedTabData == null || _selectedTabData == currentTabData)
             {
@@ -140,9 +157,46 @@ namespace AbstractPixel.Settings
 
             // ShowPanel also selects the panel's first option for a controller (TabPanel.SetFirstElementSelected).
             currentTabData = _selectedTabData;
-            currentTabData.TabPanel.ShowPanel();
+            currentTabData.TabPanel.ShowPanel(_moveIntoPanel);
             currentTabData.TabButton.SetVisualState(true);
             LeaveListUpToTabButton(currentTabData);
+            SendBackDownToShownTab();
+        }
+
+        private void ListenForNavigationBuilt()
+        {
+            if (navigation != null)
+            {
+                return;
+            }
+            navigation = GetComponentInParent<AutoSpatialNavigation>(true);
+            if (navigation == null)
+            {
+                navigation = GetComponentInChildren<AutoSpatialNavigation>(true);
+            }
+            if (navigation != null)
+            {
+                navigation.NavigationBuilt += SendBackDownToShownTab;
+            }
+        }
+
+        // Down from the Back button (the button marked StayInLineOnLeftRight) goes to the shown tab's button on every tab.
+        // Without this the spatial search wraps to the first tab button, which switches the tab.
+        private void SendBackDownToShownTab()
+        {
+            if (navigation == null || currentTabData == null)
+            {
+                return;
+            }
+            Selectable shownTabButton = currentTabData.TabButton.GetComponent<Selectable>();
+            foreach (StayInLineOnLeftRight marker in navigation.GetComponentsInChildren<StayInLineOnLeftRight>(true))
+            {
+                Selectable back = marker.GetComponent<Selectable>();
+                Navigation links = back.navigation;
+                links.mode = Navigation.Mode.Explicit;
+                links.selectOnDown = shownTabButton;
+                back.navigation = links;
+            }
         }
 
         // Up from the first Row goes back to the shown tab's button, not to whichever tab button sits above it.
@@ -157,23 +211,43 @@ namespace AbstractPixel.Settings
         }
 
         // The tab actions are optional: a menu copied into a game without them still works with mouse and D-pad.
-        private static void ListenTo(InputActionReference actionReference, Action<InputAction.CallbackContext> handler)
+        private static void ListenTo(InputAction action, Action<InputAction.CallbackContext> handler)
         {
-            if (actionReference == null || actionReference.action == null)
-            {
-                return;
-            }
-            actionReference.action.Enable();
-            actionReference.action.performed += handler;
+            action.Enable();
+            action.performed += handler;
         }
 
-        private static void StopListening(InputActionReference actionReference, Action<InputAction.CallbackContext> handler)
+        private static void StopListening(InputAction action, Action<InputAction.CallbackContext> handler)
         {
-            if (actionReference == null || actionReference.action == null)
+            action.performed -= handler;
+        }
+
+        private InputAction PreviousTabAction()
+        {
+            return ActionOrDefault(previousTabControllerAction, ref defaultPreviousTab, "PreviousTab", "<Keyboard>/1", "<Gamepad>/leftShoulder");
+        }
+
+        private InputAction NextTabAction()
+        {
+            return ActionOrDefault(nextTabControllerAction, ref defaultNextTab, "NextTab", "<Keyboard>/2", "<Gamepad>/rightShoulder");
+        }
+
+        // The game's own action wins. When none is set, the menu makes its own on the gamepad shoulder and a number key.
+        internal static InputAction ActionOrDefault(InputActionReference gameAction, ref InputAction fallback, string name, params string[] bindings)
+        {
+            if (gameAction != null && gameAction.action != null)
             {
-                return;
+                return gameAction.action;
             }
-            actionReference.action.performed -= handler;
+            if (fallback == null)
+            {
+                fallback = new InputAction(name, InputActionType.Button);
+                foreach (string binding in bindings)
+                {
+                    fallback.AddBinding(binding);
+                }
+            }
+            return fallback;
         }
 
         // =========================================================

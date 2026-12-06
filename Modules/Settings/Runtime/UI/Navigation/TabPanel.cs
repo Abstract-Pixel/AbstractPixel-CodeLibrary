@@ -32,7 +32,8 @@ namespace AbstractPixel.Settings
             }
         }
 
-        public void ShowPanel()
+        /// <param name="_selectFirstElement">False when the player is on the tab bar and should stay there.</param>
+        public void ShowPanel(bool _selectFirstElement = true)
         {
             gameObject.SetActive(true);
             BecomeScrollContent();
@@ -41,7 +42,10 @@ namespace AbstractPixel.Settings
                 StopCoroutine(activeFadeRoutine);
             }
             activeFadeRoutine = StartCoroutine(FadeRoutine(1.0f, true, false));
-            SetFirstElementSelected();
+            if (_selectFirstElement)
+            {
+                SetFirstElementSelected();
+            }
         }
 
         // Tabs share one scroll area: the shown tab becomes its content and starts at the top.

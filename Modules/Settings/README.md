@@ -27,3 +27,5 @@ button, "Open Settings setup". With one it lists every Setting, and card 5 "Your
 
 The menu has an empty **Controls** tab for rebinding. Put your rebinding UI (for example from the InputRebinding module)
 under its "Controls Content - put your rebinding UI here" object. Fill Rows leaves this tab alone.
+
+A Row whose Setting cannot bind (the Setting is missing from the Registry or its type is gone) is hidden, not shown empty.

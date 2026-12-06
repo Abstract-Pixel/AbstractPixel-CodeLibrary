@@ -6,6 +6,7 @@
         "AbstractPixel.Settings.Editor",
         "AbstractPixel.Core",
         "UnityEngine.UI",
+        "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

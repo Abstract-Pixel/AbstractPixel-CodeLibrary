@@ -12,7 +12,16 @@ namespace AbstractPixel.Core.UI
     // Links: sets each Selectable's Up/Down/Left/Right neighbours, as a list or by spatial search.
     public partial class AutoSpatialNavigation
     {
+        /// <summary>Raised after every build, so a script that adds its own exits can set them again.</summary>
+        public event System.Action NavigationBuilt;
+
         public void BuildNavigation()
+        {
+            BuildNavigationLinks();
+            NavigationBuilt?.Invoke();
+        }
+
+        private void BuildNavigationLinks()
         {
             ResolveCanvasAndCamera();
 

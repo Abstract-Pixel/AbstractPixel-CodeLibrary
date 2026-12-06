@@ -26,7 +26,11 @@ namespace AbstractPixel.Settings.Editor
             }
             foreach (TabController menu in menus)
             {
-                card.Add(MenuLine(menu, rebuild));
+                // A listed prefab can be deleted or reimported after the scan; its entry is then a destroyed object.
+                if (menu != null)
+                {
+                    card.Add(MenuLine(menu, rebuild));
+                }
             }
             VisualElement buttons = PageParts.ButtonLine();
             Button lookInPrefabs = PageParts.LeftButton("Look in prefabs", () => LookInPrefabs(rebuild));
@@ -64,24 +68,49 @@ namespace AbstractPixel.Settings.Editor
             return box;
         }
 
+        // Named by the menu's root object (the whole menu), not by the object the Tab Controller sits on.
         private static string MenuName(TabController menu)
         {
-            string place = menu.gameObject.scene.IsValid() ? menu.gameObject.scene.name : AssetDatabase.GetAssetPath(menu.gameObject);
-            return "'" + menu.name + "' (" + place + ")";
+            string place = IsInPrefabFile(menu) ? AssetDatabase.GetAssetPath(menu.gameObject) : menu.gameObject.scene.name;
+            return "'" + menu.transform.root.name + "' (" + place + ")";
+        }
+
+        private static bool IsInPrefabFile(TabController menu)
+        {
+            return EditorUtility.IsPersistent(menu);
         }
 
         private static void FixNavigation(TabController menu, System.Action rebuild)
         {
+            if (IsInPrefabFile(menu))
+            {
+                FixPrefabFile(menu, rebuild);
+                return;
+            }
             MenuNavigationCheck.Fix(menu);
-            if (menu.gameObject.scene.IsValid() && !EditorUtility.IsPersistent(menu))
-            {
-                EditorSceneManager.MarkSceneDirty(menu.gameObject.scene);
-            }
-            else
-            {
-                AssetDatabase.SaveAssetIfDirty(menu.gameObject);
-            }
+            EditorSceneManager.MarkSceneDirty(menu.gameObject.scene);
             rebuild();
+        }
+
+        private static void FixPrefabFile(TabController menu, System.Action rebuild)
+        {
+            string prefabPath = AssetDatabase.GetAssetPath(menu.gameObject);
+            bool added = MenuNavigationCheck.FixPrefabFile(prefabPath, PathFromRoot(menu.transform));
+            Debug.Log("[Settings] " + (added
+                ? "Added AutoSpatialNavigation to the menu in " + prefabPath + ". Undo does not cover prefab files; use version control to go back."
+                : "Nothing changed in " + prefabPath + ": the menu was not found or already has navigation."));
+            prefabMenus = SettingsMenuFinder.InPrefabs();
+            rebuild();
+        }
+
+        private static string PathFromRoot(Transform menuObject)
+        {
+            string path = "";
+            for (Transform node = menuObject; node.parent != null; node = node.parent)
+            {
+                path = path.Length == 0 ? node.name : node.name + "/" + path;
+            }
+            return path;
         }
 
         private static void Show(TabController menu)

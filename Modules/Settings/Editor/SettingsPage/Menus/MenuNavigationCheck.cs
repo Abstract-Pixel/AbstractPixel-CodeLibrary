@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using AbstractPixel.Core.UI;
 using UnityEditor;
+using UnityEngine;
 
 namespace AbstractPixel.Settings.Editor
 {
@@ -24,6 +25,7 @@ namespace AbstractPixel.Settings.Editor
         }
 
         // Adds AutoSpatialNavigation with Undo. Never removes anything. Does nothing if the menu already has it.
+        // For a menu inside a prefab file use FixPrefabFile: Unity does not allow adding to a prefab asset directly.
         internal static void Fix(TabController menu)
         {
             if (Read(menu) == MenuNavigation.Spatial)
@@ -34,7 +36,30 @@ namespace AbstractPixel.Settings.Editor
             EditorUtility.SetDirty(menu.gameObject);
         }
 
-        private static bool HasNavigation<T>(TabController menu) where T : UnityEngine.Component
+        // Opens the prefab file, adds the script to the menu object at the same place in the hierarchy and saves the file.
+        // Undo does not cover prefab files. Returns false when the menu was not found or already has navigation.
+        internal static bool FixPrefabFile(string prefabPath, string menuPathInPrefab)
+        {
+            GameObject contents = PrefabUtility.LoadPrefabContents(prefabPath);
+            try
+            {
+                Transform menuObject = menuPathInPrefab.Length == 0 ? contents.transform : contents.transform.Find(menuPathInPrefab);
+                TabController menu = menuObject != null ? menuObject.GetComponent<TabController>() : null;
+                if (menu == null || Read(menu) == MenuNavigation.Spatial)
+                {
+                    return false;
+                }
+                menu.gameObject.AddComponent<AutoSpatialNavigation>();
+                PrefabUtility.SaveAsPrefabAsset(contents, prefabPath);
+                return true;
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(contents);
+            }
+        }
+
+        private static bool HasNavigation<T>(TabController menu) where T : Component
         {
             return menu.GetComponentInParent<T>(true) != null || menu.GetComponentInChildren<T>(true) != null;
         }

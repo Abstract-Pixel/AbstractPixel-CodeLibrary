@@ -102,5 +102,46 @@ namespace AbstractPixel.Settings.Tests
 
             Assert.AreEqual(MenuNavigation.None, MenuNavigationCheck.Read(menu));
         }
+
+        private const string TEMP_PREFAB = "Assets/MenuNavigationCheckTemp.prefab";
+
+        private TabController MakePrefabMenu()
+        {
+            MakeMenu();
+            PrefabUtility.SaveAsPrefabAsset(root, TEMP_PREFAB);
+            return AssetDatabase.LoadAssetAtPath<GameObject>(TEMP_PREFAB).GetComponentInChildren<TabController>(true);
+        }
+
+        [Test]
+        public void PrefabFix_AddsAndSaves()
+        {
+            TabController prefabMenu = MakePrefabMenu();
+            try
+            {
+                bool added = MenuNavigationCheck.FixPrefabFile(TEMP_PREFAB, "Test menu");
+
+                Assert.IsTrue(added);
+                TabController saved = AssetDatabase.LoadAssetAtPath<GameObject>(TEMP_PREFAB).GetComponentInChildren<TabController>(true);
+                Assert.AreEqual(MenuNavigation.Spatial, MenuNavigationCheck.Read(saved));
+            }
+            finally
+            {
+                AssetDatabase.DeleteAsset(TEMP_PREFAB);
+            }
+        }
+
+        [Test]
+        public void PrefabFix_WrongPath()
+        {
+            MakePrefabMenu();
+            try
+            {
+                Assert.IsFalse(MenuNavigationCheck.FixPrefabFile(TEMP_PREFAB, "No such object"));
+            }
+            finally
+            {
+                AssetDatabase.DeleteAsset(TEMP_PREFAB);
+            }
+        }
     }
 }

@@ -47,6 +47,11 @@ namespace AbstractPixel.Core
         {
             if (InputDeviceTracker.IsMenuNavigationDevice())
             {
+                // A tab button the player just moved to keeps the selection while its panel opens behind it.
+                if (HasUsableSelection())
+                {
+                    return;
+                }
                 EventSystem.current?.SetSelectedGameObject(selectableToSelect?.gameObject);
             }
             else
@@ -109,10 +114,27 @@ namespace AbstractPixel.Core
             StartCoroutine(SelectSelectableAtEndOfFrame());
         }
 
-        private static bool HasUsableSelection()
+        // The screen is the whole canvas this component sits in, so a tab button next to the panel counts as inside,
+        // but a button of another menu (for example the Pause menu behind this one) does not.
+        internal Transform ScreenRoot()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>();
+            return canvas != null ? canvas.rootCanvas.transform : transform;
+        }
+
+        internal static bool IsInsideScreen(GameObject selected, Transform screen)
+        {
+            return selected.transform.IsChildOf(screen);
+        }
+
+        private bool HasUsableSelection()
         {
             EventSystem eventSystem = EventSystem.current;
             if (eventSystem == null || eventSystem.currentSelectedGameObject == null)
+            {
+                return false;
+            }
+            if (!IsInsideScreen(eventSystem.currentSelectedGameObject, ScreenRoot()))
             {
                 return false;
             }
