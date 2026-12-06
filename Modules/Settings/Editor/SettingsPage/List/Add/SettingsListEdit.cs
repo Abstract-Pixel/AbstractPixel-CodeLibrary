@@ -10,7 +10,7 @@ namespace AbstractPixel.Settings.Editor
     /// </summary>
     internal static class SettingsListEdit
     {
-        internal static void Add(SettingsRegistry registry, SettingCategory category, Type settingType)
+        internal static bool Add(SettingsRegistry registry, SettingCategory category, Type settingType)
         {
             object newSetting;
             try
@@ -20,7 +20,7 @@ namespace AbstractPixel.Settings.Editor
             catch (Exception problem)
             {
                 Debug.LogError("[Settings] Add Setting could not make a new " + settingType.Name + ": " + problem.Message + ". Give the class a constructor with no parameters.");
-                return;
+                return false;
             }
             using (SerializedObject registryData = new SerializedObject(registry))
             {
@@ -31,6 +31,7 @@ namespace AbstractPixel.Settings.Editor
                 Undo.SetCurrentGroupName("Add Setting");
                 registryData.ApplyModifiedProperties();
             }
+            return true;
         }
 
         internal static void Remove(SettingsRegistry registry, int groupIndex, int settingIndex)

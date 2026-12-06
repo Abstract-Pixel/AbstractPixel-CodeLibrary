@@ -1,70 +1,55 @@
 using System;
 using System.Collections.Generic;
 using UnityEditor;
-using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 
 namespace AbstractPixel.Settings.Editor
 {
     /// <summary>
-    /// The searchable list behind Add Setting. On a Category tab it adds into that Category; on the All tab each
-    /// Setting type is listed once and opens to its Categories, so the developer picks where the new Setting goes.
+    /// The pop-up list behind Add Setting: a plain Unity menu (mouse, arrow keys and Enter all work). On a Category tab
+    /// it adds into that Category; on the All tab each Setting type opens to its Categories, so the developer picks
+    /// where the new Setting goes.
     /// </summary>
-    internal class AddSettingPicker : AdvancedDropdown
+    internal static class AddSettingPicker
     {
-        private readonly List<Type> choices;
-        private readonly SettingCategory openCategory;
-        private readonly Action<SettingCategory, Type> picked;
-
-        public AddSettingPicker(List<Type> choices, SettingCategory openCategory, Action<SettingCategory, Type> picked) : base(new AdvancedDropdownState())
+        internal static void Show(Rect buttonArea, List<Type> choices, SettingCategory openCategory, Action<SettingCategory, Type> picked)
         {
-            this.choices = choices;
-            this.openCategory = openCategory;
-            this.picked = picked;
-            minimumSize = new Vector2(260, 320);
+            GenericMenu menu = Build(choices, openCategory, picked);
+            menu.DropDown(buttonArea);
         }
 
-        protected override AdvancedDropdownItem BuildRoot()
+        internal static GenericMenu Build(List<Type> choices, SettingCategory openCategory, Action<SettingCategory, Type> picked)
         {
-            AdvancedDropdownItem root = new AdvancedDropdownItem("Add Setting");
-            if (openCategory != SettingCategory.None)
+            GenericMenu menu = new GenericMenu();
+            if (choices.Count == 0)
             {
-                foreach (Type choice in choices)
-                {
-                    root.AddChild(new AddSettingItem(ShownName(choice), openCategory, choice));
-                }
-                return root;
+                menu.AddDisabledItem(new GUIContent("Every Setting class is already in this game"));
+                return menu;
             }
-            // A Setting type has no home Category, so on the All tab each type is listed once and the second click
-            // picks where it goes.
+
             foreach (Type choice in choices)
             {
-                AdvancedDropdownItem typeFolder = new AdvancedDropdownItem(ShownName(choice));
-                AddCategories(typeFolder, choice);
-                root.AddChild(typeFolder);
-            }
-            return root;
-        }
-
-        protected override void ItemSelected(AdvancedDropdownItem item)
-        {
-            if (item is AddSettingItem choice)
-            {
-                picked(choice.Category, choice.SettingType);
-            }
-        }
-
-        private static void AddCategories(AdvancedDropdownItem typeFolder, Type choice)
-        {
-            foreach (SettingCategory category in Enum.GetValues(typeof(SettingCategory)))
-            {
-                if (category == SettingCategory.None)
+                if (openCategory != SettingCategory.None)
                 {
+                    AddItem(menu, ShownName(choice), () => picked(openCategory, choice));
                     continue;
                 }
-                // Search lists only these last entries, so each one names its type as well as its Category.
-                typeFolder.AddChild(new AddSettingItem(ShownName(choice) + " into " + category, category, choice));
+
+                foreach (SettingCategory category in Enum.GetValues(typeof(SettingCategory)))
+                {
+                    if (category != SettingCategory.None)
+                    {
+                        SettingCategory targetCategory = category;
+                        AddItem(menu, ShownName(choice) + "/Into " + category, () => picked(targetCategory, choice));
+                    }
+                }
             }
+            return menu;
+        }
+
+        private static void AddItem(GenericMenu menu, string path, GenericMenu.MenuFunction onPicked)
+        {
+            menu.AddItem(new GUIContent(path), false, onPicked);
         }
 
         private static string ShownName(Type choice)

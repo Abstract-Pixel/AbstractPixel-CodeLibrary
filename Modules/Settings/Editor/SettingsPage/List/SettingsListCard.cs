@@ -210,8 +210,7 @@ namespace AbstractPixel.Settings.Editor
 
         private void ShowPicker(Button add)
         {
-            AddSettingPicker picker = new AddSettingPicker(AddSettingChoices.ForRegistry(registry), openCategory, AddPicked);
-            picker.Show(add.worldBound);
+            AddSettingPicker.Show(add.worldBound, AddSettingChoices.ForRegistry(registry), openCategory, AddPicked);
         }
 
         private void AddPicked(SettingCategory category, Type settingType)
