@@ -89,7 +89,7 @@ Rules that keep the switch safe:
 | 12 | [Stranger test: a new developer sets up Settings without game management](tickets/12-stranger-test.md) | implement | 10 | M5 | done |
 | 13 | [Hardening fixes: the code read and the stranger report](tickets/13-hardening-fixes.md) | implement | 11, 12 | M5 | done |
 | 14 | [Docs pages and the sample](tickets/14-docs-pages-and-sample.md) | docs | 13 | M6 | done |
-| 15 | [Docs window hookup](tickets/15-docs-window.md) | implement | 14 | M6 | open |
+| 15 | [Docs window hookup](tickets/15-docs-window.md) | implement | 14 | M6 | done |
 | 16 | [Owner walk: what only a person can check](tickets/16-owner-walk.md) | task, owner | 14 | M6 | open |
 
 Mega groups: [M1 core](mega/M1-core.md) (02, 03) · [M2 scenes](mega/M2-scenes.md) (04, 05) ·
