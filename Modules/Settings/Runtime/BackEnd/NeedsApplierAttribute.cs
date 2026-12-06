@@ -20,5 +20,11 @@ namespace AbstractPixel.Settings
 
         /// <summary>Which objects get it, in plain words, for example "each Terrain".</summary>
         public string PlaceOnWhat { get; }
+
+        /// <summary>
+        /// True: scene setup adds the Applier to the camera tagged MainCamera only.
+        /// False: it adds it to every object that has the component the Applier requires (its RequireComponent).
+        /// </summary>
+        public bool OnMainCamera { get; set; }
     }
 }

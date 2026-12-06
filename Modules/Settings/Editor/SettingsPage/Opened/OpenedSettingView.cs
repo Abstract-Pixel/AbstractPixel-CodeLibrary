@@ -79,10 +79,10 @@ namespace AbstractPixel.Settings.Editor
         private VisualElement InScenesBox()
         {
             VisualElement box = BoxedFoldout.Create("In scenes", false, out VisualElement content);
-            string needs = SettingRowText.NeedsInScene(backend);
+            string needs = SettingRowText.NeedsInOpenScene(backend);
             bool isNothingNeeded = needs == SettingRowText.NO_SCENE_SETUP;
             string statusText = isNothingNeeded ? "Works in every scene with no setup." : "Needs a " + needs + ".";
-            content.Add(PageParts.StatusLine(isNothingNeeded, statusText));
+            content.Add(PageParts.StatusLine(isNothingNeeded || SettingRowText.IsOkInOpenScene(needs), statusText));
             return box;
         }
     }

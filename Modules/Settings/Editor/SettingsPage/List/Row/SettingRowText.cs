@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace AbstractPixel.Settings.Editor
 {
@@ -77,6 +78,28 @@ namespace AbstractPixel.Settings.Editor
                 return NO_SCENE_SETUP;
             }
             return ObjectNames.NicifyVariableName(needs.ApplierType.Name) + " on " + needs.PlaceOnWhat;
+        }
+
+        /// <summary>What the Setting needs, and whether the open scene has it. Uses the same rule as scene setup.</summary>
+        internal static string NeedsInOpenScene(ISettingBackend setting)
+        {
+            string needs = NeedsInScene(setting);
+            if (needs == NO_SCENE_SETUP)
+            {
+                return needs;
+            }
+            Scene scene = SceneManager.GetActiveScene();
+            SceneSetupPlan plan = SceneSetupPlan.Find(scene, new[] { setting });
+            if (plan.Missing.Count > 0)
+            {
+                return needs + " (missing in " + scene.name + ")";
+            }
+            return plan.Skipped.Count > 0 ? needs + " (no place for it in " + scene.name + ")" : needs + " (OK in " + scene.name + ")";
+        }
+
+        internal static bool IsOkInOpenScene(string needsInOpenScene)
+        {
+            return needsInOpenScene.Contains("(OK in ");
         }
 
         internal static string Name(ISettingBackend setting)

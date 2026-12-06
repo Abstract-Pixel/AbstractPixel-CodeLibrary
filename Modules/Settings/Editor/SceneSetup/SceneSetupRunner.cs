@@ -1,0 +1,77 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace AbstractPixel.Settings.Editor
+{
+    /// <summary>
+    /// Adds the scene parts the Enabled Settings need, with Undo, and says what it did in one Console line.
+    /// It only adds: nothing is removed or moved.
+    /// </summary>
+    internal static class SceneSetupRunner
+    {
+        internal static SceneSetupResult Apply(Scene scene, IEnumerable<ISettingBackend> settings)
+        {
+            SceneSetupResult result = new SceneSetupResult();
+            SceneSetupPlan plan = SceneSetupPlan.Find(scene, settings);
+            result.Skipped.AddRange(plan.Skipped);
+            foreach (MissingPart part in plan.Missing)
+            {
+                Undo.AddComponent(part.Host, part.ApplierType);
+                result.Added.Add(part.Label);
+            }
+            if (result.Added.Count > 0)
+            {
+                EditorSceneManager.MarkSceneDirty(scene);
+            }
+            return result;
+        }
+
+        /// <summary>The toolbar and the Settings Page call this.</summary>
+        internal static void SetUpOpenScene()
+        {
+            SettingsRegistry registry = SettingsRegistryLookup.Find();
+            if (registry == null)
+            {
+                Debug.LogWarning("[Settings] Set up scene: the project has no Settings Registry yet. Open Project Settings > Abstract Pixel > Settings to create one.");
+                return;
+            }
+            if (PrefabStageUtility.GetCurrentPrefabStage() != null)
+            {
+                Debug.LogWarning("[Settings] Set up scene: Prefab Mode is open. Close it, then set up the scene.");
+                return;
+            }
+            Scene scene = SceneManager.GetActiveScene();
+            Report(scene, Apply(scene, SettingsOf(registry)));
+        }
+
+        internal static IEnumerable<ISettingBackend> SettingsOf(SettingsRegistry registry)
+        {
+            foreach (SettingsCategoryGroup group in registry.AllSettingsList)
+            {
+                foreach (ISettingBackend setting in group.Settings)
+                {
+                    yield return setting;
+                }
+            }
+        }
+
+        internal static void Report(Scene scene, SceneSetupResult result)
+        {
+            if (result.Added.Count > 0)
+            {
+                Debug.Log("Settings added: " + string.Join(", ", result.Added));
+            }
+            else if (result.Skipped.Count == 0)
+            {
+                Debug.Log("Settings: nothing missing in " + scene.name);
+            }
+            foreach (string skipped in result.Skipped)
+            {
+                Debug.LogWarning("[Settings] " + skipped);
+            }
+        }
+    }
+}

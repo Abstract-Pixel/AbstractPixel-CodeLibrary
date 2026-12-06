@@ -51,7 +51,7 @@ namespace AbstractPixel.Settings.Editor
             badge.AddToClassList("gm-rank");
             Add(badge);
 
-            string[] cells = { SettingRowText.Name(setting), SettingRowText.Kind(setting), SettingRowText.DefaultValue(setting), SettingRowText.NeedsInScene(setting) };
+            string[] cells = { SettingRowText.Name(setting), SettingRowText.Kind(setting), SettingRowText.DefaultValue(setting), SettingRowText.NeedsInOpenScene(setting) };
             Add(SettingColumns.Body(cells, _button => MoreClicked?.Invoke(_button)));
         }
 
