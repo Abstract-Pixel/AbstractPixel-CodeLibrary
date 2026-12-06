@@ -119,7 +119,7 @@ then press Fill Rows on each tab.
 ## 4. Moving that menu to game management later
 
 1. Make sure the menu is a **prefab inside Assets** (drag it from the scene into the Project window if needed).
-2. Open game management's setup window, go to the Settings screen step, choose "use my own menu" and pick the prefab.
+2. Open game management's setup window, go to the Settings screen step, choose "Use my own" and pick the prefab.
    It adds a **State Menu Reactor** that shows the first child (Content).
 3. Remove your own open and close: the SetActive entries in On Click and the Escape/B script.
 4. Point the button that opened Settings at a **State Button Requester** for the Settings state.
