@@ -86,8 +86,8 @@ Rules that keep the switch safe:
 | 18 | [Make a copy: menu, Row types, Settings and the Registry](tickets/18-copy-window.md) | implement | 19 | M8 | done |
 | 10 | [README: the front door the stranger reads](tickets/10-readme.md) | docs | 18 | M8 | done |
 | 11 | [Code read: bugs, simpler code, slower code (no fixes)](tickets/11-code-read.md) | task | 10 | M5 | done |
-| 12 | [Stranger test: a new developer sets up Settings without game management](tickets/12-stranger-test.md) | implement | 10 | M5 | building |
-| 13 | [Hardening fixes: the code read and the stranger report](tickets/13-hardening-fixes.md) | implement | 11, 12 | M5 | open |
+| 12 | [Stranger test: a new developer sets up Settings without game management](tickets/12-stranger-test.md) | implement | 10 | M5 | done |
+| 13 | [Hardening fixes: the code read and the stranger report](tickets/13-hardening-fixes.md) | implement | 11, 12 | M5 | building |
 | 14 | [Docs pages and the sample](tickets/14-docs-pages-and-sample.md) | docs | 13 | M6 | open |
 | 15 | [Docs window hookup](tickets/15-docs-window.md) | implement | 14 | M6 | open |
 | 16 | [Owner walk: what only a person can check](tickets/16-owner-walk.md) | task, owner | 14 | M6 | open |
@@ -148,3 +148,4 @@ Anything a later ticket needs goes into that ticket's file under `## From ticket
 - 18 done 2026-12-07. Carried to 13: copied-menu navigation proven only against the library menu (virtual input), not a real controller; 6.7 warnings UAL0010/UAL0013 in Editor/GameCopy/GameCopyMaker.cs (add NoAutoStaticsCleanup under the 6.7 guard).
 - 10 done 2026-12-07.
 - 11 done 2026-12-07. Real findings for 13: C02, C03, C04, C05 (code only), C07, C08, C09, C10, C14, C15 (Sessions/11-code-read/CHECK-REPORT.md); lows from FINDINGS.md as room allows.
+- 12 done 2026-12-07. Stranger (pool Haiku medium, owner OK) REPORT in Sessions/12-stranger-test: rules 4-5 BLOCKED (could not add own Setting, D03), rule 2 FAIL (D07 preset does not change quality or persist, D08 master volume not on AudioListener), input never reached UI in harness (D09), Unity 6.7b4 DX12 crash on Registry select (D05, project moved to DX11). All go to 13.
