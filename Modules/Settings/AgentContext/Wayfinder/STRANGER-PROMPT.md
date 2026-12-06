@@ -44,7 +44,10 @@ Write the game's own scripts under `Assets/Game/`.
   module's `README.md` for saving.
 - Public API scripts of those two modules: a `.cs` file under the module's `Runtime/` folder that declares a public type
   you are about to call, inherit from or add as a component. Open one only when you need that type.
-- Everything a developer sees in the Editor: menus, Project Settings pages, inspectors, the Console.
+- Everything a developer sees in the Editor: menus, Project Settings pages, the Settings onboarding window, the in-Editor
+  docs pages, inspectors, the Console.
+- The project is already set up for you: it compiles with no errors and no pop-ups. Spend your time on the Settings
+  system only. If you do find a compile error or a pop-up, write it down as a difficulty and go on.
 - Unity's own documentation and the web, for Unity itself.
 
 You may **not** read anything else of the library: no `Editor/`, `Tests/`, `Samples/`, `AgentContext/` or
@@ -70,8 +73,11 @@ Write `REPORT.md` in your project folder with these sections.
 5. **Library files I opened,** each with why. Mark any not on the allowed list.
 6. **Code I wrote by hand for the menu.** Each file under `Assets/Game/` that opens, closes or moves focus in a menu:
    its line count and what it does. Then the total. Separately, the lines for your Setting and your Applier.
-7. **What I did not finish.**
-8. **Unity version, tokens used (roughly) and time taken.**
+7. **Readability.** For each window, header, label, button and message you used: was it easy to read and understand at
+   a glance? List each unclear or crowded spot with where it is and what would make it clearer.
+8. **What I did not finish.** Every step must be tried. "Not tested" is not allowed: a step you could not do is
+   BLOCKED, with what you tried and what stopped you.
+9. **Unity version, tokens used (roughly) and time taken.**
 
 If you reach about 250,000 tokens, stop and write the report with what you have. Leave the project in place. Do not
 delete anything.

@@ -51,3 +51,10 @@ shows how raw the standalone path is.
 LIB/Modules/Settings/README.md LIB/Modules/Settings/Runtime
 
 ## From ticket NN
+
+## Owner additions (2026-12-06)
+- Before the stranger starts, the orchestrator (or a builder) makes the test project ready: clean compile, no Console errors, no pop-ups, Editor open. The stranger only sets up and uses the Settings system.
+- The stranger also reports readability: is each window, header, label and message easy to read and understand? Each unclear spot becomes a fix in ticket 13.
+- Every step must be attempted. "Not tested" is not allowed. If a step cannot be done, the stranger writes BLOCKED with what it tried and what stopped it.
+- What the stranger may read: the public API (public types and members only), the README, the docs pages and the onboarding window. It may not open Runtime/Editor internals, internal or private code, tests, AgentContext or samples' source. Give it no file paths beyond those. If it needs something only internals would answer, that is a docs or API gap to report, not a reason to look.
+- Model: the pool's Haiku high session (ticket's choice); Haiku medium is the spare.
