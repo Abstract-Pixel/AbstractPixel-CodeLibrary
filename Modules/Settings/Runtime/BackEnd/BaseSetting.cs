@@ -11,31 +11,41 @@ namespace AbstractPixel.Settings
     /// </summary>
     public abstract class BaseSetting<TValue> : ISettingBackend, ICategoryAssignable, IChangeableSetting
     {
+        /// <summary>False when the developer switched this Setting off in the Registry. A Setting that is not Enabled gets no Row and is not applied.</summary>
         [field: SerializeField]
         public bool IsEnabled { get; protected set; } = true;
 
+        /// <summary>The value now.</summary>
         [field: Header("Saved/Current Data")]
         [field: SerializeField, ReadOnly(true)]
         public TValue CurrentValue { get; protected set; }
 
+        /// <summary>False while a Dependency Rule switches this Setting off. Never saved.</summary>
         public bool IsAvailable { get; private set; } = true;
 
+        /// <summary>The Category of the Registry group this Setting is in.</summary>
         public SettingCategory Category { get; private set; }
 
         [field: Header("Configuration Data")]
+        /// <summary>The name and the description the menu shows. Set both in your constructor.</summary>
         [field: SerializeField]
         public SettingMetadata Metadata { get; protected set; }
 
+        /// <summary>The value a new player starts with, and the one ResetToDefaults restores. Set it in your constructor.</summary>
         [field: SerializeField]
         public TValue DefaultValue { get; protected set; }
 
         [SerializeReference, Polymorphic]
         private List<ISettingDependencyRule> dependencyRulesList = new List<ISettingDependencyRule>();
 
+        /// <summary>Raised after this Setting's value changes, from a Row, from Set or from ResetToDefaults. Gives the new value.</summary>
         public event Action<TValue> OnValueChanged = delegate { };
+        /// <summary>Raised when a Dependency Rule switches this Setting on or off. Gives true when it is now available.</summary>
         public event Action<bool> AvailabilityChanged = delegate { };
+        /// <summary>Raised after the value changes, with this Setting. Use it when you do not know the value type.</summary>
         public event Action<ISettingBackend> BoxedValueChanged = delegate { };
 
+        /// <summary>The name the value is saved under: the class name.</summary>
         public string SaveKey
         {
             get
@@ -44,6 +54,7 @@ namespace AbstractPixel.Settings
             }
         }
 
+        /// <summary>CurrentValue as an object, for code that does not know the value type.</summary>
         public object BoxedValue
         {
             get

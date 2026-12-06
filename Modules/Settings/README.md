@@ -1,31 +1,262 @@
 # Settings
 
-The game's options (graphics, audio, controls, gameplay): one **Registry** lists every Setting, a settings menu shows them
-as Rows, and values are saved with the save system (v2). Words used here are in [GLOSSARY.md](GLOSSARY.md).
+The game's options (graphics, audio, controls, gameplay). One **Registry** lists every Setting, a settings menu shows
+them as Rows, and values are saved for you. Words used here are in [GLOSSARY.md](GLOSSARY.md).
 
-## Set up
+You do not put a manager in any scene. Settings start by themselves before the first scene.
 
-Open **Tools > External Project Tools > Settings > Set Up Settings**. The Settings setup window walks six steps, like the
-save system and game management setup windows:
+## 1. What to install
 
-1. **Pick the folder.** Next ("Create Settings") copies the Registry, the Settings Menu, its Rows and the description
-   panel there (the Game Copy), puts the Registry in Preloaded Assets, and adds an Ultra quality level if missing.
-2. **Registry and Game Copy:** what was made, with Select buttons.
-3. **Ultra quality level:** what changed in Project Settings > Quality.
-4. **The menu and Fill Rows:** one button fills every tab of the menu with a Row per Setting.
-5. **Where the menu goes:** under a Canvas; game management's setup uses this same menu as its Settings screen.
-6. **All set:** what was made and what is left.
+- **Required:** Universal Render Pipeline (URP), Input System, and the library's **Save System** (Settings are saved
+  with it). Set the save system up first: see [its README](../SaveSystem/README.md), section "Quick start"
+  (**Tools > External Project Tools > Save System > Create Config**).
+- **Optional, Cinemachine:** without it, FOV works on a plain Camera, but the camera sensitivity, camera inversion and
+  Camera Shake Settings do nothing.
+- **Optional, BroAudio:** without it, the volume Settings do nothing.
+- A Setting that needs a missing package does nothing and writes one message in the Console that names the package.
 
-The window opens by itself once per Editor session while the project has no Game Copy (tick "Do not open this setup by
-itself again" to stop it). Game management's setup and this window share one Game Copy, in either order: the second one
-finds the first one's menu and copies nothing.
+## 2. Set up (nine steps)
 
-## Afterwards
+1. Open **Tools > External Project Tools > Settings > Set Up Settings**. Press Next on step 1 ("Create Settings"), and
+   pick a folder inside Assets. This makes your **Game Copy**: the Registry, the settings menu prefab, one Row prefab
+   per Row type (slider, dropdown, toggle) and the description panel. It puts the Registry in Player Settings >
+   Preloaded Assets, and adds an Ultra quality level if there is none. The same window opens by itself once per Editor
+   session while the project has no Game Copy.
+2. Open **Project Settings > Abstract Pixel > Settings** (the Settings Page). Tick off the Settings your game does not
+   want. Add your own with **Add Setting** (section 6).
+3. Click a Setting on the page to change its Default and limits.
+4. Fill the Preset table (the Graphics presets) on the same page.
+5. Put the menu prefab from your Game Copy under your Canvas (section 3 shows how to open and close it).
+6. Select the menu in the scene or the prefab, pick a tab, and press **Fill Rows**. Repeat for each tab. Fill Rows
+   makes one Row per Enabled Setting of that tab.
+7. If you want, restyle the Row prefabs in your Game Copy. To make your own copy of the menu or a Row, use card "5. Your own look" on the
+   Settings Page (section 8).
+8. Add what Settings need in each scene (next part).
+9. Press Play.
 
-Edit Settings on the **Settings Page**: Project Settings > Abstract Pixel > Settings. Without a Registry it shows one
-button, "Open Settings setup". With one it lists every Setting, and card 5 "Your own look" points at your menu prefab.
+Brightness, motion blur, anti-aliasing, Camera Shake and UI Scale need nothing in the scene.
 
-The menu has an empty **Controls** tab for rebinding. Put your rebinding UI (for example from the InputRebinding module)
-under its "Controls Content - put your rebinding UI here" object. Fill Rows leaves this tab alone.
+### Scenes: what the Settings need
 
-A Row whose Setting cannot bind (the Setting is missing from the Registry or its type is gone) is hidden, not shown empty.
+A few Settings need a component in the scene: **FOV Setting Applier** on the camera, **Terrain Setting Applier** on
+terrains, and camera sensitivity Appliers on Cinemachine cameras that look around. You can add them by hand, or let the
+Editor do it:
+
+- On the Settings Page, card "4. Scenes": tick **Set up scenes on save** (saving a scene then adds what is missing and
+  says so in the Console), or press **Set up this scene now**.
+- The same tick is in the toolbar next to Play, in a **Settings** drop-down.
+- Not in the toolbar? Right-click the toolbar and turn on Settings.
+
+### Fix navigation
+
+Card "3. Menus with keyboard and controller" on the Settings Page lists your Settings menus. If one cannot be used with a
+keyboard or gamepad, or uses the retired navigation, press **Fix navigation**.
+
+### Settings Page, in short
+
+Left: search box, the Categories and their Settings. Click a Setting to see its fields on the right. A Setting with
+a problem (not in Preloaded Assets, a Row pointing at a missing Setting) shows it in place. A range Setting (slider)
+has Min and Max (what is stored) and Display Min and Max (the number the player sees). Without a Registry, the page shows
+one button, **Open Settings setup**.
+
+## 3. Show the menu without game management
+
+The library has no open/close script. If you do not use game management, you open and close the menu yourself. It is
+about ten lines.
+
+**The shape of the menu.** The menu prefab has an always-on root with one child, **Content**, that holds everything
+you see (tabs, Rows, description panel, Back and Reset To Defaults buttons). Showing or hiding the menu means turning
+**Content** on or off. Content has gamepad navigation, so the first Row is selected when it turns on. Keep this shape
+if you restyle the menu.
+
+**No code for open and close:**
+
+1. Put the menu prefab from your Game Copy under your Canvas. Select its child **Content** and switch it off.
+2. On your own "Settings" button, add an **On Click** entry: drag Content in, pick **GameObject > SetActive**, tick the box.
+3. On the menu's **Back Button**, add an **On Click** entry: drag Content in, pick **GameObject > SetActive**, leave the
+   box empty.
+
+Values save by themselves, so closing needs no save call.
+
+**Escape or gamepad B to close, and focus back on the button.** This is your code. This is the smallest version:
+
+```csharp
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+
+public class CloseSettingsOnCancel : MonoBehaviour
+{
+    [SerializeField] private GameObject content;      // the menu's Content
+    [SerializeField] private GameObject openButton;   // your "Settings" button
+
+    private void Update()
+    {
+        if (content.activeSelf == false)
+        {
+            return;
+        }
+
+        bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+        bool gamepadB = Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
+        if (escape || gamepadB)
+        {
+            content.SetActive(false);
+            EventSystem.current.SetSelectedGameObject(openButton);
+        }
+    }
+}
+```
+
+Put it on any active object, and fill the two fields.
+
+**Without Create Settings (by hand).** In the Project window open `Packages/Abstract Pixel Library/Modules/Settings/Runtime/Prefabs`
+(or `LocalPackages/AbstractPixelLibrary/...` if the library is a local package). Copy the Row prefabs in
+`IndividualPrefabs` and `BaseSettingsMenu` into your folder: select, press Ctrl+D (a plain copy), or right-click >
+**Create > Prefab Variant** (library fixes keep flowing in). On your menu copy, drag your Row copies into the Row slots,
+then press Fill Rows on each tab.
+
+## 4. Moving that menu to game management later
+
+1. Make sure the menu is a **prefab inside Assets** (drag it from the scene into the Project window if needed).
+2. Open game management's setup window, go to the Settings screen step, choose "use my own menu" and pick the prefab.
+   It adds a **State Menu Reactor** that shows the first child (Content).
+3. Remove your own open and close: the SetActive entries in On Click and the Escape/B script.
+4. Point the button that opened Settings at a **State Button Requester** for the Settings state.
+5. Add a **Back Requester** for the Settings state to the menu, and point the Back button's On Click at `BackRequester.Back`.
+6. Check the State Menu Reactor's Content is the **Content** object. Press Play: the button opens Settings, Back and
+   Escape leave it, and the gamepad lands on the first Row.
+
+## 5. Daily use: five calls
+
+```csharp
+using AbstractPixel.Settings;
+
+public class Example : UnityEngine.MonoBehaviour
+{
+    private void Awake()
+    {
+        // 1. Read. Before load it holds the Default.
+        float volume = SettingsActions.Get<MasterVolumeSetting>().CurrentValue;
+
+        // 2. Write: applies, updates Rows, saves about a second later.
+        SettingsActions.Set<MasterVolumeSetting>(0.5f);
+
+        // 3. React to one Setting's changes.
+        SettingsActions.Get<MasterVolumeSetting>().OnValueChanged += newValue => UnityEngine.Debug.Log(newValue);
+
+        // 4. Run when the saved values are read (now, if already read).
+        SettingsActions.WhenLoaded(() => UnityEngine.Debug.Log("Settings ready"));
+    }
+
+    public void ResetAudio()
+    {
+        // 5. Back to Defaults: one Category, or all with no argument.
+        SettingsActions.ResetToDefaults(SettingCategory.Audio);
+    }
+}
+```
+
+These work from any `Awake`. **More:** `SettingsActions.AnySettingChanged` (any Setting; gives the Setting),
+`SettingsActions.HasLoaded`, `SettingsActions.OnSettingsLoaded`. Both Get and Set find the Setting by class, so the
+Registry must list it; if not, the Console error names the Registry.
+
+## 6. Make your own Setting
+
+```csharp
+using AbstractPixel.Settings;
+
+public class RunTimerSetting : BoolSetting
+{
+    public RunTimerSetting()
+    {
+        Metadata = new SettingMetadata { DisplayName = "Run timer", Description = "Show the timer while you play." };
+        DefaultValue = true;
+    }
+}
+```
+
+A Setting that only your code reads needs no more. Base classes: `BoolSetting` (toggle), `FloatSliderSetting` and
+`IntSliderSetting` (slider; set `MinValue`/`MaxValue`), `OptionsSetting<TOption>` (dropdown; call `SetOptions` with the
+values and the texts). One that changes Unity overrides `Apply()`:
+
+```csharp
+using AbstractPixel.Settings;
+using UnityEngine;
+
+public class MyVSyncSetting : OptionsSetting<int>
+{
+    public MyVSyncSetting()
+    {
+        Metadata = new SettingMetadata { DisplayName = "VSync", Description = "Wait for the screen." };
+        SetOptions(new int[] { 0, 1 }, new string[] { "Off", "On" });
+        DefaultValue = 0;
+    }
+
+    protected override void Apply()
+    {
+        QualitySettings.vSyncCount = SelectedOption;
+    }
+}
+```
+
+Then on the Settings Page press **Add Setting**, pick your class and a Category, and press **Fill Rows** on that tab.
+The saved name is the class name. If you rename the class, add `[SettingSaveKey("OldName")]` so old saves still load.
+
+Other hooks you may override (all optional): `ApplyInstantly()` (for a saved value; same as Apply by default),
+`OnLoaded()`, `OnAvailabilityChanged(bool)`.
+
+### Your own Applier
+
+An Applier puts a Setting onto a scene object. You write only `Apply`:
+
+```csharp
+using AbstractPixel.Settings;
+using UnityEngine;
+
+public class HudScaleApplier : SettingApplier<HudScaleSetting>
+{
+    protected override void Apply(HudScaleSetting setting)
+    {
+        transform.localScale = Vector3.one * setting.CurrentValue;
+    }
+}
+
+public class HudScaleSetting : FloatSliderSetting
+{
+    public HudScaleSetting()
+    {
+        Metadata = new SettingMetadata { DisplayName = "HUD size", Description = "Size of the HUD." };
+        MinValue = 0.5f;
+        MaxValue = 1.5f;
+        DefaultValue = 1f;
+    }
+}
+```
+
+Add the Applier to the object. It waits for load, applies once, and applies again on every change.
+
+## 7. When something is wrong
+
+- **"found no Settings Registry"** (Fill Rows, or Set up scene): the project has no Registry yet. Run **Tools > External
+  Project Tools > Settings > Set Up Settings**.
+- **"none is in Preloaded Assets"**: you have more than one Registry. Put the one the game uses in
+  **Project Settings > Player > Preloaded Assets**.
+- **Console error from `Get` naming the Registry:** the Setting class is not in the Registry. Add it with **Add Setting** on the Settings Page.
+- A Row is missing: its Setting is not Enabled, is not in the Registry, or the Row was not made yet. Press **Fill Rows**.
+  A Row whose Setting cannot be found is hidden, not shown empty.
+- Nothing is saved: set up the Save System first (section 1).
+
+## 8. Make a copy
+
+The **Make a copy** window opens from the **Copy the menu** and **Copy a Row type** buttons on card "5. Your own look", from the **Copy…** button of an opened
+Setting on the Settings Page, and from a Registry in the Project window (right-click > **Settings > Make a copy of this
+Registry**). For a Setting it has two choices:
+
+- **Change how it looks:** same Setting, same saved value. You only restyle the copy, and the menu starts using it.
+- **Make a new Setting from this one:** a separate Setting with its own saved value. The old one stays.
+
+Pick the name and folder, then press **Make copy**.
+
+The menu has an empty **Controls** tab for rebinding. Put your rebinding UI under its "Controls Content - put your
+rebinding UI here" object. Fill Rows leaves this tab alone.

@@ -10,8 +10,10 @@ namespace AbstractPixel.Settings
     {
         private SettingBinding<TSetting> binding;
 
+        /// <summary>Put the Setting's value onto this object. Runs once after Settings load, then after every change.</summary>
         protected abstract void Apply(TSetting setting);
 
+        /// <summary>Binds to the Setting. Call base.OnEnable() first if you override it.</summary>
         protected virtual void OnEnable()
         {
             if (binding == null)
@@ -21,6 +23,7 @@ namespace AbstractPixel.Settings
             binding.Bind();
         }
 
+        /// <summary>Unbinds from the Setting. Call base.OnDisable() if you override it.</summary>
         protected virtual void OnDisable()
         {
             binding.Unbind();

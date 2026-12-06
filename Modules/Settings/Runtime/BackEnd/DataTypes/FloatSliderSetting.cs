@@ -8,16 +8,20 @@ namespace AbstractPixel.Settings
     public abstract class FloatSliderSetting : BaseSetting<float>
 #pragma warning restore UAC1002
     {
+        /// <summary>The lowest stored value.</summary>
         [field: SerializeField] 
         public float MinValue { get; protected set; } = 0.0f;
 
+        /// <summary>The highest stored value.</summary>
         [field: SerializeField] 
         public float MaxValue { get; protected set; } = 1.0f;
 
         [field: Header("Number the player sees in the menu")]
+        /// <summary>The number the menu shows at MinValue.</summary>
         [field: SerializeField]
         public float DisplayMinValue { get; protected set; } = 0.0f;
 
+        /// <summary>The number the menu shows at MaxValue.</summary>
         [field: SerializeField]
         public float DisplayMaxValue { get; protected set; } = 100.0f;
 

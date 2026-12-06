@@ -13,12 +13,15 @@ namespace AbstractPixel.Settings
     public abstract class OptionsSetting<TOption> : BaseSetting<int>, IOptionsSetting
 #pragma warning restore UAC1002
     {
+        /// <summary>The entries to pick from, in menu order.</summary>
         [field: SerializeField]
         public TOption[] OptionValues { get; protected set; } = Array.Empty<TOption>();
 
+        /// <summary>The text the menu shows for each entry, in the same order as OptionValues.</summary>
         [field: SerializeField]
         public string[] OptionDisplayNames { get; protected set; } = Array.Empty<string>();
 
+        /// <summary>True when CurrentValue points at a real entry.</summary>
         public bool HasSelectedOption
         {
             get
@@ -47,6 +50,7 @@ namespace AbstractPixel.Settings
             SetOptions(values, names);
         }
 
+        /// <summary>Sets the entries and their menu text. Call it in your constructor. Both arrays need the same length.</summary>
         protected void SetOptions(TOption[] optionValues, string[] optionDisplayNames)
         {
             OptionValues = optionValues;

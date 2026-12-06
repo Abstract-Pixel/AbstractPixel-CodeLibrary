@@ -8,6 +8,7 @@ namespace AbstractPixel.Settings
     /// </summary>
     public interface ISettingBackend
     {
+        /// <summary>The name and description the menu shows.</summary>
         SettingMetadata Metadata { get; }
 
         /// <summary>The name the value is saved under: always the class name. [SettingSaveKey] only adds an old name to read from.</summary>
@@ -16,11 +17,13 @@ namespace AbstractPixel.Settings
         /// <summary>The Category of the Registry group this Setting is in.</summary>
         SettingCategory Category { get; }
 
+        /// <summary>False when the developer switched this Setting off in the Registry.</summary>
         bool IsEnabled { get; }
 
         /// <summary>False while a dependency rule switches this Setting off. Runtime state, never saved.</summary>
         bool IsAvailable { get; }
 
+        /// <summary>The current value as an object.</summary>
         object BoxedValue { get; }
 
         /// <summary>Raised with this Setting after its value changes.</summary>

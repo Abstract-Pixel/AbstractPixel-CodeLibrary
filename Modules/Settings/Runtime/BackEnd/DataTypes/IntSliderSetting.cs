@@ -8,9 +8,11 @@ namespace AbstractPixel.Settings
     public abstract class IntSliderSetting : BaseSetting<int>
 #pragma warning restore UAC1002
     {
+        /// <summary>The lowest value.</summary>
         [field: SerializeField] 
         public int MinValue { get; protected set; } = 0;
 
+        /// <summary>The highest value.</summary>
         [field: SerializeField] 
         public int MaxValue { get; protected set; } = 100;
     }
