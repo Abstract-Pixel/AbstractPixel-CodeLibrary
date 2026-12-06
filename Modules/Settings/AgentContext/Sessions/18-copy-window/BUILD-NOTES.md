@@ -14,6 +14,9 @@
 - LOOK: copy-window-setting.png; stills/copied-menu-display-tab.png (copy of the library menu after Fill Rows: 7 Rows on Display, spacing even).
 - PLAY: copied menu opened in Play; with the old menu also on, the one-menu warning appears. New Setting: copy set to 77, FOV stayed 120, own Save Keys. Fill Rows on the copy added 27 Rows. Menu copy's Row navigation is Explicit, Down of Resolution = Screen Mode row.
 
+## Own Rows (owner decision, follow-up)
+- "Copy the menu" now also copies the four BaseUi*Setting Rows into the same folder and points the copy's slots at them; a Row already there is reused, never overwritten; Rows already in Assets stay. Test LibraryMenuCopy_OwnsRows (written with the code, no red run). Settings 206/206 on Unity 7. Still: stills/copied-menu-own-rows.png (looks the same as before).
+
 ## Not checked
 - BLOCKED: virtual-stick/keyboard presses after the first did not move the selection in the Lab (also not with the keyboard), so I cannot tell the menu from the tool. Wiring is right. Needs a real controller or the Rally player.
 - NOT DONE: Mouse/Controller headers (Controls tab) still; Registry right-click entry.

@@ -11,10 +11,48 @@ namespace AbstractPixel.Settings.Editor
     {
         private static readonly string[] ROW_SLOTS = { "floatSliderRow", "intSliderRow", "dropdownRow", "toggleRow" };
 
-        /// <summary>Copies the menu prefab. Its Row slots keep pointing at the same Rows as the menu it came from.</summary>
+        /// <summary>
+        /// Copies the menu prefab. A Row slot that holds a Row from the library gets a copy of that Row in the same
+        /// folder (one that is already there is reused), so a library update never changes the game's look. A Row the game
+        /// already owns stays as it is.
+        /// </summary>
         internal static string CopyMenu(string menuPath, string folder, string name)
         {
-            return CopyPrefab(menuPath, folder, name);
+            string menuCopy = CopyPrefab(menuPath, folder, name);
+            CopyLibraryRows(menuCopy, folder);
+            return menuCopy;
+        }
+
+        private static void CopyLibraryRows(string menuPath, string folder)
+        {
+            SettingsMenuRows slots = AssetDatabase.LoadAssetAtPath<GameObject>(menuPath).GetComponent<SettingsMenuRows>();
+            SerializedObject data = new SerializedObject(slots);
+            foreach (string slotName in ROW_SLOTS)
+            {
+                SerializedProperty slot = data.FindProperty(slotName);
+                Component current = slot.objectReferenceValue as Component;
+                string currentPath = current == null ? null : AssetDatabase.GetAssetPath(current);
+                if (currentPath == null || currentPath.StartsWith("Assets/"))
+                {
+                    continue;
+                }
+                GameObject rowCopy = AssetDatabase.LoadAssetAtPath<GameObject>(RowCopyIn(currentPath, folder));
+                slot.objectReferenceValue = rowCopy.GetComponent(current.GetType());
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(slots);
+            AssetDatabase.SaveAssets();
+        }
+
+        // Reuses a Row copy that is already in the folder with the library Row's name; otherwise makes it. Never overwrites.
+        private static string RowCopyIn(string libraryRowPath, string folder)
+        {
+            string wanted = folder + "/" + System.IO.Path.GetFileName(libraryRowPath);
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(wanted) != null)
+            {
+                return wanted;
+            }
+            return CopyPrefab(libraryRowPath, folder, System.IO.Path.GetFileNameWithoutExtension(libraryRowPath));
         }
 
         /// <summary>

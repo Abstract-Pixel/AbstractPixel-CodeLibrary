@@ -75,6 +75,25 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
+        public void LibraryMenuCopy_OwnsRows()
+        {
+            string library = "Packages/com.abstractpixel.library/Modules/Settings/Runtime/Prefabs/BaseSettingsMenu.prefab";
+            string first = MenuCopier.CopyMenu(library, COPIES, "Library Menu");
+            string second = MenuCopier.CopyMenu(library, COPIES, "Library Menu Two");
+
+            foreach (string menu in new[] { first, second })
+            {
+                SettingsMenuRows rows = RowsOf(menu);
+                foreach (Component row in new Component[] { rows.FloatSliderRow, rows.IntSliderRow, rows.DropdownRow, rows.ToggleRow })
+                {
+                    StringAssert.StartsWith(COPIES, AssetDatabase.GetAssetPath(row));
+                }
+            }
+            Assert.AreEqual(AssetDatabase.GetAssetPath(RowsOf(first).ToggleRow), AssetDatabase.GetAssetPath(RowsOf(second).ToggleRow));
+            Assert.AreEqual(6, Directory.GetFiles(COPIES, "*.prefab").Length);
+        }
+
+        [Test]
         public void SecondCopy_NewName()
         {
             string first = MenuCopier.CopyMenu(game.MenuPath, COPIES, "My Menu");
