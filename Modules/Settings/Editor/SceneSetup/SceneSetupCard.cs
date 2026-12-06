@@ -15,6 +15,7 @@ namespace AbstractPixel.Settings.Editor
             setUpOnSave.RegisterValueChangedCallback(change => SceneSetupSwitch.SetUpOnSave = change.newValue);
             card.Add(setUpOnSave);
             card.Add(PageParts.Hint("When on, saving a scene adds what Settings need there (for example the FOV Applier on the camera) and says what it added in the Console. Also in the toolbar, next to Play."));
+            card.Add(PageParts.Hint("Not in the toolbar? Right-click the toolbar and turn on Settings."));
             card.Add(PageParts.StatusLine(IsComplete(registry), StatusText(registry)));
             VisualElement buttons = PageParts.ButtonLine();
             buttons.Add(PageParts.LeftButton("Set up this scene now", () =>
@@ -31,9 +32,15 @@ namespace AbstractPixel.Settings.Editor
             return registry == null || SceneSetupPlan.Find(SceneManager.GetActiveScene(), SceneSetupRunner.SettingsOf(registry)).Missing.Count == 0;
         }
 
+        private static string SceneName()
+        {
+            string name = SceneManager.GetActiveScene().name;
+            return string.IsNullOrEmpty(name) ? "The open scene (not saved yet)" : name;
+        }
+
         private static string StatusText(SettingsRegistry registry)
         {
-            string scene = SceneManager.GetActiveScene().name;
+            string scene = SceneName();
             if (registry == null)
             {
                 return "No Settings Registry yet, so nothing to check in " + scene + ".";

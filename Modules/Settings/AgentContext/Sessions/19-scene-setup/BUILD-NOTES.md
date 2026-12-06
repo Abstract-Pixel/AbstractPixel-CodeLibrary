@@ -29,3 +29,7 @@
 
 ## Repo state
 - Library main at a53f8b01 plus the session notes. Not pushed.
+
+## Follow-ups
+- For ticket 10 (README): the Settings README has no scene setup part. Add it, with the line "Not in the toolbar? Right-click the toolbar and turn on Settings." (Unity hides a new toolbar button on an existing layout.)
+- Card 4 still: card4.png (Lab, Settings Lab open, line shown).
