@@ -32,3 +32,8 @@ Start commit 0a538115. Start size about 60k (not read at step 0; first reading 1
 - Blocked: EditMode tests, because GmStrangerTest shows a save dialog for MenuUnderCanvas (discard refused by permission check).
 - Next: clear that dialog, run Core + Settings EditMode tests; row 6 (card 3 + Fix navigation); then rows 1-5 PLAY.
 - GmStrangerTest clone has these files copied in (uncommitted there, on purpose).
+
+## Handover (batch 4)
+- Done: Core (15) and Settings (160) EditMode tests pass after rows 7-8. Notes: BUILD-NOTES-batch4.md.
+- Next: row 6 (card 3 + Fix navigation), then rows 1-5 PLAY/BUILD.
+- Test commands: `unity command test run --mode editor --filter AbstractPixel.Core.Tests.Editor --filter-type Assembly` and `--filter AbstractPixel.Settings.Tests`.
