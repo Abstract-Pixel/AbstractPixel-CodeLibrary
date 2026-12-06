@@ -43,6 +43,7 @@ LIB/Modules/Settings/Runtime LIB/Modules/Settings/Editor
 ## From ticket NN
 
 ## Owner focus (2026-12-07, no gate: start it without asking)
+Priority order: 1) stability (does it work in every case: bugs, null cases, saved data, edge cases), 2) ease of use (a novice understands it), 3) architecture (least coupling, complexity only when required). Rank findings in that order.
 - First question for every file: would a novice who reads it understand exactly what happens? Plain names, short methods, one idea per line, comments that say why.
 - Least coupling possible. Not everything through events: use composition, plain references and simple, well-known patterns where they fit.
 - No complexity that isn't needed. Flag abstractions, layers, interfaces or events that add steps without a real need, and say what simpler shape would work.
