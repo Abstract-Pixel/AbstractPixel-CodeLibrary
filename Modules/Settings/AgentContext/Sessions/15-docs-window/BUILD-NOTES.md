@@ -13,10 +13,10 @@
 - BUILD: compile clean in the Lab Editor.
 - TEST: Settings EditMode assembly: 234 passed, 0 failed (includes the 10 new cases). The test was written before the code.
 - PLAY (real mouse): OS mouse click on the title "?" opened "Start here"; click on card 1 "?" opened "Settings Page and Settings setup".
+- PLAY (real mouse, follow-up): opened Game Brightness on the Settings Page; the "Learn more" link was there all along (below the Value box, only far down the long list). A real OS click opened Picture Settings. Stills `learn-more-link.png`, `learn-more-opened-page.png`. No code change needed.
 - LOOK: stills `docs-settings-page.png`, `docs-graphics-preset.png` (Editor-window grab of the docs window).
 
 ## Not checked
-- UNVERIFIED: the "Learn more" link on an opened Setting was not seen or clicked (code path only, plus the mapping test).
 - UNVERIFIED: the "?" on cards 2 to 5 were not clicked; they use the same code as card 1.
 - UNVERIFIED: Unity 6.7 compile (Lab is Unity 7 only).
 
