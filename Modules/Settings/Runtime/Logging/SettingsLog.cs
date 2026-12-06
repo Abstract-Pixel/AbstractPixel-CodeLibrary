@@ -14,6 +14,12 @@ namespace AbstractPixel.Settings
             Debug.unityLogger.Log(LogType.Error, (object)message);
         }
 
+        [HideInCallstack]
+        internal static void Warning(string message)
+        {
+            Debug.unityLogger.Log(LogType.Warning, (object)message);
+        }
+
         // For a fallback the developer should know about but that needs no fix, such as a saved choice this machine cannot use.
         [HideInCallstack]
         internal static void Info(string message)

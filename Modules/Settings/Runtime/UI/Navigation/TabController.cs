@@ -22,6 +22,15 @@ namespace AbstractPixel.Settings
         [Tooltip("Configure the binding for the Previous Tab (e.g., <Gamepad>/leftShoulder)")]
         [SerializeField] private InputActionReference previousTabControllerAction;
         [SerializeField] private InputActionReference nextTabControllerAction;
+        // Every menu that is on screen now. Two on top of each other look like every Row twice.
+        private static readonly List<TabController> OpenMenus = new List<TabController>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetOpenMenus()
+        {
+            OpenMenus.Clear();
+        }
+
         private bool isInitialized;
         private TabData pendingTabData;
         private Coroutine pendingSwitchRoutine;
@@ -29,6 +38,8 @@ namespace AbstractPixel.Settings
         {
             ListenTo(previousTabControllerAction, HandlePreviousTab);
             ListenTo(nextTabControllerAction, HandleNextTab);
+            WarnIfAnotherMenuIsOpen();
+            OpenMenus.Add(this);
 
             if (allTabsList.Count == 0)
 
@@ -65,10 +76,24 @@ namespace AbstractPixel.Settings
         {
             StopListening(previousTabControllerAction, HandlePreviousTab);
             StopListening(nextTabControllerAction, HandleNextTab);
+            OpenMenus.Remove(this);
 
             // A switch still waiting for its frame is dropped with the menu.
             pendingSwitchRoutine = null;
             pendingTabData = null;
+        }
+
+        private void WarnIfAnotherMenuIsOpen()
+        {
+            foreach (TabController other in OpenMenus)
+            {
+                if (other == null)
+                {
+                    continue;
+                }
+                SettingsLog.Warning($"[Settings UI] Two Settings menus are open at once: '{other.name}' and '{name}'. Their Rows draw on top of each other, so every Setting looks doubled. Show only one menu, for example by turning the other off while this one is open.");
+                return;
+            }
         }
 
         /// <summary>

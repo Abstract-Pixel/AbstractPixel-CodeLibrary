@@ -8,6 +8,7 @@ namespace AbstractPixel.Settings
     internal sealed class SettingsCatalog
     {
         private readonly Dictionary<Type, ISettingBackend> settingsByType = new Dictionary<Type, ISettingBackend>();
+        private readonly HashSet<Type> reportedMissing = new HashSet<Type>();
         private readonly string registryName;
 
         private SettingsCatalog(string registryName)
@@ -54,7 +55,7 @@ namespace AbstractPixel.Settings
             if (settingsByType.ContainsKey(settingType))
             {
                 // Skip only this copy: every later Setting must still load.
-                Debug.LogWarning($"[Settings] Registry '{registryName}' lists {settingType.Name} twice. The second copy is ignored; remove it from the Registry.");
+                SettingsLog.Warning($"[Settings] Registry '{registryName}' lists {settingType.Name} twice. The second copy is ignored; remove it from the Registry.");
                 return;
             }
 
@@ -78,7 +79,11 @@ namespace AbstractPixel.Settings
                 return foundSetting;
             }
 
-            Debug.LogError($"[Settings] {settingType.Name} is not in Registry '{registryName}'. Add it to the Registry, or stop asking for it.");
+            // A menu Row asks for its Setting every time the menu builds, so say it once per Setting.
+            if (reportedMissing.Add(settingType))
+            {
+                SettingsLog.Error($"[Settings] {settingType.Name} is not in Registry '{registryName}'. Add it to the Registry, or stop asking for it. A menu Row for it is hidden.");
+            }
             return null;
         }
 

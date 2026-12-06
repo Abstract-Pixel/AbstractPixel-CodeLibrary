@@ -50,7 +50,8 @@ namespace AbstractPixel.Settings
 
             if (liveBindedSetting == null)
             {
-                SettingsLog.Error($"[Settings UI] Could not bind {gameObject.name} to {targetSetting.TClassName}. Add it to the Settings Registry, or remove this row.");
+                // SettingsCatalog.Find already told the developer once which Setting is missing from the Registry.
+                gameObject.SetActive(false);
                 return;
             }
 
