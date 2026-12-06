@@ -1,0 +1,12 @@
+--- run 21:03:54 : k:UpArrow;k:UpArrow;pad:RightShoulder;w:25;shot:s-graphics;pad:RightShoulder;w:25;shot:s-audio;pad:RightShoulder;w:25;pad:RightShoulder;w:25;pad:RightShoulder;w:25;pad:LeftShoulder;w:25
+k:UpArrow => sel=Header/TabButtons/DisplayTabButton content=DisplaySettingsPanel v=1.00 bar=True lit[]
+k:UpArrow => sel=BaseSettingsMenu/Content/Back Button content=DisplaySettingsPanel v=1.00 bar=True lit[]
+pad:RightShoulder => sel=BaseSettingsMenu/Content/Back Button content=DisplaySettingsPanel v=1.00 bar=True lit[]
+shot:s-graphics => sel=BaseSettingsMenu/Content/Back Button content=DisplaySettingsPanel v=1.00 bar=True lit[]
+pad:RightShoulder => sel=BaseSettingsMenu/Content/Back Button content=DisplaySettingsPanel v=1.00 bar=True lit[]
+shot:s-audio => sel=BaseSettingsMenu/Content/Back Button content=DisplaySettingsPanel v=1.00 bar=True lit[]
+pad:RightShoulder => sel=BaseSettingsMenu/Content/Back Button content=DisplaySettingsPanel v=1.00 bar=True lit[]
+pad:RightShoulder => sel=BaseSettingsMenu/Content/Back Button content=DisplaySettingsPanel v=1.00 bar=True lit[]
+pad:RightShoulder => sel=BaseSettingsMenu/Content/Back Button content=DisplaySettingsPanel v=1.00 bar=True lit[]
+pad:LeftShoulder => sel=BaseSettingsMenu/Content/Back Button content=DisplaySettingsPanel v=1.00 bar=True lit[]
+END

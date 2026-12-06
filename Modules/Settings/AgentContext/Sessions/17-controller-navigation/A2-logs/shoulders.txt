@@ -1,0 +1,6 @@
+--- run 21:05:15 : pad:DpadUp;pad:DpadUp;pad:RightShoulder;w:20;pad:RightShoulder;w:20
+pad:DpadUp => sel=All Setting Pannels/DisplaySettingsPanel/Reset To Defaults content=DisplaySettingsPanel v=1.00 bar=True lit[]
+pad:DpadUp => sel=[BrightnessSetting]/SliderHolder/Slider content=DisplaySettingsPanel v=1.00 bar=True lit[[BrightnessSetting]=0.14 ]
+pad:RightShoulder => sel=GraphicSettingsPanel/[GraphicsPresetSetting]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[GraphicsPresetSetting]=0.14 ]
+pad:RightShoulder => sel=[MasterVolumeSetting]/SliderHolder/Slider content=AudioSettingPanel v=1.00 bar=True lit[[MasterVolumeSetting]=0.14 ]
+END

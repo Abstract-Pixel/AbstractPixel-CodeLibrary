@@ -1,0 +1,31 @@
+--- run 21:09:57 : pad:LeftShoulder;w:25;hover:[ScreenModeSetting]/Dropdown;w:10;shot:r-hover;mdown:[ScreenModeSetting]/Dropdown;shot:r-pressed;mup:[ScreenModeSetting]/Dropdown;w:10;shot:r-clicked;unhover;w:10;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;shot:r-fov;k:RightArrow;k:RightArrow;k:RightArrow;shot:r-fov-right;k:LeftArrow;k:UpArrow;k:UpArrow;k:UpArrow;k:UpArrow;pad:South;w:15;shot:r-list-open;pad:East;w:15;shot:r-list-closed;pad:East;w:15
+pad:LeftShoulder => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+hover:[ScreenModeSetting]/Dropdown => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+shot:r-hover => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 [ResolutionSetting]=0.14 ] listOpen=False
+mdown:[ScreenModeSetting]/Dropdown => sel=DisplaySettingsPanel/[ScreenModeSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+shot:r-pressed => sel=DisplaySettingsPanel/[ScreenModeSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+mup:[ScreenModeSetting]/Dropdown => sel=Viewport/Content/Item 0: Exclusive Fullscreen content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+shot:r-clicked => sel=Viewport/Content/Item 0: Exclusive Fullscreen content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+unhover => sel=Viewport/Content/Item 0: Exclusive Fullscreen content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=Viewport/Content/Item 1: Borderless Window content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=DisplaySettingsPanel/[ScreenModeSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=True
+k:DownArrow => sel=DisplaySettingsPanel/[DisplayOutputSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[DisplayOutputSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=DisplaySettingsPanel/[FrameRateLimitSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FrameRateLimitSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=DisplaySettingsPanel/[VSyncSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[VSyncSetting]=0.14 ] listOpen=False
+shot:r-fov => sel=DisplaySettingsPanel/[VSyncSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[VSyncSetting]=0.14 ] listOpen=False
+k:RightArrow => sel=DisplaySettingsPanel/[VSyncSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[VSyncSetting]=0.14 ] listOpen=False
+k:RightArrow => sel=DisplaySettingsPanel/[VSyncSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[VSyncSetting]=0.14 ] listOpen=False
+k:RightArrow => sel=DisplaySettingsPanel/[VSyncSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[VSyncSetting]=0.14 ] listOpen=False
+shot:r-fov-right => sel=DisplaySettingsPanel/[VSyncSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[VSyncSetting]=0.14 ] listOpen=False
+k:LeftArrow => sel=DisplaySettingsPanel/[VSyncSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[VSyncSetting]=0.14 ] listOpen=False
+k:UpArrow => sel=DisplaySettingsPanel/[FrameRateLimitSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FrameRateLimitSetting]=0.14 ] listOpen=False
+k:UpArrow => sel=DisplaySettingsPanel/[DisplayOutputSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[DisplayOutputSetting]=0.14 ] listOpen=False
+k:UpArrow => sel=DisplaySettingsPanel/[ScreenModeSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=True
+k:UpArrow => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+pad:South => sel=Viewport/Content/Item 0: 1920 x 1080 content=Content v=1.00 bar=True content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+shot:r-list-open => sel=Viewport/Content/Item 0: 1920 x 1080 content=Content v=1.00 bar=True content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+pad:East => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+shot:r-list-closed => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+pad:East => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+END

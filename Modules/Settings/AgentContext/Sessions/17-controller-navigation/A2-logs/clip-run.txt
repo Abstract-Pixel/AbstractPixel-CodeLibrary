@@ -1,0 +1,36 @@
+--- run 21:13:36 : w:20;clip:start;w:15;hover:[VSyncSetting]/Dropdown;w:25;hover:[FrameRateLimitSetting]/Dropdown;w:25;hover:[ScreenModeSetting]/Dropdown;w:20;mdown:[ScreenModeSetting]/Dropdown;w:10;mup:[ScreenModeSetting]/Dropdown;w:30;pad:East;w:25;unhover;w:10;press:TabButtons/GraphicsTabButton;w:30;hover:[ShadowQualitySetting]/Dropdown;w:25;unhover;w:10;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:UpArrow;k:UpArrow;k:UpArrow;k:UpArrow;k:UpArrow;k:UpArrow;pad:RightShoulder;w:30;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;w:30;clip:stop
+hover:[VSyncSetting]/Dropdown => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[ResolutionSetting]=0.14 ] listOpen=False
+hover:[FrameRateLimitSetting]/Dropdown => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[VSyncSetting]=0.14 [ResolutionSetting]=0.14 ] listOpen=False
+hover:[ScreenModeSetting]/Dropdown => sel=DisplaySettingsPanel/[ResolutionSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[FrameRateLimitSetting]=0.14 [ResolutionSetting]=0.14 ] listOpen=False
+mdown:[ScreenModeSetting]/Dropdown => sel=DisplaySettingsPanel/[ScreenModeSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+mup:[ScreenModeSetting]/Dropdown => sel=Viewport/Content/Item 0: Exclusive Fullscreen content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+pad:East => sel=DisplaySettingsPanel/[ScreenModeSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+unhover => sel=DisplaySettingsPanel/[ScreenModeSetting]/Dropdown content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=False
+press:TabButtons/GraphicsTabButton => sel=GraphicSettingsPanel/[GraphicsPresetSetting]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[GraphicsPresetSetting]=0.14 ] listOpen=False
+hover:[ShadowQualitySetting]/Dropdown => sel=GraphicSettingsPanel/[GraphicsPresetSetting]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[GraphicsPresetSetting]=0.14 ] listOpen=False
+unhover => sel=GraphicSettingsPanel/[GraphicsPresetSetting]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[ShadowQualitySetting]=0.14 [GraphicsPresetSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[LightingQualitySetting]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[LightingQualitySetting]=0.14 ] listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[ShadowQualitySetting]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[ShadowQualitySetting]=0.14 ] listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[TextureQualitySetting]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[TextureQualitySetting]=0.14 ] listOpen=False
+k:DownArrow => sel=[RenderScaleSetting]/SliderHolder/Slider content=GraphicSettingsPanel v=1.00 bar=True lit[[RenderScaleSetting]=0.14 ] value=1.36 listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[HardwareAntiAliasingSetting]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[HardwareAntiAliasingSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[TerrainQualitySetting]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[TerrainQualitySetting]=0.14 ] listOpen=False
+k:DownArrow => sel=[MotionBlurSetting]/SliderHolder/Slider content=GraphicSettingsPanel v=1.00 bar=True lit[[MotionBlurSetting]=0.14 ] value=0.00 listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[HardwareAntiAliasingSetting extra]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[HardwareAntiAliasingSetting extra]=0.14 ] listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[TerrainQualitySetting extra]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[TerrainQualitySetting extra]=0.14 ] listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[TextureQualitySetting extra]/Dropdown content=GraphicSettingsPanel v=1.00 bar=True lit[[TextureQualitySetting extra]=0.14 ] listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[ShadowQualitySetting extra]/Dropdown content=GraphicSettingsPanel v=0.82 bar=True lit[[ShadowQualitySetting extra]=0.14 ] listOpen=False
+k:DownArrow => sel=GraphicSettingsPanel/[LightingQualitySetting extra]/Dropdown content=GraphicSettingsPanel v=0.50 bar=True lit[[LightingQualitySetting extra]=0.14 ] listOpen=False
+k:DownArrow => sel=All Setting Pannels/GraphicSettingsPanel/Reset To Defaults content=GraphicSettingsPanel v=0.00 bar=True lit[] listOpen=False
+k:UpArrow => sel=GraphicSettingsPanel/[LightingQualitySetting extra]/Dropdown content=GraphicSettingsPanel v=0.00 bar=True lit[[LightingQualitySetting extra]=0.14 ] listOpen=False
+k:UpArrow => sel=GraphicSettingsPanel/[ShadowQualitySetting extra]/Dropdown content=GraphicSettingsPanel v=0.00 bar=True lit[[ShadowQualitySetting extra]=0.14 ] listOpen=False
+k:UpArrow => sel=GraphicSettingsPanel/[TextureQualitySetting extra]/Dropdown content=GraphicSettingsPanel v=0.00 bar=True lit[[TextureQualitySetting extra]=0.14 ] listOpen=False
+k:UpArrow => sel=GraphicSettingsPanel/[TerrainQualitySetting extra]/Dropdown content=GraphicSettingsPanel v=0.00 bar=True lit[[TerrainQualitySetting extra]=0.14 ] listOpen=False
+k:UpArrow => sel=GraphicSettingsPanel/[HardwareAntiAliasingSetting extra]/Dropdown content=GraphicSettingsPanel v=0.00 bar=True lit[[HardwareAntiAliasingSetting extra]=0.14 ] listOpen=False
+k:UpArrow => sel=[MotionBlurSetting]/SliderHolder/Slider content=GraphicSettingsPanel v=0.00 bar=True lit[[MotionBlurSetting]=0.14 ] value=0.00 listOpen=False
+pad:RightShoulder => sel=[MasterVolumeSetting]/SliderHolder/Slider content=AudioSettingPanel v=1.00 bar=True lit[[MasterVolumeSetting]=0.14 ] value=1.00 listOpen=False
+k:DownArrow => sel=[AmbienceVolumeSetting]/SliderHolder/Slider content=AudioSettingPanel v=1.00 bar=True lit[[AmbienceVolumeSetting]=0.14 ] value=1.00 listOpen=False
+k:DownArrow => sel=[MusicVolumeSetting]/SliderHolder/Slider content=AudioSettingPanel v=1.00 bar=True lit[[MusicVolumeSetting]=0.14 ] value=1.00 listOpen=False
+k:DownArrow => sel=[SFXVolumeSetting]/SliderHolder/Slider content=AudioSettingPanel v=1.00 bar=True lit[[SFXVolumeSetting]=0.14 ] value=1.00 listOpen=False
+k:DownArrow => sel=[UIVolumeSetting]/SliderHolder/Slider content=AudioSettingPanel v=1.00 bar=True lit[[UIVolumeSetting]=0.14 ] value=1.00 listOpen=False
+END

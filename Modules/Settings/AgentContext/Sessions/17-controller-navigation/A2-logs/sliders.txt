@@ -1,0 +1,22 @@
+--- run 21:10:54 : k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;k:DownArrow;shot:sl-start;k:RightArrow;k:RightArrow;k:RightArrow;shot:sl-right;k:LeftArrow;shot:sl-left;pad:DpadRight;pad:DpadRight;stick:1,0;shot:sl-pad;k:DownArrow;k:RightArrow;k:RightArrow;k:LeftArrow
+k:DownArrow => sel=DisplaySettingsPanel/[ScreenModeSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[ScreenModeSetting]=0.14 ] listOpen=True
+k:DownArrow => sel=DisplaySettingsPanel/[DisplayOutputSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[DisplayOutputSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=DisplaySettingsPanel/[FrameRateLimitSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FrameRateLimitSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=DisplaySettingsPanel/[VSyncSetting]/Dropdown content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[VSyncSetting]=0.14 ] listOpen=False
+k:DownArrow => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=70.00 listOpen=False
+shot:sl-start => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=70.00 listOpen=False
+k:RightArrow => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=78.00 listOpen=False
+k:RightArrow => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=86.00 listOpen=False
+k:RightArrow => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=94.00 listOpen=False
+shot:sl-right => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=94.00 listOpen=False
+k:LeftArrow => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=86.00 listOpen=False
+shot:sl-left => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=86.00 listOpen=False
+pad:DpadRight => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=94.00 listOpen=False
+pad:DpadRight => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=102.00 listOpen=False
+stick:1,0 => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=110.00 listOpen=False
+shot:sl-pad => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=110.00 listOpen=False
+k:DownArrow => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=110.00 listOpen=False
+k:RightArrow => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=118.00 listOpen=False
+k:RightArrow => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=120.00 listOpen=False
+k:LeftArrow => sel=[FOVSetting]/SliderHolder/Slider content=Content v=0.00 bar=False content=DisplaySettingsPanel v=1.00 bar=True lit[[FOVSetting]=0.14 ] value=112.00 listOpen=False
+END
