@@ -12,7 +12,9 @@ You do not put a manager in any scene. Settings start by themselves before the f
   (**Tools > External Project Tools > Save System > Create Config**).
 - **Optional, Cinemachine:** without it, FOV works on a plain Camera, but the camera sensitivity, camera inversion and
   Camera Shake Settings do nothing.
-- **Optional, BroAudio:** without it, the volume Settings do nothing.
+- **Optional, BroAudio:** without it, the volume Settings do nothing. Install it as a **package** (Package Manager, name
+  `com.ami.broaudio`): the library only sees it then. A copy imported into `Assets/` (for example from the Asset Store)
+  is not found, so the volume Settings stay silent and the Console says BroAudio is not installed.
 - A Setting that needs a missing package does nothing and writes one message in the Console that names the package.
 
 ## 2. Set up (nine steps)
@@ -157,6 +159,17 @@ public class Example : UnityEngine.MonoBehaviour
 }
 ```
 
+**Where volume goes:** the volume Settings send their value to BroAudio (`BroAudio.SetVolume`) and to any Audio Mixer
+Groups listed on the Setting. They never change `AudioListener.volume`, so it stays at 1. To hear a change, play a sound
+through BroAudio, or list your Audio Mixer Group on the Setting (its exposed parameter is set in decibels). To check in
+code, read `SettingsActions.Get<MasterVolumeSetting>().CurrentValue`.
+
+**Graphics Preset:** its value is the position in the Preset table (`Low`, `Medium`, `High`, `Ultra`, then `Custom` as the
+last entry), not a Unity quality level. `Custom` changes nothing by itself. A named entry sets the quality level you
+gave it in the table and pushes that row's values to the other graphics Settings. The preset is not stored as typed:
+after a load it shows the entry whose values match the other Settings, or `Custom` if none does. A number outside the
+table falls back to the Default. To test it, change one of the other graphics Settings and watch the preset follow.
+
 These work from any `Awake`. **More:** `SettingsActions.AnySettingChanged` (any Setting; gives the Setting),
 `SettingsActions.HasLoaded`, `SettingsActions.OnSettingsLoaded`. Both Get and Set find the Setting by class, so the
 Registry must list it; if not, the Console error names the Registry.
@@ -200,7 +213,10 @@ public class MyVSyncSetting : OptionsSetting<int>
 }
 ```
 
-Then on the Settings Page press **Add Setting**, pick your class and a Category, and press **Fill Rows** on that tab.
+Then on the Settings Page press **Add Setting** (a plain pop-up list: click an entry, or use the arrow keys and Enter),
+pick your class and a Category, and press **Fill Rows** on that tab. From an Editor script or a test, do the same with
+`SettingsRegistryEditing.Add<RunTimerSetting>(registry, SettingCategory.Gameplay);` (namespace `AbstractPixel.Settings.Editor`;
+it records Undo and returns false with a Console message if nothing was added).
 The saved name is the class name. If you rename the class, add `[SettingSaveKey("OldName")]` so old saves still load.
 
 Other hooks you may override (all optional): `ApplyInstantly()` (for a saved value; same as Apply by default),
@@ -245,6 +261,10 @@ Add the Applier to the object. It waits for load, applies once, and applies agai
 - **Console error from `Get` naming the Registry:** the Setting class is not in the Registry. Add it with **Add Setting** on the Settings Page.
 - A Row is missing: its Setting is not Enabled, is not in the Registry, or the Row was not made yet. Press **Fill Rows**.
   A Row whose Setting cannot be found is hidden, not shown empty.
+- Master volume is stored but nothing is heard: BroAudio is missing as a package (see section 1), or no sound plays
+  through BroAudio or the listed Mixer Groups. `AudioListener.volume` is not used.
+- The Graphics Preset reads a different entry after a restart: it is worked out from the other graphics Settings on
+  load (see section 5). One of them, often Render Scale while an Upscaler is on, does not match the entry's table values.
 - Nothing is saved: set up the Save System first (section 1).
 
 ## 8. Make a copy
