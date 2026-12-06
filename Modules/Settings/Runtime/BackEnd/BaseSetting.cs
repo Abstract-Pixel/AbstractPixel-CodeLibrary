@@ -9,6 +9,8 @@ namespace AbstractPixel.Settings
     /// A Setting with a value of type TValue. Set Defaults and limits in your constructor, then override only the
     /// hooks your Setting needs (see the "Optional hooks" block below).
     /// </summary>
+    // Serializable so Unity 6.7 accepts Settings stored by [SerializeReference]; the saved fields are the same as before.
+    [Serializable]
     public abstract class BaseSetting<TValue> : ISettingBackend, ICategoryAssignable, IChangeableSetting
     {
         /// <summary>False when the developer switched this Setting off in the Registry. A Setting that is not Enabled gets no Row and is not applied.</summary>

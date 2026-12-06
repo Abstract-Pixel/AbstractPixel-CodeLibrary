@@ -81,20 +81,32 @@ namespace AbstractPixel.Settings
             {
                 if (twin != null)
                 {
-                    Object.Destroy(twin);
+                    DestroyObject(twin);
                 }
             }
             foreach (VolumeProfile twinProfile in twinProfiles)
             {
                 if (twinProfile != null)
                 {
-                    Object.Destroy(twinProfile);
+                    DestroyObject(twinProfile);
                 }
             }
             twins.Clear();
             localVolumes.Clear();
             twinProfiles.Clear();
             designedExposures.Clear();
+        }
+
+        // Destroy is refused outside Play mode (the Settings tests run there), where only DestroyImmediate works.
+        private static void DestroyObject(Object target)
+        {
+            if (Application.isPlaying)
+            {
+                Object.Destroy(target);
+                return;
+            }
+
+            Object.DestroyImmediate(target);
         }
 
         private static void AddTwin(Volume localVolume, float designedExposure)

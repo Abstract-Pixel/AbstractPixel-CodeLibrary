@@ -7,6 +7,10 @@ using UnityEngine.UIElements;
 namespace AbstractPixel.Settings.Editor
 {
     /// <summary>Card 3 "Menus with keyboard and controller": one line per Settings menu, and Fix navigation for the ones that lack it.</summary>
+    // The prefab scan result is kept on purpose; Unity must not clear it.
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class MenusCard
     {
         // The prefab scan loads every prefab, so it runs on a click and the result stays until the next click.

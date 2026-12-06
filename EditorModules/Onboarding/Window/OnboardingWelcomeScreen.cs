@@ -45,6 +45,12 @@ namespace AbstractPixel.EditorModules.Onboarding
             start.style.height = 30;
             start.style.fontSize = 13;
             screen.Add(start);
+
+            // Focus needs the panel, so it waits until the screen is shown. Then Enter presses Start.
+            screen.RegisterCallback<AttachToPanelEvent>(_attachEvent =>
+            {
+                start.schedule.Execute(() => start.Focus());
+            });
             return screen;
         }
     }

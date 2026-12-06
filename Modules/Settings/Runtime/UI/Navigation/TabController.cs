@@ -5,13 +5,16 @@ using AbstractPixel.Core.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using AbstractPixel.Core.UI;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 namespace AbstractPixel.Settings
 {
+    // Statics are reset by hand, so Unity must not clear them too.
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public class TabController : MonoBehaviour
     {
         [SerializeField] private List<TabData> allTabsList = new List<TabData>();

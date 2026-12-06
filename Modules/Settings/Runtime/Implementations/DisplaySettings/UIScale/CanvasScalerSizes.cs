@@ -38,7 +38,11 @@ namespace AbstractPixel.Settings
                 return;
             }
             nextSearchTime = Time.unscaledTime + SECONDS_BETWEEN_SEARCHES;
+#if UNITY_6000_7_OR_NEWER
+            CanvasScaler[] activeScalers = Object.FindObjectsByType<CanvasScaler>(FindObjectsInactive.Exclude);
+#else
             CanvasScaler[] activeScalers = Object.FindObjectsByType<CanvasScaler>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+#endif
             foreach (CanvasScaler scaler in activeScalers)
             {
                 bool seenBefore = designedResolutions.ContainsKey(scaler) || skippedScalers.Contains(scaler);

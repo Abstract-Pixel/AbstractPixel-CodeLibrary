@@ -8,6 +8,10 @@ namespace AbstractPixel.Settings.Editor
     /// Create Settings' copy step: copies the Template Registry, the plain menu, its Rows and the description panel
     /// into the game's folder, points the copies at each other and puts the Registry in Preloaded Assets.
     /// </summary>
+    // Statics are reset by tests, so Unity must not clear them too.
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class GameCopyMaker
     {
         private const string LIBRARY = "Packages/com.abstractpixel.library/Modules/Settings/";
