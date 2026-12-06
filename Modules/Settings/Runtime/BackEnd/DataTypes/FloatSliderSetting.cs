@@ -40,5 +40,10 @@ namespace AbstractPixel.Settings
                 return null;
             }
         }
+
+        protected override float MakeAllowed(float value)
+        {
+            return Mathf.Clamp(value, MinValue, MaxValue);
+        }
     }
 }

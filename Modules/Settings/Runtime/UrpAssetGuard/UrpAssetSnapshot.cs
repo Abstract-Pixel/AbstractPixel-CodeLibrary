@@ -15,6 +15,9 @@ namespace AbstractPixel.Settings
         private int additionalLightsShadowmapResolution;
         private int msaaSampleCount;
         private int maxAdditionalLightsCount;
+#if !(UNITY_7000_0_OR_NEWER || (UNITY_6000_7_OR_NEWER && ENABLE_UPSCALER_FRAMEWORK))
+        private UpscalingFilterSelection upscalingFilter;
+#endif
 
         internal static UrpAssetSnapshot Record(UniversalRenderPipelineAsset asset)
         {
@@ -27,6 +30,9 @@ namespace AbstractPixel.Settings
             snapshot.additionalLightsShadowmapResolution = asset.additionalLightsShadowmapResolution;
             snapshot.msaaSampleCount = asset.msaaSampleCount;
             snapshot.maxAdditionalLightsCount = asset.maxAdditionalLightsCount;
+#if !(UNITY_7000_0_OR_NEWER || (UNITY_6000_7_OR_NEWER && ENABLE_UPSCALER_FRAMEWORK))
+            snapshot.upscalingFilter = asset.upscalingFilter;
+#endif
             return snapshot;
         }
 
@@ -43,6 +49,9 @@ namespace AbstractPixel.Settings
             asset.additionalLightsShadowmapResolution = additionalLightsShadowmapResolution;
             asset.msaaSampleCount = msaaSampleCount;
             asset.maxAdditionalLightsCount = maxAdditionalLightsCount;
+#if !(UNITY_7000_0_OR_NEWER || (UNITY_6000_7_OR_NEWER && ENABLE_UPSCALER_FRAMEWORK))
+            asset.upscalingFilter = upscalingFilter;
+#endif
         }
     }
 }

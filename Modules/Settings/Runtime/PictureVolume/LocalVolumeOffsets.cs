@@ -30,12 +30,13 @@ namespace AbstractPixel.Settings
             designedExposures.Clear();
         }
 
-        internal static void Rebuild(Volume[] sceneVolumes, float brightnessOffset)
+        internal static void Rebuild(List<Volume> sceneVolumes, float brightnessOffset)
         {
             RemoveAll();
             foreach (Volume volume in sceneVolumes)
             {
-                if (volume.isGlobal || volume.isActiveAndEnabled == false || SceneVolumes.IsMadeBySettings(volume))
+                // Switched-off Volumes get a twin too; FollowLocalVolumes turns it on when the Volume turns on.
+                if (volume.isGlobal || SceneVolumes.IsMadeBySettings(volume))
                 {
                     continue;
                 }

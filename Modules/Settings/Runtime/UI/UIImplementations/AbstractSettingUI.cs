@@ -45,6 +45,13 @@ namespace AbstractPixel.Settings
 
         private void BindToBackendSetting()
         {
+            if (targetSetting == null || targetSetting.TBaseType == null)
+            {
+                SettingsLog.Error($"[Settings] The Row '{HierarchyPath()}' has no Target Setting. Pick one in its Inspector, or delete the Row. It is hidden.");
+                gameObject.SetActive(false);
+                return;
+            }
+
             ISettingBackend resolvedBackend = SettingsActions.Get(targetSetting.TBaseType);
             liveBindedSetting = resolvedBackend as BaseSetting<TValue>;
 
@@ -60,6 +67,19 @@ namespace AbstractPixel.Settings
             SettingsActions.OnSettingsLoaded += RefreshUI;
 
             RefreshUI();
+        }
+
+        private string HierarchyPath()
+        {
+            string path = gameObject.name;
+            Transform parent = transform.parent;
+            while (parent != null)
+            {
+                path = parent.name + "/" + path;
+                parent = parent.parent;
+            }
+
+            return path;
         }
 
         protected void OnDestroy()

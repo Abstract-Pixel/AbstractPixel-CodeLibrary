@@ -74,6 +74,12 @@ namespace AbstractPixel.Settings
 
         public ISettingBackend Find(Type settingType)
         {
+            // An empty menu Row asks with no type. The Row reports itself, so answer "not found" here.
+            if (settingType == null)
+            {
+                return null;
+            }
+
             if (settingsByType.TryGetValue(settingType, out ISettingBackend foundSetting))
             {
                 return foundSetting;

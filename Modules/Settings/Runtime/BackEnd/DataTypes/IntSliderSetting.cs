@@ -15,5 +15,10 @@ namespace AbstractPixel.Settings
         /// <summary>The highest value.</summary>
         [field: SerializeField] 
         public int MaxValue { get; protected set; } = 100;
+
+        protected override int MakeAllowed(int value)
+        {
+            return Mathf.Clamp(value, MinValue, MaxValue);
+        }
     }
 }

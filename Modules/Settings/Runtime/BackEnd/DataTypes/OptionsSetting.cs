@@ -56,5 +56,16 @@ namespace AbstractPixel.Settings
             OptionValues = optionValues;
             OptionDisplayNames = optionDisplayNames;
         }
+
+        protected override int MakeAllowed(int value)
+        {
+            bool listIsKnown = OptionValues != null && OptionValues.Length > 0;
+            if (listIsKnown && (value < 0 || value >= OptionValues.Length))
+            {
+                return DefaultValue;
+            }
+
+            return value;
+        }
     }
 }

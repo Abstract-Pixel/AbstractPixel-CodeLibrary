@@ -13,6 +13,7 @@ namespace AbstractPixel.Settings
         private readonly SettingsCatalog catalog;
         private readonly Action requestSave;
         private bool isRestoringFromSave;
+        private bool isResettingToDefaults;
 
         internal SettingsManager(SettingsRegistry registry, Action requestSave)
         {
@@ -62,18 +63,47 @@ namespace AbstractPixel.Settings
             changeable.RaiseChanged();
         }
 
+        /// <summary>
+        /// Puts every Setting back to its Default in three steps, so a Preset and its children agree at the end:
+        /// store all Defaults, apply them once, then raise Changed and ask for one save.
+        /// </summary>
         internal void ResetToDefaults(SettingCategory? onlyThisCategory)
         {
+            List<IChangeableSetting> resetSettings = new List<IChangeableSetting>();
             foreach (ISettingBackend setting in catalog.All)
             {
                 if (onlyThisCategory.HasValue && setting.Category != onlyThisCategory.Value)
                 {
                     continue;
                 }
-                if (setting is IChangeableSetting changeable)
+                if (setting is IChangeableSetting changeable && changeable.TryStoreWithoutEvents(changeable.BoxedDefaultValue))
                 {
-                    Set(setting, changeable.BoxedDefaultValue);
+                    resetSettings.Add(changeable);
                 }
+            }
+
+            foreach (IChangeableSetting changeable in resetSettings)
+            {
+                ((ISettingBackend)changeable).ApplySettingLogic();
+            }
+            ReevaluateAllDependencies();
+
+            isResettingToDefaults = true;
+            try
+            {
+                foreach (IChangeableSetting changeable in resetSettings)
+                {
+                    changeable.RaiseChanged();
+                }
+            }
+            finally
+            {
+                isResettingToDefaults = false;
+            }
+
+            if (resetSettings.Count > 0)
+            {
+                requestSave?.Invoke();
             }
         }
 
@@ -119,8 +149,16 @@ namespace AbstractPixel.Settings
             {
                 foreach (ISettingBackend setting in catalog.All)
                 {
-                    setting.LoadFromSaveData(loadedData);
-                    setting.ApplyLogicInstantly();
+                    // One Setting that throws must not stop the others: the next save would overwrite their saved values.
+                    try
+                    {
+                        setting.LoadFromSaveData(loadedData);
+                        setting.ApplyLogicInstantly();
+                    }
+                    catch (Exception exception)
+                    {
+                        SettingsLog.Error($"[Settings] {setting.GetType().Name} failed while loading the saved value, so it keeps its Default. Fix its Apply method. {exception}");
+                    }
                 }
             }
             finally
@@ -154,7 +192,11 @@ namespace AbstractPixel.Settings
                 return;
             }
             SettingsActions.RaiseAnySettingChanged(setting);
-            requestSave?.Invoke();
+            // Reset to Defaults asks for its one save itself, after every Setting changed.
+            if (isResettingToDefaults == false)
+            {
+                requestSave?.Invoke();
+            }
         }
     }
 }

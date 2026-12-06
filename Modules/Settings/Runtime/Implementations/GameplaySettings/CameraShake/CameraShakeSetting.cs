@@ -49,15 +49,16 @@ namespace AbstractPixel.Settings
             CinemachineCore.CameraActivatedEvent.RemoveListener(HandleCameraActivated);
         }
 
+        // ApplySettingLogic checks Enabled and Available, so a Setting switched off in the Registry changes nothing.
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            listenerGains.ApplyToAll(CurrentValue);
+            ApplySettingLogic();
         }
 
         // Covers cameras spawned after the scene loaded, such as the player's car camera.
         private void HandleCameraActivated(ICinemachineCamera.ActivationEventParams activation)
         {
-            listenerGains.ApplyToAll(CurrentValue);
+            ApplySettingLogic();
         }
 #else
         protected override void OnInitialize()

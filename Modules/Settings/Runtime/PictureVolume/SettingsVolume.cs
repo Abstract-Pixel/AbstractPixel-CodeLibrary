@@ -24,6 +24,9 @@ namespace AbstractPixel.Settings
         private static GameObject volumeObject;
         private static VolumeProfile profile;
         private static float brightnessOffset;
+        // Read on scene changes. The per-frame read walks this list and the sources list again: no garbage.
+        private static readonly List<Volume> sceneVolumes = new List<Volume>();
+        private static readonly List<ExposureSource> exposureSources = new List<ExposureSource>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -31,6 +34,8 @@ namespace AbstractPixel.Settings
             volumeObject = null;
             profile = null;
             brightnessOffset = 0f;
+            sceneVolumes.Clear();
+            exposureSources.Clear();
         }
 
         /// <summary>The Settings Volume's Motion Blur, or null when there is no Settings Volume (outside Play mode).</summary>
@@ -114,7 +119,9 @@ namespace AbstractPixel.Settings
 
         private static void ReadLocalVolumes()
         {
-            LocalVolumeOffsets.Rebuild(SceneVolumes.FindAll(), brightnessOffset);
+            sceneVolumes.Clear();
+            sceneVolumes.AddRange(SceneVolumes.FindAll());
+            LocalVolumeOffsets.Rebuild(sceneVolumes, brightnessOffset);
         }
 
         // Read every frame, not once per scene: games fade Volumes in and out while playing (a death or win screen),
@@ -125,8 +132,8 @@ namespace AbstractPixel.Settings
             {
                 return;
             }
-            Volume[] activeVolumes = SceneVolumes.FindAll();
-            float levelExposure = LevelExposure.Resolve(SceneVolumes.GlobalExposureSources(activeVolumes));
+            SceneVolumes.FillGlobalExposureSources(sceneVolumes, exposureSources);
+            float levelExposure = LevelExposure.Resolve(exposureSources);
             exposure.postExposure.value = LevelExposure.WithOffset(levelExposure, brightnessOffset);
             LocalVolumeOffsets.FollowLocalVolumes();
         }

@@ -45,9 +45,10 @@ namespace AbstractPixel.Settings
             Canvas.preWillRenderCanvases -= HandleBeforeCanvasesDraw;
         }
 
+        // ApplySettingLogic checks Enabled and Available, so a Setting switched off in the Registry changes nothing.
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            scalerSizes.ApplyToAll(CurrentValue);
+            ApplySettingLogic();
         }
 
         // A canvas spawned later gets its size before its first frame is drawn. At 100% every canvas

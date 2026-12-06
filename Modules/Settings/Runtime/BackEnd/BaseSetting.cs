@@ -100,11 +100,18 @@ namespace AbstractPixel.Settings
             return CurrentValue;
         }
 
+        // A bad value (from a corrupt or hand-edited save, or a wrong Set call) is fixed in this one place.
+        // Sliders clamp to Min..Max; option lists fall back to the Default. Other Settings keep the value.
+        protected virtual TValue MakeAllowed(TValue value)
+        {
+            return value;
+        }
+
         protected virtual bool TryReadSavedValue(object savedValue, out TValue loadedValue)
         {
             if (savedValue is TValue typedValue)
             {
-                loadedValue = typedValue;
+                loadedValue = MakeAllowed(typedValue);
                 return true;
             }
 
@@ -148,7 +155,7 @@ namespace AbstractPixel.Settings
         {
             if (newValue is TValue typedValue)
             {
-                CurrentValue = typedValue;
+                CurrentValue = MakeAllowed(typedValue);
                 return true;
             }
 
@@ -161,7 +168,7 @@ namespace AbstractPixel.Settings
 
             try
             {
-                CurrentValue = (TValue)Convert.ChangeType(newValue, typeof(TValue));
+                CurrentValue = MakeAllowed((TValue)Convert.ChangeType(newValue, typeof(TValue)));
                 return true;
             }
             catch (Exception conversionProblem) when (conversionProblem is InvalidCastException || conversionProblem is FormatException || conversionProblem is OverflowException)

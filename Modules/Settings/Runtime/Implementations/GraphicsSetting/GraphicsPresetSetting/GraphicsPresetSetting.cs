@@ -18,7 +18,6 @@ namespace AbstractPixel.Settings
 
         // Locks to prevent infinite loops between the Preset and its child settings.
         private bool isPushingPresetToChildren = false;
-        private bool isSilentlyUpdatingPresetUI = false;
 
         // The tiers come from the project's Unity quality levels, which only exist at runtime.
         protected override void OnInitialize()
@@ -101,12 +100,6 @@ namespace AbstractPixel.Settings
         // TOP-DOWN FLOW (User selects a Preset, we push it to children)
         protected override void Apply()
         {
-            // If we are just changing the UI to say "Custom", do NOT push data down to the children!
-            if (isSilentlyUpdatingPresetUI == true)
-            {
-                return;
-            }
-
             if (OptionValues == null || CurrentValue < 0 || CurrentValue >= OptionValues.Length)
             {
                 return;
@@ -263,24 +256,9 @@ namespace AbstractPixel.Settings
             // If the preset dropdown needs to change (e.g., to "Custom")
             if (CurrentValue != newPresetIndex)
             {
-                isSilentlyUpdatingPresetUI = true;
-
-                // DYNAMIC BASELINE MATCHING:
-                // If transitioning to "Custom", swap Unity's underlying URP Asset to match 
-                // the user's average choices so hidden engine settings scale properly!
-                if (newPresetIndex == customTierIndex)
-                {
-                    int dominantBaselineIndex = DominantBaselineTier();
-                    QualitySettings.SetQualityLevel(dominantBaselineIndex, true);
-
-                    // Swapping the QualityLevel resets URP overrides back to asset defaults.
-                    // We must re-apply the live custom settings on top of the new baseline asset!
-                    ReapplyLiveSettings();
-                }
-
+                // Custom keeps the Unity quality level that is already active: only a named Preset swaps it.
                 SetValue(newPresetIndex);
 
-                isSilentlyUpdatingPresetUI = false;
             }
         }
 
@@ -299,82 +277,6 @@ namespace AbstractPixel.Settings
                 }
             }
             return customTierIndex;
-        }
-
-        /// <summary>
-        /// Calculates the average quality level of all mapped child settings (0 = Low, 1 = Med, 2 = High).
-        /// Returns the nearest QualityLevel index so Unity's URP asset matches the user's overall intent.
-        /// </summary>
-        private int DominantBaselineTier()
-        {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                return 0;
-            }
-
-            int totalScore = 0;
-            int settingCount = 0;
-
-            // Look at the first valid non-custom tier to inspect mapped settings
-            QualityPresetTier sampleTier = OptionValues[0];
-
-            foreach (SettingOverrideMapping mapping in sampleTier.Mappings)
-            {
-                if (mapping.TargetSettingType == null || mapping.TargetSettingType.TBaseType == null)
-                {
-                    continue;
-                }
-
-                ISettingBackend backend = SettingsActions.Get(mapping.TargetSettingType.TBaseType);
-
-                // Check option settings (0 = Low, 1 = Medium, 2 = High, etc.)
-                if (backend != null && backend.BoxedValue is int optionIndex)
-                {
-                    totalScore += optionIndex;
-                    settingCount++;
-                }
-            }
-
-            if (settingCount == 0)
-            {
-                return 0;
-            }
-
-            // Round the average to the nearest integer index
-            float averageScore = (float)totalScore / settingCount;
-            int roundedIndex = Mathf.RoundToInt(averageScore);
-
-            int maxUnityQualityIndex = QualitySettings.names.Length - 1;
-            return Mathf.Clamp(roundedIndex, 0, maxUnityQualityIndex);
-        }
-
-        /// <summary>
-        /// Re-applies the live custom values of all mapped child settings.
-        /// Called right after swapping QualitySettings.SetQualityLevel() to preserve custom tweaks.
-        /// </summary>
-        private void ReapplyLiveSettings()
-        {
-            if (OptionValues == null || OptionValues.Length == 0)
-            {
-                return;
-            }
-
-            QualityPresetTier sampleTier = OptionValues[0];
-
-            foreach (SettingOverrideMapping mapping in sampleTier.Mappings)
-            {
-                if (mapping.TargetSettingType == null || mapping.TargetSettingType.TBaseType == null)
-                {
-                    continue;
-                }
-
-                ISettingBackend backend = SettingsActions.Get(mapping.TargetSettingType.TBaseType);
-
-                if (backend != null)
-                {
-                    backend.ApplySettingLogic();
-                }
-            }
         }
 
         private bool TierMatchesChildren(QualityPresetTier tier)

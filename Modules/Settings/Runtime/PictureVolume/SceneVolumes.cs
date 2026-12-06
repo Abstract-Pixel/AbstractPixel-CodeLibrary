@@ -7,10 +7,13 @@ namespace AbstractPixel.Settings
     /// <summary>Reads the Volumes the loaded scenes were designed with, leaving out the ones Settings made.</summary>
     internal static class SceneVolumes
     {
-        internal static Volume[] FindAll()
+        /// <summary>
+        /// Every Volume in the loaded scenes, switched off ones too: a tunnel Volume that a trigger turns on later
+        /// still needs its twin. Searching allocates, so call it on scene changes only, never every frame.
+        /// </summary>
+        internal static List<Volume> FindAll()
         {
-            // Unity's own list of active Volumes on every layer: no scene search needed.
-            return VolumeManager.instance.GetVolumes(~0);
+            return LoadedSceneObjects.CollectAll<Volume>();
         }
 
         internal static bool IsMadeBySettings(Volume volume)
@@ -18,19 +21,20 @@ namespace AbstractPixel.Settings
             return volume.priority >= SettingsVolume.PRIORITY;
         }
 
-        internal static List<ExposureSource> GlobalExposureSources(Volume[] volumes)
+        /// <summary>Refills <paramref name="sources"/> (cleared first) so the per-frame read makes no garbage.</summary>
+        internal static void FillGlobalExposureSources(List<Volume> volumes, List<ExposureSource> sources)
         {
-            List<ExposureSource> sources = new List<ExposureSource>();
+            sources.Clear();
             foreach (Volume volume in volumes)
             {
-                if (volume.isGlobal == false || volume.isActiveAndEnabled == false || IsMadeBySettings(volume))
+                // The list was read on a scene change, so a Volume may have been destroyed since.
+                if (volume == null || volume.isGlobal == false || volume.isActiveAndEnabled == false || IsMadeBySettings(volume))
                 {
                     continue;
                 }
                 bool overridesExposure = TryGetDesignedExposure(volume, out float exposure);
                 sources.Add(new ExposureSource(volume.priority, volume.weight, overridesExposure, exposure));
             }
-            return sources;
         }
 
         /// <summary>Reads the shared profile, never Volume.profile: that would clone the level's profile.</summary>
