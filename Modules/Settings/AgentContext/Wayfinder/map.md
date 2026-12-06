@@ -82,7 +82,7 @@ Rules that keep the switch safe:
 | 09d | [Settings onboarding in its own window, like Save, Scene and game management](tickets/09d-settings-onboarding-window.md) | implement | 09 | M7 | done |
 | 09c | [An empty Controls tab, fully set up, ready for rebinding UI](tickets/09c-controls-tab.md) | implement | 09 | M7 | done |
 | 17 | [Keyboard and controller navigation that sets itself up](tickets/17-controller-navigation.md) | implement | 09 | M7 | done |
-| 19 | [Scene setup: a toolbar button and "set up scenes on save"](tickets/19-scene-setup.md) | implement | 17 | M7 | open |
+| 19 | [Scene setup: a toolbar button and "set up scenes on save"](tickets/19-scene-setup.md) | implement | 17 | M7 | building |
 | 18 | [Make a copy: menu, Row types, Settings and the Registry](tickets/18-copy-window.md) | implement | 19 | M8 | open |
 | 10 | [README: the front door the stranger reads](tickets/10-readme.md) | docs | 18 | M8 | open |
 | 11 | [Code read: bugs, simpler code, slower code (no fixes)](tickets/11-code-read.md) | task | 10 | M5 | open |
