@@ -14,11 +14,11 @@
 
 ## Checks
 - TEST: 7 new EditMode tests (`MenuNavigationCheckTests`): no script, spatial on a parent, spatial on a child, older script only, Fix keeps the older script, Fix twice adds one, Fix undone. Settings EditMode 168/168 in the Lab (Unity 7). Compile clean. Lint 0 errors.
+- Unity 6.7 (GmStrangerTest, clone synced to 076a48a1): compile clean, Settings EditMode 168/168. The clone's old uncommitted churn (672 meta/asset/image paths) is in `git stash` there: "pre-sync batch7 2026-12-06".
 - LOOK (Lab Editor window, real window pixels): `stills/card3-wide.png`, `card3-narrow.png` (page forced to 520 wide), `card3-after-fix.png`. I looked at all three: boxes wrap, buttons stay inside, green lines read well.
 - PLAY (real page, pressed through the page's own buttons): Show selected the menu; Fix added `AutoSpatialNavigation`; Undo removed it again.
 - Test menus I made for the stills were removed; the scene was not saved (Don't Save on the scene prompt).
 
 ## Not done or not checked
-- Unity 6.7 (GmStrangerTest) is in the next section if it was run; see the Handover.
 - Prefab scan ("Look in prefabs") was not pressed in a still; it uses the same code path as the scene menus.
 - I pressed the buttons by sending a keyboard-submit event to them, not a mouse click.
