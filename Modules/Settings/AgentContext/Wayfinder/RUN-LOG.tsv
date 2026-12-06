@@ -53,3 +53,5 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-07	18	done	pushed
 2026-12-07	10	done	pushed
 2026-12-07	11	done	pushed
+2026-12-07	12	decided	stranger on pool Haiku medium (owner); D01 Start button not pressable by keyboard -> told stranger to press via UI Toolkit events
+2026-12-07	13	started	batch 1 code-read fixes in parallel with 12 (different Editors)
