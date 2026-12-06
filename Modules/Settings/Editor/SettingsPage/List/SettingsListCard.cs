@@ -64,7 +64,10 @@ namespace AbstractPixel.Settings.Editor
             isSearching = !string.IsNullOrWhiteSpace(searchText);
             int allCount = SettingsSearch.CountMatches(registry, searchText);
             tabsAndRows.Add(CategoryTabBar.Create(registry, openCategory, allCount, OpenTab));
-            tabsAndRows.Add(PageParts.Hint(CountHint(allCount)));
+            if (isSearching)
+            {
+                tabsAndRows.Add(PageParts.Hint(CountHint(allCount)));
+            }
             tabsAndRows.Add(SettingColumns.HeaderLine());
             drag = new SettingRowDrag(MoveRow);
             for (int groupIndex = 0; groupIndex < registry.AllSettingsList.Count; groupIndex++)
@@ -151,10 +154,6 @@ namespace AbstractPixel.Settings.Editor
 
         private string CountHint(int matchCount)
         {
-            if (!isSearching)
-            {
-                return "Counts show how many Settings each Category has. Drag ≡ to change the order.";
-            }
             string matchWord = matchCount == 1 ? " match" : " matches";
             return matchCount + matchWord + " for \"" + searchText.Trim() + "\". Counts show how many Settings each Category has.";
         }
