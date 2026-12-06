@@ -31,6 +31,7 @@ namespace AbstractPixel.Settings.Editor
                 string typeName = setting.GetType().AssemblyQualifiedName;
                 if (shownTypes.Contains(typeName))
                 {
+                    RepairDeviceRow(panel, setting, rows);
                     continue;
                 }
                 MonoBehaviour row = RowFor(setting, rows);
@@ -126,6 +127,29 @@ namespace AbstractPixel.Settings.Editor
             }
         }
 
+        // Rows made before device Rows had a header and a toggler get them now, so running Fill Rows again repairs a menu.
+        private static void RepairDeviceRow(TabPanel panel, ISettingBackend setting, SettingsMenuRows rows)
+        {
+            IDeviceSpecificSetting device = setting as IDeviceSpecificSetting;
+            MonoBehaviour template = RowFor(setting, rows);
+            if (device == null || template == null)
+            {
+                return;
+            }
+            string typeName = setting.GetType().AssemblyQualifiedName;
+            foreach (ISettingUIBinding binding in panel.GetComponentsInChildren<ISettingUIBinding>(true))
+            {
+                SerializedProperty target = new SerializedObject((MonoBehaviour)binding).FindProperty(TARGET_TYPE_PATH);
+                if (target != null && target.stringValue == typeName)
+                {
+                    Transform row = ((MonoBehaviour)binding).transform;
+                    DeviceRowSetup.Prepare(panel.transform, device, template, row.GetSiblingIndex());
+                    DeviceRowSetup.Show(panel.transform, row.gameObject, device.ForGamepad);
+                    return;
+                }
+            }
+        }
+
         private static HashSet<string> ShownSettingTypes(Transform panel)
         {
             HashSet<string> shownTypes = new HashSet<string>();
@@ -142,10 +166,20 @@ namespace AbstractPixel.Settings.Editor
 
         private static void AddRow(Transform panel, MonoBehaviour template, ISettingBackend setting)
         {
+            IDeviceSpecificSetting deviceSetting = setting as IDeviceSpecificSetting;
+            if (deviceSetting != null)
+            {
+                DeviceRowSetup.Prepare(panel, deviceSetting, template, InsertIndex(panel));
+            }
             GameObject rowObject = InstantiateRow(template.gameObject, panel);
             Undo.RegisterCreatedObjectUndo(rowObject, "Fill Rows");
             rowObject.name = "[" + setting.GetType().Name + "]";
             rowObject.transform.SetSiblingIndex(InsertIndex(panel));
+            IDeviceSpecificSetting device = setting as IDeviceSpecificSetting;
+            if (device != null)
+            {
+                DeviceRowSetup.Show(panel, rowObject, device.ForGamepad);
+            }
             MonoBehaviour row = (MonoBehaviour)rowObject.GetComponent(template.GetType());
             SerializedObject rowData = new SerializedObject(row);
             rowData.FindProperty(TARGET_TYPE_PATH).stringValue = setting.GetType().AssemblyQualifiedName;

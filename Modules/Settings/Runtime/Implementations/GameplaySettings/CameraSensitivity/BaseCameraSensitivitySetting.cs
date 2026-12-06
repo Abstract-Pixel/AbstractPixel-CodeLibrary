@@ -6,8 +6,11 @@ namespace AbstractPixel.Settings
 #if ABSTRACTPIXEL_CINEMACHINE
     [NeedsApplier(typeof(CinemachineCameraAxisApplier), "each Cinemachine Input Axis Controller the player looks around with")]
 #endif
-    public abstract class BaseCameraSensitivitySetting : FloatSliderSetting
+    public abstract class BaseCameraSensitivitySetting : FloatSliderSetting, IDeviceSpecificSetting
     {
+        public virtual bool ForGamepad => false;
+        public string DeviceHeader => ForGamepad ? "Controller" : "Mouse";
+
         // EDGE CASE FIX: TargetAxis is now abstract. Designers cannot accidentally mismatch 
         // a "Mouse X" setting to a "Y Axis" in the inspector. The concrete class enforces it.
         public abstract CameraAxisTarget TargetAxis { get; }

@@ -21,16 +21,16 @@ namespace AbstractPixel.Settings
                 return;
             }
             
-            InputDeviceTracker.OnDeviceFamilyChanged += HandleDeviceFamilyChanged;
-            HandleDeviceFamilyChanged(InputDeviceTracker.CurrentDeviceFamily);
+            InputDeviceTracker.OnDeviceFamilyChanged += Apply;
+            Apply(InputDeviceTracker.CurrentDeviceFamily);
         }
 
         private void OnDisable()
         {
-            InputDeviceTracker.OnDeviceFamilyChanged -= HandleDeviceFamilyChanged;
+            InputDeviceTracker.OnDeviceFamilyChanged -= Apply;
         }
 
-        private void HandleDeviceFamilyChanged(DeviceFamily currentDeviceFamily)
+        internal void Apply(DeviceFamily currentDeviceFamily)
         {
             if (targetUIGameObject == null)
             {

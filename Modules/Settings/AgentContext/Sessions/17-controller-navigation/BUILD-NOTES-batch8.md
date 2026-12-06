@@ -12,3 +12,10 @@ Done, each with its check:
 
 Checks: Lab (Unity 7) compile clean, Core 23/23, Settings 173/173, lint 0 errors.
 Not done: clip not re-recorded; Rally unchanged.
+
+## Owner addendum (Gameplay tab)
+- Rows: On/off row now 30 high like the slider rows, with a 24 px square checkbox; all four Row prefabs have 14 px left/right inner padding and centre their content vertically. Done by editing the prefab text, NOT by resaving through Unity: SaveAsPrefabAsset on these prefabs renumbered every internal ID and broke the Row slots in BaseSettingsMenu (found and reverted in this session).
+- Two sensitivity pairs: real data (Mouse X/Y and Gamepad X/Y Settings in the Registry). The cause of "both show, no headers": DeviceFamilyVisibilityToggler exists only in Rally's hand-made menu prefab; Fill Rows never added it. Fixed in Fill Rows: IDeviceSpecificSetting (ForGamepad, DeviceHeader) on the camera sensitivity Settings; Fill Rows adds a "Mouse" / "Controller" header and a toggler per Row on the tab panel (it stays active, so it can bring a hidden Row back). Running Fill Rows again repairs menus made before. Live switch uses the existing OnDeviceFamilyChanged event.
+- Tests: DeviceRowTests (7). Settings 180/180, lint 0.
+- Stills: stills/gameplay-before.png, gameplay-after-mouse.png, gameplay-after-gamepad.png (virtual keyboard / virtual gamepad in Play).
+- RISK for the controller: Fix navigation on a prefab FILE (B2) uses SaveAsPrefabAsset, which on Unity 7 alpha renumbered IDs of an existing prefab. A menu prefab fixed that way could lose references held by other assets. Needs a decision (text edit instead?).
