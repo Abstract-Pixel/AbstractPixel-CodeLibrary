@@ -2,7 +2,7 @@
 
 Type: task      Blocked by: 10
 Risk: medium
-Models: builder (the reader) claude-opus-5-5, medium (Q34; the owner starts it from the printed line, the orchestrator cannot start Opus) · checker claude-sonnet-5-5, high (each high finding is real) · hand-off claude-haiku-5-5, high
+Models: builder (the reader) claude-opus-5-5, medium (Q34; the orchestrator sends it to the pool's Opus medium session, no owner gate: owner 2026-12-07) · checker claude-sonnet-5-5, high (each high finding is real) · hand-off claude-haiku-5-5, high
 Budgets (tokens): builder 250000 ≤ BUILDER_CAP · checker 120000 ≤ CHECKER_CAP · orchestrator 30000 ≤ ORCHESTRATOR_CAP · fix reserve 0 (nothing is fixed here)
 Estimate basis: game management's code read (11a), for a smaller module after ten tickets of change.
 Usage guide: about 22% of a 5-hour window.
@@ -41,3 +41,9 @@ writes findings; ticket 13 fixes them.
 LIB/Modules/Settings/Runtime LIB/Modules/Settings/Editor
 
 ## From ticket NN
+
+## Owner focus (2026-12-07, no gate: start it without asking)
+- First question for every file: would a novice who reads it understand exactly what happens? Plain names, short methods, one idea per line, comments that say why.
+- Least coupling possible. Not everything through events: use composition, plain references and simple, well-known patterns where they fit.
+- No complexity that isn't needed. Flag abstractions, layers, interfaces or events that add steps without a real need, and say what simpler shape would work.
+- Report each finding with the simpler version in a few lines, ranked by how much it would help a newcomer.
