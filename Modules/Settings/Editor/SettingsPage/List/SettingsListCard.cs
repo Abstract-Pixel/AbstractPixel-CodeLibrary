@@ -35,7 +35,7 @@ namespace AbstractPixel.Settings.Editor
 
         public VisualElement Create()
         {
-            VisualElement section = PageParts.Section("2. Settings in this game", "Find, order and switch off the Settings of this game. The order here is the order of the Rows in the menu.", out VisualElement card);
+            VisualElement section = PageParts.Section("2. Settings in this game", "Find, order and switch off the Settings of this game. The order here is the order of the Rows in the menu.", SettingsDocTopics.SETTINGS_PAGE, out VisualElement card);
             if (registry == null)
             {
                 card.Add(PageParts.Hint("No Registry yet. Create one in card 1 to see its Settings here."));

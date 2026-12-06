@@ -18,7 +18,7 @@ namespace AbstractPixel.Settings.Editor
 
         internal static VisualElement Create(System.Action rebuild)
         {
-            VisualElement section = PageParts.Section("3. Menus with keyboard and controller", "Checks that every Settings menu can be used without a mouse.", out VisualElement card);
+            VisualElement section = PageParts.Section("3. Menus with keyboard and controller", "Checks that every Settings menu can be used without a mouse.", SettingsDocTopics.NAVIGATION, out VisualElement card);
             List<TabController> menus = SettingsMenuFinder.InOpenScenes();
             if (prefabMenus != null)
             {

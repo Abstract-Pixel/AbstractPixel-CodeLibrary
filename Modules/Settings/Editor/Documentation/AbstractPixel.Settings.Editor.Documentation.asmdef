@@ -2,7 +2,8 @@
     "name": "AbstractPixel.Settings.Editor.Documentation",
     "rootNamespace": "AbstractPixel.Settings.Documentation",
     "references": [
-        "AbstractPixel.EditorModules.Documentation"
+        "AbstractPixel.EditorModules.Documentation",
+        "AbstractPixel.Settings.Editor"
     ],
     "includePlatforms": [
         "Editor"
@@ -12,7 +13,15 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [],
-    "versionDefines": [],
+    "defineConstraints": [
+        "ABSTRACTPIXEL_URP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "",
+            "define": "ABSTRACTPIXEL_URP"
+        }
+    ],
     "noEngineReferences": false
 }

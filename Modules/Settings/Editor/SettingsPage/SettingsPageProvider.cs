@@ -101,7 +101,7 @@ namespace AbstractPixel.Settings.Editor
         {
             VisualElement title = PageParts.Row("gm-page-title");
             title.Add(new Label("Settings"));
-            title.Add(PageParts.HelpButton("The Settings Page: set up the game's Settings, find them, order them and switch them off."));
+            title.Add(PageParts.HelpButton("The Settings Page: set up the game's Settings, find them, order them and switch them off.", SettingsDocTopics.START_HERE));
             return title;
         }
     }

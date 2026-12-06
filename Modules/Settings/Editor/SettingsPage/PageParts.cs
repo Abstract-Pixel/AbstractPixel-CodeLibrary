@@ -5,7 +5,7 @@ namespace AbstractPixel.Settings.Editor
     /// <summary>Small building blocks every card on the Settings Page uses, styled by game management's page sheet.</summary>
     internal static class PageParts
     {
-        internal static VisualElement Section(string title, string helpText, out VisualElement card)
+        internal static VisualElement Section(string title, string helpText, string topicId, out VisualElement card)
         {
             VisualElement section = new VisualElement();
             VisualElement header = Row("gm-section-header");
@@ -13,7 +13,7 @@ namespace AbstractPixel.Settings.Editor
             label.AddToClassList("gm-section-title");
             label.AddToClassList("settings-accent-title");
             header.Add(label);
-            header.Add(HelpButton(helpText));
+            header.Add(HelpButton(helpText, topicId));
             section.Add(header);
             card = new VisualElement();
             card.AddToClassList("gm-card");
@@ -21,11 +21,9 @@ namespace AbstractPixel.Settings.Editor
             return section;
         }
 
-        internal static Button HelpButton(string helpText)
+        internal static Button HelpButton(string helpText, string topicId)
         {
-            Button button = new Button();
-            button.text = "?";
-            button.tooltip = helpText;
+            Button button = SettingsHelp.Button(topicId, helpText);
             button.AddToClassList("gm-help-button");
             return button;
         }

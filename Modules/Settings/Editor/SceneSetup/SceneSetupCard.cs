@@ -8,7 +8,7 @@ namespace AbstractPixel.Settings.Editor
     {
         internal static VisualElement Create(SettingsRegistry registry, System.Action rebuild)
         {
-            VisualElement section = PageParts.Section("4. Scenes", "Adds what Settings need in a scene, such as the FOV Applier on the camera.", out VisualElement card);
+            VisualElement section = PageParts.Section("4. Scenes", "Adds what Settings need in a scene, such as the FOV Applier on the camera.", SettingsDocTopics.SCENES, out VisualElement card);
             Toggle setUpOnSave = new Toggle("Set up scenes on save");
             setUpOnSave.value = SceneSetupSwitch.SetUpOnSave;
             setUpOnSave.tooltip = "When on, saving a scene adds what Settings need there first. Kept for the whole project.";

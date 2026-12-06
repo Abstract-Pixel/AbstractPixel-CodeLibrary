@@ -19,7 +19,7 @@ namespace AbstractPixel.Settings.Editor
 
         internal static VisualElement Create()
         {
-            VisualElement section = PageParts.Section("5. Your own look", "Copies of the menu and its Rows that you can restyle.", out VisualElement card);
+            VisualElement section = PageParts.Section("5. Your own look", "Copies of the menu and its Rows that you can restyle.", SettingsDocTopics.MAKE_A_COPY, out VisualElement card);
             ObjectField menuField = new ObjectField("Settings Menu");
             menuField.objectType = typeof(GameObject);
             menuField.allowSceneObjects = false;

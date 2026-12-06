@@ -30,6 +30,7 @@ namespace AbstractPixel.Settings.Editor
             }
             Add(PlayerSeesBox());
             Add(ValueBox());
+            AddLearnMoreLink();
             if (backend is GraphicsPresetSetting)
             {
                 VisualElement presetBox = BoxedFoldout.Create("Preset table", true, out VisualElement presetContent);
@@ -41,6 +42,17 @@ namespace AbstractPixel.Settings.Editor
             Add(InScenesBox());
             Add(OpenedSettingButtons.Create(setting, backend, registryChanged));
             this.Bind(registryData);
+        }
+
+        // Only Settings that have a page get a link, so a link never opens a page that is not about this Setting.
+        private void AddLearnMoreLink()
+        {
+            string topic = SettingsDocTopics.ForSetting(backend.GetType());
+            if (topic == null)
+            {
+                return;
+            }
+            Add(SettingsHelp.LearnMore(topic));
         }
 
         private VisualElement PlayerSeesBox()

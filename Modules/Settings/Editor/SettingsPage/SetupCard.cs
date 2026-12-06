@@ -10,7 +10,7 @@ namespace AbstractPixel.Settings.Editor
     {
         internal static VisualElement Create(SettingsRegistry registry)
         {
-            VisualElement section = PageParts.Section("1. Setup", "The game's Registry: the list of every Setting this game offers.", out VisualElement card);
+            VisualElement section = PageParts.Section("1. Setup", "The game's Registry: the list of every Setting this game offers.", SettingsDocTopics.SETTINGS_SETUP, out VisualElement card);
             card.Add(RegistryField(registry));
 
             SettingsRegistry preloadedRegistry = SettingsRegistryLookup.FindPreloaded();
