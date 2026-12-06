@@ -57,3 +57,4 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-07	13	started	batch 1 code-read fixes in parallel with 12 (different Editors)
 2026-12-07	12	decided	stranger project switched to Direct3D11: Unity 6.7.0b4 DX12 native crash on selecting Registry (3x); note for 13/16
 2026-12-07T02:29:33+04:00	decision	13 done: checker PASS, pushed; Volume-spawned-at-runtime note left for owner walk
+2026-12-07T02:50:02+04:00	decision	14 done: Escape fail was input-tool limit, proven with virtual input
