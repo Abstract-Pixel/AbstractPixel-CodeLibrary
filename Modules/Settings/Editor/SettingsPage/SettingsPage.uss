@@ -62,8 +62,8 @@
 .settings-preset-head { -unity-font-style: bold; font-size: 11px; color: rgba(255, 255, 255, 0.7); }
 .settings-preset-name { width: 30%; min-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .settings-preset-slot { flex-grow: 1; flex-basis: 0; min-width: 40px; margin-left: 2px; margin-right: 2px; }
-.settings-preset-head { background-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.5); padding-top: 2px; padding-bottom: 2px; }
-.settings-preset-header-slot { border-left-width: 1px; border-left-color: rgba(0, 0, 0, 0.35); }
+.settings-preset-head { background-color: rgba(255, 255, 255, 0.06); border-bottom-width: 1px; border-bottom-color: rgba(255, 255, 255, 0.25); border-top-width: 1px; border-top-color: rgba(255, 255, 255, 0.12); padding-top: 2px; padding-bottom: 2px; margin-bottom: 4px; }
+.settings-preset-header-slot { border-left-width: 1px; border-left-color: rgba(255, 255, 255, 0.2); margin-left: 0; margin-right: 0; padding-left: 2px; }
 .settings-preset-header-label { -unity-text-align: middle-center; white-space: normal; }
 .settings-preset-cell { flex-grow: 1; flex-basis: 0; min-width: 40px; margin-left: 2px; margin-right: 2px; white-space: normal; }
 .settings-preset-cell .unity-base-field__label { display: none; }

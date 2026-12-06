@@ -81,7 +81,6 @@ namespace AbstractPixel.Settings.Editor
             VisualElement removeSpacer = new VisualElement();
             removeSpacer.AddToClassList("settings-preset-remove");
             line.Add(removeSpacer);
-            line.style.borderBottomWidth = 1;
             return line;
         }
 

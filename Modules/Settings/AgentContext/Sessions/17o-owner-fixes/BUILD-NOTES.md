@@ -4,3 +4,4 @@ Checked: TEST PlayMode TabPanelVisibilityTests 2/2 pass (saved all-on / all-off)
 Not checked (UNVERIFIED): editor-window stills of list header and preset table at two widths, Play-mode Game-view still. Steps: open Settings page in Lab, run CaptureEditorWindow.cs (in ../ProjectRallyShift/AgentScripts/Tools).
 Surprises: Rally's and GmStrangerTest's own SettingsMenu prefabs were not changed (still saved all-on; runtime already shows one panel).
 Not tested: the cell-logic regression test (fix is layout only, no testable logic).
+Stills (stills/): list-wide, preset-wide, menu-play pass (one panel, headers readable, preset cells aligned). Not captured: narrow width (Project Settings window is docked, not resized). Display tab shows no rows in the Lab scene: not from this change.
