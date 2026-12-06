@@ -51,3 +51,8 @@ Start commit 0a538115. Start size about 60k (not read at step 0; first reading 1
 ## Handover (batch 7)
 - Done: row 6. Card 3 lists menus, Fix navigation adds AutoSpatialNavigation with Undo, Show selects, Look in prefabs scans prefabs. Notes: BUILD-NOTES-batch7.md. Stills in stills/card3-*.png.
 - Open: Lab rows 1-3 PLAY, a Rally dev build of the fixes if the checker wants one.
+
+## Handover (batch 8): ready for hand-off
+- Done: batch 8 (B1-B4, A2-1/2/3/5), owner Gameplay-tab items, B2 via Prefab Mode, Reset contrast, header inset, clip. Notes: BUILD-NOTES-batch8.md. Library main at 0bf557f1 (not pushed).
+- Checks on Unity 7 (Lab) and 6.7 (GmStrangerTest, synced to 0bf557f1): compile clean; Core 23/23, Settings EditMode 181/181, Settings PlayMode 10/10; lint 0 errors.
+- Open: Camera Shake only shows where the Registry has CameraShakeSetting (data). Test driver: use the virtual stick, not D-pad buttons.
