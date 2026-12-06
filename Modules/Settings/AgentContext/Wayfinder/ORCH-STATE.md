@@ -28,3 +28,12 @@ Done and pushed today: 09, 09b, 09d, 09c. Ticket 17 in progress, NOT pushed (lib
   3. Lab Editor "save Settings Lab scene?" box.
 - Left in 17: tests for rows 7-8, row 6 (card 3 + Fix navigation), rows 1-3 PLAY, rows 4-5 Rally (spatial, build walk), checker real-input walk + clip, checker B, hand-off, push.
 Next after 17: 19, then M8 (18, 10), M5, M6.
+
+## Session pool (2026-12-06, owner request)
+Standing sessions, reuse with clear_session + "Read <path>/PROMPT-xxx.md and follow it." Pick by ticket difficulty; never change effort.
+- Opus medium local_67a14f67-0800-4792-af49-ced93c644ed4 | Opus low local_68783dea-eeee-40d3-8fdb-178414a3df3d
+- Sonnet high local_0949bab7-a8f0-46fe-a2f6-57b13dd059c8 | Sonnet medium local_0792f575-f62f-42c8-a5e2-72abf1a975de | Sonnet low local_7e2262d6-377a-4817-8378-6f28381cc169
+- Haiku high local_15b766d1-9947-400c-a75b-7597d6833752 | Haiku medium local_59e8d7f6-b9e5-41ef-84b4-ede483035ad5
+- Old builder/checker ids are gone. App may not apply effort for some; check get_session.
+Owner fixes first: Sessions/17o-owner-fixes (Sonnet high), then resume 17.
+After all tickets: ask owner to confirm deleting extra folders in ActiveProjects (keep Abstract_Pixel_Lab, ProjectRallyShift, AbstractPixelTesting, SlotMachineMalware, GmStrangerTest).

@@ -48,3 +48,4 @@ when	ticket	role	model_effort	event	start_k	end_k	pts_before	pts_after	detail
 2026-12-05T11:45:12Z	note	owner away until tomorrow evening; Windows Security stays; real-input checks of 17 wait (OWNER), code-only work continues
 2026-12-05T11:58:12Z	builder	17 batch 3 tests after GmStrangerTest restart
 2026-12-05T11:58:31Z	paused	weekly 94%; 17 blocked on owner (Windows Security, GmStrangerTest and Lab save-scene boxes)
+2026-12-06	17	done	pushed; carried notes to 13

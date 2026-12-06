@@ -81,7 +81,7 @@ Rules that keep the switch safe:
 | 09b | [Settings as a sub-state of the Main Menu and Pause menu](tickets/09b-settings-substate-in-menus.md) | implement | 09 | M7 | done |
 | 09d | [Settings onboarding in its own window, like Save, Scene and game management](tickets/09d-settings-onboarding-window.md) | implement | 09 | M7 | done |
 | 09c | [An empty Controls tab, fully set up, ready for rebinding UI](tickets/09c-controls-tab.md) | implement | 09 | M7 | done |
-| 17 | [Keyboard and controller navigation that sets itself up](tickets/17-controller-navigation.md) | implement | 09 | M7 | open |
+| 17 | [Keyboard and controller navigation that sets itself up](tickets/17-controller-navigation.md) | implement | 09 | M7 | done |
 | 19 | [Scene setup: a toolbar button and "set up scenes on save"](tickets/19-scene-setup.md) | implement | 17 | M7 | open |
 | 18 | [Make a copy: menu, Row types, Settings and the Registry](tickets/18-copy-window.md) | implement | 19 | M8 | open |
 | 10 | [README: the front door the stranger reads](tickets/10-readme.md) | docs | 18 | M8 | open |
@@ -142,3 +142,5 @@ Anything a later ticket needs goes into that ticket's file under `## From ticket
 - HDR output, mono audio, separate film grain / bloom / vignette toggles, localization of Setting names.
 - Controls rebinding (its own module, InputRebinding).
 - A settings debugger window or watchdog.
+
+- 17 done 2026-12-06 (with 17o owner fixes, 17d duplicate rows). Carried to 13: real OS keys never reached the game (virtual input only); Rally clone holds copied Core/Settings files uncommitted; Rally MainMenu StartSettingsState switched off (uncommitted); no player build of batches 6-8.
