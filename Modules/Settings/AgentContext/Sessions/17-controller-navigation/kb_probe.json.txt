@@ -1,0 +1,171 @@
+{
+ "name": "kb_probe",
+ "start": "mainMenu",
+ "timeoutSeconds": 120,
+ "useThrowawaySave": true,
+ "steps": [
+  {
+   "do": "setResolution",
+   "x": 1280,
+   "y": 800
+  },
+  {
+   "do": "wait",
+   "seconds": 8
+  },
+  {
+   "do": "key",
+   "key": "UpArrow"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_QUIT"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_QUIT"
+   },
+   "note": "first Up arrow starts a selection by keyboard (wraps to last button)"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "key",
+   "key": "DownArrow"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "key",
+   "key": "DownArrow"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_SETTINGS"
+   },
+   "timeout": 4
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_SETTINGS"
+   },
+   "note": "Down moves to SETTINGS"
+  },
+  {
+   "do": "key",
+   "key": "Enter"
+  },
+  {
+   "do": "wait",
+   "seconds": 2.5
+  },
+  {
+   "do": "screenshot",
+   "name": "kb_settings_open"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "note": "Settings opens with a selection (keyboard)"
+  },
+  {
+   "do": "repeat",
+   "count": 6,
+   "steps": [
+    {
+     "do": "key",
+     "key": "DownArrow"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.4
+    }
+   ]
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "note": "still selected after 6 Down"
+  },
+  {
+   "do": "screenshot",
+   "name": "kb_settings_row6"
+  },
+  {
+   "do": "repeat",
+   "count": 4,
+   "steps": [
+    {
+     "do": "key",
+     "key": "RightArrow"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.3
+    }
+   ]
+  },
+  {
+   "do": "screenshot",
+   "name": "kb_settings_right"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "note": "still selected after Right x4"
+  },
+  {
+   "do": "repeat",
+   "count": 6,
+   "steps": [
+    {
+     "do": "key",
+     "key": "UpArrow"
+    },
+    {
+     "do": "wait",
+     "seconds": 0.4
+    }
+   ]
+  },
+  {
+   "do": "screenshot",
+   "name": "kb_settings_up"
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "note": "still selected after Up x6"
+  }
+ ]
+}
