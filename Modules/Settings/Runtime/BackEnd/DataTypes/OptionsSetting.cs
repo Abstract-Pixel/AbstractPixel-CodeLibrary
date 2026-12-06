@@ -62,6 +62,7 @@ namespace AbstractPixel.Settings
             bool listIsKnown = OptionValues != null && OptionValues.Length > 0;
             if (listIsKnown && (value < 0 || value >= OptionValues.Length))
             {
+                SettingsLog.Warning($"[Settings] {GetType().Name} got option {value}, but the list has {OptionValues.Length} entries (0 to {OptionValues.Length - 1}). Using the Default instead.");
                 return DefaultValue;
             }
 
