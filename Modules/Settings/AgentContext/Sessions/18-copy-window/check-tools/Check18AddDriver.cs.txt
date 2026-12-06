@@ -1,0 +1,13 @@
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+public static class Check18AddDriver
+{
+    public static string Run()
+    {
+        var scene = EditorSceneManager.OpenScene("Assets/_Check18/Check18Scene.unity");
+        if (GameObject.Find("Check18Driver") == null) { new GameObject("Check18Driver").AddComponent(System.Type.GetType("Check18Driver, Assembly-CSharp")); }
+        EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
+        return "added";
+    }
+}

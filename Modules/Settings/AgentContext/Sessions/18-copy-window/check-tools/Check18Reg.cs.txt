@@ -1,0 +1,11 @@
+using UnityEditor;
+public static class Check18Reg
+{
+    public static string Run()
+    {
+        Selection.activeObject = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>("Assets/SaveSystemLab/Settings/LabSettingsRegistry.asset");
+        bool ok = EditorApplication.ExecuteMenuItem("Assets/Settings/Make a copy of this Registry");
+        EditorWindow w = EditorWindow.focusedWindow;
+        return "menu ok=" + ok + " focused=" + (w == null ? "none" : w.titleContent.text);
+    }
+}

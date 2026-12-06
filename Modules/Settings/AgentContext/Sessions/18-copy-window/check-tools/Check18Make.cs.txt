@@ -1,0 +1,26 @@
+using System;
+using System.Reflection;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+public static class Check18Make
+{
+    static Type T(string n) { foreach (var a in AppDomain.CurrentDomain.GetAssemblies()) { var t = a.GetType(n); if (t != null) return t; } return null; }
+    public static string Run()
+    {
+        if (!AssetDatabase.IsValidFolder("Assets/_Check18")) AssetDatabase.CreateFolder("Assets", "_Check18");
+        string basePath = "Packages/com.abstractpixel.library/Modules/Settings/Runtime/Prefabs/BaseSettingsMenu.prefab";
+        var scene = EditorSceneManager.OpenScene("Assets/SaveSystemLab/Settings/Settings Lab.unity");
+        GameObject baseMenu = GameObject.Find("BaseSettingsMenu");
+        string src = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(baseMenu);
+        StringBuilder t = new StringBuilder("source prefab " + src + "\n");
+        var copier = T("AbstractPixel.Settings.Editor.MenuCopier");
+        string copy = (string)copier.GetMethod("CopyMenu", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { src, "Assets/_Check18", "MenuCopy" });
+        t.AppendLine("copy " + copy);
+        AssetDatabase.SaveAssets();
+        EditorSceneManager.SaveScene(scene, "Assets/_Check18/Check18Scene.unity", true);
+        return t.ToString();
+    }
+}

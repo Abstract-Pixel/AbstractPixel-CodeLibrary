@@ -1,0 +1,25 @@
+using System;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+public static class Check18Prep
+{
+    static Type T(string n) { foreach (var a in AppDomain.CurrentDomain.GetAssemblies()) { var t = a.GetType(n); if (t != null) return t; } return null; }
+    public static string Run()
+    {
+        var scene = EditorSceneManager.OpenScene("Assets/_Check18/Check18Scene.unity");
+        var registry = AssetDatabase.LoadAssetAtPath<ScriptableObject>("Assets/SaveSystemLab/Settings/LabSettingsRegistry.asset");
+        GameObject baseMenu = GameObject.Find("BaseSettingsMenu");
+        var rowsType = T("AbstractPixel.Settings.SettingsMenuRows");
+        var rows = baseMenu.GetComponentInChildren(rowsType, true);
+        var filler = T("AbstractPixel.Settings.Editor.RowFiller");
+        object n = filler.GetMethod("FillEveryTab", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { rows, registry });
+        GameObject copy = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Check18/MenuCopy.prefab"));
+        copy.name = "MenuCopyInstance";
+        copy.SetActive(false);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        return "base filled rows=" + n;
+    }
+}

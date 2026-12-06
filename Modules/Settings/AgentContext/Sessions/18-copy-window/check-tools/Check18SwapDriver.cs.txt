@@ -1,0 +1,15 @@
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+public static class Check18SwapDriver
+{
+    public static string Run()
+    {
+        var scene = EditorSceneManager.OpenScene("Assets/_Check18/Check18Scene.unity");
+        GameObject d = GameObject.Find("Check18Driver");
+        Object.DestroyImmediate(d.GetComponent(System.Type.GetType("Check18Driver, Assembly-CSharp")));
+        d.AddComponent(System.Type.GetType("Check18Shots, Assembly-CSharp"));
+        EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
+        return "swapped";
+    }
+}

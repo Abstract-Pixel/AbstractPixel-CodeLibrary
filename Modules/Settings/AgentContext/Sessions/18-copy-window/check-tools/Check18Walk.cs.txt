@@ -1,0 +1,21 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+public static class Check18Walk
+{
+    static GameObject Find(string n) { foreach (var g in Resources.FindObjectsOfTypeAll<GameObject>()) if (g.name == n && g.scene.IsValid()) return g; return null; }
+    static Gamepad Pad()
+    {
+        foreach (var d in InputSystem.devices) if (d.name == "Check18Pad") return (Gamepad)d;
+        return InputSystem.AddDevice<Gamepad>("Check18Pad");
+    }
+    static string Sel() { var s = EventSystem.current.currentSelectedGameObject; return s == null ? "none" : s.transform.parent != null ? s.transform.parent.name + "/" + s.name : s.name; }
+    public static string UseBase() { Find("BaseSettingsMenu").SetActive(true); Find("MenuCopyInstance").SetActive(false); Pad(); return "base on; sel=" + Sel() + " eventSystems=" + Object.FindObjectsByType<EventSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length; }
+    public static string UseCopy() { Find("BaseSettingsMenu").SetActive(false); Find("MenuCopyInstance").SetActive(true); Pad(); return "copy on; sel=" + Sel(); }
+    public static string Down() { var p = Pad(); InputSystem.QueueStateEvent(p, new GamepadState { leftStick = new Vector2(0, -1) }); return "down sent"; }
+    public static string Up() { var p = Pad(); InputSystem.QueueStateEvent(p, new GamepadState { leftStick = new Vector2(0, 1) }); return "up sent"; }
+    public static string Right() { var p = Pad(); InputSystem.QueueStateEvent(p, new GamepadState { leftStick = new Vector2(1, 0) }); return "right sent"; }
+    public static string Release() { var p = Pad(); InputSystem.QueueStateEvent(p, new GamepadState()); return "released sel=" + Sel(); }
+    public static string Where() { return "sel=" + Sel(); }
+}

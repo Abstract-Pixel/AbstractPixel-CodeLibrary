@@ -97,6 +97,17 @@ namespace AbstractPixel.Settings
             pendingTabData = null;
         }
 
+        // The tab bar objects have the same name in every menu, so the warning names the menu's own root object instead.
+        private static string MenuName(TabController controller)
+        {
+            SettingsMenuRows menu = controller.GetComponentInParent<SettingsMenuRows>(true);
+            if (menu == null)
+            {
+                return controller.name;
+            }
+            return menu.name;
+        }
+
         private void WarnIfAnotherMenuIsOpen()
         {
             foreach (TabController other in OpenMenus)
@@ -105,7 +116,7 @@ namespace AbstractPixel.Settings
                 {
                     continue;
                 }
-                SettingsLog.Warning($"[Settings UI] Two Settings menus are open at once: '{other.name}' and '{name}'. Their Rows draw on top of each other, so every Setting looks doubled. Show only one menu, for example by turning the other off while this one is open.");
+                SettingsLog.Warning($"[Settings UI] Two Settings menus are open at once: '{MenuName(other)}' and '{MenuName(this)}'. Their Rows draw on top of each other, so every Setting looks doubled. Show only one menu, for example by turning the other off while this one is open.");
                 return;
             }
         }

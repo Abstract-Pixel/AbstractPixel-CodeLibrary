@@ -1,0 +1,32 @@
+using System;
+using System.Reflection;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+public static class Check18Fill
+{
+    static Type T(string n) { foreach (var a in AppDomain.CurrentDomain.GetAssemblies()) { var t = a.GetType(n); if (t != null) return t; } return null; }
+    static string Describe(GameObject menu)
+    {
+        StringBuilder t = new StringBuilder();
+        Selectable[] all = menu.GetComponentsInChildren<Selectable>(true);
+        t.AppendLine(menu.name + ": selectables=" + all.Length);
+        int explicitN = 0, noneN = 0;
+        foreach (var s in all) { if (s.navigation.mode == Navigation.Mode.Explicit) explicitN++; if (s.navigation.mode == Navigation.Mode.None) noneN++; }
+        t.AppendLine("  explicit=" + explicitN + " none=" + noneN);
+        return t.ToString();
+    }
+    public static string Run()
+    {
+        var registry = AssetDatabase.LoadAssetAtPath<ScriptableObject>("Assets/SaveSystemLab/Settings/LabSettingsRegistry.asset");
+        var filler = T("AbstractPixel.Settings.Editor.RowFiller");
+        object n = filler.GetMethod("FillEveryTabOfPrefab", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { "Assets/_Check18/MenuCopy.prefab", registry });
+        StringBuilder t = new StringBuilder("filled copy rows=" + n + "\n");
+        var scene = EditorSceneManager.OpenScene("Assets/_Check18/Check18Scene.unity");
+        t.Append(Describe(GameObject.Find("BaseSettingsMenu")));
+        t.Append(Describe(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Check18/MenuCopy.prefab")));
+        return t.ToString();
+    }
+}

@@ -1,0 +1,21 @@
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+public static class Check18Scene
+{
+    public static string Run()
+    {
+        EditorSceneManager.OpenScene("Assets/SaveSystemLab/Settings/Settings Lab.unity");
+        StringBuilder t = new StringBuilder();
+        foreach (GameObject root in UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects())
+        {
+            t.AppendLine(root.name + " active=" + root.activeSelf);
+            foreach (Component c in root.GetComponents<Component>()) t.AppendLine("   " + (c == null ? "null" : c.GetType().Name));
+        }
+        t.AppendLine("EventSystems: " + Object.FindObjectsByType<EventSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length);
+        return t.ToString();
+    }
+}

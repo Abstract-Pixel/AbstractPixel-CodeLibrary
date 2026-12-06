@@ -1,0 +1,19 @@
+using System.Collections.Generic;
+using System.Text;
+using UnityEditor;
+public static class Check18Guids
+{
+    public static string Run()
+    {
+        StringBuilder t = new StringBuilder();
+        foreach (string asset in new[] { "Assets/_Check18/MenuCopy.prefab" })
+        {
+            var seen = new HashSet<string>();
+            foreach (string dep in AssetDatabase.GetDependencies(asset, false))
+            {
+                if (dep.StartsWith("Packages/") || dep.Contains("LocalPackages")) { if (!dep.EndsWith(".cs")) t.AppendLine("library asset: " + dep); }
+            }
+        }
+        return t.Length == 0 ? "no non-script library assets" : t.ToString();
+    }
+}

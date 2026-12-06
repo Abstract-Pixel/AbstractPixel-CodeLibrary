@@ -1,0 +1,82 @@
+using System.Collections;
+using System.IO;
+using System.Text;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+
+public class Check18Driver : MonoBehaviour
+{
+    public string outPath = "AgentScripts/Out18.txt";
+    StringBuilder log = new StringBuilder();
+    Gamepad pad; Keyboard keys;
+
+    string Sel()
+    {
+        GameObject s = EventSystem.current.currentSelectedGameObject;
+        if (s == null) { return "none"; }
+        return (s.transform.parent != null ? s.transform.parent.name + "/" : "") + s.name;
+    }
+
+    IEnumerator Start()
+    {
+        yield return new WaitForSeconds(1f);
+        pad = InputSystem.AddDevice<Gamepad>("Check18Pad");
+        keys = InputSystem.AddDevice<Keyboard>("Check18Keys");
+        GameObject baseMenu = Find("BaseSettingsMenu");
+        GameObject copyMenu = Find("MenuCopyInstance");
+        foreach (string mode in new[] { "stick", "keyboard" })
+        {
+            baseMenu.SetActive(true); copyMenu.SetActive(false);
+            yield return Walk("LIBRARY base menu", mode);
+            baseMenu.SetActive(false); copyMenu.SetActive(true);
+            yield return Walk("COPIED menu", mode);
+        }
+        File.WriteAllText(outPath, log.ToString());
+        Debug.Log("Check18 done");
+    }
+
+    GameObject Find(string n)
+    {
+        foreach (GameObject g in Resources.FindObjectsOfTypeAll<GameObject>()) { if (g.name == n && g.scene.IsValid()) { return g; } }
+        return null;
+    }
+
+    IEnumerator Walk(string label, string mode)
+    {
+        stickMode = mode == "stick"; yield return new WaitForSeconds(0.7f);
+        log.AppendLine("== " + label + " / " + mode + " start=" + Sel() + " eventSystems=" + FindObjectsByType<EventSystem>(FindObjectsInactive.Include).Length);
+        for (int i = 1; i <= 8; i++)
+        {
+            Press(true);
+            yield return new WaitForSeconds(0.08f);
+            Press(false);
+            yield return new WaitForSeconds(0.5f);
+            log.AppendLine("down " + i + " -> " + Sel());
+        }
+        for (int i = 1; i <= 3; i++)
+        {
+            Press(true, true);
+            yield return new WaitForSeconds(0.08f);
+            Press(false, true);
+            yield return new WaitForSeconds(0.5f);
+            log.AppendLine("up " + i + " -> " + Sel());
+        }
+    }
+
+    void Press(bool on, bool up = false)
+    {
+        if (mode_isStick())
+        {
+            InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = on ? new Vector2(0, up ? 1 : -1) : Vector2.zero });
+        }
+        else
+        {
+            InputSystem.QueueStateEvent(keys, new KeyboardState(on ? (up ? Key.UpArrow : Key.DownArrow) : Key.None));
+        }
+    }
+    bool stickMode = true;
+    bool mode_isStick() { return stickMode; }
+    public void SetMode(bool stick) { stickMode = stick; }
+}
