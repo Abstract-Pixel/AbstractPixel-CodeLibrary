@@ -17,12 +17,12 @@
 .settings-tab-open { background-color: rgba(167, 139, 250, 0.16); -unity-font-style: bold; }
 
 /* header line and Setting rows */
-.settings-head { opacity: 0.65; font-size: 11px; margin: 4px 0 0 0; }
+.settings-head { font-size: 10px; -unity-font-style: bold; color: rgba(255, 255, 255, 0.65); margin: 0; padding: 3px 0; background-color: rgba(0, 0, 0, 0.22); border-bottom-width: 1px; border-bottom-color: rgba(0, 0, 0, 0.55); }
 .settings-head-handle { width: 13px; flex-shrink: 0; }
 .settings-head-number { min-width: 22px; padding: 0 4px; -unity-text-align: middle-center; flex-shrink: 0; }
 .settings-head-body { flex-grow: 1; min-width: 0; padding: 0 0 0 5px; }
 .settings-head-body .settings-separated { border-left-color: rgba(0, 0, 0, 0); }
-.settings-group-title { font-size: 11px; -unity-font-style: bold; color: rgba(167, 139, 250, 0.9); margin: 8px 0 1px 40px; }
+.settings-group-title { font-size: 11px; -unity-font-style: bold; color: rgba(255, 255, 255, 0.85); margin: 8px 0 0 0; padding: 3px 8px; background-color: rgba(0, 0, 0, 0.3); border-width: 1px 0 1px 0; border-color: rgba(0, 0, 0, 0.5); }
 .settings-row { min-height: 20px; margin: 2px 0; border-radius: 3px; }
 .settings-row:hover { background-color: rgba(167, 139, 250, 0.07); }
 .settings-row-off { opacity: 0.5; }
@@ -61,6 +61,10 @@
 .settings-preset-head, .settings-preset-row { flex-direction: row; align-items: center; margin-bottom: 2px; }
 .settings-preset-head { -unity-font-style: bold; font-size: 11px; color: rgba(255, 255, 255, 0.7); }
 .settings-preset-name { width: 30%; min-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-preset-slot { flex-grow: 1; flex-basis: 0; min-width: 40px; margin-left: 2px; margin-right: 2px; }
+.settings-preset-head { background-color: rgba(0, 0, 0, 0.18); border-bottom-color: rgba(0, 0, 0, 0.5); padding-top: 2px; padding-bottom: 2px; }
+.settings-preset-header-slot { border-left-width: 1px; border-left-color: rgba(0, 0, 0, 0.35); }
+.settings-preset-header-label { -unity-text-align: middle-center; white-space: normal; }
 .settings-preset-cell { flex-grow: 1; flex-basis: 0; min-width: 40px; margin-left: 2px; margin-right: 2px; white-space: normal; }
 .settings-preset-cell .unity-base-field__label { display: none; }
 .settings-preset-remove { width: 20px; margin-left: 2px; }

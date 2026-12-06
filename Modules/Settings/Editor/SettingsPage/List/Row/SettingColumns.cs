@@ -25,10 +25,22 @@ namespace AbstractPixel.Settings.Editor
             line.Add(Spacer("settings-arrow"));
             line.Add(Spacer("settings-head-handle"));
             Label number = new Label("#");
+            number.tooltip = "Position of the Setting in its Category. This is the order in the menu.";
             number.AddToClassList("settings-head-number");
             line.Add(number);
             VisualElement body = Columns("settings-head-body", new[] { "Setting", "Kind", "Default", "Needs in a scene" });
             body.Add(Spacer("settings-col-more"));
+            string[] meanings =
+            {
+                "Setting: the name the menu shows for it.",
+                "Kind: how the player changes it (slider, toggle, list).",
+                "Default: the value used before the player chooses one.",
+                "Needs in a scene: what a scene must contain for the Setting to work."
+            };
+            for (int index = 0; index < meanings.Length; index++)
+            {
+                body[index].tooltip = meanings[index];
+            }
             line.Add(body);
             return line;
         }

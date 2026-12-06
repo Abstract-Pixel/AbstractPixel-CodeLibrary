@@ -50,7 +50,11 @@ namespace AbstractPixel.Settings
                 tab.TabButton.SetVisualState(false);
             }
 
-            currentTabData = allTabsList[startTabIndex];
+            // Reopening the menu keeps the tab the player last had; the first time it is the start tab.
+            if (currentTabData == null || allTabsList.Contains(currentTabData) == false)
+            {
+                currentTabData = allTabsList[Mathf.Clamp(startTabIndex, 0, allTabsList.Count - 1)];
+            }
             currentTabData.TabPanel.ShowPanel();
             currentTabData.TabButton.SetVisualState(true);
             LeaveListUpToTabButton(currentTabData);

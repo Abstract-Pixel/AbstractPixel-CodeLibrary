@@ -81,6 +81,7 @@ namespace AbstractPixel.Settings.Editor
             VisualElement removeSpacer = new VisualElement();
             removeSpacer.AddToClassList("settings-preset-remove");
             line.Add(removeSpacer);
+            line.style.borderBottomWidth = 1;
             return line;
         }
 
@@ -93,7 +94,7 @@ namespace AbstractPixel.Settings.Editor
             line.Add(NameCell(name));
             for (int tierIndex = 0; tierIndex < tiers.arraySize; tierIndex++)
             {
-                line.Add(Cell(tierIndex, target, setting));
+                line.Add(Slot(Cell(tierIndex, target, setting), null));
             }
             Button remove = new Button(() => RemoveRow(target));
             remove.text = "×";
@@ -198,6 +199,23 @@ namespace AbstractPixel.Settings.Editor
                 }
             }
             return null;
+        }
+
+        // Every column cell sits in a slot of the same width, so a Button ("+") with other default margins than a
+        // field or dropdown cannot push the row out of line with the rows above and below it.
+        private static VisualElement Slot(VisualElement content, string extraClass)
+        {
+            VisualElement slot = new VisualElement();
+            slot.AddToClassList("settings-preset-slot");
+            if (extraClass != null)
+            {
+                slot.AddToClassList(extraClass);
+            }
+            content.style.marginLeft = 0;
+            content.style.marginRight = 0;
+            content.style.flexGrow = 1;
+            slot.Add(content);
+            return slot;
         }
 
         private static Label NameCell(string text)

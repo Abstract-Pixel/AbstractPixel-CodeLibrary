@@ -98,7 +98,8 @@ namespace AbstractPixel.Settings.Editor
                 }
                 if (isTitleNeeded)
                 {
-                    Label title = new Label(group.Category.ToString());
+                    Label title = new Label(group.Category + "  (" + group.Settings.Count + ")");
+                    title.tooltip = group.Category + " Category: " + group.Settings.Count + " Settings in it. Drag a row's handle to change the order.";
                     title.AddToClassList("settings-group-title");
                     tabsAndRows.Add(title);
                     isTitleNeeded = false;
