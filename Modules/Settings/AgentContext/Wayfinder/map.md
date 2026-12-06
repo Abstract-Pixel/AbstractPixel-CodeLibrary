@@ -84,8 +84,8 @@ Rules that keep the switch safe:
 | 17 | [Keyboard and controller navigation that sets itself up](tickets/17-controller-navigation.md) | implement | 09 | M7 | done |
 | 19 | [Scene setup: a toolbar button and "set up scenes on save"](tickets/19-scene-setup.md) | implement | 17 | M7 | done |
 | 18 | [Make a copy: menu, Row types, Settings and the Registry](tickets/18-copy-window.md) | implement | 19 | M8 | done |
-| 10 | [README: the front door the stranger reads](tickets/10-readme.md) | docs | 18 | M8 | building |
-| 11 | [Code read: bugs, simpler code, slower code (no fixes)](tickets/11-code-read.md) | task | 10 | M5 | open |
+| 10 | [README: the front door the stranger reads](tickets/10-readme.md) | docs | 18 | M8 | done |
+| 11 | [Code read: bugs, simpler code, slower code (no fixes)](tickets/11-code-read.md) | task | 10 | M5 | building |
 | 12 | [Stranger test: a new developer sets up Settings without game management](tickets/12-stranger-test.md) | implement | 10 | M5 | open |
 | 13 | [Hardening fixes: the code read and the stranger report](tickets/13-hardening-fixes.md) | implement | 11, 12 | M5 | open |
 | 14 | [Docs pages and the sample](tickets/14-docs-pages-and-sample.md) | docs | 13 | M6 | open |
@@ -146,3 +146,4 @@ Anything a later ticket needs goes into that ticket's file under `## From ticket
 - 17 done 2026-12-06 (with 17o owner fixes, 17d duplicate rows). Carried to 13: real OS keys never reached the game (virtual input only); Rally clone holds copied Core/Settings files uncommitted; Rally MainMenu StartSettingsState switched off (uncommitted); no player build of batches 6-8.
 - 19 done 2026-12-06. Open toolbar menu items not captured by still (native menu); In scenes foldout not opened; carried to 13. README scene setup line carried to 10.
 - 18 done 2026-12-07. Carried to 13: copied-menu navigation proven only against the library menu (virtual input), not a real controller; 6.7 warnings UAL0010/UAL0013 in Editor/GameCopy/GameCopyMaker.cs (add NoAutoStaticsCleanup under the 6.7 guard).
+- 10 done 2026-12-07.

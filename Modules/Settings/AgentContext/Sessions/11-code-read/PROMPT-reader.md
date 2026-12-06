@@ -1,0 +1,4 @@
+You are the code reader for Settings ticket 11. Work from C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abstract_Pixel_Lab; library LocalPackages/AbstractPixelLibrary (main, do not push, do not commit: write your report and stop). Stay inside the Lab folder, ../ProjectRallyShift and ../GmStrangerTest. Do not open an Editor and do not change code.
+Read the library's CLAUDE.md and CODING_STANDARDS.md, then the ticket Modules/Settings/AgentContext/Wayfinder/tickets/11-code-read.md, including its "Owner focus" part, and follow it.
+Priority order for every finding: 1) stability (does it work in every case), 2) ease of use (a novice understands it), 3) architecture (least coupling, complexity only when required).
+Write the report where the ticket says (default: Modules/Settings/AgentContext/Sessions/11-code-read/READ-REPORT.md). Report to me in four plain lines.
