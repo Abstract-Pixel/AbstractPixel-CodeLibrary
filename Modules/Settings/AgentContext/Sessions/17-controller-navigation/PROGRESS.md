@@ -42,3 +42,8 @@ Start commit 0a538115. Start size about 60k (not read at step 0; first reading 1
 - Done: row 4 (keys + pad in Editor), row 5 (dev build + pad in player). Notes: BUILD-NOTES-batch5.md.
 - Open: findings 1 and 2 (East on open dropdown leaves Settings; shoulder tab at the ends), then row 6 (card 3 + Fix navigation), rows 1-3 Lab PLAY.
 - Rally clone has uncommitted Core copies; undo with `git -C LocalPackages/AbstractPixelLibrary checkout -- Core` and `git clean -fd Core` there.
+
+## Handover (batch 6)
+- Done: findings 1 and 2 fixed and checked in Rally Play; 17d confirmed (Main Menu only), owner fix written in BUILD-NOTES-batch6.md.
+- Open: row 6 (card 3 + Fix navigation), Lab rows 1-3, a Rally dev build of today's fixes if the checker wants one.
+- Rally clone has uncommitted copies of Core navigation (batch 5), Settings runtime and today's fixes.

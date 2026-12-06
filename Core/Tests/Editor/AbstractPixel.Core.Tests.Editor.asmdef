@@ -4,6 +4,7 @@
     "references": [
         "AbstractPixel.Core",
         "Unity.InputSystem",
+        "Unity.TextMeshPro",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

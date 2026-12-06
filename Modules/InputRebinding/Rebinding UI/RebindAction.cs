@@ -1598,6 +1598,22 @@ namespace AbstractPixel.InputRebinding
                     cachedInputModule.enabled = true;
                 }
 
+                ClearSelectionInsideThisRow();
+            }
+        }
+
+        // Only a selection on this row is cleared. Another tab's row may hold the selection already:
+        // this row is switched off with its tab, and clearing everything would leave the new tab with none.
+        private void ClearSelectionInsideThisRow()
+        {
+            GameObject currentSelection = cachedEventSystem.currentSelectedGameObject;
+            if (currentSelection == null)
+            {
+                return;
+            }
+
+            if (currentSelection.transform.IsChildOf(transform))
+            {
                 cachedEventSystem.SetSelectedGameObject(null);
             }
         }

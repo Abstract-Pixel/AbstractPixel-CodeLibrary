@@ -1,0 +1,234 @@
+{
+ "name": "pause_settings_probe",
+ "start": "mainMenu",
+ "timeoutSeconds": 300,
+ "useThrowawaySave": true,
+ "notProven": "audio output, how it looks, physical hardware, Steam",
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 8,
+   "note": "main menu entrance"
+  },
+  {
+   "do": "parityStart"
+  },
+  {
+   "do": "press",
+   "button": "DpadUp",
+   "note": "the gamepad takes control"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_QUIT"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "Button_PLAY"
+   },
+   "timeout": 5
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "main menu to level select"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "menu",
+    "equals": "level select"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selectedAny"
+   },
+   "timeout": 8
+  },
+  {
+   "do": "wait",
+   "seconds": 3,
+   "note": "tablet entrance"
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "start the level"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "BombTimer",
+    "member": "IsRunning",
+    "equals": true
+   },
+   "timeout": 45,
+   "note": "the bomb runs"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "TransitionActions",
+    "member": "ScreenState",
+    "equals": "Visible"
+   },
+   "timeout": 30,
+   "note": "the screen is visible again"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "componentValue",
+    "component": "SceneActions",
+    "member": "IsLoadingSceneGroup",
+    "equals": false
+   },
+   "timeout": 40,
+   "note": "the scene change ended"
+  },
+  {
+   "do": "wait",
+   "seconds": 2,
+   "note": "driving state settled"
+  },
+  {
+   "do": "press",
+   "button": "Start",
+   "note": "pause"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5,
+   "note": "pause menu settled"
+  },
+  {
+   "do": "press",
+   "button": "Start",
+   "note": "unpause with the pause button"
+  },
+  {
+   "do": "wait",
+   "seconds": 2,
+   "note": "after unpause"
+  },
+  {
+   "do": "press",
+   "button": "Start",
+   "note": "pause"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5,
+   "note": "pause menu settled"
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "Resume button"
+  },
+  {
+   "do": "wait",
+   "seconds": 2,
+   "note": "after resume"
+  },
+  {
+   "do": "press",
+   "button": "Start",
+   "note": "pause"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "selected",
+    "equals": "ResumeButton"
+   },
+   "timeout": 6
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5,
+   "note": "pause menu settled"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "press",
+   "button": "DpadDown"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "press",
+   "button": "South",
+   "note": "open settings from pause"
+  },
+  {
+   "do": "waitUntil",
+   "condition": {
+    "type": "topState",
+    "equals": "Settings"
+   },
+   "timeout": 10,
+   "note": "top state is PauseSettings"
+  },
+  {
+   "do": "wait",
+   "seconds": 2,
+   "note": "pause settings settled"
+  },
+  {
+   "do": "screenshot",
+   "name": "pause_settings"
+  },
+  {
+   "do": "press",
+   "button": "East"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  },
+  {
+   "do": "assert",
+   "condition": {
+    "type": "playMode",
+    "equals": "playing"
+   }
+  }
+ ]
+}
