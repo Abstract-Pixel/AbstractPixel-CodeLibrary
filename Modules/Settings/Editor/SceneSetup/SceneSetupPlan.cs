@@ -44,8 +44,12 @@ namespace AbstractPixel.Settings.Editor
             List<GameObject> hosts = HostsIn(scene, needs);
             if (hosts.Count == 0)
             {
-                string reason = needs.OnMainCamera ? "no Camera tagged MainCamera in " : "nothing to put it on in ";
-                Skipped.Add(needs.ApplierType.Name + " not added: " + reason + scene.name + ".");
+                // No Terrain or Input Axis Controller in the scene means nothing needs the Applier. Only a missing
+                // Main Camera is a problem the developer can fix.
+                if (needs.OnMainCamera)
+                {
+                    Skipped.Add(needs.ApplierType.Name + " not added: no Camera tagged MainCamera in " + scene.name + ".");
+                }
                 return;
             }
             foreach (GameObject host in hosts)

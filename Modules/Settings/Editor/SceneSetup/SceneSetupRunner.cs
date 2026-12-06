@@ -66,7 +66,7 @@ namespace AbstractPixel.Settings.Editor
             }
             else if (result.Skipped.Count == 0)
             {
-                Debug.Log("Settings: nothing missing in " + scene.name);
+                Debug.Log("Settings: nothing missing in " + (string.IsNullOrEmpty(scene.name) ? "this unsaved scene" : scene.name));
             }
             foreach (string skipped in result.Skipped)
             {
