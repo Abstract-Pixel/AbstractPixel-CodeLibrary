@@ -288,6 +288,15 @@ namespace AbstractPixel.Settings
                     continue;
                 }
 
+                // The Upscaler Quality row owns Render Scale when the game lists it: it writes its own scale
+                // (Balanced 0.58, ...) over the tier's, so comparing the tier's value would read Custom after a restart.
+                bool upscalerOwnsRenderScale = mapping.TargetSettingType.TBaseType == typeof(RenderScaleSetting)
+                    && PresetUpscaling.ListedSetting<UpscalerQualitySetting>() != null;
+                if (upscalerOwnsRenderScale)
+                {
+                    continue;
+                }
+
                 ISettingBackend backend = SettingsActions.Get(mapping.TargetSettingType.TBaseType);
 
                 if (backend != null && mapping.MatchesCurrentValue(backend) == false)

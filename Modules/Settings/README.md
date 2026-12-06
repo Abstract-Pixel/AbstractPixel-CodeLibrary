@@ -12,9 +12,9 @@ You do not put a manager in any scene. Settings start by themselves before the f
   (**Tools > External Project Tools > Save System > Create Config**).
 - **Optional, Cinemachine:** without it, FOV works on a plain Camera, but the camera sensitivity, camera inversion and
   Camera Shake Settings do nothing.
-- **Optional, BroAudio:** without it, the volume Settings do nothing. Install it as a **package** (Package Manager, name
-  `com.ami.broaudio`): the library only sees it then. A copy imported into `Assets/` (for example from the Asset Store)
-  is not found, so the volume Settings stay silent and the Console says BroAudio is not installed.
+- **Optional, BroAudio:** without it, the volume Settings do nothing. Install it from the **Asset Store** (it lands in
+  `Assets/`) or as a **package** (Package Manager, name `com.ami.broaudio`). For an `Assets/` copy the library adds the
+  scripting define `ABSTRACTPIXEL_BROAUDIO` to Project Settings by itself (a one-time recompile); you do nothing.
 - A Setting that needs a missing package does nothing and writes one message in the Console that names the package.
 
 ## 2. Set up (nine steps)
@@ -261,7 +261,7 @@ Add the Applier to the object. It waits for load, applies once, and applies agai
 - **Console error from `Get` naming the Registry:** the Setting class is not in the Registry. Add it with **Add Setting** on the Settings Page.
 - A Row is missing: its Setting is not Enabled, is not in the Registry, or the Row was not made yet. Press **Fill Rows**.
   A Row whose Setting cannot be found is hidden, not shown empty.
-- Master volume is stored but nothing is heard: BroAudio is missing as a package (see section 1), or no sound plays
+- Master volume is stored but nothing is heard: BroAudio is not installed (see section 1), or no sound plays
   through BroAudio or the listed Mixer Groups. `AudioListener.volume` is not used.
 - The Graphics Preset reads a different entry after a restart: it is worked out from the other graphics Settings on
   load (see section 5). One of them, often Render Scale while an Upscaler is on, does not match the entry's table values.
