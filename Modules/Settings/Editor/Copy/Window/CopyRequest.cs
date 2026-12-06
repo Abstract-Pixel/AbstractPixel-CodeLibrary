@@ -8,5 +8,10 @@ namespace AbstractPixel.Settings.Editor
         internal string SourcePath;
         /// <summary>For a Row type: the game's menu whose Row slot starts using the copy.</summary>
         internal string MenuPath;
+        /// <summary>For a Setting: the Registry it lives in and its Save Key (its class name).</summary>
+        internal string RegistryPath;
+        internal string SettingSaveKey;
+        /// <summary>For a Setting: what the player chose. False means "Change how it looks" (copy the Row), true means a new Setting.</summary>
+        internal bool MakeNewSetting;
     }
 }

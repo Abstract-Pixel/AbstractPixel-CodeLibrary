@@ -21,11 +21,11 @@ namespace AbstractPixel.Settings.Editor
         {
             MakeCopyWindow window = GetWindow<MakeCopyWindow>(true, "Make a copy");
             window.minSize = new Vector2(420, 330);
-            window.Start(request);
+            window.Begin(request);
             return window;
         }
 
-        private void Start(CopyRequest newRequest)
+        private void Begin(CopyRequest newRequest)
         {
             request = newRequest;
             sourcePath = newRequest.SourcePath;
@@ -43,13 +43,20 @@ namespace AbstractPixel.Settings.Editor
             title.style.unityFontStyleAndWeight = FontStyle.Bold;
             title.style.fontSize = 14;
             root.Add(title);
-            root.Add(ChoiceBox());
-            if (request.Kind == CopyKind.RowType)
+            if (request.Kind == CopyKind.Setting)
+            {
+                root.Add(TwoChoices());
+            }
+            else
+            {
+                root.Add(ChoiceBox());
+            }
+            if (request.Kind == CopyKind.RowType || (request.Kind == CopyKind.Setting && request.MakeNewSetting == false))
             {
                 root.Add(RowTypePicker());
             }
             nameField = new TextField("Name");
-            nameField.value = SourceFileName() + " Copy";
+            nameField.value = DefaultName();
             folderField = new TextField("Folder");
             folderField.value = DefaultFolder();
             root.Add(nameField);
@@ -82,6 +89,47 @@ namespace AbstractPixel.Settings.Editor
             return box;
         }
 
+        /// <summary>The two big choices for a Setting. The picked one is marked; clicking the other rebuilds the window.</summary>
+        private VisualElement TwoChoices()
+        {
+            VisualElement box = new VisualElement();
+            box.style.marginTop = 8;
+            box.style.marginBottom = 8;
+            box.Add(Choice("Change how it looks", "Same Setting, same saved value. You only restyle the copy, and the menu starts using it.", false));
+            box.Add(Choice("Make a new Setting from this one", "A separate Setting with its own saved value. The old one stays.", true));
+            return box;
+        }
+
+        private VisualElement Choice(string title, string sentence, bool makesNewSetting)
+        {
+            bool picked = request.MakeNewSetting == makesNewSetting;
+            Button button = new Button(() => PickChoice(makesNewSetting));
+            button.text = (picked ? "● " : "○ ") + title + System.Environment.NewLine + sentence;
+            button.style.whiteSpace = WhiteSpace.Normal;
+            button.style.unityTextAlign = TextAnchor.MiddleLeft;
+            button.style.paddingTop = 6;
+            button.style.paddingBottom = 6;
+            button.style.borderLeftWidth = 3;
+            button.style.borderLeftColor = picked ? new Color(0.45f, 0.4f, 0.8f) : Color.clear;
+            return button;
+        }
+
+        private void PickChoice(bool makesNewSetting)
+        {
+            request.MakeNewSetting = makesNewSetting;
+            sourcePath = makesNewSetting ? request.RegistryPath : null;
+            Build();
+        }
+
+        private string DefaultName()
+        {
+            if (request.Kind == CopyKind.Setting && request.MakeNewSetting)
+            {
+                return request.SettingSaveKey + "Copy";
+            }
+            return SourceFileName() + " Copy";
+        }
+
         private string ChoiceSentence()
         {
             switch (request.Kind)
@@ -97,6 +145,10 @@ namespace AbstractPixel.Settings.Editor
 
         private VisualElement RowTypePicker()
         {
+            if (string.IsNullOrEmpty(request.MenuPath))
+            {
+                return new Label("There is no Settings Menu yet. Pick your Settings Menu on card 5 first.");
+            }
             List<KeyValuePair<string, string>> types = MenuRowTypes.In(request.MenuPath);
             List<string> labels = types.ConvertAll(type => type.Key);
             if (labels.Count == 0)
@@ -125,6 +177,10 @@ namespace AbstractPixel.Settings.Editor
 
         private string SourceName()
         {
+            if (request.Kind == CopyKind.Setting)
+            {
+                return request.SettingSaveKey;
+            }
             return string.IsNullOrEmpty(sourcePath) ? "the menu" : "'" + SourceFileName() + "'";
         }
 

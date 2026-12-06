@@ -5,6 +5,8 @@ namespace AbstractPixel.Settings.Editor
     {
         Menu,
         RowType,
-        Registry
+        Registry,
+        /// <summary>A new Setting with its own Save Key, made from an existing one.</summary>
+        Setting
     }
 }

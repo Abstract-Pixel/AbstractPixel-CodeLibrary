@@ -9,6 +9,9 @@ namespace AbstractPixel.Settings.Editor
     /// Card 5 "Your own look": the game's Settings Menu prefab and Fill Rows on every tab of it.
     /// The two Copy buttons open the Make a copy window.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    #endif
     internal static class OwnLookCard
     {
         // Remembered while the Editor is open, so a menu picked by hand survives the page rebuilding itself.
@@ -40,6 +43,12 @@ namespace AbstractPixel.Settings.Editor
         {
             pickedMenu = menu;
             SettingsPageProvider.QueueRebuild();
+        }
+
+        /// <summary>The menu card 5 is using, or null when there is none yet.</summary>
+        internal static GameObject CurrentMenu()
+        {
+            return MenuOrGameCopy();
         }
 
         private static Button CopyButton(string text, System.Action clicked)

@@ -20,6 +20,8 @@ namespace AbstractPixel.Settings.Editor
                 case CopyKind.RowType:
                     copyPath = MenuCopier.CopyRow(sourcePath, folder, name, request.MenuPath);
                     break;
+                case CopyKind.Setting:
+                    return RunSetting(request, sourcePath, folder, name);
                 default:
                     RegistryCopyResult registry = RegistryCopier.Copy(sourcePath, folder, name);
                     copyPath = registry.Path;
@@ -38,6 +40,21 @@ namespace AbstractPixel.Settings.Editor
                 Debug.Log("[Settings] Made a copy: " + copyPath + ".", made);
             }
             return copyPath;
+        }
+
+        private static string RunSetting(CopyRequest request, string rowPath, string folder, string name)
+        {
+            if (request.MakeNewSetting == false)
+            {
+                string rowCopy = MenuCopier.CopyRow(rowPath, folder, name, request.MenuPath);
+                Debug.Log("[Settings] Made a copy: " + rowCopy + ". The menu's Row slot now uses it.", AssetDatabase.LoadAssetAtPath<Object>(rowCopy));
+                return rowCopy;
+            }
+            SettingsRegistry registry = AssetDatabase.LoadAssetAtPath<SettingsRegistry>(request.RegistryPath);
+            System.Type sourceType = SettingTypes.Find(registry, request.SettingSaveKey);
+            string scriptPath = NewSettingJob.Start(request, sourceType, folder, name);
+            Debug.Log("[Settings] Wrote " + scriptPath + ". Unity compiles it now, then the new Setting appears under " + request.SettingSaveKey + ".");
+            return scriptPath;
         }
     }
 }
