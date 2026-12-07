@@ -86,6 +86,12 @@ namespace AbstractPixel.Settings.Editor
             return AssetDatabase.LoadAssetAtPath<GameObject>(copy.MenuPath);
         }
 
+        /// <summary>Fill Rows on every tab of the menu card 5 is using. Logs what happened.</summary>
+        internal static void FillEveryTabOfCurrentMenu()
+        {
+            FillEveryTab(MenuOrGameCopy());
+        }
+
         private static void FillEveryTab(GameObject menu)
         {
             if (menu == null)

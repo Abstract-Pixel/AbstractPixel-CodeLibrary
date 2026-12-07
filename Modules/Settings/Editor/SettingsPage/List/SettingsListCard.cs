@@ -20,6 +20,8 @@ namespace AbstractPixel.Settings.Editor
         private static SettingCategory openCategory = SettingCategory.None;
         // Only one Setting is open at a time; remembered by its Save Key so a reorder keeps it open.
         private static string openSettingKey = "";
+        // Set after "+ Add Setting", so the page offers to add the new Setting's Row; cleared once Rows are filled.
+        private static bool addedSinceFill;
 
         private readonly SettingsRegistry registry;
         private readonly Action registryChanged;
@@ -198,7 +200,21 @@ namespace AbstractPixel.Settings.Editor
             add.tooltip = "Pick a Setting this game does not have yet. On a Category tab it goes into that Category.";
             add.AddToClassList("settings-add-button");
             line.Add(add);
+            if (addedSinceFill)
+            {
+                Button fill = new Button(FillAfterAdd);
+                fill.text = "Add its Row to your menus";
+                fill.tooltip = "Runs Fill Rows on every tab of your Settings Menu prefab, so the new Setting gets its Row.";
+                line.Add(fill);
+            }
             return line;
+        }
+
+        private void FillAfterAdd()
+        {
+            OwnLookCard.FillEveryTabOfCurrentMenu();
+            addedSinceFill = false;
+            registryChanged();
         }
 
         private static VisualElement Separator()
@@ -216,6 +232,7 @@ namespace AbstractPixel.Settings.Editor
         private void AddPicked(SettingCategory category, Type settingType)
         {
             SettingsListEdit.Add(registry, category, settingType);
+            addedSinceFill = true;
             registryChanged();
         }
 

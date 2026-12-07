@@ -29,7 +29,7 @@ public static class AddFieldOfView
 }
 ```
 
-Then press **Fill Rows** on that Category's tab of the menu, so the menu gets a Row for it.
+Then press **Add its Row to your menus**, the button that shows next to **+ Add Setting**, so the menu gets a Row for it.
 
 ## Switch a Setting off
 

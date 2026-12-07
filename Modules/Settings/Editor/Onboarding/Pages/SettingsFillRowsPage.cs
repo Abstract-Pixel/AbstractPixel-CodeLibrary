@@ -25,7 +25,23 @@ namespace AbstractPixel.Settings.Editor
             fill.tooltip = "Adds the missing Rows to every tab panel of your Settings Menu prefab. Rows already there stay.";
             body.Add(fill);
             body.Add(result);
-            body.Add(Note("Later, after you add a Setting to the Registry, press Fill Rows on that tab panel's Inspector."));
+            body.Add(Note("Next also fills the Rows, so you can skip the button. Later, after you add a Setting, press Fill Rows on that tab panel's Inspector or on the Settings Page."));
+        }
+
+        // Next fills the Rows when the button was not pressed (stranger round 3: people pressed Next and got an empty menu).
+        public override bool Leave(VisualElement root, SettingsOnboardingContext context)
+        {
+            if (context.RowsFilled)
+            {
+                return true;
+            }
+            string message = FillEveryTab(context);
+            if (context.RowsFilled)
+            {
+                return true;
+            }
+            UnityEngine.Debug.LogError("[Settings] Setup could not fill the menu's Rows: " + message);
+            return false;
         }
 
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)

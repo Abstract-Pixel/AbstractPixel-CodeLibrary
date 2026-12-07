@@ -30,6 +30,12 @@ Open **Project Settings > Abstract Pixel > Settings**.
 
 A [Row](term:row) is one line of the menu: a name plus a slider, dropdown or toggle. Select the menu in the scene or the prefab, pick a tab and press **Fill Rows**. It makes one Row per Enabled Setting of that tab. Repeat for each tab.
 
+Faster ways to the same thing:
+
+- After **+ Add Setting**, press **Add its Row to your menus** next to it. It fills every tab of your menu.
+- **Fill Rows on every tab** sits on card 3 (Menus) and card 5 (Your own look).
+- In the Settings setup window, **Next** on "The menu and Fill Rows" fills the Rows if you did not press the button.
+
 A Row whose Setting cannot be found is hidden, not shown empty. The menu has an empty **Controls** tab for rebinding: put your rebinding UI under its "Controls Content - put your rebinding UI here" object. Fill Rows leaves that tab alone.
 
 ## Scenes: what the Settings need
