@@ -14,6 +14,9 @@ namespace AbstractPixel.Settings
         private readonly Action requestSave;
         private bool isRestoringFromSave;
         private bool isResettingToDefaults;
+        // The last save read. Values of Settings this game version no longer has stay in it, so a later update that
+        // brings a Setting back still finds the player's value.
+        private SettingsDTO lastLoadedData;
 
         internal SettingsManager(SettingsRegistry registry, Action requestSave)
         {
@@ -128,7 +131,7 @@ namespace AbstractPixel.Settings
 
         internal SettingsDTO CaptureData()
         {
-            SettingsDTO dataTransferObject = new SettingsDTO();
+            SettingsDTO dataTransferObject = SettingsDataRepair.CopyOf(lastLoadedData);
             foreach (ISettingBackend setting in catalog.All)
             {
                 setting.SaveToSaveData(dataTransferObject);
@@ -142,6 +145,11 @@ namespace AbstractPixel.Settings
             {
                 return;
             }
+            if (SettingsDataRepair.FillMissingParts(loadedData))
+            {
+                SettingsLog.Warning("[Settings] The saved Settings had missing parts (damaged or hand-edited file). Settings found there were loaded; the rest keep their Defaults, and the next save writes a whole file.");
+            }
+            lastLoadedData = loadedData;
 
             // Reading the save raises Changed on every Setting; that is not a change the player made, so no save.
             isRestoringFromSave = true;

@@ -46,6 +46,19 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(-1, oldChoices.PositionOf("unity.stp"), "A saved STP must fall back to Off.");
         }
 
+        // Every id URP 17.7 registers on 6000.7.0b11 (read from its source), so none is silently dropped.
+        [Test]
+        public void KnowsEveryB11Upscaler()
+        {
+            string[] registered = { "unity.auto", "unity.point", "unity.bilinear", "amd.fsr1", "unity.stp", "amd.fsr2", "amd.fsr3", "amd.fsr4", "nvidia.dlss4", "apple.metalfx-spatial", "apple.metalfx-temporal" };
+
+            UpscalerChoices choices = UpscalerChoices.FromRegistered(registered, true);
+
+            Assert.AreEqual(registered.Length - 3 + 1, choices.Ids.Length);
+            Assert.IsTrue(UpscalerChoices.IsTemporal("apple.metalfx-temporal"));
+            Assert.IsFalse(UpscalerChoices.IsTemporal("apple.metalfx-spatial"));
+        }
+
         [Test]
         public void TemporalUpscalersAreKnown()
         {

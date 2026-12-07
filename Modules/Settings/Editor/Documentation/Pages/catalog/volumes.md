@@ -35,7 +35,7 @@ For each Volume Setting on the Settings Page:
 3. Add the Mixer Group to **Target Mixer Groups**.
 
 > [!WARNING]
-> In the Template Registry all five start with the parameter name `Master`. Change it on each one, or every slider moves the same mixer parameter.
+> In the Template Registry the five use the parameter names `Master`, `Music`, `SFX`, `UI` and `Ambience`. Your Audio Mixer must expose parameters with exactly these names. If one is missing, the slider does nothing to that mixer and the Console shows one warning that names the parameter and the mixer.
 
 ## Rules
 

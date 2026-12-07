@@ -9,8 +9,8 @@ namespace AbstractPixel.Settings
     /// <summary>
     /// Talks to URP for the Upscaler Setting. Unity 6.7 added a list of registered upscalers that packages (DLSS,
     /// FSR 2 to 4) add to, and made the URP asset's Upscaling Filter obsolete; older versions only have that filter.
-    /// URP 17.7 on Unity 6.7 (seen in 6000.7.0b4) has that list only when Unity defines ENABLE_UPSCALER_FRAMEWORK;
-    /// without it the old filter is used there too. Unity 7's URP always has the list.
+    /// 6000.7.0b4 hid that list behind an ENABLE_UPSCALER_FRAMEWORK define; from 6000.7.0b11 the define is gone and
+    /// the list is always there, so every 6.7 and later uses it.
     /// </summary>
     internal static class UrpUpscaler
     {
@@ -32,15 +32,16 @@ namespace AbstractPixel.Settings
             return found && arguments[0] != null;
         }
 
-#if UNITY_7000_0_OR_NEWER || (UNITY_6000_7_OR_NEWER && ENABLE_UPSCALER_FRAMEWORK)
+#if UNITY_6000_7_OR_NEWER
         private const string UNITY_AUTO_ID = "unity.auto";
 
-        /// <summary>The running URP pipeline, or null before the first frame renders (URP makes it then).</summary>
+        /// <summary>False before the first frame renders: URP makes the pipeline and its upscaler list then.</summary>
         internal static bool TryReadRegistered(out IReadOnlyList<string> registeredIds)
         {
             UniversalRenderPipeline pipeline = RenderPipelineManager.currentPipeline as UniversalRenderPipeline;
             registeredIds = pipeline == null ? null : pipeline.availableUpscalerIds;
-            return registeredIds != null;
+            // b11 gives an empty list, not null, until URP's upscaling has started: not ready yet, so ask again later.
+            return registeredIds != null && registeredIds.Count > 0;
         }
 
         internal static void Use(string upscalerId)

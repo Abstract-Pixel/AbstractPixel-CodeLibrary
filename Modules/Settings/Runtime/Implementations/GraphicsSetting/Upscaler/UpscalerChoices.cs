@@ -12,11 +12,11 @@ namespace AbstractPixel.Settings
         private const string STP_ID = "unity.stp";
 
         // Every upscaler the Setting knows, in menu order. Unity's other ids (auto, bilinear, point) are not a choice.
-        private static readonly string[] KNOWN_IDS = { "amd.fsr1", "unity.stp", "amd.fsr2", "amd.fsr3", "amd.fsr4", "nvidia.dlss4" };
-        private static readonly string[] KNOWN_NAMES = { "FSR 1", "STP", "FSR 2", "FSR 3", "FSR 4", "DLSS 4" };
+        private static readonly string[] KNOWN_IDS = { "amd.fsr1", "unity.stp", "amd.fsr2", "amd.fsr3", "amd.fsr4", "nvidia.dlss4", "apple.metalfx-spatial", "apple.metalfx-temporal" };
+        private static readonly string[] KNOWN_NAMES = { "FSR 1", "STP", "FSR 2", "FSR 3", "FSR 4", "DLSS 4", "MetalFX Spatial", "MetalFX Temporal" };
 
         // Temporal upscalers reuse past frames, so URP needs MSAA off while they run.
-        private static readonly string[] TEMPORAL_IDS = { "unity.stp", "amd.fsr2", "amd.fsr3", "amd.fsr4", "nvidia.dlss4" };
+        private static readonly string[] TEMPORAL_IDS = { "unity.stp", "amd.fsr2", "amd.fsr3", "amd.fsr4", "nvidia.dlss4", "apple.metalfx-temporal" };
 
         private UpscalerChoices(string[] ids, string[] displayNames)
         {
