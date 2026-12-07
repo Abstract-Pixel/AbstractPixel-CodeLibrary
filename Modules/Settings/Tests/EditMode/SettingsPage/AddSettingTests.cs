@@ -36,7 +36,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void ChoicesSkipEveryTestAssembly()
+        public void ChoicesSkipTestAssemblies()
         {
             List<Type> choices = AddSettingChoices.ForRegistry(registry);
 
@@ -96,7 +96,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void AddRefusesClassWithoutSerializableAndNamesTheFix()
+        public void AddNeedsSerializable()
         {
             UnityEngine.TestTools.LogAssert.Expect(UnityEngine.LogType.Error, new System.Text.RegularExpressions.Regex(@"TestNotSerializableSetting.*\[System\.Serializable\]"));
 
