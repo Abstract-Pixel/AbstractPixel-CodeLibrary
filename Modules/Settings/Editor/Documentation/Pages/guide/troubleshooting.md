@@ -26,7 +26,7 @@ Find what you see, then the fix.
 ## Camera
 
 - **The Field of View slider moves but the camera doesn't change:** the camera has no FOV Setting Applier. Add one, or press **Set up this scene now** on the Settings Page: see [Field of View](../catalog/fov.md).
-- **Camera speed or invert changes nothing:** the Cinemachine camera has no Cinemachine Camera Axis Applier, or Cinemachine is not installed: see [Camera sensitivity and inversion](../catalog/camera-look.md).
+- **Camera speed or invert changes nothing:** the Cinemachine camera has no Cinemachine Camera Axis Applier, or Cinemachine is not installed: see [Camera speed and invert](../catalog/camera-look.md).
 
 ## Picture
 

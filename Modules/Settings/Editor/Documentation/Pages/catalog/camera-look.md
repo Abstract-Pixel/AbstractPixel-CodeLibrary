@@ -1,4 +1,4 @@
-# Camera sensitivity and inversion <!-- level 1 -->
+# Camera speed and invert <!-- level 1 -->
 
 <!-- layout new -->
 

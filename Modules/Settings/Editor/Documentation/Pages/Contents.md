@@ -27,7 +27,7 @@
 - [UI Scale](catalog/ui-scale.md)
 - [FPS Counter](catalog/fps-counter.md)
 - [Volume Settings](catalog/volumes.md)
-- [Camera sensitivity and inversion](catalog/camera-look.md)
+- [Camera speed and invert](catalog/camera-look.md)
 - [Camera Shake](catalog/camera-shake.md)
 
 ## Make it yours
