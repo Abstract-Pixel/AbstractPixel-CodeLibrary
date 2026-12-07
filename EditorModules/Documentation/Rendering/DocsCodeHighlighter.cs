@@ -56,7 +56,7 @@ namespace AbstractPixel.EditorModules.Documentation
                     end++;
                 }
                 string word = _line.Substring(_index, end - _index);
-                bool isMethodCall = end < _line.Length && _line[end] == '(' && !Keywords.Contains(word);
+                bool isMethodCall = IsCallAt(_line, end) && !Keywords.Contains(word);
                 if (isMethodCall)
                 {
                     AppendColoured(_result, word, DocsTheme.Method);
@@ -78,6 +78,41 @@ namespace AbstractPixel.EditorModules.Documentation
             }
             AppendPlain(_result, character.ToString());
             return _index + 1;
+        }
+
+        // A call follows the name: "(" at once, or a type argument list "<...>" and then "(", as in Get<T>().
+        private static bool IsCallAt(string _line, int _index)
+        {
+            if (_index < _line.Length && _line[_index] == '(')
+            {
+                return true;
+            }
+            if (_index >= _line.Length || _line[_index] != '<')
+            {
+                return false;
+            }
+            int depth = 0;
+            for (int position = _index; position < _line.Length; position++)
+            {
+                char character = _line[position];
+                if (character == '<')
+                {
+                    depth++;
+                }
+                else if (character == '>')
+                {
+                    depth--;
+                    if (depth == 0)
+                    {
+                        return position + 1 < _line.Length && _line[position + 1] == '(';
+                    }
+                }
+                else if (!char.IsLetterOrDigit(character) && character != '_' && character != '.' && character != ',' && character != ' ')
+                {
+                    return false;
+                }
+            }
+            return false;
         }
 
         // Keywords, then type names by kind (class, struct, enum, interface), then members after a dot (plain, as an IDE

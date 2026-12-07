@@ -34,8 +34,8 @@ namespace AbstractPixel.EditorModules.Documentation
         public static string InlineCodeHover { get { return EditorGUIUtility.isProSkin ? "#F5DDB8" : "#4E2E08"; } }
         public static string TermHover { get { return EditorGUIUtility.isProSkin ? "#FFFFFF" : "#000000"; } }
         public static string InlineCodeBackgroundHover { get { return EditorGUIUtility.isProSkin ? "#FFFFFF33" : "#00000033"; } }
-        /// <summary>Method names, light yellow on the dark skin like an IDE's.</summary>
-        public static string Method { get { return EditorGUIUtility.isProSkin ? "#DCDCAA" : "#74531F"; } }
+        /// <summary>Method names, yellow on the dark skin: clearly apart from the near-white members.</summary>
+        public static string Method { get { return EditorGUIUtility.isProSkin ? "#E8C95A" : "#74531F"; } }
         public static string Number { get { return EditorGUIUtility.isProSkin ? "#B8C8A8" : "#3D6B4F"; } }
     }
 }
