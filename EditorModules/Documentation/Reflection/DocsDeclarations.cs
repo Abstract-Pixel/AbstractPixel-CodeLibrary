@@ -99,10 +99,33 @@ namespace AbstractPixel.EditorModules.Documentation
         /// The type's declaration as written, from its modifiers to its name: "public static class Inventory". Falls
         /// back to reflection when the source cannot be found.
         /// </summary>
+        /// <summary>The name as written in code: "BaseSetting" for the generic type reflection calls "BaseSetting`1".</summary>
+        public static string SourceName(Type _type)
+        {
+            int tick = _type.Name.IndexOf('`');
+            if (tick < 0)
+            {
+                return _type.Name;
+            }
+            return _type.Name.Substring(0, tick);
+        }
+
+        /// <summary>The name with its type parameters, as a reader knows it: "BaseSetting&lt;T&gt;".</summary>
+        public static string ReadableName(Type _type)
+        {
+            if (!_type.IsGenericType)
+            {
+                return _type.Name;
+            }
+            string[] parameters = Array.ConvertAll(_type.GetGenericArguments(), _argument => _argument.Name);
+            return SourceName(_type) + "<" + string.Join(", ", parameters) + ">";
+        }
+
         public static string TypeDeclaration(Type _type, DocsSource _source)
         {
-            string[] lines = LinesOf(_source.FileDeclaring(_type.Name));
-            Regex declaration = new Regex(@"\b(class|struct|enum|interface)\s+" + Regex.Escape(_type.Name) + @"\b");
+            string name = SourceName(_type);
+            string[] lines = LinesOf(_source.FileDeclaring(name));
+            Regex declaration = new Regex(@"\b(class|struct|enum|interface)\s+" + Regex.Escape(name) + @"\b");
             foreach (string line in lines)
             {
                 Match match = declaration.Match(line);
@@ -110,8 +133,8 @@ namespace AbstractPixel.EditorModules.Documentation
                 if (match.Success && !isComment)
                 {
                     string withoutAttributes = AttributePrefix.Replace(line, "");
-                    int end = withoutAttributes.IndexOf(_type.Name, withoutAttributes.IndexOf(match.Groups[1].Value, StringComparison.Ordinal), StringComparison.Ordinal);
-                    return withoutAttributes.Substring(0, end + _type.Name.Length).Trim();
+                    int end = withoutAttributes.IndexOf(name, withoutAttributes.IndexOf(match.Groups[1].Value, StringComparison.Ordinal), StringComparison.Ordinal);
+                    return withoutAttributes.Substring(0, end).Trim() + " " + ReadableName(_type);
                 }
             }
             return ReflectedDeclaration(_type);
@@ -125,7 +148,7 @@ namespace AbstractPixel.EditorModules.Documentation
             {
                 text.Append("static ");
             }
-            text.Append(KindWord(_type)).Append(' ').Append(_type.Name);
+            text.Append(KindWord(_type)).Append(' ').Append(ReadableName(_type));
             return text.ToString();
         }
 

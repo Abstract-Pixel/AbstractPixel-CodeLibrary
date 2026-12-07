@@ -2,6 +2,10 @@
 
 <!-- layout new -->
 
+<!-- type-header AbstractPixel.Settings.SettingsActions -->
+
+Lives on `SettingsActions.AnySettingChanged` (any Setting) and `BaseSetting<T>.OnValueChanged` (one Setting).
+
 The Changed event tells you a Setting got a new value. There are two: one for each Setting, and one for any Setting.
 
 ## When you use it
