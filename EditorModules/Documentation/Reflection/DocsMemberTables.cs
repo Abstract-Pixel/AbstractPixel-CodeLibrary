@@ -49,6 +49,13 @@ namespace AbstractPixel.EditorModules.Documentation
             section.AddToClassList("docs-section");
             section.AddToClassList("docs-member-section");
             string id = _title.ToLowerInvariant();
+            if (_context.HeadingRows.ContainsKey(id))
+            {
+                // A page with a second members block (BaseSetting also lists SettingMetadata): say whose members these are.
+                string typeName = DocsDeclarations.ReadableName(_type);
+                _title = _title + ": " + typeName;
+                id = id + "-" + typeName.ToLowerInvariant();
+            }
             _context.SectionCount++;
             VisualElement heading = DocsRenderer.HeadingRow(_context.SectionCount + ".  " + _title, id, 2, -1, _context);
             heading.AddToClassList("docs-kind-" + _kind);

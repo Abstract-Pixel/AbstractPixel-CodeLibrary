@@ -185,8 +185,9 @@
 
 .docs-tree-label {
     -unity-text-align: middle-left;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-height: 20px;
+    white-space: normal;
+    padding-right: 10px; /* room for the scrollbar, so a long title wraps instead of running under it */
 }
 
 .docs-results {

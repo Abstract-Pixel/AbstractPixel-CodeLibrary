@@ -18,7 +18,7 @@ namespace AbstractPixel.Settings.Editor
 
         protected override string Intro
         {
-            get { return "Your Settings are ready. Edit them later in Project Settings > Abstract Pixel > Settings."; }
+            get { return "Your Settings are ready. Press Play to try the menu. You can edit the Settings later in Project Settings > Abstract Pixel > Settings."; }
         }
 
         protected override void BuildBody(VisualElement body, SettingsOnboardingContext context)
@@ -26,6 +26,8 @@ namespace AbstractPixel.Settings.Editor
             body.Add(Note(CreateSettings.Summary(context.Result, context.RowsFilled)));
             VisualElement buttons = ButtonRow();
             buttons.Add(ActionButton("Open the Settings Page", "Opens Project Settings at the Settings page", () => SettingsService.OpenProjectSettings(SettingsPageProvider.PAGE_PATH)));
+            buttons.Add(ActionButton("See every Setting", "Opens the Settings catalog in the documentation", () => SettingsDocs.Open(SettingsDocTopics.CATALOG)));
+            buttons.Add(ActionButton("Make it yours", "Opens the page about writing your own Setting", () => SettingsDocs.Open(SettingsDocTopics.MAKE_YOUR_OWN_SETTING)));
             body.Add(buttons);
         }
 

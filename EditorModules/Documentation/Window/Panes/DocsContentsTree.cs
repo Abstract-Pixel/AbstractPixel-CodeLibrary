@@ -71,7 +71,8 @@ namespace AbstractPixel.EditorModules.Documentation
             TreeView view = new TreeView();
             view.AddToClassList("docs-tree");
             view.viewDataKey = viewDataKey;
-            view.fixedItemHeight = 20;
+            // Long titles wrap onto a second line instead of being cut.
+            view.virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight;
             view.SetRootItems(items);
             view.makeItem = () =>
             {
@@ -86,6 +87,8 @@ namespace AbstractPixel.EditorModules.Documentation
                 label.text = entry.Title;
                 label.tooltip = string.IsNullOrEmpty(entry.Topic) ? "" : "Opens " + entry.Title;
             };
+            // The width is only known after the first layout; measuring the wrapped rows again then keeps long titles whole.
+            view.RegisterCallback<GeometryChangedEvent>(_event => view.schedule.Execute(view.RefreshItems).ExecuteLater(60));
             view.selectionChanged += _selection => OnSelection(_selection);
             view.Rebuild();
             return view;

@@ -21,6 +21,8 @@ namespace AbstractPixel.Settings.Editor
         public const string UPSCALER = "guide/upscaler";
         public const string SOUND = "guide/troubleshooting#sound";
         public const string APPLIERS = "guide/appliers";
+        public const string CATALOG = "catalog/catalog";
+        public const string MAKE_YOUR_OWN_SETTING = "guide/make-your-own-setting";
 
         /// <summary>The page that explains this kind of Setting, or null when no page is about it.</summary>
         public static string ForSetting(Type _settingType)

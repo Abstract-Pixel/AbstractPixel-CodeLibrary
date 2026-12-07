@@ -1711,3 +1711,12 @@
 .docs-fold-all > Button {
     margin: 0 0 0 4px;
 }
+
+/* Namespace, Assembly and File: a short label column, and a value that drops under its label when the page is narrow. */
+.docs-type-header .docs-facts-label {
+    width: 90px;
+}
+
+.docs-type-header .docs-facts-value {
+    flex-basis: 280px;
+}

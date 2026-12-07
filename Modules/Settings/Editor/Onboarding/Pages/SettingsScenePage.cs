@@ -12,7 +12,7 @@ namespace AbstractPixel.Settings.Editor
 
         protected override string Intro
         {
-            get { return "Drag the Settings Menu prefab under a Canvas in the scene that should show it, for example your main menu."; }
+            get { return "Drag the Settings Menu prefab into the scene that should show it, for example your main menu. The prefab brings its own Canvas, so it needs no parent."; }
         }
 
         protected override void BuildBody(VisualElement body, SettingsOnboardingContext context)
@@ -24,8 +24,8 @@ namespace AbstractPixel.Settings.Editor
 
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)
         {
-            PreviewLine(preview, "Canvas", true);
-            PreviewLine(preview, "  Settings Menu", true);
+            PreviewLine(preview, "Settings Menu", true);
+            PreviewLine(preview, "  (has its own Canvas)", false);
         }
     }
 }
