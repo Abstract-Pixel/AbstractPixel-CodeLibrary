@@ -29,17 +29,6 @@ namespace AbstractPixel.Settings
         [Tooltip("How long it takes for the volume to fade to the new value in BroAudio.")]
         [SerializeField, HideInInspector] private float volumeFadeDuration = 1f;
 
-        [Tooltip("Gamepad and keyboard stepping, in linear volume (0.05 shows as 5%). Multiples of the initial step land exactly on 100%.")]
-        [SerializeField] private AcceleratingStep navigationStep = new AcceleratingStep(0.05f, 1f, 0.1f);
-
-        public override AcceleratingStep NavigationStep
-        {
-            get
-            {
-                return navigationStep;
-            }
-        }
-
         /// <summary>The current value limited to this setting's configured range, so a corrupt save cannot play too loud.</summary>
         public float SafeVolume
         {
@@ -49,6 +38,8 @@ namespace AbstractPixel.Settings
             }
         }
 
+        [NonSerialized] private bool warnedMissingParameter;
+
         private const float DEFAULT_LINEAR_VOLUME = AudioVolumeMath.NormalVolume; // 0 dB. Above this is a boost.
         private const float NO_FADE_SECONDS = 0.0f;
 
@@ -56,6 +47,8 @@ namespace AbstractPixel.Settings
         protected AudioVolumeSetting()
         {
             DefaultValue = DEFAULT_LINEAR_VOLUME;
+            // Volume steps in 5% (linear 0.05), so multiples land exactly on 100%. The step itself lives on FloatSliderSetting.
+            navigationStep = new AcceleratingStep(0.05f, 1f, 0.1f);
         }
 
         /// <summary>
@@ -88,6 +81,17 @@ namespace AbstractPixel.Settings
         }
 #endif
 
+        // One warning per Setting, not one per slider step.
+        private void WarnMissingParameterOnce(AudioMixer _mixer)
+        {
+            if (warnedMissingParameter)
+            {
+                return;
+            }
+            warnedMissingParameter = true;
+            SettingsLog.Warning($"[Settings] '{GetType().Name}' could not set the parameter '{exposedParameterName}' on the Audio Mixer '{_mixer.name}', so this slider does not change that mixer. In the Audio Mixer window, right-click the group's Volume, choose Expose, and rename the exposed parameter to '{exposedParameterName}'.");
+        }
+
         private void SetVolumeForAllGroups(float linearVolume, float _fadeSeconds)
         {
             // 1. Send the linear value directly to BroAudio, which accepts values above 1 as a boost
@@ -110,7 +114,11 @@ namespace AbstractPixel.Settings
             {
                 if (mixerGroup != null && mixerGroup.audioMixer != null)
                 {
-                    mixerGroup.audioMixer.SetFloat(exposedParameterName, decibelVolume);
+                    bool parameterFound = mixerGroup.audioMixer.SetFloat(exposedParameterName, decibelVolume);
+                    if (parameterFound == false)
+                    {
+                        WarnMissingParameterOnce(mixerGroup.audioMixer);
+                    }
                 }
             }
         }

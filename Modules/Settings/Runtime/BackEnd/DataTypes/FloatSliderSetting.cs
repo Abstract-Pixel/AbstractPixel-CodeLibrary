@@ -32,12 +32,17 @@ namespace AbstractPixel.Settings
             return Mathf.Lerp(DisplayMinValue, DisplayMaxValue, percentage);
         }
 
-        /// <summary>How gamepad and keyboard moves step this slider. Null keeps Unity's fixed 10% of the range.</summary>
-        public virtual AcceleratingStep NavigationStep
+        // Every slider gets its own step so its controller feel can be tuned. The name "navigationStep" is the one the
+        // volume Settings saved it under before it moved here, so their saved steps load unchanged.
+        [Tooltip("Gamepad and keyboard stepping, in stored slider units. Initial Step 0 keeps Unity's fixed 10% of the range. Holding the direction grows the step by Initial Step every Seconds Until Increase, up to Max Step.")]
+        [SerializeField] protected AcceleratingStep navigationStep = new AcceleratingStep(0f, 1f, 0f);
+
+        /// <summary>How gamepad and keyboard moves step this slider. A step that is not usable keeps Unity's fixed 10% of the range.</summary>
+        public AcceleratingStep NavigationStep
         {
             get
             {
-                return null;
+                return navigationStep;
             }
         }
 
