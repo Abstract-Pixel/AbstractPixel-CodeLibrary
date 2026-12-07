@@ -110,6 +110,12 @@ namespace AbstractPixel.Settings
             // 2. Convert to Decibels for standard Unity Mixers, which also accept values above 0 dB
             float decibelVolume = AudioVolumeMath.ToDecibels(linearVolume);
 
+            // Unity logs its own error on every SetFloat for a name the mixer does not expose, so a mixer that failed once is left alone.
+            if (warnedMissingParameter)
+            {
+                return;
+            }
+
             foreach (AudioMixerGroup mixerGroup in targetMixerGroups)
             {
                 if (mixerGroup != null && mixerGroup.audioMixer != null)

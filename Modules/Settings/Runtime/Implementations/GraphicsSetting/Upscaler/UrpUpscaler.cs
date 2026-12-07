@@ -35,6 +35,8 @@ namespace AbstractPixel.Settings
 #if UNITY_6000_7_OR_NEWER
         private const string UNITY_AUTO_ID = "unity.auto";
 
+        private static readonly Dictionary<string, bool> deviceSupport = new Dictionary<string, bool>();
+
         /// <summary>False before the first frame renders: URP makes the pipeline and its upscaler list then.</summary>
         internal static bool TryReadRegistered(out IReadOnlyList<string> registeredIds)
         {
@@ -66,6 +68,20 @@ namespace AbstractPixel.Settings
         }
 
         private static bool RunsOnThisDevice(string upscalerId)
+        {
+            bool alreadyChecked = deviceSupport.TryGetValue(upscalerId, out bool supported);
+            if (alreadyChecked)
+            {
+                return supported;
+            }
+
+            bool runs = AskDevice(upscalerId);
+            deviceSupport[upscalerId] = runs;
+            return runs;
+        }
+
+        // Unity logs a warning each time an unsupported upscaler is asked (FSR 4 on NVIDIA), so each is asked once.
+        private static bool AskDevice(string upscalerId)
         {
             (Type UpscalerType, Type OptionsType, string DisplayName) entry;
             if (UpscalerRegistry.s_RegisteredUpscalers.TryGetValue(upscalerId, out entry) == false)
