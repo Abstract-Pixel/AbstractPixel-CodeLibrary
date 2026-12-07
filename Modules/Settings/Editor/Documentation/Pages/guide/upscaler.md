@@ -12,7 +12,7 @@ The Upscaler Setting picks the URP upscaler. The Upscaler Quality Setting picks 
 - The choice is saved by id, so a list that differs per machine still reads back right.
 - A Graphics Preset picks the upscaler that suits the player's graphics card (DLSS on NVIDIA, FSR on AMD, otherwise STP).
 
-STP, FSR 2 to 4 and DLSS need MSAA off. In a build, Unity removes the STP shaders when no URP asset in the build picks STP.
+STP, FSR 2 to 4 and DLSS need MSAA off. On Unity 6.7 and later the Settings module keeps the STP shaders in the build. On Unity 6.3, Unity removes them when no URP asset in the build picks STP, so STP is not offered there.
 
 ## Quality modes
 

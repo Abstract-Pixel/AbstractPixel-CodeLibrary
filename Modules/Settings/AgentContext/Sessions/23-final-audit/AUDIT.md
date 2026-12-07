@@ -80,3 +80,13 @@ Editor note: the first capture of the Inspector froze the Lab Editor. I closed a
 1. Nothing is selected at start, so a controller-only player can't press "Settings". Expected: the Settings button is selected at start.
 2. With the menu open, the start screen's "Settings" button still shows at the bottom beside "Back", and the scene shows through behind the list. Expected: the start button hidden while the menu is open.
 3. "Monitor Display Output: Display 0" (players count from 1); "Game Brightness -1%" reads oddly. Both small.
+
+## Builder fixes: F
+- **Cause:** URP's `STPResourceStripper` drops STP's shaders when no URP asset in the build lists `unity.stp` in its upscaler priority list. The test project's assets list only `unity.auto`.
+- **Fix (6.7 and later):** new `Editor/Build/KeepStpInBuild.cs`. Only when the preloaded Registry has the Upscaler Setting, it adds `unity.stp` at the END of each URP asset's priority list during the build. Auto stays first, so the default upscaler doesn't change. After the build, even a failed one, it removes STP again and saves, so the files end byte-for-byte unchanged (checked with md5). The type the stripper uses is internal, so I couldn't add our own stripper.
+- **Proof:** a release (not Development) Windows build of SettingsStrangerTest on 6000.7.0b11 and the RTX 5070 Ti. A temporary probe, since deleted, picked STP through `SettingsActions.Set`. It wrote: `choices: off, amd.fsr1, unity.stp` and `picked: unity.stp ; URP runs: Spatial-Temporal Post-Processing`. No "cannot run" line, no errors. The fix also compiles clean in the Lab (Unity 7).
+- **Decided, owner asleep:**
+  - On Unity 6.3 nothing changes. The whole file sits behind `#if UNITY_6000_7_OR_NEWER`, so it compiles empty there. On 6.3, the only way to keep STP's shaders is to set the asset's Upscaling Filter to STP, and that would change the game's default look.
+  - On 6.3, STP still leaves the list when no asset picks it, and the docs say so.
+- **Docs:** `catalog/upscaler.md` and `guide/upscaler.md` updated.
+- **Not proven:** a real 6.3 compile. The guard makes it an empty file there.

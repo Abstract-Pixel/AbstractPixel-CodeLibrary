@@ -51,7 +51,7 @@ None.
 
 ## What it needs
 
-URP. DLSS and FSR 2 to 4 need Unity 6.7 or later and their packages. In a build, Unity removes the STP shaders when no URP asset in the build picks STP, and STP then leaves the list.
+URP. DLSS and FSR 2 to 4 need Unity 6.7 or later and their packages. On Unity 6.7 and later the Settings module keeps the STP shaders in every build whose Registry has the Upscaler Setting. On Unity 6.3, Unity removes the STP shaders when no URP asset in the build picks STP, and STP then leaves the list.
 
 ## Steam Deck
 
