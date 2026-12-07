@@ -47,6 +47,18 @@ namespace AbstractPixel.Settings.Editor
             Report(scene, Apply(scene, SettingsOf(registry)));
         }
 
+        /// <summary>How many parts the active scene lacks. -1 when there is no Registry, so the toolbar still offers the
+        /// button and its click names the fix.</summary>
+        internal static int MissingInOpenScene()
+        {
+            SettingsRegistry registry = SettingsRegistryLookup.Find();
+            if (registry == null)
+            {
+                return -1;
+            }
+            return SceneSetupPlan.Find(SceneManager.GetActiveScene(), SettingsOf(registry)).Missing.Count;
+        }
+
         internal static IEnumerable<ISettingBackend> SettingsOf(SettingsRegistry registry)
         {
             foreach (SettingsCategoryGroup group in registry.AllSettingsList)

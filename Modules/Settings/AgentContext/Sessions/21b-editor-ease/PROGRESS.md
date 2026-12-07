@@ -3,8 +3,8 @@
 - 1 Preset cell "−" clears to "+": DONE 0c0e93e9 (TEST 2/2, LOOK stills/preset-a.png)
 - 5 List items "[1] Low": DONE 9024206f (TEST 9/9, LOOK stills/names-a.png)
 - 2 Fill Rows findable (+ stranger D04/D05 wizard Next): DONE (LOOK stills/fillrows-add-a.png, fillrows-menus-a.png; real mouse click UNVERIFIED)
-- 3 Toolbar button greys out when scene set up: TODO
-- 4 Current value row (ReadOnly look, Play-mode Set): TODO
+- 3 Toolbar: "Set up this scene now" greys out when set up: DONE (menu entry, not whole button; see notes)
+- 4 Current value row: DONE (PLAY probe: running FOV 90 after unlock+type; still current-edit-a.png)
 - 6 Range-slider drag smooth: TODO (OWNER/feel)
 - 7 Own Setting without [Serializable] named clearly: TODO
 - 8 Scene-system "no settings asset" log quiet: TODO (library, outside Settings)

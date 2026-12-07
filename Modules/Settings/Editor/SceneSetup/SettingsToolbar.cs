@@ -22,7 +22,17 @@ namespace AbstractPixel.Settings.Editor
         {
             GenericMenu menu = new GenericMenu();
             menu.AddItem(new GUIContent("Set up scenes on save"), SceneSetupSwitch.SetUpOnSave, ToggleSetUpOnSave);
-            menu.AddItem(new GUIContent("Set up this scene now"), false, SceneSetupRunner.SetUpOpenScene);
+            // Greyed when the open scene already has every part, so a click that would do nothing is not offered.
+            int missing = SceneSetupRunner.MissingInOpenScene();
+            if (missing == 0)
+            {
+                menu.AddDisabledItem(new GUIContent("This scene is set up"));
+            }
+            else
+            {
+                string label = missing > 0 ? "Set up this scene now (" + missing + " missing)" : "Set up this scene now";
+                menu.AddItem(new GUIContent(label), false, SceneSetupRunner.SetUpOpenScene);
+            }
             menu.AddItem(new GUIContent("Open the Settings Page"), false, OpenSettingsPage);
             menu.DropDown(buttonRect);
         }

@@ -26,6 +26,10 @@ Open **Project Settings > Abstract Pixel > Settings**.
 - Fill the Preset table (the Graphics Presets) on the same page.
 - Without a Registry, the page shows one button, **Open Settings setup**.
 
+## Current value
+
+An opened Setting's **Value** section has a **Current value** line. It is locked, because the game owns that value. Press Play and it follows the running game. Tick **Edit** to change it while the game plays: the game applies and saves it as if the player had moved the Row.
+
 ## Fill Rows
 
 A [Row](term:row) is one line of the menu: a name plus a slider, dropdown or toggle. Select the menu in the scene or the prefab, pick a tab and press **Fill Rows**. It makes one Row per Enabled Setting of that tab. Repeat for each tab.
@@ -43,7 +47,7 @@ A Row whose Setting cannot be found is hidden, not shown empty. The menu has an 
 A few Settings need a component in the scene: the FOV Setting Applier on the camera, the Terrain Setting Applier on terrains, and camera sensitivity Appliers on Cinemachine cameras. Add them by hand, or let the Editor do it:
 
 - On the Settings Page, card "4. Scenes": tick **Set up scenes on save** (saving a scene then adds what is missing and says so in the Console), or press **Set up this scene now**.
-- The same tick is in the toolbar next to Play, in a **Settings** drop-down. Not there? Right-click the toolbar and turn on Settings.
+- The same tick is in the toolbar next to Play, in a **Settings** drop-down. Not there? Right-click the toolbar and turn on Settings. Its **Set up this scene now** entry says how many parts are missing, and turns grey ("This scene is set up") when nothing is.
 
 ## Keyboard and controller navigation
 

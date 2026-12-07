@@ -19,6 +19,7 @@ namespace AbstractPixel.Settings.Editor
         internal static void Fill(VisualElement content, SerializedProperty setting, ISettingBackend backend, Action changeFinished)
         {
             AddDefault(content, setting, backend, changeFinished);
+            content.Add(new CurrentValueRow(backend));
             AddKindFields(content, setting, backend);
         }
 
