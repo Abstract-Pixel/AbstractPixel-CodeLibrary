@@ -18,9 +18,16 @@ Showing or hiding the menu means turning Content on or off. Content has gamepad 
 
 Values save by themselves, so closing needs no save call.
 
+<!-- action play "Press Play" -->
+
+> [!TIP]
+> Your Settings button opens the menu with its first Row selected, and the Back button closes it.
+
 ## Escape or gamepad B to close
 
-This part is your code. It also puts the focus back on your button. File to open: `Samples/01 Settings Menu/Scripts/CloseSettingsOnCancel.cs`.
+This part is your code. It also puts the focus back on your button.
+
+<!-- action select "Packages/com.abstractpixel.library/Modules/Settings/Samples/01 Settings Menu/Scripts/CloseSettingsOnCancel.cs" "Select CloseSettingsOnCancel.cs" -->
 
 ```csharp
 using UnityEngine;
@@ -53,4 +60,4 @@ public class CloseSettingsOnCancel : MonoBehaviour
 Put it on any active object and fill the two fields.
 
 > [!NOTE]
-> The [sample](../../../../Samples/01%20Settings%20Menu/README.md) does exactly this.
+> The [sample](../samples/settings-menu.md) does exactly this.

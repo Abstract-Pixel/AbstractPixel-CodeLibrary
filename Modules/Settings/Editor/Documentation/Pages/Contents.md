@@ -2,18 +2,62 @@
 
 - [Home](Home.md)
 
-## Guide
+## Quick start
 
-- [Start here](guide/start-here.md)
-- [Daily API](guide/daily-api.md)
+- [Quick start: a working menu in 5 minutes](guide/start-here.md)
+- [Sample 01: Settings Menu](samples/settings-menu.md)
+
+## Which Settings you get
+
+- [Settings catalog](catalog/catalog.md)
+- [Add or remove a Setting](catalog/add-and-remove.md)
+- [Graphics Preset](catalog/graphics-preset.md)
+- [Upscaler and Upscaler Quality](catalog/upscaler.md)
+- [Render Scale](catalog/render-scale.md)
+- [Anti-aliasing](catalog/anti-aliasing.md)
+- [Shadow Quality](catalog/shadow-quality.md)
+- [Lighting Quality](catalog/lighting-quality.md)
+- [Texture Quality](catalog/texture-quality.md)
+- [Terrain Quality](catalog/terrain-quality.md)
+- [Motion Blur](catalog/motion-blur.md)
+- [Resolution, Display Mode and Monitor](catalog/screen.md)
+- [Frame Rate Limit and VSync](catalog/frame-rate.md)
+- [Field of View](catalog/fov.md)
+- [Brightness](catalog/brightness.md)
+- [UI Scale](catalog/ui-scale.md)
+- [FPS Counter](catalog/fps-counter.md)
+- [Volume Settings](catalog/volumes.md)
+- [Camera sensitivity and inversion](catalog/camera-look.md)
+- [Camera Shake](catalog/camera-shake.md)
+
+## Make it yours
+
+- [The Settings Page](guide/settings-page.md)
+- [Restyle the menu: Make a copy](guide/make-a-copy.md)
+- [Show the menu without game management](guide/menu-without-game-management.md)
+- [Show the menu with game management](guide/menu-with-game-management.md)
+
+## Use it from code
+
+- [Read and change values](guide/daily-api.md)
 - [Make your own Setting](guide/make-your-own-setting.md)
 - [Appliers](guide/appliers.md)
+
+## Players and input
+
+- [Keyboard, controller and Steam Deck](guide/players-and-input.md)
+
+## Saving and updates
+
+- [Saving and game updates](guide/saving-and-updates.md)
+
+## Graphics
+
 - [Picture Settings](guide/picture-settings.md)
 - [Upscaler](guide/upscaler.md)
-- [Settings Page and Settings setup](guide/settings-page.md)
-- [Menu without game management](guide/menu-without-game-management.md)
-- [Moving the menu to game management](guide/menu-with-game-management.md)
-- [Make a copy](guide/make-a-copy.md)
+
+## Troubleshooting
+
 - [Troubleshooting](guide/troubleshooting.md)
 
 ## API
@@ -48,9 +92,9 @@
 - [SettingsVolume](api/SettingsVolume.md)
 - [UrpAssetGuard](api/UrpAssetGuard.md)
 
-## Samples
+## Limits
 
-- [Sample 01: Settings Menu](samples/settings-menu.md)
+- [Known limits](guide/limits.md)
 
 ## Terms
 
@@ -63,10 +107,10 @@
 - available: guide/settings-page.md#the-settings-page
 - dependency-rule: guide/settings-page.md#the-settings-page
 - apply: guide/make-your-own-setting.md#change-something-in-unity
-- save: guide/daily-api.md#the-five-calls
+- save: guide/saving-and-updates.md#where-values-are-saved
 - loaded: guide/daily-api.md#the-five-calls
 - save-key: guide/make-your-own-setting.md#renaming-a-setting
-- reset-to-defaults: guide/daily-api.md#the-five-calls
+- reset-to-defaults: guide/saving-and-updates.md#reset-to-defaults
 - settings-manager: guide/start-here.md#the-parts
 - settings-volume: guide/picture-settings.md#settings-volume
 - brightness-offset: guide/picture-settings.md#brightness

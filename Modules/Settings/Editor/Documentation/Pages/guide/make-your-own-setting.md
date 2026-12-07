@@ -6,7 +6,7 @@ A Setting is a class with a name, a Default and a kind of value. Write the class
 
 ## Make a Setting
 
-File to open: `Samples/01 Settings Menu/Scripts/RunTimerSetting.cs`.
+<!-- action select "Packages/com.abstractpixel.library/Modules/Settings/Samples/01 Settings Menu/Scripts/RunTimerSetting.cs" "Select RunTimerSetting.cs" -->
 
 ```csharp
 using AbstractPixel.Settings;
@@ -33,7 +33,7 @@ Base classes:
 
 A Setting that changes Unity overrides `Apply()`. To [apply](term:apply) means to make the game use the value now.
 
-File to open: `Samples/01 Settings Menu/Scripts/MyVSyncSetting.cs`.
+<!-- action select "Packages/com.abstractpixel.library/Modules/Settings/Samples/01 Settings Menu/Scripts/MyVSyncSetting.cs" "Select MyVSyncSetting.cs" -->
 
 ```csharp
 using AbstractPixel.Settings;

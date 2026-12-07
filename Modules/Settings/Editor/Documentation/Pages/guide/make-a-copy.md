@@ -23,4 +23,6 @@ Pick the name and folder, then press **Make copy**.
 
 Without the Settings setup, open `Packages/Abstract Pixel Library/Modules/Settings/Runtime/Prefabs` in the Project window (or `LocalPackages/AbstractPixelLibrary/...` if the library is a local package). Copy the Row prefabs in `IndividualPrefabs` and `BaseSettingsMenu` into your folder: select and press Ctrl+D for a plain copy, or right-click > **Create > Prefab Variant** so library fixes keep flowing in.
 
+<!-- action ping "Packages/com.abstractpixel.library/Modules/Settings/Runtime/Prefabs/BaseSettingsMenu.prefab" "Show the library menu prefab" -->
+
 On your menu copy, drag your Row copies into the Row slots, then press **Fill Rows** on each tab.

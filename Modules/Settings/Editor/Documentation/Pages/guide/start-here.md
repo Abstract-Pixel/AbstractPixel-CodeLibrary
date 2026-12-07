@@ -1,34 +1,50 @@
-# Start here <!-- level 0 -->
+# Quick start <!-- level 0 -->
 
 <!-- layout new -->
 
-Install what Settings need, run the Settings setup, and press Play. This page lists the parts and the steps.
+Five steps to a settings menu that works and saves. About 5 minutes.
 
-## What to install
+## Before you start
 
-- **Required:** Universal Render Pipeline (URP), Input System and the library's Save System. Settings are saved with it. Set the Save System up first: **Tools > External Project Tools > Save System > Create Config**.
-- **Optional, Cinemachine:** without it, field of view works on a plain Camera, but camera sensitivity, camera inversion and Camera Shake do nothing.
-- **Optional, BroAudio:** without it, the volume Settings do nothing. Install it from the Asset Store or as the package `com.ami.broaudio`. For a copy in `Assets/`, the library adds the scripting define `ABSTRACTPIXEL_BROAUDIO` by itself.
+Your project needs URP and the Input System package. Both come with Unity's 3D (URP) template.
 
-A Setting that needs a missing package does nothing and writes one message in the Console that names the package.
+## Five steps
 
-## The parts
+1. **Set up saving.** Open **Tools > External Project Tools > Save System > Create Config**. Settings are saved with the Save System, so it comes first.
+2. **Run the Settings setup.** Open **Tools > External Project Tools > Settings > Set Up Settings**. On "Create Settings", pick a folder inside Assets and press Next. It copies your own Settings list and menu there.
+3. **Fill the menu.** On "The menu and Fill Rows", press **Fill Rows on every tab now**. Each tab gets one line per option.
+4. **Put the menu in a scene.** On "Where the menu goes", press **Select the menu**. Make a Canvas in your scene (**GameObject > UI > Canvas**) and drag the menu onto it.
+5. **Press Play.**
 
-- A [Setting](term:setting) is one player option with one value, such as field of view or master volume.
-- The [Registry](term:registry) is the list of every Setting your game offers, grouped by [Category](term:category): Display, Graphics, Audio, Gameplay or Controls.
-- The [Settings Manager](term:settings-manager) starts by itself before the first scene. It finds the Registry, restores the player's values, applies them and saves after changes. You place nothing in a scene for it.
+<!-- action play "Press Play" -->
 
-## Set up
+> [!TIP]
+> The menu shows its tabs. Move the Master Volume slider, stop Play and press Play again: the slider is where you left it.
 
-1. Open **Tools > External Project Tools > Settings > Set Up Settings** and press Next on "Create Settings". Pick a folder inside Assets. This makes your [Game Copy](term:game-copy) and puts the Registry in Player Settings > Preloaded Assets.
-2. Open **Project Settings > Abstract Pixel > Settings**. Tick off the Settings your game does not want.
-3. Put the menu prefab from your Game Copy under your Canvas, select it, pick a tab and press **Fill Rows**. Repeat for each tab.
-4. Show and hide the menu: [without game management](menu-without-game-management.md) or [with game management](menu-with-game-management.md).
-5. Press Play.
+<!-- action stop "Stop Play" -->
 
 > [!NOTE]
-> Brightness, motion blur, anti-aliasing, Camera Shake and UI Scale need nothing in the scene. Field of view and terrain quality need an [Applier](term:applier): see [Settings Page and Settings setup](settings-page.md#scenes-what-the-settings-need).
+> Prefer to look at a finished menu first? Open the sample: a button opens the menu and Escape closes it.
+
+<!-- action select "Packages/com.abstractpixel.library/Modules/Settings/Samples/01 Settings Menu/Scenes/Settings Menu.unity" "Select the sample scene" -->
 
 ## Next
 
-[Daily API](daily-api.md) shows the five calls game code uses. The [sample](../../../../Samples/01%20Settings%20Menu/README.md) shows a working menu.
+- Keep the options your game needs: [Settings catalog](../catalog/catalog.md).
+- Open and close the menu from your own button: [without game management](menu-without-game-management.md) or [with game management](menu-with-game-management.md).
+- Make it look like your game: [Make a copy](make-a-copy.md).
+
+## The parts
+
+You'll meet these words in the rest of the docs.
+
+- A [Setting](term:setting) is one option with one value, such as field of view or master volume.
+- The [Registry](term:registry) is the list of every Setting your game offers, grouped by [Category](term:category): Display, Graphics, Audio, Gameplay or Controls. The setup made yours in step 2.
+- The [Settings Manager](term:settings-manager) starts by itself before the first scene. It finds the Registry, gives each Setting the player's saved value, applies it, and saves after changes. You place nothing in a scene for it.
+
+## Optional packages
+
+- **Cinemachine:** without it, field of view works on a plain Camera, but camera speed, camera inversion and Camera Shake change nothing.
+- **BroAudio:** without it, the volume sliders only change the Unity Audio Mixer groups you list on them. Install it from the Asset Store or as the package `com.ami.broaudio`.
+
+A Setting that needs a missing package changes nothing and writes one message in the Console that names the package.

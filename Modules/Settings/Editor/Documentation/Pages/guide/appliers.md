@@ -16,7 +16,7 @@ You can add them by hand, or let the Editor do it: see [Settings Page and Settin
 
 You write only `Apply`. The Applier waits for Loaded, applies once, and applies again on every change.
 
-File to open: `Samples/01 Settings Menu/Scripts/HudScaleApplier.cs`.
+<!-- action select "Packages/com.abstractpixel.library/Modules/Settings/Samples/01 Settings Menu/Scripts/HudScaleApplier.cs" "Select HudScaleApplier.cs" -->
 
 ```csharp
 using AbstractPixel.Settings;
@@ -31,7 +31,9 @@ public class HudScaleApplier : SettingApplier<HudScaleSetting>
 }
 ```
 
-The Setting it follows is a normal slider Setting. File to open: `Samples/01 Settings Menu/Scripts/HudScaleSetting.cs`.
+The Setting it follows is a normal slider Setting.
+
+<!-- action select "Packages/com.abstractpixel.library/Modules/Settings/Samples/01 Settings Menu/Scripts/HudScaleSetting.cs" "Select HudScaleSetting.cs" -->
 
 ```csharp
 using AbstractPixel.Settings;

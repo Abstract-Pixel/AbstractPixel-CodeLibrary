@@ -6,7 +6,7 @@ Five calls cover daily use. They work from any `Awake`, because the Settings Man
 
 ## The five calls
 
-File to open: `Samples/01 Settings Menu/Scripts/DailyApiExample.cs`.
+<!-- action select "Packages/com.abstractpixel.library/Modules/Settings/Samples/01 Settings Menu/Scripts/DailyApiExample.cs" "Select DailyApiExample.cs" -->
 
 ```csharp
 using AbstractPixel.Settings;
@@ -39,6 +39,17 @@ public class DailyApiExample : UnityEngine.MonoBehaviour
 - **Loaded** is the moment every Setting has its player's value back and has been applied. Game code that reads Settings waits for it.
 - **Save** writes every value to the player's settings file. Only the Settings Manager saves, so you never call it.
 - **Reset to Defaults** puts one Category, or all of them, back to the Default, applies and saves.
+
+## How a change travels
+
+```text
+SettingsActions.Set (or a Row)
+   -> the Setting stores the value and applies it
+   -> Changed: Rows, Appliers and your listeners update
+   -> about 1 second later: the Settings Manager saves
+```
+
+Game code listens to `Changed` or uses an [Applier](appliers.md). It never needs to poll.
 
 ## More
 

@@ -19,7 +19,13 @@ Find what you see, then the fix.
 ## Sound
 
 - **Master volume is stored but nothing is heard:** BroAudio is not installed, or no sound plays through BroAudio or the listed Audio Mixer Groups. The volume Settings send their value to BroAudio and to any Audio Mixer Groups listed on the Setting. They never change `AudioListener.volume`, so it stays at 1.
+- **Every volume slider moves the same sound:** each Volume Setting starts with the mixer parameter `Master`. Give each its own **Exposed Parameter Name** on the Settings Page: see [Volume Settings](../catalog/volumes.md#unity-audio-mixer).
 - To hear a change, play a sound through BroAudio, or list your Audio Mixer Group on the Setting. To check in code, read `SettingsActions.Get<MasterVolumeSetting>().CurrentValue`.
+
+## Camera
+
+- **The Field of View slider moves but the camera doesn't change:** the camera has no FOV Setting Applier. Add one, or press **Set up this scene now** on the Settings Page: see [Field of View](../catalog/fov.md).
+- **Camera speed or invert changes nothing:** the Cinemachine camera has no Cinemachine Camera Axis Applier, or Cinemachine is not installed: see [Camera sensitivity and inversion](../catalog/camera-look.md).
 
 ## Picture
 

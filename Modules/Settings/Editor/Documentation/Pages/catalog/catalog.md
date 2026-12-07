@@ -57,7 +57,7 @@ The Controls Category has no built-in Settings. It holds your game's key rebindi
 
 ## Which ones a small game keeps
 
-> [!TIP]
+> [!NOTE]
 > A first-person or third-person 3D game keeps almost everything. A 2D game usually switches off Field of View, Motion Blur, Terrain Quality, Shadow Quality, the camera Settings and Camera Shake. A game without Cinemachine can leave out the camera Settings and Camera Shake: they change nothing without it.
 
 ## Related
