@@ -8,6 +8,9 @@ namespace AbstractPixel.Settings
     /// </summary>
     internal static class GraphicsPresetSaveForm
     {
+        // The first release shipped the tier as "Meduim"; players saved that name.
+        private const string MISSPELLED_MEDIUM = "Meduim";
+
         internal static object ValueFor(QualityPresetTier[] tiers, int currentValue)
         {
             if (tiers == null || currentValue < 0 || currentValue >= tiers.Length)
@@ -23,7 +26,8 @@ namespace AbstractPixel.Settings
             bool hasTiers = tiers != null && tiers.Length > 0;
             if (savedValue is string savedTierName && hasTiers)
             {
-                loadedValue = Array.FindIndex(tiers, _tier => _tier != null && _tier.TierName == savedTierName);
+                string currentName = savedTierName == MISSPELLED_MEDIUM ? "Medium" : savedTierName;
+                loadedValue = Array.FindIndex(tiers, _tier => _tier != null && _tier.TierName == currentName);
             }
             else if (savedValue is int oldListPosition)
             {

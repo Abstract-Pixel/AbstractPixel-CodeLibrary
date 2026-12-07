@@ -57,6 +57,17 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual("Ultra", preset.OptionDisplayNames[(int)preset.BoxedValue]);
         }
 
+        [Test]
+        public void SaveWithOldSpellingMeduimLoadsAsMedium()
+        {
+            SettingsDTO savedData = new SettingsDTO();
+            savedData.StringSettings[preset.SaveKey] = "Meduim";
+
+            preset.LoadFromSaveData(savedData);
+
+            Assert.AreEqual("Medium", preset.OptionDisplayNames[(int)preset.BoxedValue]);
+        }
+
         private static QualityPresetTier Tier(string name)
         {
             return new QualityPresetTier { TierName = name, Mappings = new List<SettingOverrideMapping>() };
