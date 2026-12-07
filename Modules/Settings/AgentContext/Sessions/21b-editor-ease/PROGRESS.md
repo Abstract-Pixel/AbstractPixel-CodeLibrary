@@ -8,7 +8,7 @@
 - 6 Range-slider drag smooth: TODO (OWNER/feel)
 - 7 Own Setting without [Serializable]: DONE (TEST 8/8, all Settings 257 pass; samples and docs got the attribute)
 - 8 Scene-system "no settings asset" log quiet: DONE (TEST: scene module 229 pass; Scene System page still shows the missing asset)
-- 9 Row text readable on bright sky: TODO
+- 9 Row text readable: DONE (menu Content gets a 55% black panel, clicks pass through; LOOK stills menu-backdrop-a (with) vs -b (without))
 - 10 TMP Essentials check + import: DONE (shared Core/Editor TextMeshProEssentials; NEEDS 6.3/6.7 check: Unity 7 never shows it)
 - r3 D03 Camera Shake error without Cinemachine: TODO
 - r3 D06 "Add Ultra" still shown after wizard: TODO
