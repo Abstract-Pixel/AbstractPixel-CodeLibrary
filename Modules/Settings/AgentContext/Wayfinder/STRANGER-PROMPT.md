@@ -83,3 +83,19 @@ Write `REPORT.md` in your project folder with these sections.
 
 If you reach about 250,000 tokens, stop and write the report with what you have. Leave the project in place. Do not
 delete anything.
+
+## Things that crash or freeze the Editor (avoid them)
+
+Earlier testers lost hours to these. None is a Settings bug; just avoid them.
+1. **Never change the Graphics API.** DirectX 12 crashed older 6.7 betas when selecting the Settings Registry; this project now runs on 6.7 beta 11, where it was checked and works. If the Editor drops its connection while selecting the Registry, say so in the report (rule 8 below).
+2. **Capturing an Editor window with `capture editor_window`** can crash the Editor. Read the window's text instead, or capture the Game view.
+3. **Running tests while in Play mode hangs the Editor.** Stop Play mode first and check it says stopped.
+4. **A modal pop-up (save, Safe Mode, import) blocks every command.** If commands stop answering, check `editor_status`; if it says blocked by a dialog, answer it with the choice that keeps data.
+5. **Stale screenshots:** a window may not repaint before a capture. Check the window's text before you decide a click did nothing.
+6. **"Compiled" can be stale.** After a change, check that the assembly in `Library/ScriptAssemblies/` is newer than your file.
+7. **Never leave background loops running** (focus loops, watchers). Use a fixed number of tries.
+8. **If the Editor drops its connection,** reopen the project with `unity open <path>` once, wait for it to be ready, then go on. Do not reopen it in a loop.
+
+## Input in Play mode
+
+Real keyboard keys do not reach the Game view while an agent drives the Editor. Clicking a button's handler is fine for mouse checks. For keyboard and gamepad checks, use the Input System's test input (a virtual gamepad's left stick and buttons, or a virtual keyboard); the D-pad is dropped, so use the left stick. Write BLOCKED only if that also fails, with what you tried.

@@ -91,6 +91,12 @@ Rules that keep the switch safe:
 | 14 | [Docs pages and the sample](tickets/14-docs-pages-and-sample.md) | docs | 13 | M6 | done |
 | 15 | [Docs window hookup](tickets/15-docs-window.md) | implement | 14 | M6 | done |
 | 16 | [Owner walk: what only a person can check](tickets/16-owner-walk.md) | task, owner | 14 | M6 | open |
+| 20 | [Player builds: Rally dev, GmStrangerTest release](tickets/21-production-ready.md) | task | 15 | M7 | done |
+| 21 | [Production-ready pass (single-player)](tickets/21-production-ready.md) | harden | 20 | M7 | done |
+| 21b | [Editor ease of use (owner requests)](tickets/21b-editor-ease-of-use.md) | implement | 21 | M7 | building |
+| 22 | [API reference pages](tickets/22-api-reference.md) | docs | 15 | M7 | open |
+| 22b | [Settings catalog pages](tickets/22b-settings-catalog.md) | docs | 15 | M7 | building |
+| 23 | [Final audit: use everything (Opus high), then fix batches](tickets/23-final-audit.md) | audit | 21, 22 | M7 | open |
 
 Mega groups: [M1 core](mega/M1-core.md) (02, 03) · [M2 scenes](mega/M2-scenes.md) (04, 05) ·
 [M3 features](mega/M3-features.md) (06, 07) · [M4 page](mega/M4-editor.md) (08a, 08b) · [M7 setup](mega/M7-setup.md) (09, 17, 19) ·
