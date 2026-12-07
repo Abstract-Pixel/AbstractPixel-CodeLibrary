@@ -10,6 +10,7 @@ namespace AbstractPixel.Settings
     {
         public SFXVolumeSetting()
         {
+            exposedParameterName = "SFX";
 #if ABSTRACTPIXEL_BROAUDIO
             targetBroAudioType = BroAudioType.SFX;
 #endif

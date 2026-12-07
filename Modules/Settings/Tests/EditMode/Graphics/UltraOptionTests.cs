@@ -30,6 +30,16 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
+        public void UltraLightingAboveHigh()
+        {
+            LightingQualitySetting lighting = new LightingQualitySetting();
+            int high = lighting.OptionValues[2].MaxAdditionalLightsPerObject;
+            int ultra = lighting.OptionValues[UltraOptions.ULTRA_OPTION].MaxAdditionalLightsPerObject;
+
+            Assert.Greater(ultra, high);
+        }
+
+        [Test]
         public void OldListGetsUltraOnce()
         {
             ShadowQualitySetting shadows = ThreeOptionShadows();

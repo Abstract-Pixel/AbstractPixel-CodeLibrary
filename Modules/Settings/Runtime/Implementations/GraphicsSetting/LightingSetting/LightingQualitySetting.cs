@@ -22,7 +22,7 @@ namespace AbstractPixel.Settings
             {
                 new LightingOptionData { MaxAdditionalLightsPerObject = 2 }, // Low
                 new LightingOptionData { MaxAdditionalLightsPerObject = 4 }, // Medium
-                new LightingOptionData { MaxAdditionalLightsPerObject = 8 }, // High
+                new LightingOptionData { MaxAdditionalLightsPerObject = 6 }, // High
                 new LightingOptionData { MaxAdditionalLightsPerObject = 8 }  // Ultra: 8 is URP's most per object
             };
         }

@@ -17,10 +17,10 @@ namespace AbstractPixel.Settings
 
         public ScreenModeSetting()
         {
-            GenerateScreenModeTypesData();
+            GenerateOptions();
         }
 
-        private void GenerateScreenModeTypesData()
+        private void GenerateOptions()
         {
             OptionValues = new FullScreenMode[]
             {
@@ -36,7 +36,9 @@ namespace AbstractPixel.Settings
                 "Windowed"
             };
 
-            DefaultValue = 0;
+            // Borderless Window: Exclusive Fullscreen fails on some Windows setups ("Failed to change display to
+            // ExclusiveFullscreen") and Unity falls back with an error in the log.
+            DefaultValue = 1;
         }
 
         protected override void Apply()

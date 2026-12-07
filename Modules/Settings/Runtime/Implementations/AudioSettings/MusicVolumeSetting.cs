@@ -10,6 +10,7 @@ namespace AbstractPixel.Settings
     {
         public MusicVolumeSetting()
         {
+            exposedParameterName = "Music";
 #if ABSTRACTPIXEL_BROAUDIO
             targetBroAudioType = BroAudioType.Music;
 #endif

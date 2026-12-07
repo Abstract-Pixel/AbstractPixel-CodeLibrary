@@ -10,6 +10,7 @@ namespace AbstractPixel.Settings
     {
         public UIVolumeSetting()
         {
+            exposedParameterName = "UI";
 #if ABSTRACTPIXEL_BROAUDIO
             targetBroAudioType = BroAudioType.UI;
 #endif

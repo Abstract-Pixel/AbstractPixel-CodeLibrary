@@ -1423,7 +1423,7 @@ MonoBehaviour:
         <OptionValues>k__BackingField:
         - MaxAdditionalLightsPerObject: 2
         - MaxAdditionalLightsPerObject: 4
-        - MaxAdditionalLightsPerObject: 8
+        - MaxAdditionalLightsPerObject: 6
         <OptionDisplayNames>k__BackingField:
         - Low
         - Medium
@@ -1606,7 +1606,7 @@ MonoBehaviour:
       data:
         <IsEnabled>k__BackingField: 1
         editorDebugToolbar: 0
-        <CurrentValue>k__BackingField: 0
+        <CurrentValue>k__BackingField: 1
         <Metadata>k__BackingField:
           DisplayName: Screen Mode Type
           Description: 'Choose how the game fits on your screen.
@@ -1618,7 +1618,7 @@ MonoBehaviour:
             2. <b>Fullscreen Window:</b> Looks like fullscreen, but lets you easily Alt-Tab to other apps.
 
             3. <b>Windowed:</b> Runs the game in a standard, movable window.'
-        <DefaultValue>k__BackingField: 0
+        <DefaultValue>k__BackingField: 1
         dependencyRulesList: []
         <OptionValues>k__BackingField: 000000000100000003000000i
         <OptionDisplayNames>k__BackingField:
@@ -1694,7 +1694,7 @@ MonoBehaviour:
         <DisplayMinValue>k__BackingField: 0
         <DisplayMaxValue>k__BackingField: 200
         targetBroAudioType: 1
-        exposedParameterName: Master
+        exposedParameterName: Music
         targetMixerGroups: []
         volumeFadeDuration: 1
         navigationStep:
@@ -1717,7 +1717,7 @@ MonoBehaviour:
         <DisplayMinValue>k__BackingField: 0
         <DisplayMaxValue>k__BackingField: 200
         targetBroAudioType: 8
-        exposedParameterName: Master
+        exposedParameterName: SFX
         targetMixerGroups: []
         volumeFadeDuration: 1
         navigationStep:
@@ -1740,7 +1740,7 @@ MonoBehaviour:
         <DisplayMinValue>k__BackingField: 0
         <DisplayMaxValue>k__BackingField: 200
         targetBroAudioType: 4
-        exposedParameterName: Master
+        exposedParameterName: Ambience
         targetMixerGroups: []
         volumeFadeDuration: 1
         navigationStep:
@@ -1763,7 +1763,7 @@ MonoBehaviour:
         <DisplayMinValue>k__BackingField: 0
         <DisplayMaxValue>k__BackingField: 150
         targetBroAudioType: 2
-        exposedParameterName: Master
+        exposedParameterName: UI
         targetMixerGroups: []
         volumeFadeDuration: 1
         navigationStep:

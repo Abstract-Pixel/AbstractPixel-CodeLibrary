@@ -10,6 +10,7 @@ namespace AbstractPixel.Settings
     {
         public AmbienceVolumeSetting()
         {
+            exposedParameterName = "Ambience";
 #if ABSTRACTPIXEL_BROAUDIO
             targetBroAudioType = BroAudioType.Ambience;
 #endif
