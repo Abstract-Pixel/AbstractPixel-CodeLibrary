@@ -77,6 +77,24 @@ namespace AbstractPixel.Settings
             return upscaler == null || upscaler.isSupportedOnDevice;
         }
 
+        /// <summary>
+        /// A Graphics Preset can make URP build a new pipeline, which starts with no upscaler. Unity then reports an
+        /// empty name and renders without upscaling while the Setting still says DLSS, so the pick is applied again.
+        /// </summary>
+        internal static void ApplyAgainIfLost(string upscalerId)
+        {
+            UniversalRenderPipeline pipeline = RenderPipelineManager.currentPipeline as UniversalRenderPipeline;
+            if (pipeline == null || pipeline.availableUpscalerIds.Count == 0)
+            {
+                return;
+            }
+
+            if (pipeline.activeUpscalerName.Length == 0)
+            {
+                Use(upscalerId);
+            }
+        }
+
         internal static void Use(string upscalerId)
         {
             UniversalRenderPipeline pipeline = RenderPipelineManager.currentPipeline as UniversalRenderPipeline;
@@ -92,6 +110,11 @@ namespace AbstractPixel.Settings
             }
         }
 #else
+        internal static void ApplyAgainIfLost(string upscalerId)
+        {
+            // The URP asset's Upscaling Filter belongs to the asset, so a new pipeline keeps it.
+        }
+
         internal static bool TryReadRegistered(out IReadOnlyList<string> registeredIds)
         {
             // STP is removed later by UpscalerChoices when its shaders are not in this build.

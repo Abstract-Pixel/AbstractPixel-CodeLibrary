@@ -68,6 +68,7 @@ namespace AbstractPixel.Settings
             savedIdWaiting = null;
             hadSavedValue = false;
             RenderPipelineManager.beginContextRendering -= FinishListAtFirstFrame;
+            RenderPipelineManager.beginContextRendering -= KeepPickApplied;
 
             if (TryBuildFinalList())
             {
@@ -117,6 +118,7 @@ namespace AbstractPixel.Settings
         public override void Deconstruct()
         {
             RenderPipelineManager.beginContextRendering -= FinishListAtFirstFrame;
+            RenderPipelineManager.beginContextRendering -= KeepPickApplied;
             base.Deconstruct();
         }
 
@@ -161,7 +163,17 @@ namespace AbstractPixel.Settings
             }
             SetChoices(UpscalerChoices.FromRegistered(registeredIds, UrpUpscaler.StpCanRun()));
             listIsFinal = true;
+            RenderPipelineManager.beginContextRendering -= KeepPickApplied;
+            RenderPipelineManager.beginContextRendering += KeepPickApplied;
             return true;
+        }
+
+        private void KeepPickApplied(ScriptableRenderContext context, List<Camera> cameras)
+        {
+            if (HasSelectedOption)
+            {
+                UrpUpscaler.ApplyAgainIfLost(SelectedOption);
+            }
         }
 
         private int PositionOrOff(string savedId)
