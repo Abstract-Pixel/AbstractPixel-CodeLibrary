@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using AbstractPixel.EditorModules.Onboarding;
 using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace AbstractPixel.GameManagement.Editor
 {
@@ -32,6 +34,23 @@ namespace AbstractPixel.GameManagement.Editor
         protected override string PageFolder
         {
             get { return TemplateFolder; }
+        }
+
+        /// <summary>A controller in the pill, since Game Management is about how the game plays.</summary>
+        protected override VisualElement CreatePillIcon()
+        {
+            return new GamepadIcon(GameManagementBranding.Accent, 16);
+        }
+
+        /// <summary>The same orange as the Game Management docs.</summary>
+        protected override Color? CreatePillAccent()
+        {
+            return GameManagementBranding.Accent;
+        }
+
+        protected override Color? CreateWindowAccent()
+        {
+            return GameManagementBranding.Accent;
         }
 
         /// <summary>Reads the project: settings that exist already make this a run again.</summary>
