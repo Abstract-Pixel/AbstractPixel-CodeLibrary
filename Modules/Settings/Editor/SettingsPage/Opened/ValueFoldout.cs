@@ -123,9 +123,11 @@ namespace AbstractPixel.Settings.Editor
                 field.DefaultText = _default => SliderDisplayText.For(new Vector2(field.Range.Lowest, field.Range.Highest), new Vector2(Read(displayLowest), Read(displayHighest)), _default);
                 field.ShowDefaultAgain();
             }
-            field.Changed += _range => Save(_range, lowest, highest, defaultValue);
+            // Saved once when a drag ends or a box is confirmed, not on every mouse move:
+            // writing the whole Registry asset per move made dragging lag.
             field.ChangeFinished += () =>
             {
+                Save(field.Range, lowest, highest, defaultValue);
                 // A whole drag becomes one Undo step.
                 Undo.IncrementCurrentGroup();
                 changeFinished();
