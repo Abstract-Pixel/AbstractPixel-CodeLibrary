@@ -1,46 +1,82 @@
-# 23 Final audit: results (first pass, 2026-12-07)
+# 23 Final audit: results (2026-12-07)
 
-Auditor: Opus session started by the orchestrator. Lab Editor (Unity 7 alpha), library at 427f9ce5.
-Note: another session was editing Game Management in the same library folder during this audit. Its half-done edit
-once broke the compile (`GameManagementDocsModule.cs(34,67): CS0122 'GameManagementBranding' is inaccessible`), which
-blocked Play mode until it finished. Not a Settings finding, but two sessions should not share one Editor.
+Auditor: Opus session started by the orchestrator. Library main at 5dacc8ab / 772d2d64.
+Editors: Lab (Unity 7 alpha), GmStrangerTest and SettingsStrangerTest (Unity 6.7 b11, RTX 5070 Ti).
+Both 6.7 projects' library clones were fast-forwarded to library main for this audit. SettingsStrangerTest also got
+`com.unity.test-framework` + `testables` in its manifest so the tests could run there (backup of the old manifest and
+Assets in the session scratchpad).
 
 ## Rows
 
 | # | Item | Result | Evidence |
 |---|---|---|---|
-| 1 | Settings EditMode tests (Lab) | PASS except row 2 | 387 of 388 passed (`test run --filter Settings`) |
-| 2 | Sample 01 scene uses only library assets | **FAIL** | see Batch A |
-| 3 | API type header shows `BaseSetting<T>` (owner's still showed ``BaseSetting`1``) | PASS | `DocsDeclarations.ReadableName(BaseSetting<>)` returns `BaseSetting<TValue>` (fix 427f9ce5). The owner's still predates the reload: close and reopen the docs window. |
-| 4 | `api/Changed.md` has a header and its example | PASS | page renders header + example (owner still 1); example compiles |
-| 5 | Every docs code block compiles | PASS | 24 of 24 blocks compiled with `script eval --dry-run` (checked the tool does report errors on a bad block) |
-| 6 | Every docs page link and glossary hover target exists | PASS | all relative `.md` links resolve; every `term:` word is in GLOSSARY.md |
-| 7 | Sample 01 starts in Play mode | PASS | `01-sample-play.png` (cube, floor, Settings button) |
-| 8 | Sample 01 console is clean in Play mode | **FAIL** | see Batch B |
-| 9 | Quiet scene-system start-up log | **FAIL** | it is a Warning, not a quiet Log: `[Scene system] Start-up: 'Settings Menu' is in no scene group, so start-up opens it in a temporary scene group…` (Batch B) |
+| 1 | Settings EditMode tests, Unity 7 (Lab) | PASS except row 2 | 387 of 388 passed |
+| 1b | Settings EditMode tests, Unity 6.7 (SettingsStrangerTest) | PASS | 257 passed, 0 failed |
+| 1c | Compile on 6.7: no Settings errors or warnings | PASS | console after recompile: only Game Management / Save System / Scene samples warnings |
+| 2 | Sample 01 scene uses only library assets | **FAIL** | Batch A |
+| 3 | API type header shows `BaseSetting<TValue>` | PASS | `07-docs-wide.png`. The owner's still with ``BaseSetting`1`` was from before the reload |
+| 4 | `api/Changed.md` header and example | PASS | example compiles |
+| 5 | Every docs code block compiles | PASS | 24 of 24 with `script eval --dry-run` (a broken test block is caught) |
+| 6 | Docs links and glossary hover targets | PASS | every relative `.md` link resolves, every `term:` is in GLOSSARY.md |
+| 7 | Docs window look, wide and narrow | **FAIL** | Batch C: `06-docs-narrow.png`, `07-docs-wide.png` |
+| 8 | Settings Page look, wide and narrow | **FAIL** | Batch C: `02-page-narrow.png`, `03-page-wide.png` |
+| 9 | Sample 01 starts in Play mode | PASS | `01-sample-play.png` |
+| 10 | Sample 01 console in Play mode | **FAIL** | Batch B (Lab: Music mixer warnings twice) |
+| 11 | Scene-system start-up log is quiet | PASS | quiet in a fresh 6.7 project. The Lab warning comes from the Lab's own preference "Open a scene in no group with the default scene set" |
+| 12 | Wizard from scratch (6.7, Registry, menu and Rows deleted first) | PASS, with one buyer-view FAIL | all 6 steps run, no console warnings. Last page: Batch D |
+| 13 | Carried in: wizard Next fills Rows | PASS | pressed Next without "Fill Rows": the prefab has 31 Rows after (`[ResolutionSetting]` … `[Header Controller]`) |
+| 14 | Carried in: Camera Shake without Cinemachine | PASS | exactly one warning, clear fix named, in Editor and in the release build's Player.log |
+| 15 | Values kept after a restart | PASS | FOV 77, Master 0.3, Upscaler STP set, Play stopped and started: same values |
+| 16 | 6.7 upscaler list on RTX 5070 Ti | PASS | Off, FSR 1, STP, FSR 2, FSR 3, DLSS 4 (FSR 4 dropped) |
+| 17 | 6.7 each upscaler really runs | PASS | URP `activeUpscalerName` after each pick: Auto, FSR 1.0, STP, FSR 2, FSR 3, DLSS 4. MSAA goes 4 → 1 for every temporal one. `08-upscaler-5.png` (DLSS) |
+| 18 | 6.7 DLSS survives Graphics Preset Low/Medium/High/Ultra | PASS | DLSS 4 active after every preset |
+| 19 | Graphics Preset names | **FAIL** | Batch E: "Meduim" |
+| 20 | Carried in: STP in a release build | **FAIL** | Batch F |
+| 21 | 6.7 FSR 4 on NVIDIA warning | **FAIL** (small) | Batch B: `FSR4 is not available on this device.` twice in Play |
+| 22 | Menu look in Play (6.7) | **FAIL** | Batch G: `09-menu-open-67.png` |
+| 23 | Controller can open Sample 01 menu | **FAIL** | Batch G: nothing is selected at start, `EventSystem.firstSelectedGameObject` is null |
+| 24 | Mouse, keyboard, controller on every row; Back everywhere | BLOCKED | Windows would not bring the 6.7 Editor to the front, so Unity ignores virtual keyboard events and half the virtual pad presses. My probe was unreliable, so these are not product findings. Needs a person or a focused Editor |
+| 25 | Resolution change in a build | BLOCKED | release build ran windowed 1280x720, but nothing can drive its menu without real input |
+| 26 | Volume heard with a real sound | BLOCKED | owner only (needs ears) |
+| 27 | Slider drag feel | BLOCKED | owner only |
+| 28 | Carried in: toolbar button greyed; `[Serializable]` message from the "+ Add Setting" picker; "Add Ultra" gone after pressing | NOT RUN | the toolbar and the picker's popup can't be grabbed with the Unity-only capture, and Add Ultra needs a project without Ultra (both 6.7 projects already have it) |
+| 29 | Settings Page interactions (filters, drag, Undo, presets, Fix navigation, Make a Copy) and Tools menu items | NOT RUN | ran out of safe automation for them; a person should click them |
+| 30 | Buyer-view walk, questions 1-11 | PARTIAL | the contents order matches BUYER-VIEW.md (Quick start, Which Settings, Make it yours, Use it from code, Players and input, Saving, Graphics, Troubleshooting, API). Wizard ending: Batch D |
 
-## Not run in this pass (honest list)
-Still to do, by hand, in a pass with the Editor to itself:
-- Settings Page (filters, columns, presets, + Add Setting, drag, Undo), wizard from scratch, toolbar greyed, Make a Copy, Fill Rows, "Fix navigation", tooltips, Tools menu.
-- Every built-in Setting through mouse, keyboard and controller, Back, kept after restart.
-- Narrow and wide stills of every tool.
-- Unity 6.7 b11 (SettingsStrangerTest): compile, tests, DLSS/FSR/STP; builds for resolution, STP reason in release, volume heard.
-- Carried-in rows: `[Serializable]` picker message, Camera Shake without Cinemachine, "Add Ultra" gone.
-- Buyer-view walk of BUYER-VIEW.md questions 1–11.
+Editor note: the first capture of the Inspector froze the Lab Editor. I closed and reopened it. No data was lost.
 
 ## Fix batches
 
 ### Batch A: Sample 01 scene points outside the library
 - How to see it: Test Runner, EditMode, run `LibrarySamplesReferenceOnlyTheLibraryTests`.
-- Expected: `Modules/Settings/Samples/01 Settings Menu/Scenes/Settings Menu.unity` references only library assets and Unity built-ins.
-- Happened: it references `Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat` (31321ba1…),
-  `Packages/com.unity.ugui/Package Resources/Fonts & Materials/DefaultFont.asset` (40a9ed5c…), and a missing asset
-  `8f586378b4e144a9851e7b34d9b748ee` ("not in this project"). Swap to the library's sample material and a library font.
-- Same test also fails for SaveSystem samples 01–03 (URP camera/light data, Lit.mat, missing 22e4b77e…): not Settings, pass to the Save System owner.
+- Expected: `Modules/Settings/Samples/01 Settings Menu/Scenes/Settings Menu.unity` uses only library assets and Unity built-ins.
+- Happened: it uses URP `Lit.mat` (31321ba1…), uGUI `DefaultFont.asset` (40a9ed5c…) and a missing asset `8f586378b4e144a9851e7b34d9b748ee`.
+- Same test also fails for Save System samples 01-03. Not Settings: pass it to the Save System owner.
 
-### Batch B: Sample 01 Play-mode warnings
-1. Open the Sample 01 scene, press Play, read the Console.
-2. Expected: no warnings.
-3. Happened: three warnings.
-   - `Exposed name does not exist: Music` (Unity) and `[Settings] 'MusicVolumeSetting' could not set the parameter 'Music' on the Audio Mixer 'BroAudioMixer'…`: the Music slider changes nothing in a project with BroAudio whose mixer has no exposed `Music`. Either expose it in setup (wizard button) or have the sample skip the Music row quietly; one warning at most, not two.
-   - The scene-system start-up line is a Warning; the carried-in row wants it quiet (a Log, or none) when a sample is opened on its own.
+### Batch B: console warnings while playing
+1. Lab, open Sample 01, press Play. `Exposed name does not exist: Music` (Unity) and `[Settings] 'MusicVolumeSetting' could not set the parameter 'Music' on the Audio Mixer 'BroAudioMixer'…`. The Music slider does nothing when BroAudio's mixer has no exposed `Music`. Expected: setup exposes it, or one warning at most.
+2. GmStrangerTest (6.7, NVIDIA), Play: `FSR4 is not available on this device.` appears twice. FSR 4 is already dropped from the list, so the player loses nothing. Expected: no warning, if Unity's check can be avoided.
+
+### Batch C: Editor window look
+1. Docs window, `api/BaseSetting`, 1400 wide: "On this page" lists Properties, Methods, Events twice (5-7 and 8-10) with no hint that the second set is inherited.
+2. Docs window: the contents tree cuts long names at every width ("Quick start: a working menu in", "Camera sensitivity and inversi", "ScreenModeSetting (display m").
+3. Docs window at 600 wide: the Namespace / Assembly / File values sit in a narrow right column after a big gap and break mid-word ("BaseSetting.c / s").
+4. Settings Page at 700 wide: Setting names shrink to 4 letters ("Grap…", "Lighti…") while "Needs in a scene" keeps its room. The name column should shrink last.
+
+### Batch D: wizard ending (buyer view)
+- Expected (BUYER-VIEW.md): onboarding ends with "press Play" and links to the catalog and "Make it yours".
+- Happened: step 6 says to put the menu under a Canvas. It has only "Open the Settings Page", no Play step and no catalog or "Make it yours" link.
+
+### Batch E: "Meduim"
+- `SettingsRegistryTemplate.asset` lines 612 and 1288: the Graphics Preset tier name is "Meduim". Players see it in the Graphics Preset list. Check first whether the tier name is also a save key.
+
+### Batch F: STP in a release build (carried in from 21)
+1. In a 6.7 project, pick Upscaler STP in the Editor (it runs there).
+2. Make a release (not Development) Windows build and run it.
+3. Player.log: `[Settings] The saved Upscaler 'unity.stp' cannot run on this machine, so the Upscaler is Off.`
+- The player is told nothing, and the machine (RTX 5070 Ti) runs STP in the Editor. Expected: STP works in the build (shaders kept), or the menu row says why it is unavailable.
+
+### Batch G: Sample 01 menu in Play (6.7, 1280x800)
+1. Nothing is selected at start, so a controller-only player can't press "Settings". Expected: the Settings button is selected at start.
+2. With the menu open, the start screen's "Settings" button still shows at the bottom beside "Back", and the scene shows through behind the list. Expected: the start button hidden while the menu is open.
+3. "Monitor Display Output: Display 0" (players count from 1); "Game Brightness -1%" reads oddly. Both small.
