@@ -41,7 +41,40 @@ namespace AbstractPixel.Settings
             UniversalRenderPipeline pipeline = RenderPipelineManager.currentPipeline as UniversalRenderPipeline;
             registeredIds = pipeline == null ? null : pipeline.availableUpscalerIds;
             // b11 gives an empty list, not null, until URP's upscaling has started: not ready yet, so ask again later.
-            return registeredIds != null && registeredIds.Count > 0;
+            if (registeredIds == null || registeredIds.Count == 0)
+            {
+                return false;
+            }
+
+            registeredIds = OnlyThoseThatRun(registeredIds);
+            return true;
+        }
+
+        // Unity lists every registered upscaler and leaves it to us to skip the ones this card cannot run. Picking FSR 4
+        // on an NVIDIA card is accepted by Unity, then logs "returned null context" every frame and does not upscale.
+        private static IReadOnlyList<string> OnlyThoseThatRun(IReadOnlyList<string> registeredIds)
+        {
+            List<string> supportedIds = new List<string>();
+            for (int i = 0; i < registeredIds.Count; i++)
+            {
+                if (RunsOnThisDevice(registeredIds[i]))
+                {
+                    supportedIds.Add(registeredIds[i]);
+                }
+            }
+            return supportedIds;
+        }
+
+        private static bool RunsOnThisDevice(string upscalerId)
+        {
+            (Type UpscalerType, Type OptionsType, string DisplayName) entry;
+            if (UpscalerRegistry.s_RegisteredUpscalers.TryGetValue(upscalerId, out entry) == false)
+            {
+                return true;
+            }
+
+            IUpscaler upscaler = Activator.CreateInstance(entry.UpscalerType) as IUpscaler;
+            return upscaler == null || upscaler.isSupportedOnDevice;
         }
 
         internal static void Use(string upscalerId)
