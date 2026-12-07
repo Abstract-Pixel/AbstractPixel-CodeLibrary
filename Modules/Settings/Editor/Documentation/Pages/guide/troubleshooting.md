@@ -9,7 +9,7 @@ Find what you see, then the fix.
 - **"found no Settings Registry"** (Fill Rows, or Set up scene): the project has no Registry yet. Run **Tools > External Project Tools > Settings > Set Up Settings**.
 - **"none is in Preloaded Assets"**: you have more than one Registry. Put the one the game uses in **Project Settings > Player > Preloaded Assets**.
 - **Console error from `Get` naming the Registry:** the Setting class is not in the Registry. Add it with **Add Setting** on the Settings Page.
-- **Nothing is saved:** set up the Save System first: **Tools > External Project Tools > Save System > Create Config**.
+- **Nothing is saved:** set up the Save System first: **Tools > External Project Tools > Save System > Set Up Save System**.
 
 ## The menu
 
@@ -19,7 +19,7 @@ Find what you see, then the fix.
 ## Sound
 
 - **Master volume is stored but nothing is heard:** BroAudio is not installed, or no sound plays through BroAudio or the listed Audio Mixer Groups. The volume Settings send their value to BroAudio and to any Audio Mixer Groups listed on the Setting. They never change `AudioListener.volume`, so it stays at 1.
-- **Every volume slider moves the same sound:** each Volume Setting starts with the mixer parameter `Master`. Give each its own **Exposed Parameter Name** on the Settings Page: see [Volume Settings](../catalog/volumes.md#unity-audio-mixer).
+- **Every volume slider moves the same sound:** a Registry made before December 2026 gives every Volume Setting the mixer parameter `Master`. Give each its own **Exposed Parameter Name** on the Settings Page (new ones use `Master`, `Music`, `SFX`, `UI`, `Ambience`): see [Volume Settings](../catalog/volumes.md#unity-audio-mixer).
 - To hear a change, play a sound through BroAudio, or list your Audio Mixer Group on the Setting. To check in code, read `SettingsActions.Get<MasterVolumeSetting>().CurrentValue`.
 
 ## Camera

@@ -23,7 +23,7 @@ You do not put a manager in any scene. Settings start by themselves before the f
 
 - **Required:** Universal Render Pipeline (URP), Input System, and the library's **Save System** (Settings are saved
   with it). Set the save system up first: see [its README](../SaveSystem/README.md), section "Quick start"
-  (**Tools > External Project Tools > Save System > Create Config**).
+  (**Tools > External Project Tools > Save System > Set Up Save System**).
 - **Optional, Cinemachine:** without it, FOV works on a plain Camera, but the camera sensitivity, camera inversion and
   Camera Shake Settings do nothing.
 - **Optional, BroAudio:** without it, the volume Settings do nothing. Install it from the **Asset Store** (it lands in

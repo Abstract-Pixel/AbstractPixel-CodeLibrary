@@ -10,7 +10,7 @@ Your project needs URP and the Input System package. Both come with Unity's 3D (
 
 ## Five steps
 
-1. **Set up saving.** Open **Tools > External Project Tools > Save System > Create Config**. Settings are saved with the Save System, so it comes first.
+1. **Set up saving.** Open **Tools > External Project Tools > Save System > Set Up Save System** and follow its steps. Settings are saved with the Save System, so it comes first. The setup makes the config and checks the rest for you, so it is safer than making the config by hand.
 2. **Run the Settings setup.** Open **Tools > External Project Tools > Settings > Set Up Settings**. On "Create Settings", pick a folder inside Assets and press Next. It copies your own Settings list and menu there.
 3. **Fill the menu.** On "The menu and Fill Rows", press **Fill Rows on every tab now**. Each tab gets one line per option.
 4. **Put the menu in a scene.** On "Where the menu goes", press **Select the menu**. Make a Canvas in your scene (**GameObject > UI > Canvas**) and drag the menu onto it.
