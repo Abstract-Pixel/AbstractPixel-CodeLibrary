@@ -90,3 +90,25 @@ Editor note: the first capture of the Inspector froze the Lab Editor. I closed a
   - On 6.3, STP still leaves the list when no asset picks it, and the docs say so.
 - **Docs:** `catalog/upscaler.md` and `guide/upscaler.md` updated.
 - **Not proven:** a real 6.3 compile. The guard makes it an empty file there.
+
+## Builder fixes (2026-12-07, Sonnet builder, Lab Editor Unity 7)
+
+Commits: A+E `ab0eb6cc`, C+D `a9106c64`, B `f02b4a86`, G `47ca21fe`. Batch F was left to another session. Nothing pushed.
+Settings tests in the Lab after the fixes: 387 passed. The 2 failures are Game Management tests
+(`OnboardingBuilderTests.Find_PrefersTheProjectsSettingsOverAPackageSample`, `OnboardingMenuButtonTests.SettingsMenu_BackLeavesSettings`),
+which read the Lab's own GM assets. Not touched by these fixes.
+
+| Batch | Result | What was done and how it was checked |
+|---|---|---|
+| A | PASS (Settings sample) | Scene uses the library's Sample Default material; the uGUI font references and the missing font are gone (the Text uses TMP's default). `LibrarySamplesReferenceOnlyTheLibraryTests`: the Settings Menu scene passes. The Save System samples 01-08 still fail the same test: not Settings, for the Save System owner. |
+| B1 | PASS | Lab, Sample 01, Play: console has no Music mixer warning (only the Lab's own scene-system warning, row 11). A mixer that fails once is now skipped, so Unity cannot repeat its error. |
+| B2 | NOT RUN here | Needs the NVIDIA 6.7 project. Code: each upscaler is asked once if the device supports it (`UrpUpscaler`), so Unity's `FSR4 is not available` shows at most once, not twice. Decision: Unity's own log cannot be turned off, so one line is the floor. |
+| C1 | PASS | `b-docs-wide.png`: second and third member blocks are named ("Properties: ISettingBackend"). |
+| C2 | PARTIAL | `b-docs-narrow.png`: long titles wrap (Quick start, ScreenModeSetting). "Camera sensitivity and inversion" still shows cut at 600 wide. Left as is. |
+| C3 | PASS | `b-docs-narrow.png`: Namespace/Assembly/File drop under their label and break at slashes. |
+| C4 | PASS | `b-page-narrow.png` at 700: Setting names stay readable ("Lighting Quality"); other columns shrink first. |
+| D | PASS by code, not seen | Step 6 now says press Play and has "See every Setting" and "Make it yours" buttons; step 5 says the prefab brings its own Canvas. Onboarding tests pass. I did not open the wizard window to look at it. |
+| E | PASS | Tier is "Medium". The name is the save key, so a saved "Meduim" is read as Medium (new test `SaveWithOldSpellingMeduimLoadsAsMedium`, passes). |
+| G1 | PASS | Play: `EventSystem.currentSelectedGameObject` is "Settings Button" at start. |
+| G2 | PASS | `b-menu-open.png`: start button hidden while the menu is open. Real Esc through the Input System closed it: button shown and selected again. The scene still shows through behind the list: the menu has no backdrop of its own, left as is. |
+| G3 | PASS | `b-menu-open.png`: "Display 1", "Game Brightness 0%" (display range is now -100..100 percent of the range; the stored value is still -2..2 EV). |
