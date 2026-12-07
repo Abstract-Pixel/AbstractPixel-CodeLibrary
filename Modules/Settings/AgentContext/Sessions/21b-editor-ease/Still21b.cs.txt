@@ -39,6 +39,13 @@ public static class Still21b
         return "shown " + key;
     }
 
+    public static string AddedFlag(bool on)
+    {
+        System.Type card = System.Type.GetType("AbstractPixel.Settings.Editor.SettingsListCard, AbstractPixel.Settings.Editor");
+        card.GetField("addedSinceFill", Statics).SetValue(null, on);
+        return "flag " + on;
+    }
+
     public static string Scroll(float y)
     {
         int count = 0;

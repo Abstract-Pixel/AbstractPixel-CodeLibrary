@@ -1,0 +1,30 @@
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+// 21b: screen pixel centre of a Project Settings button by its text, for a real mouse click.
+public static class ButtonSpot
+{
+    public static string ByClass(string className)
+    {
+        EditorWindow window = Resources.FindObjectsOfTypeAll<EditorWindow>().First(w => w.GetType().Name == "ProjectSettingsWindow");
+        VisualElement element = window.rootVisualElement.Query(className: className).First();
+        if (element == null) return "none";
+        Rect bound = element.worldBound;
+        return Mathf.RoundToInt(window.position.x + bound.center.x) + " " + Mathf.RoundToInt(window.position.y + bound.center.y) + " width=" + bound.width;
+    }
+
+    public static string Run(string text)
+    {
+        EditorWindow window = Resources.FindObjectsOfTypeAll<EditorWindow>().First(w => w.GetType().Name == "ProjectSettingsWindow");
+        window.Focus();
+        Button button = window.rootVisualElement.Query<Button>().Where(b => b.text == text).First();
+        if (button == null) return "none";
+        Rect bound = button.worldBound;
+        float scale = EditorGUIUtility.pixelsPerPoint;
+        int x = Mathf.RoundToInt((window.position.x + bound.center.x) * scale);
+        int y = Mathf.RoundToInt((window.position.y + bound.center.y) * scale);
+        return x + " " + y + " visible=" + (bound.yMax < window.position.height);
+    }
+}
