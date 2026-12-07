@@ -33,5 +33,13 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
                 Assert.IsNotNull(DocsIcons.Load(iconName), "This Editor has no icon named " + iconName);
             }
         }
+
+        [TestCase(260f, 180f)]
+        [TestCase(420f, 210f)]
+        [TestCase(900f, 450f)]
+        public void TheSearchBoxFollowsTheHistoryRowButNeverShrinksBelowItsOldWidth(float _history, float _expected)
+        {
+            Assert.AreEqual(_expected, DocsToolbarLayout.SearchWidth(_history), 0.01f);
+        }
     }
 }

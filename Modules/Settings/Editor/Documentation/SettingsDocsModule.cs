@@ -33,7 +33,7 @@ namespace AbstractPixel.Settings.Documentation
             settings.LogPrefix = LOG_PREFIX;
             settings.Title = WINDOW_TITLE;
             settings.IconName = DocsIcons.Settings;
-            settings.Accent = new UnityEngine.Color(0.55f, 0.40f, 0.85f);
+            settings.Accent = AbstractPixel.Settings.Editor.SettingsEditorColors.Accent;
             settings.PrefsKeyPrefix = "AbstractPixel.SettingsDocs.";
             settings.ViewKeyPrefix = "settings-docs";
             settings.ReporterName = "Settings";

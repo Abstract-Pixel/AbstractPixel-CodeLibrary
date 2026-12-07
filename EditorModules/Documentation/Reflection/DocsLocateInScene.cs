@@ -1,30 +1,30 @@
-using AbstractPixel.EditorModules.Documentation;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-namespace AbstractPixel.SaveSystem.Documentation
+namespace AbstractPixel.EditorModules.Documentation
 {
     /// <summary>
-    /// The "locate" directive on the sample pages: the engine draws the "Find it in" bar, this says what its buttons
-    /// do. Select opens the sample scene next to the open ones (so no unsaved work is lost) and selects the object.
+    /// What the "Find it in" bar's buttons do for most modules: Show finds the scene asset, Select opens the scene next to
+    /// the open ones (so no unsaved work is lost) and selects the object. A module that needs more overrides
+    /// <see cref="DocsHostBase"/>'s RenderLocate.
     /// </summary>
-    public static class SaveSystemDocsLocate
+    public static class DocsLocateInScene
     {
-        public static VisualElement Render(string _scenePath, string _objectPath, string _component)
+        public static VisualElement Render(string _scenePath, string _objectPath, string _component, string _logPrefix)
         {
             return DocsLocate.Render(
                 _scenePath,
                 _objectPath,
                 _component,
                 () => DocsActions.SelectAsset(_scenePath, true),
-                _path => SelectInScene(_scenePath, _path),
+                _path => SelectInScene(_scenePath, _path, _logPrefix),
                 _action => _action());
         }
 
-        private static void SelectInScene(string _scenePath, string _hierarchyPath)
+        private static void SelectInScene(string _scenePath, string _hierarchyPath, string _logPrefix)
         {
             Scene scene = SceneManager.GetSceneByPath(_scenePath);
             bool isOpen = scene.IsValid() && scene.isLoaded;
@@ -35,7 +35,7 @@ namespace AbstractPixel.SaveSystem.Documentation
             GameObject found = FindInScene(scene, _hierarchyPath);
             if (found == null)
             {
-                Debug.LogWarning(SaveSystemDocsModule.LogPrefix + " Nothing at " + _hierarchyPath + " in " + _scenePath + ". Open the scene and check the object name.");
+                Debug.LogWarning(_logPrefix + " Nothing at " + _hierarchyPath + " in " + _scenePath + ". Open the scene and check the object name.");
                 return;
             }
             Selection.activeGameObject = found;

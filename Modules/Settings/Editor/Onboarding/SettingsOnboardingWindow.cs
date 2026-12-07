@@ -38,6 +38,16 @@ namespace AbstractPixel.Settings.Editor
             get { return true; }
         }
 
+        protected override UnityEngine.Color? CreatePillAccent()
+        {
+            return SettingsEditorColors.Accent;
+        }
+
+        protected override UnityEngine.Color? CreateWindowAccent()
+        {
+            return SettingsEditorColors.Accent;
+        }
+
         protected override OnboardingWelcome CreateWelcome()
         {
             return new OnboardingWelcome("Give your game a Settings menu (graphics, audio, controls) in a few clicks.");

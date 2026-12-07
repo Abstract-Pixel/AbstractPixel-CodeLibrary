@@ -71,7 +71,7 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
             {
                 string path = file.Replace('\\', '/');
                 // DocsLocate draws buttons for a Unity scene and its objects, and DocsIcons names Unity icons: Unity's scene words, not the module's.
-                bool isAllowed = path.Contains("/Tests/") || path.EndsWith("/DocsLocate.cs") || path.EndsWith("/DocsIcons.cs");
+                bool isAllowed = path.Contains("/Tests/") || path.EndsWith("/DocsLocate.cs") || path.EndsWith("/DocsLocateInScene.cs") || path.EndsWith("/DocsIcons.cs");
                 if (isAllowed)
                 {
                     continue;

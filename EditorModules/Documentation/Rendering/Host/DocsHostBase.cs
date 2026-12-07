@@ -49,6 +49,7 @@ namespace AbstractPixel.EditorModules.Documentation
             string topic = TopicOfTarget(_target, _fromPagePath);
             if (topic == null)
             {
+                Debug.LogWarning(Module.Settings.LogPrefix + " The link \"" + _target + "\" on " + _fromPagePath + " goes to no page.");
                 return;
             }
             if (topic.StartsWith("http"))
@@ -265,6 +266,12 @@ namespace AbstractPixel.EditorModules.Documentation
             return null;
         }
 
+        /// <summary>The "Find it in" bar of a sample page. The default selects the object in the sample scene.</summary>
+        protected virtual VisualElement RenderLocate(DocsDirective _directive)
+        {
+            return DocsLocateInScene.Render(_directive.Argument(0), _directive.Argument(1), _directive.Argument(2), Module.Settings.LogPrefix);
+        }
+
         /// <summary>Draws a directive that is the module's own. Return null to show nothing.</summary>
         protected virtual VisualElement RenderModuleDirective(DocsDirective _directive, DocsRenderContext _context)
         {
@@ -281,6 +288,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 case "type-header": return DocsTypeHeader.Render(_directive.Argument(0), _context);
                 case "decision": return DocsDecisions.DecisionHeader(_context.Page.Path, Module.Topics, DecisionPrefix);
                 case "adr-list": return DocsDecisions.DecisionList(navigate, DecisionPaths(), Module.Topics, DecisionPrefix);
+                case "locate": return RenderLocate(_directive);
                 default: return RenderModuleDirective(_directive, _context);
             }
         }

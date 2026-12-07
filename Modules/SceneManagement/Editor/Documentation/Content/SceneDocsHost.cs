@@ -79,6 +79,12 @@ namespace AbstractPixel.SceneManagement.Documentation
             return string.Join(" › ", parts);
         }
 
+        // Scene's bar marks its clicks as the docs opening scenes, so the sample follower does not react.
+        protected override VisualElement RenderLocate(DocsDirective _directive)
+        {
+            return SceneDocsLocate.Render(_directive.Argument(0), _directive.Argument(1), _directive.Argument(2));
+        }
+
         protected override VisualElement RenderModuleDirective(DocsDirective _directive, DocsRenderContext _context)
         {
             switch (_directive.Name)
@@ -89,7 +95,6 @@ namespace AbstractPixel.SceneManagement.Documentation
                 case "diagram": return SceneDocsDiagram.Parts(Navigate);
                 case "scene-status-demo": return SceneDocsStatusDemo.Render();
                 case "scene-change-steps": return DocsStepThroughBlock.Create(SceneDocsChangeSteps.All(), SceneDocsChangeSteps.Zones());
-                case "locate": return SceneDocsLocate.Render(_directive.Argument(0), _directive.Argument(1), _directive.Argument(2));
                 default: return null;
             }
         }

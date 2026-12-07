@@ -18,7 +18,7 @@ namespace AbstractPixel.EditorModules.Onboarding
         /// <summary>The box the page fills with its preview.</summary>
         internal VisualElement PreviewHost { get; private set; }
 
-        internal OnboardingStepsRail(OnboardingSteps _steps)
+        internal OnboardingStepsRail(OnboardingSteps _steps, Color? _accent)
         {
             name = "stepsRail";
             style.width = RailWidth;
@@ -44,7 +44,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             int number = 1;
             foreach (OnboardingPage page in _steps.All)
             {
-                scroll.Add(StepRow(page, number, _steps));
+                scroll.Add(StepRow(page, number, _steps, _accent));
                 number++;
             }
 
@@ -61,7 +61,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             scroll.Add(PreviewHost);
         }
 
-        private static VisualElement StepRow(OnboardingPage _page, int _number, OnboardingSteps _steps)
+        private static VisualElement StepRow(OnboardingPage _page, int _number, OnboardingSteps _steps, Color? _accent)
         {
             bool isCurrent = _steps.Current == _page;
             bool isTicked = _steps.IsTicked(_page);
@@ -85,6 +85,11 @@ namespace AbstractPixel.EditorModules.Onboarding
             marker.style.borderBottomRightRadius = 9;
             marker.style.backgroundColor = isTicked ? TickColor : new Color(1f, 1f, 1f, 0.10f);
             marker.style.color = isTicked ? Color.black : MutedText;
+            if (isCurrent && !isTicked && _accent.HasValue)
+            {
+                marker.style.backgroundColor = _accent.Value;
+                marker.style.color = Color.white;
+            }
             row.Add(marker);
 
             Label title = new Label(_page.Title);

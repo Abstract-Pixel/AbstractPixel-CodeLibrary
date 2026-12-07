@@ -14,7 +14,6 @@ namespace AbstractPixel.SaveSystem.Documentation
         public const string TryItDirective = "try-it";
         public const string SaveStepsDirective = "save-steps";
         public const string FormatPreviewDirective = "format-preview";
-        public const string LocateDirective = "locate";
         public const string StepsDirective = "steps";
 
         public SaveSystemDocsHost(Action<string> _navigate) : base(_navigate)
@@ -34,7 +33,6 @@ namespace AbstractPixel.SaveSystem.Documentation
                 case SaveStepsDirective: return DocsStepThroughBlock.Create(SaveSystemSaveSteps.All(), SaveSystemSaveSteps.Zones());
                 case StepsDirective: return SaveSystemStepSets.Create(_directive.Argument(0));
                 case FormatPreviewDirective: return SaveSystemFormatPreview.Create();
-                case LocateDirective: return SaveSystemDocsLocate.Render(_directive.Argument(0), _directive.Argument(1), _directive.Argument(2));
                 default: return null;
             }
         }

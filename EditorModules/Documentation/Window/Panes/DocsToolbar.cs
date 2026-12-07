@@ -18,6 +18,7 @@ namespace AbstractPixel.EditorModules.Documentation
         public ToolbarMenu OnThisPage { get; private set; }
         public ToolbarSearchField SearchField { get; private set; }
         private ToolbarButton homeButton;
+        private bool isCollapsed;
 
         /// <param name="_navigate">Opens a topic (the Home button and the trail use it).</param>
         /// <param name="_titleOf">The title of a topic's page, for the trail.</param>
@@ -68,6 +69,9 @@ namespace AbstractPixel.EditorModules.Documentation
             trailGroup.Add(SearchField);
             // Added last, so the search box does not sit on top of the handle and swallow the drag.
             new DocsRailResizer(trailGroup, DocsPanelWidth.History, "docs-trail-handle", "docs-trail-handle-dragging");
+            ApplySearchWidth();
+            SearchField.RegisterCallback<AttachToPanelEvent>(_event => DocsPanelWidth.History.Changed += ApplySearchWidth);
+            SearchField.RegisterCallback<DetachFromPanelEvent>(_event => DocsPanelWidth.History.Changed -= ApplySearchWidth);
         }
 
         /// <summary>Swaps the words on the Home and "On this page" buttons for icons, or back.</summary>
@@ -75,6 +79,19 @@ namespace AbstractPixel.EditorModules.Documentation
         {
             homeButton.text = _collapsed ? DocsIcons.GlyphHome : "Home";
             OnThisPage.text = _collapsed ? DocsIcons.GlyphSections : "On this page";
+            isCollapsed = _collapsed;
+            ApplySearchWidth();
+        }
+
+        // The icon-only toolbar leaves the width to the stylesheet's small fixed sizes.
+        private void ApplySearchWidth()
+        {
+            if (isCollapsed)
+            {
+                SearchField.style.width = StyleKeyword.Null;
+                return;
+            }
+            SearchField.style.width = DocsToolbarLayout.SearchWidth(DocsPanelWidth.History.Current);
         }
 
         private static ToolbarButton IconButton(string _glyph, string _tooltip, Action _clicked)

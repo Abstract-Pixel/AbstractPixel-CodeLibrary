@@ -11,5 +11,17 @@ namespace AbstractPixel.EditorModules.Documentation
         {
             return _windowWidth > 0f && _windowWidth < CollapseBelowWidth;
         }
+
+        /// <summary>The search box's width before the history row is dragged: it never gets smaller than this.</summary>
+        public const float MinSearchWidth = 180f;
+
+        /// <summary>The search box takes this share of the history row, so both grow and shrink with the one handle.</summary>
+        public const float SearchShareOfHistory = 0.5f;
+
+        /// <summary>How wide the search box is when the history row is this wide.</summary>
+        public static float SearchWidth(float _historyWidth)
+        {
+            return System.Math.Max(MinSearchWidth, _historyWidth * SearchShareOfHistory);
+        }
     }
 }

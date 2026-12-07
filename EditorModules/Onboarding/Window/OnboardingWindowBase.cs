@@ -47,6 +47,15 @@ namespace AbstractPixel.EditorModules.Onboarding
             return null;
         }
 
+        /// <summary>
+        /// The colour for the page title, the step count, the current step marker and the main button. The default is
+        /// none, so a window keeps the shared look unless its module asks.
+        /// </summary>
+        protected virtual Color? CreateWindowAccent()
+        {
+            return null;
+        }
+
         /// <summary>True for a window with a steps list on the left (ticks for finished steps) and a live preview of what the page changes.</summary>
         protected virtual bool UseStepsRail
         {
@@ -105,6 +114,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             {
                 rail = null;
                 rootVisualElement.Add(OnboardingWelcomeScreen.Build(CreateWelcome(), ModuleName, CreatePillIcon(), CreatePillAccent(), StartSteps));
+                OnboardingAccent.Apply(rootVisualElement, CreateWindowAccent());
                 return;
             }
             OnboardingPage<TContext> page = CurrentPage;
@@ -112,7 +122,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             VisualElement pageHost = rootVisualElement;
             if (UseStepsRail)
             {
-                rail = new OnboardingStepsRail(steps);
+                rail = new OnboardingStepsRail(steps, CreateWindowAccent());
                 rootVisualElement.style.flexDirection = FlexDirection.Row;
                 rootVisualElement.Add(rail);
                 pageHost = new VisualElement();
@@ -135,6 +145,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             next.text = page.NextText;
             back.clicked += GoBack;
             next.clicked += GoNext;
+            OnboardingAccent.Apply(rootVisualElement, CreateWindowAccent());
             RefreshFooter();
         }
 
