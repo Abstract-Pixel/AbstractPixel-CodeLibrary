@@ -108,7 +108,32 @@ which read the Lab's own GM assets. Not touched by these fixes.
 | C3 | PASS | `b-docs-narrow.png`: Namespace/Assembly/File drop under their label and break at slashes. |
 | C4 | PASS | `b-page-narrow.png` at 700: Setting names stay readable ("Lighting Quality"); other columns shrink first. |
 | D | PASS by code, not seen | Step 6 now says press Play and has "See every Setting" and "Make it yours" buttons; step 5 says the prefab brings its own Canvas. Onboarding tests pass. I did not open the wizard window to look at it. |
-| E | PASS | Tier is "Medium". The name is the save key, so a saved "Meduim" is read as Medium (new test `SaveWithOldSpellingMeduimLoadsAsMedium`, passes). |
+| E | PASS | Tier is "Medium". The name is the save key, so a saved "Meduim" is read as Medium (new test `OldMeduimSaveReadsMedium`, passes). |
 | G1 | PASS | Play: `EventSystem.currentSelectedGameObject` is "Settings Button" at start. |
 | G2 | PASS | `b-menu-open.png`: start button hidden while the menu is open. Real Esc through the Input System closed it: button shown and selected again. The scene still shows through behind the list: the menu has no backdrop of its own, left as is. |
 | G3 | PASS | `b-menu-open.png`: "Display 1", "Game Brightness 0%" (display range is now -100..100 percent of the range; the stored value is still -2..2 EV). |
+
+## Checker (2026-12-08, Opus, Lab Editor Unity 7 + GmStrangerTest 6.7 + Rally 6.3)
+
+Checked commits ab0eb6cc, a9106c64, f02b4a86, 47ca21fe, cc26a2bd. Stills: `checker-stills/`.
+Checker fix commit `418de687`: shorter test name (lint), and `NoAutoStaticsCleanup` on `UrpUpscaler` and `KeepStpInBuild`
+(6.7 gave two UAL warnings for their statics; gone after the fix, checked in GmStrangerTest).
+
+| Row | Result | Evidence |
+|---|---|---|
+| State: tests | PASS | Settings EditMode: 258 passed. |
+| State: lint (`--since 1c06dd45 --module Settings`) | PASS | 0 errors, 1 warning (left as is). |
+| 1, 2 (Sample 01 uses only library assets) | PASS for Settings | The Save System samples 01-08 still fail the same test: Save System owner. |
+| B1 mixer error not repeated | PASS | Lab Play: no Music mixer error. |
+| B2 FSR 4 message (NVIDIA, 6.7) | PASS, small | Asked once per upscaler. One line is left in the log; two Unity warnings exist and one is Unity's own. |
+| C1, C3, C4 docs and page look | PASS | `docs-600-fixed.png` and the page at narrow width. |
+| C2 docs tree row "Camera sensitivity and inversi" | FAIL (small) | Still cut at 600 wide. Two style tweaks had no effect and were reverted. Cause not found. Cosmetic. |
+| D wizard last page | PASS (seen) | `wizard-1..6.png`: Press Play text and both buttons show. |
+| E Medium spelling | PASS | Old "Meduim" save loads as Medium (test renamed, see above). |
+| G1, G2, G3 sample menu | PASS in the Lab | Opened with the button's own click handler: real mouse/keys were blocked because the owner's fullscreen browser stayed on top. Real Esc was proven by the builder. |
+| F / row 20 STP kept in a release build | PASS by builder proof + compile | Release build proof is the builder's. Rally (6.3) compiled with no Settings error or warning; the file is empty there. 6.7 compiles with no new warning. |
+| Readability review of the five diffs | PASS | No `var`, no one-line `if`, comments say why, one idea per method. |
+
+Side effects I caused and cleaned: running the wizard with Next really creates assets. I deleted them and restored the project settings. Rally and GmStrangerTest library clones are back on their old commits. Nothing committed in Rally.
+
+VERDICT: FAIL (one small cosmetic row open: docs tree row C2). Not pushed, because a row is open.
