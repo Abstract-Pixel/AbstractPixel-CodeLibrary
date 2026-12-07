@@ -15,9 +15,10 @@
 - r3 D08 Reset to Defaults tab vs all: TODO
 
 ## Handover
-Done: items 1 and 5 (above). Next row: 2 (Fill Rows), then 4, 3, 10, 7, the rest.
-Open findings: none. Uncommitted: none of mine. The Lab still helper is AgentScripts/Still21b.cs (copy here as
-Still21b.cs.txt): Show(typeName, scroll), Expand, ExpandList(pathEnd), Scroll; capture with
-AgentScripts/CaptureEditorWindow.cs Run("ProjectSettingsWindow", path).
-Editor commands that work here: `unity command script recompile`, `unity command console status` (wait for
-"compiling":false), `unity command test run --mode editor --filter <Full.Class.Name>`.
+Done: items 1, 5, 2 (c87e7d8d). Next row: 4 (Current value row), then 3, 10, 7, the rest.
+Open: item 2's new buttons were checked by stills only; a real mouse click on "Add its Row to your menus" and the
+setup's Next is still to do (UNVERIFIED). Uncommitted: none of mine.
+Lab helpers: AgentScripts/Still21b.cs (now also AddedFlag(bool)); run with
+`unity command script run --file AgentScripts/Still21b.cs --entry Still21b.Show --args '["Type",0]'`, capture with
+CaptureEditorWindow.Run("ProjectSettingsWindow", path). Compile: `unity command script recompile`, then
+`unity command console status` until compiling false.
