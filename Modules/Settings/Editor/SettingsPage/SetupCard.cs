@@ -44,18 +44,7 @@ namespace AbstractPixel.Settings.Editor
                 return section;
             }
             buttons.Add(PageParts.LeftButton("Select the Registry", () => Selection.activeObject = registry));
-            // Shown only while Ultra is missing: after the setup added it, the button would do nothing (stranger round 3, D06).
-            bool hasUltra = UltraQualityLevel.IsSetUp(registry);
-            if (hasUltra)
-            {
-                card.Add(PageParts.StatusLine(true, "Ultra is set up: the quality level and its Graphics Preset tier."));
-            }
-            else
-            {
-                Button ultra = PageParts.LeftButton("Add Ultra", () => ShowUltraResult(UltraQualityLevel.AddWhereMissing(registry)));
-                ultra.tooltip = "Adds an Ultra Unity quality level (copied from the highest) and an Ultra Graphics Preset tier, if missing.";
-                buttons.Add(ultra);
-            }
+            AddUltraLine(card, buttons, registry);
             buttons.Add(PageParts.LeftButton("Run Settings setup again", SettingsOnboardingWindow.Open));
             card.Add(buttons);
             return section;
@@ -70,6 +59,19 @@ namespace AbstractPixel.Settings.Editor
             registryField.tooltip = "The Registry this game uses: the one in Preloaded Assets, otherwise the only one in Assets.";
             registryField.SetEnabled(false);
             return registryField;
+        }
+
+        // Add Ultra shows only while Ultra is missing: after the setup added it, the button would do nothing (stranger round 3, D06).
+        private static void AddUltraLine(VisualElement card, VisualElement buttons, SettingsRegistry registry)
+        {
+            if (UltraQualityLevel.IsSetUp(registry))
+            {
+                card.Add(PageParts.StatusLine(true, "Ultra is set up: the quality level and its Graphics Preset tier."));
+                return;
+            }
+            Button ultra = PageParts.LeftButton("Add Ultra", () => ShowUltraResult(UltraQualityLevel.AddWhereMissing(registry)));
+            ultra.tooltip = "Adds an Ultra Unity quality level (copied from the highest) and an Ultra Graphics Preset tier, if missing.";
+            buttons.Add(ultra);
         }
 
         private static void ShowUltraResult(string result)
