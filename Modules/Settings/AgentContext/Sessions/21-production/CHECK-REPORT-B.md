@@ -13,7 +13,7 @@ Tests used a temporary script in the project (deleted after) that calls the real
 | 4a | Choice kept after quit and relaunch | PASS | Build: pick DLSS, quit, relaunch: `startup selected=nvidia.dlss4`, active DLSS (`player-cycle.log` and pick/persist logs). |
 | 4b | Presets Low/Medium/High/Ultra/Custom set the upscaler as the table says | FAIL then fixed, PASS | Table: best upscaler for the card (DLSS here) with Performance/Balanced/Quality/Native. Values were right (0.5/0.58/0.67/1) but after Low and Medium, `activeUpscalerName` was empty: URP made a new pipeline that lost the upscaler, so the frame had no upscaling while the Setting said DLSS. In the Editor the same bug left MSAA 4 with DLSS selected. Fix 747b78a7: re-apply on the next frame when the name is empty (new `ApplyAgainIfLost`). After: all 5 presets active, msaa 1, in the Editor (7 preset switches) and in the build (`player-presets.log`). Hand-picking FSR 1 afterwards makes the preset Custom, as expected. |
 | 5 | No errors in Player.log, Editor console clean | PASS with a note | Player.log: 0 error or exception lines in all 5 runs. Editor errors: 0. One new warning "FSR4 is not available on this device" comes from checking support (making an FSR 4 object), once per Play. Unity makes the same object itself, so it is a second copy of its own warning. |
-| 6 | Unity 6.3 still compiles | NEEDS BUILD | Read the diff: every 6.7 API (`availableUpscalerIds`, `SetUpscaler`, `activeUpscalerName`, `UpscalerRegistry`, `IUpscaler`) is inside `#if UNITY_6000_7_OR_NEWER`; the `#else` branch has an empty `ApplyAgainIfLost`. 6.3 is not installed on this PC, so I could not compile it. `UpscalerRegistry` also exists in Unity 7 a16. Lab (Unity 7) not recompiled by me. |
+| 6 | Unity 6.3 still compiles | PASS | Rally (6000.3.15f1) on library main b67ceb7e (has both of my fixes): recompile finished, 0 errors, 0 warnings from `Modules/Settings` code. Every 6.7 upscaler API is under `#if UNITY_6000_7_OR_NEWER`; none reached without the guard. Rally has only its old unrelated warnings (e.g. `HierarchySavedBadge.cs:95`, Atlas Terrain). Rally's library clone is left on b67ceb7e, its stash kept. `UpscalerRegistry` also exists in Unity 7 a16 (Lab not recompiled by me). |
 
 ## Not done
 - No real mouse clicks on the dropdown in the build (script picks, same Setting).
@@ -23,4 +23,4 @@ Tests used a temporary script in the project (deleted after) that calls the real
 ## Left for the owner
 - Typo in the Settings Registry Template and the project's registry: preset name "Meduim" (shown in the Graphics Preset list). One word to fix in `SettingsRegistryTemplate.asset`.
 
-VERDICT: PASS (two bugs found and fixed; 6.3 compile still NEEDS BUILD)
+VERDICT: PASS (two bugs found and fixed; 6.3 compile checked in Rally)
