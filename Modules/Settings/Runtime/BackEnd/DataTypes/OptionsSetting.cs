@@ -1,4 +1,5 @@
 using System;
+using AbstractPixel.Core;
 using UnityEngine;
 
 namespace AbstractPixel.Settings
@@ -15,6 +16,7 @@ namespace AbstractPixel.Settings
     {
         /// <summary>The entries to pick from, in menu order.</summary>
         [field: SerializeField]
+        [field: ListItemName("<OptionDisplayNames>k__BackingField")]
         public TOption[] OptionValues { get; protected set; } = Array.Empty<TOption>();
 
         /// <summary>The text the menu shows for each entry, in the same order as OptionValues.</summary>
