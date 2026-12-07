@@ -1,0 +1,79 @@
+using System.Reflection;
+using AbstractPixel.Settings;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+// 21b stills: opens the Settings Page with one Setting opened, scrolls, and captures the window.
+public static class Still21b
+{
+    const BindingFlags Statics = BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
+
+    static EditorWindow Window()
+    {
+        foreach (EditorWindow window in Resources.FindObjectsOfTypeAll<EditorWindow>())
+        {
+            if (window.GetType().Name == "ProjectSettingsWindow") return window;
+        }
+        return null;
+    }
+
+    public static string Show(string typeName, float scroll)
+    {
+        SettingsService.OpenProjectSettings("Project/Abstract Pixel/Settings");
+        Window().position = new Rect(100, 60, 1100, 900);
+        string key = "";
+        foreach (SettingsCategoryGroup group in SettingsRegistryLookup().AllSettingsList)
+        {
+            foreach (ISettingBackend setting in group.Settings)
+            {
+                if (setting != null && setting.GetType().Name == typeName) key = setting.SaveKey;
+            }
+        }
+        System.Type card = System.Type.GetType("AbstractPixel.Settings.Editor.SettingsListCard, AbstractPixel.Settings.Editor");
+        card.GetField("searchText", Statics).SetValue(null, "");
+        card.GetField("openSettingKey", Statics).SetValue(null, key);
+        SettingsService.OpenProjectSettings("Project/Abstract Pixel/Game Management");
+        SettingsService.OpenProjectSettings("Project/Abstract Pixel/Settings");
+        EditorApplication.delayCall += () => Scroll(scroll);
+        return "shown " + key;
+    }
+
+    public static string Scroll(float y)
+    {
+        int count = 0;
+        Window().rootVisualElement.Query<ScrollView>().ForEach(view => { if (view.GetFirstAncestorOfType<ListView>() == null) { view.scrollOffset = new Vector2(0, y); count++; } });
+        Window().Repaint();
+        return "scrolled " + count;
+    }
+
+    public static string Expand(string text)
+    {
+        int count = 0;
+        Window().rootVisualElement.Query<Foldout>().ForEach(f => { if (f.text == text) { f.value = true; count++; } });
+        return "expanded " + count;
+    }
+
+    // Expands every list whose path ends with the given name (and its first item) in the Lab Registry.
+    public static string ExpandList(string pathEnd)
+    {
+        SerializedObject data = new SerializedObject(SettingsRegistryLookup());
+        SerializedProperty walk = data.GetIterator();
+        int count = 0;
+        while (walk.Next(true))
+        {
+            if (walk.isArray && walk.propertyPath.EndsWith(pathEnd))
+            {
+                walk.isExpanded = true;
+                if (walk.arraySize > 0) walk.GetArrayElementAtIndex(0).isExpanded = true;
+                count++;
+            }
+        }
+        return "lists " + count;
+    }
+
+    static SettingsRegistry SettingsRegistryLookup()
+    {
+        return AssetDatabase.LoadAssetAtPath<SettingsRegistry>("Assets/SaveSystemLab/Settings/LabSettingsRegistry.asset");
+    }
+}
