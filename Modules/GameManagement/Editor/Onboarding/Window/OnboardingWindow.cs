@@ -42,7 +42,7 @@ namespace AbstractPixel.GameManagement.Editor
             return new GamepadIcon(GameManagementBranding.Accent, 16);
         }
 
-        /// <summary>The same orange as the Game Management docs.</summary>
+        /// <summary>The same teal as the Game Management docs.</summary>
         protected override Color? CreatePillAccent()
         {
             return GameManagementBranding.Accent;
