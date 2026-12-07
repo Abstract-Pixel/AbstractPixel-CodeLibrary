@@ -27,7 +27,7 @@ Three Settings for the game's window: its size, fullscreen or windowed, and whic
 
 ## Monitor
 
-- Options: Display 0, Display 1… one per monitor. It moves the window with `Screen.MoveMainWindowTo`.
+- Options: Display 1, Display 2… one per monitor. It moves the window with `Screen.MoveMainWindowTo`.
 - Monitors are read on desktop platforms only.
 
 ## First launch

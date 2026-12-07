@@ -1653,8 +1653,8 @@ MonoBehaviour:
         dependencyRulesList: []
         <MinValue>k__BackingField: -2
         <MaxValue>k__BackingField: 2
-        <DisplayMinValue>k__BackingField: -2
-        <DisplayMaxValue>k__BackingField: 2
+        <DisplayMinValue>k__BackingField: -100
+        <DisplayMaxValue>k__BackingField: 100
     - rid: 8789862167657578632
       type: {class: MasterVolumeSetting, ns: AbstractPixel.Settings, asm: AbstractPixel.Settings}
       data:

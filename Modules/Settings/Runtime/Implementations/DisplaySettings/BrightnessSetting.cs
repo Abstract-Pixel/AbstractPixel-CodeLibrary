@@ -12,8 +12,8 @@ namespace AbstractPixel.Settings
         {
             MinValue = -2.0f;
             MaxValue = 2.0f;
-            DisplayMinValue = -2.0f;
-            DisplayMaxValue = 2.0f;
+            DisplayMinValue = -100.0f; // shown as a percent of the range, not as EV
+            DisplayMaxValue = 100.0f;
             DefaultValue = 0.0f;
         }
 

@@ -35,7 +35,7 @@ namespace AbstractPixel.Settings
             for (int i = 0; i < displaysLength; i++)
             {
                 OptionValues[i] = i;
-                OptionDisplayNames[i] = PREFIX_TEXT + i;
+                OptionDisplayNames[i] = PREFIX_TEXT + (i + 1); // players count monitors from 1
             }
         }
 

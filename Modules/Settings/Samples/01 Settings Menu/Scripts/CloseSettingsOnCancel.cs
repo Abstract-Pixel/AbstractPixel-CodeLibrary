@@ -7,9 +7,24 @@ public class CloseSettingsOnCancel : MonoBehaviour
     [SerializeField] private GameObject content;      // the menu's Content
     [SerializeField] private GameObject openButton;   // your "Settings" button
 
+    private bool menuWasOpen;
+
+    private void Start()
+    {
+        // A controller player has nothing to press until something is selected.
+        EventSystem.current.SetSelectedGameObject(openButton);
+    }
+
     private void Update()
     {
-        if (content.activeSelf == false)
+        bool menuIsOpen = content.activeSelf;
+        if (menuIsOpen != menuWasOpen)
+        {
+            menuWasOpen = menuIsOpen;
+            ShowOpenButtonOnlyWhileMenuIsClosed(menuIsOpen);
+        }
+
+        if (menuIsOpen == false)
         {
             return;
         }
@@ -19,6 +34,14 @@ public class CloseSettingsOnCancel : MonoBehaviour
         if (escape || gamepadB)
         {
             content.SetActive(false);
+        }
+    }
+
+    private void ShowOpenButtonOnlyWhileMenuIsClosed(bool _menuIsOpen)
+    {
+        openButton.SetActive(_menuIsOpen == false);
+        if (_menuIsOpen == false)
+        {
             EventSystem.current.SetSelectedGameObject(openButton);
         }
     }
