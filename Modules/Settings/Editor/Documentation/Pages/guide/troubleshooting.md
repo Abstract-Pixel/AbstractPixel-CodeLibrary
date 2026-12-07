@@ -13,6 +13,7 @@ Find what you see, then the fix.
 
 ## The menu
 
+- **The menu shows no text at all:** TextMesh Pro Essentials are not in the project (Unity 6.3 and 6.7; Unity 7 has them built in). The Settings setup's menu step offers **Import TextMesh Pro Essentials**. Or use Project Settings > TextMesh Pro.
 - **A Row is missing:** its Setting is not Enabled, is not in the Registry, or the Row was not made yet. Press **Fill Rows**. A Row whose Setting cannot be found is hidden, not shown empty.
 - **The menu cannot be used with a keyboard or gamepad:** press **Fix navigation** on the Settings Page.
 

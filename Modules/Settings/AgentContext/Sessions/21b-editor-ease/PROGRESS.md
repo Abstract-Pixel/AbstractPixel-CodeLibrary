@@ -9,7 +9,7 @@
 - 7 Own Setting without [Serializable] named clearly: TODO
 - 8 Scene-system "no settings asset" log quiet: TODO (library, outside Settings)
 - 9 Row text readable on bright sky: TODO
-- 10 TMP Essentials check + import button: TODO
+- 10 TMP Essentials check + import: DONE (shared Core/Editor TextMeshProEssentials; NEEDS 6.3/6.7 check: Unity 7 never shows it)
 - r3 D03 Camera Shake error without Cinemachine: TODO
 - r3 D06 "Add Ultra" still shown after wizard: TODO
 - r3 D08 Reset to Defaults tab vs all: TODO

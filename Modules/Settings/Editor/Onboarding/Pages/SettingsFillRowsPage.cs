@@ -1,3 +1,4 @@
+using AbstractPixel.Core.Editor;
 using UnityEditor;
 using UnityEngine.UIElements;
 
@@ -25,6 +26,7 @@ namespace AbstractPixel.Settings.Editor
             fill.tooltip = "Adds the missing Rows to every tab panel of your Settings Menu prefab. Rows already there stay.";
             body.Add(fill);
             body.Add(result);
+            AddTextMeshProCheck(body);
             body.Add(Note("Next also fills the Rows, so you can skip the button. Later, after you add a Setting, press Fill Rows on that tab panel's Inspector or on the Settings Page."));
         }
 
@@ -42,6 +44,26 @@ namespace AbstractPixel.Settings.Editor
             }
             UnityEngine.Debug.LogError("[Settings] Setup could not fill the menu's Rows: " + message);
             return false;
+        }
+
+        // The menu is TextMesh Pro text: without its essentials the menu shows no words and the Console says nothing.
+        private static void AddTextMeshProCheck(VisualElement body)
+        {
+            if (!TextMeshProEssentials.AreMissing())
+            {
+                return;
+            }
+            HelpBox missing = new HelpBox("TextMesh Pro Essentials are not in this project, so the menu will show no text. Import them now.", HelpBoxMessageType.Warning);
+            Button import = new Button(() =>
+            {
+                TextMeshProEssentials.Import();
+                missing.text = "TextMesh Pro Essentials imported. The menu text shows once Unity finishes importing.";
+                missing.messageType = HelpBoxMessageType.Info;
+            });
+            import.text = "Import TextMesh Pro Essentials";
+            import.tooltip = "Adds the TextMesh Pro Essentials (font, shaders, TMP Settings) to Assets/TextMesh Pro.";
+            missing.Add(import);
+            body.Add(missing);
         }
 
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)

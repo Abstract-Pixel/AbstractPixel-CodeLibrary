@@ -2,7 +2,9 @@
     "name": "AbstractPixel.Core.Editor",
     "rootNamespace": "AbstractPixel.Core.Editor",
     "references": [
-        "AbstractPixel.Core"
+        "AbstractPixel.Core",
+        "Unity.TextMeshPro",
+        "Unity.TextMeshPro.Editor"
     ],
     "includePlatforms": [
         "Editor"
