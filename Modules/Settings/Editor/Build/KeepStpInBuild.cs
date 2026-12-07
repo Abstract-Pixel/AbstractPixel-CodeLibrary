@@ -14,6 +14,7 @@ namespace AbstractPixel.Settings.Editor
     /// this adds STP at the end of each URP asset's list (after the developer's own picks, so the default upscaler
     /// does not change), and puts every list back when the build ends, even a failed one, and saves them again so the files on disk end unchanged.
     /// </summary>
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     internal class KeepStpInBuild : IPreprocessBuildWithReport, IPostprocessBuildWithReport
     {
         private const string STP_ID = "unity.stp";

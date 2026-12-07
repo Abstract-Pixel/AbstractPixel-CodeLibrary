@@ -58,7 +58,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void SaveWithOldSpellingMeduimLoadsAsMedium()
+        public void OldMeduimSaveReadsMedium()
         {
             SettingsDTO savedData = new SettingsDTO();
             savedData.StringSettings[preset.SaveKey] = "Meduim";

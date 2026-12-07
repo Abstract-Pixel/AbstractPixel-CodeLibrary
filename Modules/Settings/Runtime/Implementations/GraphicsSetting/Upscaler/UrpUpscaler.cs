@@ -12,6 +12,9 @@ namespace AbstractPixel.Settings
     /// 6000.7.0b4 hid that list behind an ENABLE_UPSCALER_FRAMEWORK define; from 6000.7.0b11 the define is gone and
     /// the list is always there, so every 6.7 and later uses it.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     internal static class UrpUpscaler
     {
         /// <summary>
