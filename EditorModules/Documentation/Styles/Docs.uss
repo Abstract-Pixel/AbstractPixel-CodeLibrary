@@ -990,7 +990,8 @@
     position: absolute;
     width: 300px;
     padding: 6px 10px;
-    background-color: var(--unity-colors-helpbox-background);
+    /* The help-box colour is see-through, so the page text showed through the card. The window colour is solid in both themes. */
+    background-color: var(--unity-colors-window-background);
     border-width: 1px;
     border-color: var(--unity-colors-helpbox-border);
     border-left-width: 3px;

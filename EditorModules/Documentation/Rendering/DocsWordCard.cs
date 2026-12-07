@@ -33,6 +33,8 @@ namespace AbstractPixel.EditorModules.Documentation
             card.Q<Label>("docs-word-card-title").text = word;
             card.Q<Label>("docs-word-card-body").text = meaning;
             ApplyAccent(card, root);
+            // The page is rebuilt after the card was first added, so without this the page text draws on top of the card.
+            card.BringToFront();
             card.style.display = DisplayStyle.Flex;
             Place(card, root, _pointer);
         }

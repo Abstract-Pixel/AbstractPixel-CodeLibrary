@@ -16,6 +16,38 @@
 - [Make a copy](guide/make-a-copy.md)
 - [Troubleshooting](guide/troubleshooting.md)
 
+## API
+
+- [API overview](api/api-overview.md)
+- [SettingsActions](api/SettingsActions.md)
+- [SettingsRegistry](api/SettingsRegistry.md)
+- [BaseSetting](api/BaseSetting.md)
+- [Changed event](api/Changed.md)
+- [GraphicsPresetSetting](api/GraphicsPresetSetting.md)
+- [UpscalerSetting](api/UpscalerSetting.md)
+- [RenderScaleSetting](api/RenderScaleSetting.md)
+- [ResolutionSetting](api/ResolutionSetting.md)
+- [ScreenModeSetting (display mode)](api/ScreenModeSetting.md)
+- [BrightnessSetting](api/BrightnessSetting.md)
+- [Volume Settings](api/AudioVolumeSetting.md)
+- [FpsCounterSetting](api/FpsCounterSetting.md)
+- [UIScaleSetting](api/UIScaleSetting.md)
+- [Value Setting bases](api/ValueSettings.md)
+- [SettingApplier](api/SettingApplier.md)
+- [SettingsMenuRows (Rows)](api/SettingsMenuRows.md)
+- [TabController and TabPanel](api/TabController.md)
+- [DeviceFamilyVisibilityToggler](api/DeviceFamilyVisibilityToggler.md)
+- [Back handling](api/BackHandling.md)
+- [Settings Page](api/SettingsPage.md)
+- [SettingsRegistryEditing](api/SettingsRegistryEditing.md)
+- [Scene setup](api/SceneSetup.md)
+- [Make a copy](api/MakeACopy.md)
+- [Dependency Rules](api/DependencyRules.md)
+- [Saving and save forms](api/Saving.md)
+- [SettingsStartup (startup)](api/SettingsStartup.md)
+- [SettingsVolume](api/SettingsVolume.md)
+- [UrpAssetGuard](api/UrpAssetGuard.md)
+
 ## Samples
 
 - [Sample 01: Settings Menu](samples/settings-menu.md)
