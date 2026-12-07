@@ -1,0 +1,11 @@
+You are CHECKER B for ticket 21 (upscalers on the newest Unity 6.7) on the Settings run. Read ~/.claude/skills/feature-run/CHECKER.md and VERIFY.md by path.
+Why: Unity 6.7 beta 11 changed URP's upscaler API a lot (IUpscaler, AbstractUpscaler, UpscalerOptions, Upscaling, ReactiveMaskSource), and the builder wrote new code for it. The owner's next game is on 6.7 LTS, so this must really work.
+Project: C:\Users\avig7\Desktop\AllUnity\ActiveProjects\GmStrangerTest (Unity 6000.7.0b11). Sync its library first: git fetch C:\Users\avig7\Desktop\AllUnity\ActiveProjects\Abstract_Pixel_Lab\LocalPackages\AbstractPixelLibrary main; git checkout FETCH_HEAD. Ticket section 7: Lab library Modules/Settings/AgentContext/Wayfinder/tickets/21-production-ready.md; builder notes Sessions/21-production/BUILD-NOTES.md.
+Check, in the Editor AND in a release build (Development Build OFF) on this PC's GPU:
+1. The Upscaler dropdown lists what Unity reports for this machine (compare with Unity's own list in code), not a stale hard-coded list. Every name is right.
+2. Pick each upscaler (FSR 1, STP, FSR 2/3/4, DLSS where present): the frame visibly changes (stills at the same spot), Unity reports it active, Upscaler Quality and Render Scale follow, MSAA is off while a temporal one runs.
+3. Upscalers this hardware can't run are hidden or greyed with a reason; none can be picked and then silently ignored.
+4. Quit and relaunch: the choice is kept. Graphics Preset Low/Medium/High/Ultra/Custom set the upscaler as the preset table says.
+5. Player.log has no errors or exceptions; Editor console clean.
+6. Unity 6.3 still compiles: every new 6.7 API is under #if UNITY_6000_7_OR_NEWER (read the diff).
+Write Lab library Modules/Settings/AgentContext/Sessions/21-production/CHECK-REPORT-B.md with PASS/FAIL rows and stills. Fix small issues in the Lab library; bigger ones as FAIL rows with steps. Commit library files only with `git commit -- <your paths>`, message "21: checker B ...", trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>. Stay inside Abstract_Pixel_Lab and GmStrangerTest. Unity pop-ups: data-keeping choice; never touch Windows Security/UAC. Never end a turn to wait on an Editor or build. Last message: four plain lines, then STATUS: PASS or FAIL.
