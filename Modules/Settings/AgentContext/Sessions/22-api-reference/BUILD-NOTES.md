@@ -7,6 +7,11 @@
 - Coverage test `Tests/EditMode/Documentation/SettingsApiCoverageTests.cs` (7 checks): important types still exist, each has a page, members directives name real types, Contents API links exist and list every page once, every link on an API page resolves (heading too), every page example is also in ApiExamples, and the check notices a missing page.
 - Owner fix: the glossary word card was drawn under the page. `EditorModules/Documentation/Rendering/DocsWordCard.cs` brings it to the front on show, and `Styles/Docs.uss` gives it the solid window colour (was the help-box colour).
 
+- Owner fix 2 (commit 7fe7ffe4): code blocks treat a name followed by "(" or "<...>(" as a method (`Set<T>()` was white). The method colour is now a clear yellow #E8C95A on the dark skin (#DCDCAA looked almost like the white members). Test `EditorModules/Documentation/Tests/DocsCodeHighlighterTests.cs` (6 cases); stills `code-before.png` / `code-after.png`. Pixel check: `Set` and `Get` had no yellow before, (232,201,90) after; `CurrentValue` stays plain.
+
+## Not done in this session (handed back)
+- Onboarding window violet accent; history row 900 px drag check; sample-link check plus a dead-link page check for every module; search box growing with the history row; the guide-page rework with interactive blocks; the buyer-view Contents/Home/Quick start restructure.
+
 ## Checked
 - TEST: coverage tests 7/7 pass, SettingsDocTopicTests pass (Lab Editor, Unity 7).
 - Compile: test and docs DLLs newer than sources, no new warnings (one UAC0005 fixed before the last compile).
