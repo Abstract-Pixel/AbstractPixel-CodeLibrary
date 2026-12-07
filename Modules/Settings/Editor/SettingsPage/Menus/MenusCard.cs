@@ -40,7 +40,7 @@ namespace AbstractPixel.Settings.Editor
             Button lookInPrefabs = PageParts.LeftButton("Look in prefabs", () => LookInPrefabs(rebuild));
             lookInPrefabs.tooltip = "Loads every prefab in Assets to find Settings menus. It can take a moment in a big project.";
             buttons.Add(lookInPrefabs);
-            Button fill = PageParts.LeftButton("Fill Rows on every tab", OwnLookCard.FillEveryTabOfCurrentMenu);
+            Button fill = PageParts.LeftButton("Fill Rows on every tab", () => OwnLookCard.FillEveryTabOfCurrentMenu());
             fill.tooltip = "Makes one Row per Enabled Setting on every tab of your Settings Menu prefab (card 5). Rows already there are kept.";
             buttons.Add(fill);
             card.Add(buttons);

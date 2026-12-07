@@ -86,33 +86,34 @@ namespace AbstractPixel.Settings.Editor
             return AssetDatabase.LoadAssetAtPath<GameObject>(copy.MenuPath);
         }
 
-        /// <summary>Fill Rows on every tab of the menu card 5 is using. Logs what happened.</summary>
-        internal static void FillEveryTabOfCurrentMenu()
+        /// <summary>Fill Rows on every tab of the menu card 5 is using. Logs what happened; false when nothing could be filled.</summary>
+        internal static bool FillEveryTabOfCurrentMenu()
         {
-            FillEveryTab(MenuOrGameCopy());
+            return FillEveryTab(MenuOrGameCopy());
         }
 
-        private static void FillEveryTab(GameObject menu)
+        private static bool FillEveryTab(GameObject menu)
         {
             if (menu == null)
             {
                 Debug.LogError("[Settings] Fill Rows on every tab has no Settings Menu. Run the Settings setup (Open Settings setup on card 1), or drag your menu prefab into the Settings Menu field on card 5.");
-                return;
+                return false;
             }
             SettingsRegistry registry = SettingsRegistryLookup.Find();
             if (registry == null)
             {
                 Debug.LogError("[Settings] Fill Rows on every tab found no Settings Registry. Run the Settings setup first (Open Settings setup on card 1).");
-                return;
+                return false;
             }
             string path = AssetDatabase.GetAssetPath(menu);
             int added = RowFiller.FillEveryTabOfPrefab(path, registry);
             if (added < 0)
             {
                 Debug.LogError($"[Settings] '{path}' has no Settings Menu Rows, so it is not a Settings Menu. Pick the menu prefab the Settings setup made.", menu);
-                return;
+                return false;
             }
             Debug.Log($"[Settings] Fill Rows on every tab added {added} Row(s) to '{path}'.", menu);
+            return true;
         }
     }
 }

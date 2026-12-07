@@ -212,9 +212,12 @@ namespace AbstractPixel.Settings.Editor
 
         private void FillAfterAdd()
         {
-            OwnLookCard.FillEveryTabOfCurrentMenu();
-            addedSinceFill = false;
-            registryChanged();
+            // Kept when the fill failed, so the developer can fix what the Console names and press it again.
+            if (OwnLookCard.FillEveryTabOfCurrentMenu())
+            {
+                addedSinceFill = false;
+                registryChanged();
+            }
         }
 
         private static VisualElement Separator()
