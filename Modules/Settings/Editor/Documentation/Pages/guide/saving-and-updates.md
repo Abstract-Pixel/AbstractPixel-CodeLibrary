@@ -24,7 +24,7 @@ Next start
 
 ## Reset to Defaults
 
-[Reset to Defaults](term:reset-to-defaults) puts one Category, or every Setting, back to its [Default](term:default), applies it and saves. The menu has a **Reset To Defaults** button on each tab. From code: `SettingsActions.ResetToDefaults(SettingCategory.Audio)`, or no argument for all.
+[Reset to Defaults](term:reset-to-defaults) puts one Category, or every Setting, back to its [Default](term:default), applies it and saves. Each tab of the menu has a **Reset this tab** button: it resets only that tab's Settings, so a player fixing one tab never loses the others. To reset everything, call `SettingsActions.ResetToDefaults()` from your own button. From code: `SettingsActions.ResetToDefaults(SettingCategory.Audio)`, or no argument for all.
 
 ## Changing your game after release
 

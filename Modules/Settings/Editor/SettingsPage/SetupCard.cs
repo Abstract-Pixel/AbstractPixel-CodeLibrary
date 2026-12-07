@@ -44,9 +44,18 @@ namespace AbstractPixel.Settings.Editor
                 return section;
             }
             buttons.Add(PageParts.LeftButton("Select the Registry", () => Selection.activeObject = registry));
-            Button ultra = PageParts.LeftButton("Add Ultra", () => ShowUltraResult(UltraQualityLevel.AddWhereMissing(registry)));
-            ultra.tooltip = "Adds an Ultra Unity quality level (copied from the highest) and an Ultra Graphics Preset tier, if missing.";
-            buttons.Add(ultra);
+            // Shown only while Ultra is missing: after the setup added it, the button would do nothing (stranger round 3, D06).
+            bool hasUltra = UltraQualityLevel.IsSetUp(registry);
+            if (hasUltra)
+            {
+                card.Add(PageParts.StatusLine(true, "Ultra is set up: the quality level and its Graphics Preset tier."));
+            }
+            else
+            {
+                Button ultra = PageParts.LeftButton("Add Ultra", () => ShowUltraResult(UltraQualityLevel.AddWhereMissing(registry)));
+                ultra.tooltip = "Adds an Ultra Unity quality level (copied from the highest) and an Ultra Graphics Preset tier, if missing.";
+                buttons.Add(ultra);
+            }
             buttons.Add(PageParts.LeftButton("Run Settings setup again", SettingsOnboardingWindow.Open));
             card.Add(buttons);
             return section;
@@ -66,6 +75,8 @@ namespace AbstractPixel.Settings.Editor
         private static void ShowUltraResult(string result)
         {
             Debug.Log("[Settings] " + (result ?? "Ultra was already in the quality levels and the Graphics Preset."));
+            // The button gives way to the "Ultra is set up" line.
+            SettingsPageProvider.QueueRebuild();
         }
     }
 }

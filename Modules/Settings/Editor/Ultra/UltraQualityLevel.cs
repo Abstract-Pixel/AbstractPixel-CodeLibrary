@@ -32,6 +32,17 @@ namespace AbstractPixel.Settings.Editor
             return "Added Ultra" + (levelAdded ? " to the project's quality levels" : "") + (levelAdded && tierAdded ? " and" : "") + (tierAdded ? " to the Graphics Preset" : "") + ".";
         }
 
+        /// <summary>True when the project has the Ultra quality level and the Graphics Preset (if any) has its Ultra tier.</summary>
+        internal static bool IsSetUp(SettingsRegistry registry)
+        {
+            if (Array.IndexOf(QualitySettings.names, UltraTier.NAME) < 0)
+            {
+                return false;
+            }
+            GraphicsPresetSetting preset = FindPreset(registry);
+            return preset == null || GraphicsPresetUltra.Has(preset);
+        }
+
         private static int AddQualityLevel()
         {
             UnityEngine.Object qualityAsset = AssetDatabase.LoadAllAssetsAtPath(QUALITY_SETTINGS_PATH)[0];
