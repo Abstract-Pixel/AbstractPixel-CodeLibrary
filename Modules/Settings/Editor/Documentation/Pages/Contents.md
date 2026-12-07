@@ -18,7 +18,7 @@
 
 ## Samples
 
-- [01 Settings Menu](../../../Samples/01%20Settings%20Menu/README.md)
+- [Sample 01: Settings Menu](samples/settings-menu.md)
 
 ## Terms
 

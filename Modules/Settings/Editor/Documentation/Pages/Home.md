@@ -12,7 +12,7 @@ Settings are the options a game offers: picture, sound, controls and gameplay. O
 
 ## Learn by playing
 
-[Sample 01 Settings Menu](../../../Samples/01%20Settings%20Menu/README.md) opens and closes the plain menu, with a camera, a [Setting](term:setting) of your own and its [Applier](term:applier).
+[Sample 01 Settings Menu](samples/settings-menu.md) opens and closes the plain menu, with a camera, a [Setting](term:setting) of your own and its [Applier](term:applier).
 
 ## Code
 
