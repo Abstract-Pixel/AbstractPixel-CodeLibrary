@@ -1,6 +1,7 @@
 using AbstractPixel.Settings;
 using UnityEngine;
 
+[System.Serializable]
 public class MyVSyncSetting : OptionsSetting<int>
 {
     public MyVSyncSetting()

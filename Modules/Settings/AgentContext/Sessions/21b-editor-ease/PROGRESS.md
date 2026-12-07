@@ -6,7 +6,7 @@
 - 3 Toolbar: "Set up this scene now" greys out when set up: DONE (menu entry, not whole button; see notes)
 - 4 Current value row: DONE (PLAY probe: running FOV 90 after unlock+type; still current-edit-a.png)
 - 6 Range-slider drag smooth: TODO (OWNER/feel)
-- 7 Own Setting without [Serializable] named clearly: TODO
+- 7 Own Setting without [Serializable]: DONE (TEST 8/8, all Settings 257 pass; samples and docs got the attribute)
 - 8 Scene-system "no settings asset" log quiet: TODO (library, outside Settings)
 - 9 Row text readable on bright sky: TODO
 - 10 TMP Essentials check + import: DONE (shared Core/Editor TextMeshProEssentials; NEEDS 6.3/6.7 check: Unity 7 never shows it)

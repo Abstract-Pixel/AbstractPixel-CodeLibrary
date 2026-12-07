@@ -12,6 +12,13 @@ namespace AbstractPixel.Settings.Editor
     {
         internal static bool Add(SettingsRegistry registry, SettingCategory category, Type settingType)
         {
+            // Without [Serializable] Unity cannot store the Setting in the Registry and only gives a vague
+            // [SerializeReference] error, so the missing line is named here before anything is written.
+            if (!settingType.IsSerializable)
+            {
+                Debug.LogError("[Settings] Add Setting cannot store " + settingType.Name + ": the class has no [System.Serializable] line. Add [System.Serializable] above 'class " + settingType.Name + "' in its script, then press + Add Setting again.");
+                return false;
+            }
             object newSetting;
             try
             {

@@ -11,6 +11,7 @@ A Setting is a class with a name, a Default and a kind of value. Write the class
 ```csharp
 using AbstractPixel.Settings;
 
+[System.Serializable]
 public class RunTimerSetting : BoolSetting
 {
     public RunTimerSetting()
@@ -21,7 +22,7 @@ public class RunTimerSetting : BoolSetting
 }
 ```
 
-A Setting that only your code reads needs no more. The [Default](term:default) is the value before the player changes anything.
+Keep the `[System.Serializable]` line: without it Unity cannot store the Setting, and **+ Add Setting** says so in the Console. A Setting that only your code reads needs no more. The [Default](term:default) is the value before the player changes anything.
 
 Base classes:
 
@@ -39,6 +40,7 @@ A Setting that changes Unity overrides `Apply()`. To [apply](term:apply) means t
 using AbstractPixel.Settings;
 using UnityEngine;
 
+[System.Serializable]
 public class MyVSyncSetting : OptionsSetting<int>
 {
     public MyVSyncSetting()

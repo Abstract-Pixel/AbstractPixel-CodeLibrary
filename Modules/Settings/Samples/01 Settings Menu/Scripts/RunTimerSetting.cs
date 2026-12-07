@@ -1,5 +1,6 @@
 using AbstractPixel.Settings;
 
+[System.Serializable]
 public class RunTimerSetting : BoolSetting
 {
     public RunTimerSetting()

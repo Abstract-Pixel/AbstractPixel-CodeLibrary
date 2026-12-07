@@ -94,5 +94,16 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(2, registry.AllSettingsList[0].Settings.Count);
             Assert.AreEqual("Field of View", registry.AllSettingsList[0].Settings[0].Metadata.DisplayName);
         }
+
+        [Test]
+        public void AddRefusesClassWithoutSerializableAndNamesTheFix()
+        {
+            UnityEngine.TestTools.LogAssert.Expect(UnityEngine.LogType.Error, new System.Text.RegularExpressions.Regex(@"TestNotSerializableSetting.*\[System\.Serializable\]"));
+
+            bool added = SettingsListEdit.Add(registry, SettingCategory.Display, typeof(TestNotSerializableSetting));
+
+            Assert.IsFalse(added);
+            Assert.AreEqual(2, registry.AllSettingsList[0].Settings.Count);
+        }
     }
 }
