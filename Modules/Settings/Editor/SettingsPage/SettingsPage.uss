@@ -62,6 +62,10 @@
 .settings-preset-slot > * { margin: 0; flex-grow: 0; }
 .settings-preset-header-label { -unity-text-align: middle-center; white-space: normal; }
 .settings-preset-cell .unity-base-field__label { display: none; }
+.settings-preset-set-cell { flex-direction: row; align-items: center; }
+.settings-preset-set-cell > .settings-preset-set-field { flex-grow: 1; flex-shrink: 1; min-width: 0; margin: 0; }
+.settings-preset-clear { width: 16px; height: 16px; flex-shrink: 0; margin: 0 0 0 -18px; padding: 0; font-size: 11px; border-width: 0; background-color: rgba(0,0,0,0); opacity: 0.7; }
+.settings-preset-clear:hover { opacity: 1; background-color: rgba(128,128,128,0.3); }
 .settings-preset-remove { width: 24px; flex-shrink: 0; margin: 0 2px; padding: 0; }
 .settings-preset-table > .unity-button { align-self: flex-start; margin-top: 4px; }
 

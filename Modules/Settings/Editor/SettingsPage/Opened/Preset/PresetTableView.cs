@@ -12,8 +12,6 @@ namespace AbstractPixel.Settings.Editor
     /// </summary>
     internal class PresetTableView
     {
-        private const string TARGET_NAME = "TargetSettingType.selectedClassAssemblyQualifiedName";
-
         private readonly SerializedProperty tiers;
         private readonly SettingsRegistry registry;
         private readonly Action registryChanged;
@@ -58,7 +56,7 @@ namespace AbstractPixel.Settings.Editor
                 List<string> targets = new List<string>();
                 for (int index = 0; index < mappings.arraySize; index++)
                 {
-                    targets.Add(mappings.GetArrayElementAtIndex(index).FindPropertyRelative(TARGET_NAME).stringValue);
+                    targets.Add(mappings.GetArrayElementAtIndex(index).FindPropertyRelative(PresetTableRows.TARGET_NAME).stringValue);
                 }
                 targetsPerTier.Add(targets);
             }
@@ -107,13 +105,36 @@ namespace AbstractPixel.Settings.Editor
             int mappingIndex = PresetTableRows.FindMapping(targetsPerTier[tierIndex], target);
             if (mappingIndex >= 0)
             {
-                return PresetCellField.Create(Mappings(tierIndex).GetArrayElementAtIndex(mappingIndex), setting);
+                return SetCell(tierIndex, target, PresetCellField.Create(Mappings(tierIndex).GetArrayElementAtIndex(mappingIndex), setting));
             }
             Button add = new Button(() => AddMapping(tierIndex, Type.GetType(target)));
             add.text = "+";
             add.tooltip = "This tier leaves the Setting as the player set it. Click to give it a value in this tier.";
             add.AddToClassList("settings-preset-cell");
             return add;
+        }
+
+        // A cell with a value: the value field, with a small minus button on its right edge that clears it back to "+".
+        private VisualElement SetCell(int tierIndex, string target, VisualElement field)
+        {
+            VisualElement cell = new VisualElement();
+            cell.AddToClassList("settings-preset-set-cell");
+            field.AddToClassList("settings-preset-set-field");
+            cell.Add(field);
+            Button clear = new Button(() => ClearCell(tierIndex, target));
+            clear.text = "−";
+            clear.tooltip = "Remove this value: the preset leaves this Setting as it is.";
+            clear.AddToClassList("settings-preset-clear");
+            cell.Add(clear);
+            return cell;
+        }
+
+        private void ClearCell(int tierIndex, string target)
+        {
+            if (PresetTableRows.RemoveMapping(Mappings(tierIndex), target))
+            {
+                Save("Remove Preset value");
+            }
         }
 
         private void ShowAddMenu(List<string> rows)
@@ -156,18 +177,14 @@ namespace AbstractPixel.Settings.Editor
             mappings.arraySize++;
             SerializedProperty mapping = mappings.GetArrayElementAtIndex(mappings.arraySize - 1);
             mapping.FindPropertyRelative("TargetSettingType.selectedClassName").stringValue = settingType.Name;
-            mapping.FindPropertyRelative(TARGET_NAME).stringValue = settingType.AssemblyQualifiedName;
+            mapping.FindPropertyRelative(PresetTableRows.TARGET_NAME).stringValue = settingType.AssemblyQualifiedName;
         }
 
         private void RemoveRow(string target)
         {
             for (int tierIndex = 0; tierIndex < tiers.arraySize; tierIndex++)
             {
-                int mappingIndex = PresetTableRows.FindMapping(targetsPerTier[tierIndex], target);
-                if (mappingIndex >= 0)
-                {
-                    Mappings(tierIndex).DeleteArrayElementAtIndex(mappingIndex);
-                }
+                PresetTableRows.RemoveMapping(Mappings(tierIndex), target);
             }
             Save("Remove Setting from Preset table");
         }

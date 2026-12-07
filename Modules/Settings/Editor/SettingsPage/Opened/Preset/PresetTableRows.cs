@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor;
 
 namespace AbstractPixel.Settings.Editor
 {
@@ -8,6 +9,8 @@ namespace AbstractPixel.Settings.Editor
     /// </summary>
     internal static class PresetTableRows
     {
+        internal const string TARGET_NAME = "TargetSettingType.selectedClassAssemblyQualifiedName";
+
         internal static List<string> Rows(List<List<string>> targetsPerTier)
         {
             List<string> rows = new List<string>();
@@ -27,6 +30,24 @@ namespace AbstractPixel.Settings.Editor
         internal static int FindMapping(List<string> tierTargets, string target)
         {
             return tierTargets.IndexOf(target);
+        }
+
+        /// <summary>
+        /// Takes one Setting out of one tier's mappings, so that tier leaves the Setting as the player set it.
+        /// Returns false when the tier had no value for it. The caller applies the change and records Undo.
+        /// </summary>
+        internal static bool RemoveMapping(SerializedProperty tierMappings, string target)
+        {
+            for (int index = 0; index < tierMappings.arraySize; index++)
+            {
+                string mappingTarget = tierMappings.GetArrayElementAtIndex(index).FindPropertyRelative(TARGET_NAME).stringValue;
+                if (mappingTarget == target)
+                {
+                    tierMappings.DeleteArrayElementAtIndex(index);
+                    return true;
+                }
+            }
+            return false;
         }
 
         // Same choice as SettingOverrideMapping.ValueMatching, which the game uses when a tier is picked.
