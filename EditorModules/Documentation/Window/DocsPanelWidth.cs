@@ -12,7 +12,7 @@ namespace AbstractPixel.EditorModules.Documentation
     public class DocsPanelWidth
     {
         /// <summary>The width of the history row in the toolbar.</summary>
-        public static readonly DocsPanelWidth History = new DocsPanelWidth("AbstractPixel.Docs.HistoryWidth", 260f, 600f, 420f);
+        public static readonly DocsPanelWidth History = new DocsPanelWidth("AbstractPixel.Docs.HistoryWidth", 260f, 900f, 420f);
 
         /// <summary>The width of the "On this page" panel.</summary>
         public static readonly DocsPanelWidth Rail = new DocsPanelWidth("AbstractPixel.Docs.RailWidth", 200f, 600f, 300f);
