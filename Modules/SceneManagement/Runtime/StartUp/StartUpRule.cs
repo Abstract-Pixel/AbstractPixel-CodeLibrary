@@ -46,8 +46,8 @@ namespace AbstractPixel.SceneManagement
             choice.Kind = StartUpChoiceKind.DoNothing;
             if (_settings == null)
             {
-                // Only information: a game that does not use the scene system has no settings asset, and that is fine.
-                choice.InfoMessage = LogPrefix + "no scene system settings asset was found, so start-up did nothing. If your game uses scene groups, create one on the Scene System page (Project Settings > Abstract Pixel > Scene System).";
+                // Quiet: a game that does not use the scene system has no settings asset, and that is fine. A game that
+                // does use scene groups sees the missing asset on the Scene System page instead.
                 return choice;
             }
             if (_openScenesActiveFirst == null || _openScenesActiveFirst.Count == 0)

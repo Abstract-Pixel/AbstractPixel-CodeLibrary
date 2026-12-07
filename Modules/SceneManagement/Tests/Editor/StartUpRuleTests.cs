@@ -121,13 +121,13 @@ namespace AbstractPixel.SceneManagement.Tests
         }
 
         [Test]
-        public void NoSettingsAssetDoesNothingAndSaysSo()
+        public void NoSettingsAssetStaysQuiet()
         {
             StartUpChoice choice = StartUpRule.Choose(null, Scenes("Level2"));
 
             Assert.AreEqual(StartUpChoiceKind.DoNothing, choice.Kind);
             Assert.IsNull(choice.Group);
-            StringAssert.Contains("settings", choice.InfoMessage);
+            Assert.IsEmpty(choice.InfoMessage, "a game that does not use the scene system must not see a Console line every Play");
             Assert.IsEmpty(choice.ErrorMessage, "a game that does not use the scene system must not see an error");
         }
 
