@@ -20,3 +20,12 @@ All Settings tickets except 16 (your walk-through) are done and pushed to librar
 
 ## Waiting on you
 - Delete the extra project folders? Candidates: GmStrangerTest-*-backup, GM-testing-projects, _gm-backups, _savebackup_gm, Abstract_Pixel_Lab_parked_assets, GmStrangerTest-old-notes, SettingsStrangerTest.
+
+## Night of 2026-12-07: final audit fixes (all pushed, library main e5036253)
+- Final Opus audit: 30 rows, 7 fix batches. All fixed, checked by a separate checker, pushed.
+- STP now works in a 6.7 release build (shaders kept in the build); proven in a real SettingsStrangerTest release build. 6.3 compiles.
+- Sample 01: controller can open the menu (Settings selected at start); only library assets in the scene.
+- "Meduim" fixed to "Medium" (old saves still load). No repeated console warnings in Play.
+- Docs and Settings Page look right wide and narrow; wizard ends with Play and next-step links.
+- Game Management setup window: controller icon, teal accent (same in its docs).
+- Left for you: the owner walk (ticket 16), plus things only a person can judge: real controller feel, hearing volume, slider feel.
