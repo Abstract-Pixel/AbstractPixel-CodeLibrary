@@ -11,7 +11,11 @@ namespace AbstractPixel.Settings.Editor
         internal static VisualElement Create(SettingsRegistry registry)
         {
             VisualElement section = PageParts.Section("1. Setup", "The game's Registry: the list of every Setting this game offers.", SettingsDocTopics.SETTINGS_SETUP, out VisualElement card);
-            card.Add(RegistryField(registry));
+            // Without a Registry the field would be an empty grey box that repeats the status line, so it waits for one.
+            if (registry != null)
+            {
+                card.Add(RegistryField(registry));
+            }
 
             SettingsRegistry preloadedRegistry = SettingsRegistryLookup.FindPreloaded();
             string preloadedRegistryPath = preloadedRegistry == null ? null : AssetDatabase.GetAssetPath(preloadedRegistry);
@@ -28,10 +32,6 @@ namespace AbstractPixel.Settings.Editor
                 {
                     card.Add(PageParts.StatusLine(false, keyProblem));
                 }
-            }
-            else
-            {
-                card.Add(PageParts.Hint("No Registry yet? The Settings setup window copies the starting Registry, the menu and its Rows into a folder you pick."));
             }
 
             VisualElement buttons = PageParts.ButtonLine();

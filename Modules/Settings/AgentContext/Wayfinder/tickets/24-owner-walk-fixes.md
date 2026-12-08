@@ -157,3 +157,20 @@ Notes for the controller:
 - Rows of menus made before this change get names and subheadings by running Fill Rows again. The prefab copy used by the setup wizard rebuilds from empty, so it needs nothing.
 - No docs page was written for the new Registry options or the opener. A docs batch should add them.
 - I did not touch `BaseUiDropDownSetting.prefab` or `BaseUiSliderSetting.prefab` (not mine).
+
+## Batch E builder
+
+Lab Editor (Unity 7) and 6.7 Editor (SettingsStrangerTest, files copied into its library clone): both compile with no new warning. Settings tests 289/289 and Save System tests 503/503 pass in the Lab. Stills in `tickets/24-stills/`: `e-page-registry-true.png`, `e-page-registry-false.png`, `e-67-page-registry.png`, `e-67-page-noregistry.png`, `e-save-files.png`. The toolbar button itself is not in a still (Unity's main toolbar is not an Editor window I can capture); its tooltip and icon choice were checked by calling its code.
+
+| Item | Result | Evidence |
+|---|---|---|
+| 1 Cannot-do state | PASS | Toolbar: with no Registry the icon is the warning icon and the menu item reads "Set up this scene now (run Set Up Settings first)", greyed. Page: the "Set up this scene now" button is greyed (still e-67-page-noregistry.png). The toolbar dropdown itself stays open-able, because it also holds "Open the Settings Page", so only the item is greyed. |
+| 2 Cog icon | PASS | Toolbar icon is Unity's Settings cog (warning icon when there is no Registry). Not seen in a still. |
+| 3 Tooltips per state | PASS | No Registry: "...Run Set Up Settings first..."; parts missing: "Set up Settings in this scene: N part(s) missing..."; done: "Settings is set up in this scene." The button refreshes on scene open, hierarchy and project changes. Page button has the same three tooltips. |
+| 4 Notes and clearer names | PASS | The tick is now "Set up scenes on save (adds missing parts)". "What is this?" opens the Scenes docs. A Scene view note shows after turning the tick on or off and after "Set up this scene now" (note text checked, switch ON shows it). |
+| 5 Switch the notes off | PASS | One switch per note in card 4 of the Settings Page, kept per user in EditorPrefs. Checked in both Editors: with the switch off, the Scene view shows no note; with it on, it does. |
+| 6 Hide empty Registry field | PASS | No Registry: only the status line and "Open Settings setup" (still e-67-page-noregistry.png). The grey hint was removed. The field comes back once a Registry exists. |
+| 24 EventSystem | PASS | The setup's last page already shows the warning (batch B/C); the Quick start now says the scene needs an EventSystem and that Settings does not add one. Not added automatically, per the decision. |
+| 31 Save files list | PASS | Numbered rows, thin separators, rounded tags Global / Built in / Custom (still e-save-files.png). |
+
+Not done: the owner's "lock per action" idea became one switch per note. The "Set up scenes on save" tick on the page also shows the note, because both use the same switch code.

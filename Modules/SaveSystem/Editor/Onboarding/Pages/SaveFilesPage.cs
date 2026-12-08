@@ -32,9 +32,11 @@ namespace AbstractPixel.SaveSystem.Editor
         {
             VisualElement list = new VisualElement();
             list.AddToClassList("save-ob-card");
+            int number = 1;
             foreach (SaveFileDefinition row in context.Config.SaveFileList)
             {
-                list.Add(FileRow(row));
+                list.Add(FileRow(row, number));
+                number++;
             }
             body.Add(list);
 
@@ -51,20 +53,45 @@ namespace AbstractPixel.SaveSystem.Editor
             body.Add(Note("Adding a save file writes one class into GameSaveFiles.cs and Unity compiles. This window comes back on this step."));
         }
 
-        private static VisualElement FileRow(SaveFileDefinition row)
+        // One row: its number, its name, then small rounded tags. A thin line separates it from the row above.
+        private static VisualElement FileRow(SaveFileDefinition row, int number)
         {
-            string text = row.Name;
+            VisualElement line = new VisualElement();
+            line.AddToClassList("save-ob-file-row");
+            if (number > 1)
+            {
+                line.AddToClassList("save-ob-file-row-separated");
+            }
+
+            Label numberLabel = new Label(number.ToString());
+            numberLabel.AddToClassList("save-ob-file-number");
+            line.Add(numberLabel);
+
+            Label nameLabel = new Label(row.Name);
+            nameLabel.AddToClassList("save-ob-file-name");
+            line.Add(nameLabel);
+
             if (row.Name != row.Location.ToString())
             {
-                text += "  ·  " + row.Location;
+                line.Add(Tag(row.Location.ToString(), "Where this save file is kept."));
             }
             if (row.IsBuiltIn)
             {
-                text += "  ·  built in";
+                line.Add(Tag("Built in", "Made by the save system. You cannot remove it."));
             }
-            Label label = new Label(text);
-            label.AddToClassList("save-ob-row");
-            return label;
+            else
+            {
+                line.Add(Tag("Custom", "A save file you added. It has its own class in GameSaveFiles.cs."));
+            }
+            return line;
+        }
+
+        private static Label Tag(string text, string tooltip)
+        {
+            Label tag = new Label(text);
+            tag.tooltip = tooltip;
+            tag.AddToClassList("save-ob-tag");
+            return tag;
         }
 
         private static void Add(SaveOnboardingContext context, string name, HelpBox problem)

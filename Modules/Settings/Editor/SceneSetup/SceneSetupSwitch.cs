@@ -20,7 +20,20 @@ namespace AbstractPixel.Settings.Editor
         internal static bool SetUpOnSave
         {
             get => IsOn(DEFAULT_PATH);
-            set => Set(DEFAULT_PATH, value);
+            set
+            {
+                Set(DEFAULT_PATH, value);
+                ActionNotes.Show(ActionNoteKind.SetUpOnSaveSwitch, NoteFor(value));
+            }
+        }
+
+        private static string NoteFor(bool isOn)
+        {
+            if (isOn)
+            {
+                return "Set up scenes on save: ON. Saving a scene now adds the parts Settings needs.";
+            }
+            return "Set up scenes on save: OFF. Saving a scene no longer adds anything.";
         }
 
         internal static bool IsOn(string path)

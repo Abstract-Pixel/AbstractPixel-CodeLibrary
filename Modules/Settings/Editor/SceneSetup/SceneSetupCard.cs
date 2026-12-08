@@ -15,21 +15,39 @@ namespace AbstractPixel.Settings.Editor
             setUpOnSave.RegisterValueChangedCallback(change => SceneSetupSwitch.SetUpOnSave = change.newValue);
             card.Add(setUpOnSave);
             card.Add(PageParts.Hint("When on, saving a scene adds what Settings need there (for example the FOV Applier on the camera) and says what it added in the Console. Also in the toolbar, next to Play."));
+            card.Add(ActionNotesSwitches.Create());
             card.Add(PageParts.Hint("Not in the toolbar? Right-click the toolbar and turn on Settings."));
             card.Add(PageParts.StatusLine(IsComplete(registry), StatusText(registry)));
             VisualElement buttons = PageParts.ButtonLine();
-            buttons.Add(PageParts.LeftButton("Set up this scene now", () =>
+            Button setUpNow = PageParts.LeftButton("Set up this scene now", () =>
             {
                 SceneSetupRunner.SetUpOpenScene();
                 rebuild();
-            }));
+            });
+            // Greyed while there is nothing it can do: no Registry yet, or the scene already has every part.
+            setUpNow.SetEnabled(registry != null && !IsComplete(registry));
+            setUpNow.tooltip = ButtonTooltip(registry);
+            buttons.Add(setUpNow);
             card.Add(buttons);
             return section;
         }
 
+        private static string ButtonTooltip(SettingsRegistry registry)
+        {
+            if (registry == null)
+            {
+                return "Run Set Up Settings first: the project has no Settings Registry yet.";
+            }
+            if (IsComplete(registry))
+            {
+                return "Settings is set up in this scene.";
+            }
+            return "Set up Settings in this scene.";
+        }
+
         private static bool IsComplete(SettingsRegistry registry)
         {
-            return registry == null || SceneSetupPlan.Find(SceneManager.GetActiveScene(), SceneSetupRunner.SettingsOf(registry)).Missing.Count == 0;
+            return registry != null && SceneSetupPlan.Find(SceneManager.GetActiveScene(), SceneSetupRunner.SettingsOf(registry)).Missing.Count == 0;
         }
 
         private static string SceneName()

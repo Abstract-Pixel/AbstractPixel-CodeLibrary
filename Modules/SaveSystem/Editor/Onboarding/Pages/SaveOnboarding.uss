@@ -11,6 +11,11 @@
 .save-ob-note { font-size: 11px; opacity: 0.65; margin: 6px 0; white-space: normal; }
 .save-ob-subheading { -unity-font-style: bold; margin-top: 12px; margin-bottom: 4px; }
 .save-ob-card { background-color: rgba(0, 0, 0, 0.14); border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 5px; padding: 6px 10px; }
+.save-ob-file-row { flex-direction: row; align-items: center; padding: 4px 0; }
+.save-ob-file-row-separated { border-top-width: 1px; border-top-color: var(--unity-colors-default-border); }
+.save-ob-file-number { min-width: 22px; opacity: 0.55; }
+.save-ob-file-name { flex-grow: 1; white-space: normal; }
+.save-ob-tag { margin-left: 4px; padding: 1px 7px; font-size: 10px; border-width: 1px; border-radius: 8px; border-color: var(--unity-colors-default-border); background-color: rgba(255, 255, 255, 0.08); }
 .save-ob-row { margin: 2px 0; white-space: normal; }
 .save-ob-root .unity-base-field__label { width: 40%; min-width: 100px; max-width: 170px; flex-shrink: 0; white-space: normal; }
 .save-ob-root .unity-base-field { flex-grow: 1; min-width: 0; }

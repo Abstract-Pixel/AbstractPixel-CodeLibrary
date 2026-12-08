@@ -36,6 +36,7 @@ namespace AbstractPixel.Settings.Editor
             if (registry == null)
             {
                 Debug.LogWarning("[Settings] Set up scene: the project has no Settings Registry yet. Open Project Settings > Abstract Pixel > Settings to create one.");
+                ActionNotes.Show(ActionNoteKind.SetUpSceneNow, "Run Set Up Settings first: the project has no Settings Registry yet.");
                 return;
             }
             if (PrefabStageUtility.GetCurrentPrefabStage() != null)
@@ -44,7 +45,18 @@ namespace AbstractPixel.Settings.Editor
                 return;
             }
             Scene scene = SceneManager.GetActiveScene();
-            Report(scene, Apply(scene, SettingsOf(registry)));
+            SceneSetupResult result = Apply(scene, SettingsOf(registry));
+            Report(scene, result);
+            ActionNotes.Show(ActionNoteKind.SetUpSceneNow, NoteFor(result));
+        }
+
+        private static string NoteFor(SceneSetupResult result)
+        {
+            if (result.Added.Count > 0)
+            {
+                return "Settings added to this scene: " + string.Join(", ", result.Added) + ".";
+            }
+            return "This scene already has everything Settings needs.";
         }
 
         /// <summary>How many parts the active scene lacks. -1 when there is no Registry, so the toolbar still offers the
