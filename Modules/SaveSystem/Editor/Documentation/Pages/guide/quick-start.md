@@ -10,6 +10,8 @@ By the end of this page one [saved field](term:saved-field) keeps its value afte
 2. Add `[Save]` to a field on a script in your scene. The editor adds a [Savable Bridge](../api/SavableBridge.md) next to it.
 3. Press Play, press **Take 10 damage** twice, then **Save**. Stop, then press Play again. The health is back at 80.
 
+<!-- action menu "Tools/External Project Tools/Save System/Create Config" "Create Config" -->
+
 ## Install <!-- level 0 -->
 
 The save system is already part of this project, as a module of the Abstract Pixel Library. The one setup step is creating its config: see [Set up a project](set-up-a-project.md).

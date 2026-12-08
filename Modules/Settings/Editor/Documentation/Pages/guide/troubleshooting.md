@@ -17,6 +17,10 @@ Find what you see, then the fix.
 - **A Row is missing:** its Setting is not Enabled, is not in the Registry, or the Row was not made yet. Press **Fill Rows**. A Row whose Setting cannot be found is hidden, not shown empty.
 - **The menu cannot be used with a keyboard or gamepad:** press **Fix navigation** on the Settings Page.
 
+## Unity messages that are not Settings
+
+- **"Mismatched state in DefaultScenario, was Starting but expected Idle"** (from `Unity.PlayMode.Editor.DefaultScenario`): this comes from the Play Mode scenario code in the Unity 6.7 beta, not from Settings. It is harmless: Play still works. Whether it still appears in Unity 6.7 beta 12 and later has not been checked.
+
 ## Sound
 
 - **Master volume is stored but nothing is heard:** BroAudio is not installed, or no sound plays through BroAudio or the listed Audio Mixer Groups. The volume Settings send their value to BroAudio and to any Audio Mixer Groups listed on the Setting. They never change `AudioListener.volume`, so it stays at 1.

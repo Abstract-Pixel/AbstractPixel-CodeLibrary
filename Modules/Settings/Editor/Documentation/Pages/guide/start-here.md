@@ -10,18 +10,18 @@ Your project needs URP and the Input System package. Both come with Unity's 3D (
 
 ## Five steps
 
-1. **Set up saving.** Open **Tools > External Project Tools > Save System > Set Up Save System** and follow its steps. Settings are saved with the Save System, so it comes first. The setup makes the config and checks the rest for you, so it is safer than making the config by hand.
-2. **Run the Settings setup.** Open **Tools > External Project Tools > Settings > Set Up Settings**. On "Create Settings", pick a folder inside Assets and press Next. It copies your own Settings list and menu there.
+1. **Set up saving.** Press the button below and follow its steps. Settings are saved with the Save System, so it comes first. The setup makes the config and checks the rest for you, so it is safer than making the config by hand.
+   <!-- action menu "Tools/External Project Tools/Save System/Set Up Save System" "Set Up Save System" -->
+2. **Run the Settings setup.** Press the button below. On "Create Settings", pick a folder inside Assets and press Next. It copies your own Settings list and menu there.
+   <!-- action menu "Tools/External Project Tools/Settings/Set Up Settings" "Set Up Settings" -->
 3. **Fill the menu.** On "The menu and Fill Rows", press **Fill Rows on every tab now**. Each tab gets one line per option.
-4. **Put the menu in a scene.** On "Where the menu goes", press **Select the menu**. Make a Canvas in your scene (**GameObject > UI > Canvas**) and drag the menu onto it. Your scene also needs an **EventSystem** (making the Canvas from the GameObject > UI menu adds one). Without it the menu gets no mouse, keyboard or controller input, and Settings does not add one for you.
+4. **Put the menu in a scene.** On "Where the menu goes", press **Select the menu**. Make a Canvas in your scene (**GameObject > UI > Canvas**) and drag the menu onto it. Your scene also needs an **EventSystem** (making the Canvas from the GameObject > UI menu adds one). Without it the menu gets no mouse, keyboard or controller input, and Settings does not add one for you. The setup's last steps also add the **Settings Menu Opener** (drag your own Settings button and the menu's Back button into it) so the menu opens and closes with no code: [details](menu-without-game-management.md).
 5. **Press Play.**
 
-<!-- action play "Press Play" -->
+<!-- action play-stop -->
 
 > [!TIP]
 > The menu shows its tabs. Move the Master Volume slider, stop Play and press Play again: the slider is where you left it.
-
-<!-- action stop "Stop Play" -->
 
 > [!NOTE]
 > Prefer to look at a finished menu first? Open the sample: a button opens the menu and Escape closes it.

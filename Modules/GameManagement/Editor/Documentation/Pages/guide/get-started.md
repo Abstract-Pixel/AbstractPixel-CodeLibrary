@@ -21,7 +21,8 @@ Use only as much as you need. Each level adds to the one before it.
 
 The [setup window](set-up-a-game.md#the-setup-window) makes the settings asset, the state list, your states and their menus. It is safe to run twice.
 
-1. Open Tools > External Project Tools > Game Management > Set Up Game Management.
+1. Open the setup window with the button below.
+   <!-- action menu "Tools/External Project Tools/Game Management/Set Up Game Management" "Set Up Game Management" -->
 2. Go through the pages and press **Set up** on Ready. The window always makes a Play state. It sits in the States folder next to your settings asset. To find it later, search `t:StateSO Play` in the Project window.
 
 > [!NOTE]

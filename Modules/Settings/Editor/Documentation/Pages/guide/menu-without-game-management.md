@@ -10,22 +10,26 @@ The menu prefab has an always-on root with one child, **Content**. Content holds
 
 Showing or hiding the menu means turning Content on or off. Content has gamepad navigation, so the first Row is selected when it turns on. Keep this shape if you restyle the menu.
 
-## Open and close with no code
+## Open and close with the Settings Menu Opener
 
-1. Put the menu prefab from your Game Copy under your Canvas. Select its child **Content** and switch it off.
-2. On your own "Settings" button, add an **On Click** entry: drag Content in, pick **GameObject > SetActive**, tick the box.
-3. On the menu's **Back Button**, add an **On Click** entry: drag Content in, pick **GameObject > SetActive**, leave the box empty.
+The setup window's last steps do this for you. By hand it takes four moves:
 
-Values save by themselves, so closing needs no save call.
+1. Put the menu prefab from your Game Copy under your Canvas.
+2. On the menu, add the **Settings Menu Opener** component (**Add Component > Abstract Pixel > Settings > Settings Menu Opener**). It finds Content and the Back button by itself.
+3. Drag your own "Settings" button into **Open Button**.
+4. Press Play.
 
-<!-- action play "Press Play" -->
+<!-- action play-stop -->
 
 > [!TIP]
-> Your Settings button opens the menu with its first Row selected, and the Back button closes it.
+> The menu starts closed. Your Settings button opens it with its first Row selected. The Back button, Escape and gamepad B close it and give focus back to your button. Values save by themselves, so closing needs no save call.
 
-## Escape or gamepad B to close
+> [!NOTE]
+> The manual way still works: switch Content off, then give your button an **On Click** entry (Content, **GameObject > SetActive**, box ticked) and the Back button one with the box empty. The Opener does the same and adds the Escape and focus handling for you.
 
-This part is your code. It also puts the focus back on your button.
+## Escape or gamepad B to close by hand
+
+Only needed if you do not use the Opener. This part is your code. It also puts the focus back on your button.
 
 <!-- action select "Packages/com.abstractpixel.library/Modules/Settings/Samples/01 Settings Menu/Scripts/CloseSettingsOnCancel.cs" "Select CloseSettingsOnCancel.cs" -->
 

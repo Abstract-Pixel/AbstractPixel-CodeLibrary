@@ -237,3 +237,19 @@ The builder's no-Registry still (`e-67-page-noregistry.png`) shows a green "Sett
 Not checked: hovering the real toolbar button, the greyed menu item on screen, Unity 7 Editor.
 
 Batch E checker: PASS (1 wording fix).
+
+## Batch F builder (docs)
+
+Items 8, 9, 36 and the Quick start / "Menu without game management" update.
+
+| # | Check | Result |
+|---|---|---|
+| 8 | New engine directive `<!-- action menu "Tools/…/Set Up X" "Set Up X" -->`: menu path as a breadcrumb on the left, button on the right that runs the menu item (`DocsMenuRow.cs`). Any module can use it. A missing item logs a warning with the fix. Used in Settings Quick start steps 1 and 2, Save System Quick start (Create Config), Game Management Get started (Set Up Game Management). | PASS (still `24-stills/f-quickstart.png`; button click not pressed, so a setup window was not opened from it) |
+| 8b | Rows under a numbered step used to vanish (`DocsFlow` ignored directives under a step) and a row between steps restarted the numbering. `DocsFlow` now draws directives inside their step. | PASS (still) |
+| 9 | New engine directive `<!-- action play-stop -->`: Press Play and Stop Play on one row, grey line "Plays the open scene: NAME" that follows the open scene (`DocsPlayStopRow.cs`). Now the standard; used in Quick start and "Menu without game management". The old separate `play` / `stop` kinds still work for other pages. | PASS (still) |
+| 36 | Troubleshooting: new "Unity messages that are not Settings" section: the 6.7 beta "Mismatched state in DefaultScenario" error is harmless and not Settings. | PASS (text). Whether it repeats on b12+ is NOT checked (cannot be checked here). |
+| Q | Quick start step 4 and "Menu without game management" now describe the Settings Menu Opener (drag Settings button, Back button found for you, starts closed, Escape / gamepad B, focus returns). Manual On Click way kept as a short note; the CloseSettingsOnCancel code is marked "only if you do not use the Opener". | PASS (text). The "9-step" count is not written anywhere: I did not change "Five steps" because the setup window's own page count was not confirmed from the docs side. |
+| Tests | Documentation EditMode assembly: 116 of 116 pass, including the dead-link check `EveryLinkInEveryModulesDocsOpensAPage`. The scene-word boundary test needed `DocsPlayStopRow.cs` on its allowed list (it names Unity's scene). | PASS |
+| Compile | Lab (Unity 7 alpha) no errors. 6.7 clone not compiled for this batch (docs-only engine code, no version-specific API). | NOT RUN on 6.7 |
+
+Not done / follow-up: no still of the Save System and Game Management pages (same directive, same look); the breadcrumb is cut at narrow widths (shows "Set Up Save S…" at 900 px).

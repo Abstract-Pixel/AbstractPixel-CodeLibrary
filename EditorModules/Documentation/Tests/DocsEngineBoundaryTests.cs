@@ -70,8 +70,8 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
             foreach (string file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
             {
                 string path = file.Replace('\\', '/');
-                // DocsLocate draws buttons for a Unity scene and its objects, and DocsIcons names Unity icons: Unity's scene words, not the module's.
-                bool isAllowed = path.Contains("/Tests/") || path.EndsWith("/DocsLocate.cs") || path.EndsWith("/DocsLocateInScene.cs") || path.EndsWith("/DocsIcons.cs");
+                // DocsLocate draws buttons for a Unity scene and its objects, DocsPlayStopRow names the scene Play runs, and DocsIcons names Unity icons: Unity's scene words, not the module's.
+                bool isAllowed = path.Contains("/Tests/") || path.EndsWith("/DocsLocate.cs") || path.EndsWith("/DocsLocateInScene.cs") || path.EndsWith("/DocsIcons.cs") || path.EndsWith("/DocsPlayStopRow.cs");
                 if (isAllowed)
                 {
                     continue;

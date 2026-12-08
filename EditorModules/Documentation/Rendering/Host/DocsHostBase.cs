@@ -283,6 +283,14 @@ namespace AbstractPixel.EditorModules.Documentation
             switch (_directive.Name)
             {
                 case "action":
+                    if (_directive.Argument(0) == "menu")
+                    {
+                        return DocsMenuRow.Create(_directive, Module.Settings.LogPrefix);
+                    }
+                    if (_directive.Argument(0) == "play-stop")
+                    {
+                        return DocsPlayStopRow.Create(_directive);
+                    }
                     return DocsActionChips.Create(_directive, ActionIcon(_directive.Argument(0)), ActionTooltip(_directive), () => RunAction(_directive), ActionPlace(_directive));
                 case "members": return DocsMemberTables.Render(_directive.Argument(0), _context);
                 case "type-header": return DocsTypeHeader.Render(_directive.Argument(0), _context);

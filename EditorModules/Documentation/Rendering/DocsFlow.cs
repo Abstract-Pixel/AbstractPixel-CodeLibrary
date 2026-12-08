@@ -38,7 +38,7 @@ namespace AbstractPixel.EditorModules.Documentation
                 bool isPhase = item.NestedList != null && item.NestedList.Ordered;
                 if (!isPhase)
                 {
-                    flow.Add(Step(number.ToString(), DocsText.Create(item.Text, null, _context)));
+                    flow.Add(Step(number.ToString(), StepContent(item, _context)));
                     number++;
                     continue;
                 }
@@ -51,12 +51,33 @@ namespace AbstractPixel.EditorModules.Documentation
                 int stepNumber = 1;
                 foreach (DocsListItem step in item.NestedList.Items)
                 {
-                    phase.Add(Step(phaseNumber + "." + stepNumber, DocsText.Create(step.Text, null, _context)));
+                    phase.Add(Step(phaseNumber + "." + stepNumber, StepContent(step, _context)));
                     stepNumber++;
                 }
                 flow.Add(phase);
             }
             return flow;
+        }
+
+        // The step's text. A step with an action under it (a menu row, say) keeps it under the text, inside the step.
+        private static VisualElement StepContent(DocsListItem _item, DocsRenderContext _context)
+        {
+            VisualElement text = DocsText.Create(_item.Text, null, _context);
+            if (_item.Directives.Count == 0)
+            {
+                return text;
+            }
+            VisualElement column = new VisualElement();
+            column.Add(text);
+            foreach (DocsDirective directive in _item.Directives)
+            {
+                VisualElement drawn = _context.Host.RenderDirective(directive, _context);
+                if (drawn != null)
+                {
+                    column.Add(drawn);
+                }
+            }
+            return column;
         }
 
         private static VisualElement Step(string _number, VisualElement _content)
