@@ -109,3 +109,4 @@ The owner sets up Settings from a wiped SettingsStrangerTest (Unity 6.7) and not
 
 ## Docs
 64. **Play/Stop row not aligned** with the numbered steps above it: it sits at the page's left edge instead of under the step text. Indent it like the step content (and like the menu-path rows).
+65. **Chain look (owner's design for item 57).** On the page (not only the rail), a vertical chain: numbered circles joined by a line running down, one per required setup ("1 Settings", "2 Save System", "3 Game Management"), each with its button. A setup still to do: circle and line in a muted yellow, button active. When it finishes: circle animates to green with a tick, the line below turns green, and its button greys out (done). The next setup to do is the highlighted one. Header line: "To make sure Settings works, set these up."
