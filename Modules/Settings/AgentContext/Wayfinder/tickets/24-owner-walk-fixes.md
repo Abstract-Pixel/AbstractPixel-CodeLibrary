@@ -230,7 +230,7 @@ Unity's main toolbar cannot be captured or read (the Editor does not expose it),
 | 24 EventSystem in Quick start | PASS | Text is in `start-here.md` (read, not rendered). |
 | 31 Save files list | PASS | Builder still (`e-save-files.png`) looks right: numbered rows, thin separators, rounded tags. |
 | Tests | PASS | Settings EditMode 289 pass, 0 fail (copy, 6.7 b11). |
-| Lint | PASS | 0 errors on the changed Editor files. |
+| Lint | PASS, one fixed | `Editor/SceneSetup` had 11 scripts (limit 8): moved the toolbar scripts to `SceneSetup/Toolbar/` and the note scripts to `SceneSetup/Notes/` (git mv, GUIDs kept). SaveSystem asmdefs missing from the allowlist were reported when linting that folder: not part of batch E, not changed. |
 
 Fixed: the Scenes card said "No Settings Registry yet, so nothing to check in The open scene (not saved yet)." (capital "The" in the middle of a sentence). Now "No Settings Registry yet, so there is nothing to check in this scene." (`SceneSetupCard.cs`).
 The builder's no-Registry still (`e-67-page-noregistry.png`) shows a green "Settings start by themselves (the Registry is in Preloaded Assets)" line with no Registry: that came from a test project that still had the Preloaded entry; the code says "No Registry yet..." when there is none.
