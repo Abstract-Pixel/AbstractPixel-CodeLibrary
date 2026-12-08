@@ -253,3 +253,23 @@ Items 8, 9, 36 and the Quick start / "Menu without game management" update.
 | Compile | Lab (Unity 7 alpha) no errors. 6.7 clone not compiled for this batch (docs-only engine code, no version-specific API). | NOT RUN on 6.7 |
 
 Not done / follow-up: no still of the Save System and Game Management pages (same directive, same look); the breadcrumb is cut at narrow widths (shows "Set Up Save S…" at 900 px).
+
+## Batch F checker (2026-12-08, Opus, wiped copy of SettingsStrangerTest, Unity 6.7 b11)
+
+Opened the Settings docs window in the 6.7 Editor and expanded the pages (`f-check-quickstart.png`, `f-check-menu-without-gm.png`).
+
+| Item | Result | Notes |
+|---|---|---|
+| Compile in 6.7 | PASS | 0 errors. The 10 analyzer warnings are old (SaveSystem tests, `DocsEngineBoundaryTests` line 109 from November); none come from batch F. |
+| Docs tests and dead links | PASS | Documentation EditMode 148 pass, 0 fail, including `EveryLinkInEveryModulesDocsOpensAPage`. |
+| Menu-path rows | PASS | All four menu paths in the docs exist (`ExecuteMenuItem` true): Set Up Save System, Set Up Settings, Set Up Game Management (opened the Game Management setup window), Create Config. Rows draw inside their numbered step and the numbers run 1 to 5. |
+| Play/Stop row | PASS | Press Play and Stop Play on one row, grey line "Plays the open scene: E" (the scene open in the copy). |
+| Troubleshooting note | PASS (text) | "Unity messages that are not Settings" section is there. Not checked whether the message returns on b12. |
+| Quick start matches the 9-step setup | FAIL, fixed | Step 3 still said "Fill the menu. On 'The menu and Fill Rows', press Fill Rows on every tab now": that page was removed in batch C. Now "Choose your Settings. On 'Which Settings do you want?'...". Step 2 says the setup has nine steps and names "Pick the folder". Step 4 said the setup's last steps add the Opener and you drag the Back button in: now says the menu already has the Settings Menu Opener, drag your Settings button into Open Button, Back is found for you, and that "Where the menu goes" asks about game management. |
+| "Menu without game management" | FAIL, fixed | Said "The setup window's last steps do this for you". Now says a menu from the setup already has the Opener, which pages set it up, and that move 2 can be skipped. |
+| Other stale text | FAIL, fixed | `settings-page.md` still said "later steps walk you through Fill Rows" and "Next on 'The menu and Fill Rows'"; the Settings README said step 1 is "Create Settings". All updated to the 9-step names. |
+| Breadcrumb cut at narrow width | FAIL, fixed | The menu-path row cut the end ("...Save System > Set U"). Now cut at the start, so the menu item name stays visible; the tooltip has the full path (`DocsNewLayout.uss`). |
+
+Not done: the Game Management and Save System pages' rows were opened by menu path only, not looked at in the window. `menu-with-game-management.md` still says "six steps" for its own flow (a different flow, left as is).
+
+Batch F checker: PASS (4 fixed).

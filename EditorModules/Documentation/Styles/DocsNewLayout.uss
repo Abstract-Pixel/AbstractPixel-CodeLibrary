@@ -1736,6 +1736,8 @@
     flex-shrink: 1;
     overflow: hidden;
     white-space: nowrap;
+    text-overflow: ellipsis;
+    -unity-text-overflow-position: start;
     font-size: 12px;
     -unity-text-align: middle-left;
     opacity: 0.85;

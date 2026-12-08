@@ -10,7 +10,7 @@ Open **Tools > External Project Tools > Settings > Set Up Settings**. The [Setti
 
 1. **Create Settings:** pick a folder inside Assets. It makes your [Game Copy](term:game-copy): the Registry, the settings menu prefab, one Row prefab per Row type (slider, dropdown, toggle) and the description panel.
 2. It puts the Registry in Player Settings > Preloaded Assets, and adds an Ultra quality level if there is none.
-3. The later steps walk you through Fill Rows and the scene setup.
+3. The later steps let you pick your Settings (the setup builds one Row for each), say how the menu opens, and set up the scene.
 
 You restyle the Game Copy. The library's own originals never change.
 
@@ -38,7 +38,7 @@ Faster ways to the same thing:
 
 - After **+ Add Setting**, press **Add its Row to your menus** next to it. It fills every tab of your menu.
 - **Fill Rows on every tab** sits on card 3 (Menus) and card 5 (Your own look).
-- In the Settings setup window, **Next** on "The menu and Fill Rows" fills the Rows if you did not press the button.
+- In the Settings setup window, **Next** on "Which Settings do you want?" builds the Rows for the Settings you ticked. Going back and picking fewer removes the old Rows.
 
 A Row whose Setting cannot be found is hidden, not shown empty. The menu has an empty **Controls** tab for rebinding: put your rebinding UI under its "Controls Content - put your rebinding UI here" object. Fill Rows leaves that tab alone.
 

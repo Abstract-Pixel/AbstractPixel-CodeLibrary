@@ -12,7 +12,7 @@ Showing or hiding the menu means turning Content on or off. Content has gamepad 
 
 ## Open and close with the Settings Menu Opener
 
-The setup window's last steps do this for you. By hand it takes four moves:
+A menu made by the Settings setup already has the Settings Menu Opener on it, and the setup pages "Where the menu goes" and "How players move in the menu" set it up. By hand it takes four moves (skip move 2 when your menu came from the setup):
 
 1. Put the menu prefab from your Game Copy under your Canvas.
 2. On the menu, add the **Settings Menu Opener** component (**Add Component > Abstract Pixel > Settings > Settings Menu Opener**). It finds Content and the Back button by itself.

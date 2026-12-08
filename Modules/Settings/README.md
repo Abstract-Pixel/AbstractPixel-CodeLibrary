@@ -33,11 +33,12 @@ You do not put a manager in any scene. Settings start by themselves before the f
 
 ## 2. Set up (nine steps)
 
-1. Open **Tools > External Project Tools > Settings > Set Up Settings**. Press Next on step 1 ("Create Settings"), and
+1. Open **Tools > External Project Tools > Settings > Set Up Settings**. Press Next on step 1 ("Pick the folder"), and
    pick a folder inside Assets. This makes your **Game Copy**: the Registry, the settings menu prefab, one Row prefab
    per Row type (slider, dropdown, toggle) and the description panel. It puts the Registry in Player Settings >
    Preloaded Assets, and adds an Ultra quality level if there is none. The same window opens by itself once per Editor
    session while the project has no Game Copy.
+   Steps 2 and 6 below are also done by the setup: "Which Settings do you want?" lets you tick your Settings and builds one Row for each.
 2. Open **Project Settings > Abstract Pixel > Settings** (the Settings Page). Tick off the Settings your game does not
    want. Add your own with **Add Setting** (section 6).
 3. Click a Setting on the page to change its Default and limits.
