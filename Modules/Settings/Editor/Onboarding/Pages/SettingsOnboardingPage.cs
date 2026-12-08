@@ -11,9 +11,6 @@ namespace AbstractPixel.Settings.Editor
     /// </summary>
     internal abstract class SettingsOnboardingPage : OnboardingPage<SettingsOnboardingContext>
     {
-        private static readonly Color PreviewTextColor = new Color(0.82f, 0.82f, 0.82f, 0.85f);
-        private static readonly Color PreviewCodeColor = new Color(0.65f, 0.80f, 0.96f);
-
         protected abstract string Heading { get; }
 
         protected abstract string Intro { get; }
@@ -37,36 +34,35 @@ namespace AbstractPixel.Settings.Editor
             BuildBody(root.Q<VisualElement>("pageBody"), context);
         }
 
-        protected static Label Note(string text)
+        /// <summary>A must-read hint in the shared note box. Put it at the bottom of the page.</summary>
+        protected static VisualElement Note(string text)
         {
-            Label note = new Label(text);
-            note.AddToClassList("settings-ob-note");
-            return note;
+            return OnboardingNote.Create(text);
         }
 
-        /// <summary>
-        /// One line in the steps rail. Styled here, not in the USS: the rail belongs to the window, so the page's stylesheet
-        /// never reaches it, and without white-space normal long text is cut off at the rail's edge.
-        /// </summary>
-        protected static void PreviewLine(VisualElement preview, string text, bool isCode)
+        /// <summary>A plain line of text in the page body.</summary>
+        protected static Label Line(string text)
         {
             Label line = new Label(text);
-            line.style.fontSize = 11;
-            line.style.whiteSpace = WhiteSpace.Normal;
-            line.style.marginBottom = 3;
-            line.style.color = isCode ? PreviewCodeColor : PreviewTextColor;
-            preview.Add(line);
+            line.AddToClassList("settings-ob-row");
+            return line;
         }
 
-        /// <summary>A path, one folder per line, because a path has no spaces to wrap at in the narrow rail.</summary>
+        /// <summary>One line in the steps rail: plain text, or a file with an icon when isCode is true.</summary>
+        protected static void PreviewLine(VisualElement preview, string text, bool isCode)
+        {
+            if (isCode)
+            {
+                OnboardingPreview.File(preview, text);
+                return;
+            }
+            OnboardingPreview.Text(preview, text);
+        }
+
+        /// <summary>A folder or file path on one line.</summary>
         protected static void PreviewPath(VisualElement preview, string path)
         {
-            string[] parts = path.Split('/');
-            for (int index = 0; index < parts.Length; index++)
-            {
-                bool isLast = index == parts.Length - 1;
-                PreviewLine(preview, parts[index] + (isLast ? string.Empty : "/"), true);
-            }
+            OnboardingPreview.Folder(preview, path);
         }
 
         protected static Button SelectButton(string text, string assetPath)

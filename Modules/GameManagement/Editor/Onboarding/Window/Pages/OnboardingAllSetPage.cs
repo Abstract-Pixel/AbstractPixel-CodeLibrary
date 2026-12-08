@@ -29,6 +29,7 @@ namespace AbstractPixel.GameManagement.Editor
         {
             VisualElement container = _root.Q<VisualElement>("allSetContainer");
             OnboardingResult result = _context.Result;
+            container.Add(OnboardingTick.Create(string.Empty));
             if (result.ToDo.Count == 0)
             {
                 bool madeMenus = _context.Choices.NewMenus().Count > 0;

@@ -1,3 +1,4 @@
+using AbstractPixel.EditorModules.Onboarding;
 using AbstractPixel.Core.Editor.UI;
 using UnityEditor;
 using UnityEngine.UIElements;
@@ -29,6 +30,7 @@ namespace AbstractPixel.SaveSystem.Editor
 
         protected override void BuildBody(VisualElement body, SaveOnboardingContext context)
         {
+            body.Add(OnboardingTick.Create(string.Empty));
             body.Add(Note("Change any of this later in Project Settings > Abstract Pixel > Save System. Run this setup again from there if you want."));
             VisualElement buttons = EditorUI.Row();
             buttons.Add(EditorUI.Button("Open the settings page", "Opens Project Settings at the Save System page", () => SettingsService.OpenProjectSettings(SaveSettingsProvider.PagePath)));

@@ -84,13 +84,19 @@ namespace AbstractPixel.SaveSystem.Editor
         public override void BuildPreview(VisualElement preview, SaveOnboardingContext context)
         {
             PreviewLine(preview, context.Config.SaveFileList.Count + " save files in the config.", false);
-            PreviewLine(preview, "Classes in GameSaveFiles:", false);
+            bool wroteHeading = false;
             foreach (SaveFileDefinition row in context.Config.SaveFileList)
             {
-                if (row.IsGameSaveFile)
+                if (!row.IsGameSaveFile)
                 {
-                    PreviewLine(preview, SaveFileDefinition.ClassNameFor(row.Name), true);
+                    continue;
                 }
+                if (!wroteHeading)
+                {
+                    PreviewLine(preview, "Classes in GameSaveFiles:", false);
+                    wroteHeading = true;
+                }
+                PreviewLine(preview, SaveFileDefinition.ClassNameFor(row.Name), true);
             }
         }
     }

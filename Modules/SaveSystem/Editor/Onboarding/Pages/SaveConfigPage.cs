@@ -33,7 +33,8 @@ namespace AbstractPixel.SaveSystem.Editor
 
         protected override void BuildBody(VisualElement body, SaveOnboardingContext context)
         {
-            TextField folder = new TextField("Folder");
+            TextField folder = new TextField("Folder for your save config");
+            folder.tooltip = "The config is one asset that holds your save settings. It is created in this folder.";
             folder.value = context.Folder;
             HelpBox problem = new HelpBox(string.Empty, HelpBoxMessageType.Warning);
             problem.style.display = DisplayStyle.None;
@@ -49,11 +50,6 @@ namespace AbstractPixel.SaveSystem.Editor
             body.Add(folder);
             body.Add(problem);
             body.Add(Note("The config is also added to Player Settings > Preloaded Assets, so a build can find it in any folder."));
-
-            Toggle dontShow = new Toggle("Do not open this setup by itself again");
-            dontShow.value = SaveOnboardingAutoOpen.OpenOnce.IsTurnedOff;
-            dontShow.RegisterValueChangedCallback(change => SaveOnboardingAutoOpen.OpenOnce.IsTurnedOff = change.newValue);
-            body.Add(dontShow);
         }
 
         public override bool Leave(VisualElement root, SaveOnboardingContext context)

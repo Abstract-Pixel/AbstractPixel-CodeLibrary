@@ -25,8 +25,9 @@ namespace AbstractPixel.SaveSystem.Editor
             body.Add(SettingField(context, "SaveOnQuit", "Save on quit"));
             body.Add(SettingField(context, "SaveOnFocusLoss", "Save on focus loss"));
             body.Add(SettingField(context, "SaveOnSceneUnload", "Save on scene unload"));
-            body.Add(SettingField(context, "AutosaveIntervalMinutes", "Autosave minutes"));
-            body.Add(Note("Autosave minutes 0 means no timer."));
+            VisualElement minutes = SettingField(context, "AutosaveIntervalMinutes", "Autosave minutes");
+            minutes.tooltip = "0 means no timer.";
+            body.Add(minutes);
         }
 
         public override void BuildPreview(VisualElement preview, SaveOnboardingContext context)

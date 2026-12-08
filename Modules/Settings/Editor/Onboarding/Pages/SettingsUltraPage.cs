@@ -26,8 +26,8 @@ namespace AbstractPixel.Settings.Editor
                 AssetDatabase.SaveAssets();
                 context.Result = new CreateSettingsResult(context.Result.Copy, ultra);
             }
-            body.Add(Note(context.Result.UltraLine ?? "Ultra was already a quality level. Nothing changed."));
-            body.Add(Note("See it in Project Settings > Quality."));
+            body.Add(Line(context.Result.UltraLine ?? "Ultra was already a quality level. Nothing changed."));
+            body.Add(Line("See it in Project Settings > Quality."));
         }
 
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)

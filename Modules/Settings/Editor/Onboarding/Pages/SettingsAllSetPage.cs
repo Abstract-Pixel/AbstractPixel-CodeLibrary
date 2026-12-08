@@ -1,3 +1,4 @@
+using AbstractPixel.EditorModules.Onboarding;
 using UnityEditor;
 using UnityEngine.UIElements;
 
@@ -23,7 +24,8 @@ namespace AbstractPixel.Settings.Editor
 
         protected override void BuildBody(VisualElement body, SettingsOnboardingContext context)
         {
-            body.Add(Note(CreateSettings.Summary(context.Result, context.RowsFilled)));
+            body.Add(OnboardingTick.Create(string.Empty));
+            body.Add(Line(CreateSettings.Summary(context.Result, context.RowsFilled)));
             VisualElement buttons = ButtonRow();
             buttons.Add(ActionButton("Open the Settings Page", "Opens Project Settings at the Settings page", () => SettingsService.OpenProjectSettings(SettingsPageProvider.PAGE_PATH)));
             buttons.Add(ActionButton("See every Setting", "Opens the Settings catalog in the documentation", () => SettingsDocs.Open(SettingsDocTopics.CATALOG)));

@@ -53,6 +53,11 @@ namespace AbstractPixel.Settings.Editor
             return new OnboardingWelcome("Give your game a Settings menu (graphics, audio, controls) in a few clicks.");
         }
 
+        protected override OnboardingOpenOnce CreateOpenOnce()
+        {
+            return SettingsOnboardingAutoOpen.OpenOnce;
+        }
+
         protected override SettingsOnboardingContext CreateContext()
         {
             SettingsOnboardingContext context = new SettingsOnboardingContext();

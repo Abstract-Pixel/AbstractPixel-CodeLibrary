@@ -23,12 +23,13 @@ namespace AbstractPixel.Settings.Editor
 
         protected override string Intro
         {
-            get { return "Your Settings are copied here: the Registry (the list of every Setting), the menu, its Rows and the description panel."; }
+            get { return "Choose where the copies of the Settings files go."; }
         }
 
         protected override void BuildBody(VisualElement body, SettingsOnboardingContext context)
         {
-            TextField folder = new TextField("Folder");
+            TextField folder = new TextField("Folder for your Settings files");
+            folder.tooltip = "Your Settings are copied here: the Registry (the list of every Setting), the menu, its Rows and the description panel.";
             folder.value = context.Folder;
             HelpBox problem = new HelpBox(string.Empty, HelpBoxMessageType.Warning);
             problem.style.display = DisplayStyle.None;
@@ -44,11 +45,6 @@ namespace AbstractPixel.Settings.Editor
             body.Add(folder);
             body.Add(problem);
             body.Add(Note("The Registry is added to Player Settings > Preloaded Assets, so a build finds it in any folder."));
-
-            Toggle dontShow = new Toggle("Do not open this setup by itself again");
-            dontShow.value = SettingsOnboardingAutoOpen.OpenOnce.IsTurnedOff;
-            dontShow.RegisterValueChangedCallback(change => SettingsOnboardingAutoOpen.OpenOnce.IsTurnedOff = change.newValue);
-            body.Add(dontShow);
         }
 
         public override bool Leave(VisualElement root, SettingsOnboardingContext context)
@@ -61,11 +57,11 @@ namespace AbstractPixel.Settings.Editor
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)
         {
             PreviewLine(preview, "Makes in the folder", false);
-            PreviewPath(preview, context.Folder);
+            PreviewPath(preview, context.Folder + "/");
             PreviewLine(preview, "these files:", false);
             PreviewLine(preview, GameCopyMaker.REGISTRY_NAME, true);
             PreviewLine(preview, GameCopyMaker.MENU_NAME, true);
-            PreviewLine(preview, GameCopyMaker.ROWS_FOLDER + "/ (4 Rows, description panel)", true);
+            PreviewLine(preview, GameCopyMaker.ROWS_FOLDER + "/", true);
         }
 
         private static void CreateFolder(string folder)

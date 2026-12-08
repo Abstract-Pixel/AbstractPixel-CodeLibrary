@@ -6,7 +6,7 @@
 <ui:VisualElement class="gm-pill-row" name="pillHost" />
 <ui:VisualElement class="gm-separator" />
 <ui:VisualElement class="gm-content-inner">
-<ui:Label text="How to set up each menu" class="gm-page-header" />
+<ui:Label text="How to set up each menu" class="gm-page-header ob-page-title" />
 <ui:Label text="Copy the library&apos;s menu, or use one you made." class="gm-page-line" />
 <ui:VisualElement name="pathContainer" />
 </ui:VisualElement>

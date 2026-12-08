@@ -46,3 +46,20 @@ Test setup note: Unity only passes keyboard and UI input while the Editor is foc
 
 Tests run in SettingsStrangerTest: Settings edit-mode all pass; Game Management 591 pass, 5 fail. The 5 are not from this batch: `EveryPublicMemberHasAComment` names `OnboardingWindow.CreateWindowAccent` (the shared-window batch), and 4 onboarding tests read the owner's existing Settings copy in that project (same kind as the two the final audit logged in the Lab).
 Not committed (not mine): `Minimal Game.unity`, `BaseUiDropDownSetting.prefab`, `BaseUiSliderSetting.prefab` and notes edits already in the working tree.
+
+## Batch B builder
+
+Lab Editor (Unity 7) compiles with no errors and no new warnings. Stills are in `tickets/24-stills/` (`b-*.png`).
+
+| Item | Result | Evidence |
+|---|---|---|
+| 11 resizable | PASS | Settings first page at 560x560 and 1100x800; Save and GM at 560 |
+| 12/30 "What this step changes" | PASS | Folder on one wrapping line, files as a list with icons (Settings first page) |
+| 7/13 note box | PASS | Icon, tint, fade-in box, under the page body (Settings, Save) |
+| 14 step number in main page | PASS Settings, Save. GM: its first page is Welcome, so no step line there; not checked on a later GM page | stills |
+| 15/29 Do not show again | PASS Settings, Save (welcome screen, tooltip). GM keeps its own "Don't show again" | b-*-welcome-small.png |
+| 16 tooltips instead of notes | PASS (autosave minutes, folder fields) | code, Save/Settings pages |
+| 17 self-explaining labels | PASS ("Folder for your Settings files", "Folder for your save config") | stills |
+| 23 green tick | PASS Save All set (still). Settings All set: NOT SHOWN, my probe jumps past the Create step so the page throws; it uses the same tick code. GM All set: same, not shown | b-save-allset-large.png |
+| 28 Save text like Settings | PASS after removing Save's extra "Set up Save System" banner; empty "Classes in GameSaveFiles:" heading now hidden | b-save-first-small.png |
+| 6.7 Editor compile | NOT RUN: the 6.7 Editor was in Play mode for the batch A checker | needs a check later |

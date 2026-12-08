@@ -21,10 +21,10 @@ namespace AbstractPixel.Settings.Editor
             if (copy.WasAlreadyThere)
             {
                 string madeBy = copy.MadeByGameManagement ? "game management onboarding" : "Settings setup";
-                body.Add(Note("Settings was already set up by " + madeBy + ", so nothing new was copied."));
+                body.Add(Line("Settings was already set up by " + madeBy + ", so nothing new was copied."));
             }
-            body.Add(Note("Registry: " + copy.RegistryPath + ". It is in Preloaded Assets, so the game finds it."));
-            body.Add(Note("Settings Menu: " + copy.MenuPath + ", with its Rows and description panel."));
+            body.Add(Line("Registry: " + copy.RegistryPath + ". It is in Preloaded Assets, so the game finds it."));
+            body.Add(Line("Settings Menu: " + copy.MenuPath + ", with its Rows and description panel."));
             VisualElement buttons = ButtonRow();
             buttons.Add(SelectButton("Select the Registry", copy.RegistryPath));
             buttons.Add(SelectButton("Select the menu", copy.MenuPath));

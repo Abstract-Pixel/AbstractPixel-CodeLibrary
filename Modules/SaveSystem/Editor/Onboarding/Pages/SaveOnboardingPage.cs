@@ -25,7 +25,6 @@ namespace AbstractPixel.SaveSystem.Editor
 
         public override void Wire(VisualElement root, SaveOnboardingContext context)
         {
-            root.Q<VisualElement>("headerHost").Add(ModuleHeader.Build("Set up Save System", SaveSystemBranding.Accent, new FloppyDiskIcon(SaveSystemBranding.Accent, 22)));
             root.Q<Label>("pageTitle").text = Heading;
             root.Q<Label>("pageLine").text = Intro;
             BuildBody(root.Q<VisualElement>("pageBody"), context);
@@ -43,29 +42,26 @@ namespace AbstractPixel.SaveSystem.Editor
             return field;
         }
 
-        protected static Label Note(string text)
+        /// <summary>A must-read hint in the shared note box. Put it at the bottom of the page.</summary>
+        protected static VisualElement Note(string text)
         {
-            Label note = new Label(text);
-            note.AddToClassList("save-ob-note");
-            return note;
+            return OnboardingNote.Create(text);
         }
 
         protected static void PreviewLine(VisualElement preview, string text, bool isCode)
         {
-            Label line = new Label(text);
-            line.AddToClassList(isCode ? "save-ob-preview-code" : "save-ob-preview-line");
-            preview.Add(line);
+            if (isCode)
+            {
+                OnboardingPreview.File(preview, text);
+                return;
+            }
+            OnboardingPreview.Text(preview, text);
         }
 
-        /// <summary>A path, one folder per line, because a long path does not wrap by itself in the narrow preview.</summary>
+        /// <summary>A folder or file path on one line.</summary>
         protected static void PreviewPath(VisualElement preview, string path)
         {
-            string[] parts = path.Split('/');
-            for (int index = 0; index < parts.Length; index++)
-            {
-                bool isLast = index == parts.Length - 1;
-                PreviewLine(preview, parts[index] + (isLast ? string.Empty : "/"), true);
-            }
+            OnboardingPreview.Folder(preview, path);
         }
 
         internal static string ConfigPathFor(string folder)

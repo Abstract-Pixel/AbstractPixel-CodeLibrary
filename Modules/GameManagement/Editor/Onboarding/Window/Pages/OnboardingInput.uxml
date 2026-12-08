@@ -6,7 +6,7 @@
 <ui:VisualElement class="gm-pill-row" name="pillHost" />
 <ui:VisualElement class="gm-separator" />
 <ui:VisualElement class="gm-content-inner">
-<ui:Label text="Input" class="gm-page-header" />
+<ui:Label text="Input" class="gm-page-header ob-page-title" />
 <ui:Label text="This is the input asset every state uses unless it picks its own." class="gm-page-line" />
 <ui:VisualElement name="inputHelpHost" />
 <ui:VisualElement class="gm-card gm-card-flat"><ui:DropdownField name="inputSourceDropdown" label="Input source" choices="None,Project-wide actions,Chosen asset" index="0" /><uie:ObjectField name="inputasset-chosen" label="Input actions" class="gm-hidden" /></ui:VisualElement>

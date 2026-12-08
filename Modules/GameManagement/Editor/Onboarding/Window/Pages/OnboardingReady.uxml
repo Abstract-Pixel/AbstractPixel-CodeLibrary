@@ -6,7 +6,7 @@
 <ui:VisualElement class="gm-pill-row" name="pillHost" />
 <ui:VisualElement class="gm-separator" />
 <ui:VisualElement class="gm-content-inner">
-<ui:Label text="Ready" class="gm-page-header" />
+<ui:Label text="Ready" class="gm-page-header ob-page-title" />
 <ui:Label text="This is what will be made." class="gm-page-line" />
 <ui:VisualElement class="gm-card gm-card-flat" name="readyCard"><ui:VisualElement name="readyContainer" /></ui:VisualElement>
 <ui:Label text="Change these later in Project Settings &#8250; Abstract Pixel &#8250; Game Management." class="gm-hint gm-later" />

@@ -1,0 +1,19 @@
+/* Shared look for every setup window (Settings, Save System, Game Management). Added to the window root by the engine. */
+.ob-step-header { font-size: 11px; opacity: 0.65; margin-top: 8px; white-space: normal; }
+.ob-note { flex-direction: row; align-items: flex-start; margin: 10px 0 4px 0; padding: 6px 8px; border-width: 1px; border-radius: 4px; opacity: 0; transition-property: opacity; transition-duration: 0.45s; }
+.ob-note--shown { opacity: 1; }
+.ob-note--info { background-color: rgba(70, 130, 200, 0.16); border-color: rgba(70, 130, 200, 0.45); }
+.ob-note--warning { background-color: rgba(220, 170, 50, 0.16); border-color: rgba(220, 170, 50, 0.50); }
+.ob-note__icon { width: 16px; height: 16px; margin-right: 6px; margin-top: 1px; flex-shrink: 0; }
+.ob-note__text { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 11px; white-space: normal; }
+.ob-preview-text { font-size: 11px; white-space: normal; margin-bottom: 3px; color: rgba(210, 210, 210, 0.85); }
+.ob-preview-folder { font-size: 11px; white-space: normal; margin-bottom: 4px; color: rgb(165, 205, 245); }
+.ob-preview-file { flex-direction: row; align-items: center; margin-bottom: 2px; }
+.ob-preview-file__icon { width: 14px; height: 14px; margin-right: 4px; flex-shrink: 0; }
+.ob-preview-file__name { font-size: 11px; white-space: normal; flex-shrink: 1; min-width: 0; color: rgb(165, 205, 245); }
+.ob-tick-row { align-items: center; margin: 14px 0; }
+.ob-tick { width: 64px; height: 64px; border-radius: 32px; background-color: rgb(60, 180, 90); align-items: center; justify-content: center; scale: 0.2 0.2; opacity: 0; transition-property: scale, opacity; transition-duration: 0.5s; transition-timing-function: ease-out-back; }
+.ob-tick--shown { scale: 1 1; opacity: 1; }
+.ob-tick__mark { font-size: 36px; -unity-font-style: bold; color: white; -unity-text-align: middle-center; }
+.ob-tick__label { font-size: 16px; -unity-font-style: bold; margin-top: 8px; }
+.ob-welcome-option { margin-top: 18px; max-width: 460px; }

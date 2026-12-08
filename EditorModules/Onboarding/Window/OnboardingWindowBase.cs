@@ -12,6 +12,8 @@ namespace AbstractPixel.EditorModules.Onboarding
     /// </summary>
     public abstract class OnboardingWindowBase<TContext> : EditorWindow where TContext : OnboardingContextBase
     {
+        private const string SHARED_STYLE_PATH = "Packages/com.abstractpixel.library/EditorModules/Onboarding/Window/OnboardingShared.uss";
+
         private OnboardingSteps steps;
         private TContext context;
         private OnboardingStepsRail rail;
@@ -31,6 +33,15 @@ namespace AbstractPixel.EditorModules.Onboarding
 
         /// <summary>A welcome screen shown before step 1. The default is none, so a window only gets one when its module asks.</summary>
         protected virtual OnboardingWelcome CreateWelcome()
+        {
+            return null;
+        }
+
+        /// <summary>
+        /// The module's "open by itself" switch. When a module gives one, its welcome screen shows the "Do not show again" tick,
+        /// so the choice sits on the first screen and not in the middle of a step. The default is none.
+        /// </summary>
+        protected virtual OnboardingOpenOnce CreateOpenOnce()
         {
             return null;
         }
@@ -110,10 +121,11 @@ namespace AbstractPixel.EditorModules.Onboarding
         {
             rootVisualElement.Clear();
             rootVisualElement.style.flexDirection = FlexDirection.Column;
+            rootVisualElement.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>(SHARED_STYLE_PATH));
             if (showingWelcome)
             {
                 rail = null;
-                rootVisualElement.Add(OnboardingWelcomeScreen.Build(CreateWelcome(), ModuleName, CreatePillIcon(), CreatePillAccent(), StartSteps));
+                rootVisualElement.Add(OnboardingWelcomeScreen.Build(CreateWelcome(), ModuleName, CreatePillIcon(), CreatePillAccent(), CreateOpenOnce(), StartSteps));
                 OnboardingAccent.Apply(rootVisualElement, CreateWindowAccent());
                 return;
             }
@@ -133,6 +145,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             }
             OnboardingPageLoader.Load(pageHost, PageFolder, page.Template, ModuleName, page.LargeHeader, CreatePillIcon(), CreatePillAccent());
             page.Wire(rootVisualElement, context);
+            ShowStepNumberAboveTitle();
 
             Label step = rootVisualElement.Q<Label>("stepLabel");
             if (step != null)
@@ -147,6 +160,22 @@ namespace AbstractPixel.EditorModules.Onboarding
             next.clicked += GoNext;
             OnboardingAccent.Apply(rootVisualElement, CreateWindowAccent());
             RefreshFooter();
+        }
+
+        // The big page shows its step number next to the title, matching the steps list.
+        private void ShowStepNumberAboveTitle()
+        {
+            Label title = rootVisualElement.Q<Label>("pageTitle") ?? rootVisualElement.Q<Label>(className: "ob-page-title");
+            if (title == null || title.parent == null)
+            {
+                return;
+            }
+            // A title that sits in a header row gets the number above the whole row.
+            VisualElement anchor = title.parent.ClassListContains("ob-header-row") ? title.parent : title;
+            Label header = new Label(UseStepsRail ? steps.ListProgressText : steps.ProgressText);
+            header.name = "stepHeader";
+            header.AddToClassList("ob-step-header");
+            anchor.parent.Insert(anchor.parent.IndexOf(anchor), header);
         }
 
         private void RefreshFooter()

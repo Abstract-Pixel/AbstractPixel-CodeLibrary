@@ -6,7 +6,7 @@
 <ui:VisualElement class="gm-pill-row" name="pillHost" />
 <ui:VisualElement class="gm-separator" />
 <ui:VisualElement class="gm-content-inner">
-<ui:VisualElement class="gm-header-row-centered"><ui:Label text="All set" class="gm-page-header" /><ui:VisualElement class="gm-tick-circle"><ui:Label text="&#10003;" class="gm-tick-mark" /></ui:VisualElement></ui:VisualElement>
+<ui:VisualElement class="gm-header-row-centered ob-header-row"><ui:Label text="All set" class="gm-page-header ob-page-title" /></ui:VisualElement>
 <ui:Label text="Everything above is ready. A few things below still need your hands before Game Management can run." class="gm-page-line" />
 <ui:VisualElement name="allSetContainer" />
 </ui:VisualElement>

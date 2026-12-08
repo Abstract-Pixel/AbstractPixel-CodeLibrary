@@ -39,6 +39,11 @@ namespace AbstractPixel.SaveSystem.Editor
             get { return true; }
         }
 
+        protected override OnboardingOpenOnce CreateOpenOnce()
+        {
+            return SaveOnboardingAutoOpen.OpenOnce;
+        }
+
         protected override OnboardingWelcome CreateWelcome()
         {
             return new OnboardingWelcome("Save your players' progress in a few clicks. This takes about a minute.");

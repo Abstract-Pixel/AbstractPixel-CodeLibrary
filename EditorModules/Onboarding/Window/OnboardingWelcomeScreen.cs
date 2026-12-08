@@ -8,7 +8,7 @@ namespace AbstractPixel.EditorModules.Onboarding
     /// <summary>Builds the welcome screen: logo, the module pill, one line and a Start button.</summary>
     internal static class OnboardingWelcomeScreen
     {
-        internal static VisualElement Build(OnboardingWelcome _welcome, string _moduleName, VisualElement _pillIcon, Color? _pillAccent, Action _start)
+        internal static VisualElement Build(OnboardingWelcome _welcome, string _moduleName, VisualElement _pillIcon, Color? _pillAccent, OnboardingOpenOnce _openOnce, Action _start)
         {
             VisualElement screen = new VisualElement();
             screen.name = "welcomeScreen";
@@ -46,12 +46,27 @@ namespace AbstractPixel.EditorModules.Onboarding
             start.style.fontSize = 13;
             screen.Add(start);
 
+            if (_openOnce != null)
+            {
+                screen.Add(DoNotShowAgain(_openOnce, _moduleName));
+            }
+
             // Focus needs the panel, so it waits until the screen is shown. Then Enter presses Start.
             screen.RegisterCallback<AttachToPanelEvent>(_attachEvent =>
             {
                 start.schedule.Execute(() => start.Focus());
             });
             return screen;
+        }
+
+        private static Toggle DoNotShowAgain(OnboardingOpenOnce _openOnce, string _moduleName)
+        {
+            Toggle toggle = new Toggle("Do not show again");
+            toggle.AddToClassList("ob-welcome-option");
+            toggle.tooltip = "Ticked: this window never opens by itself again, even if " + _moduleName + " is not set up. You can still open it from the menu.";
+            toggle.SetValueWithoutNotify(_openOnce.IsTurnedOff);
+            toggle.RegisterValueChangedCallback(_change => _openOnce.IsTurnedOff = _change.newValue);
+            return toggle;
         }
     }
 }

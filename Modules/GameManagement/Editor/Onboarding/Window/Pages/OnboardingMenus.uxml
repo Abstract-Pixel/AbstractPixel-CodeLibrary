@@ -6,7 +6,7 @@
 <ui:VisualElement class="gm-pill-row" name="pillHost" />
 <ui:VisualElement class="gm-separator" />
 <ui:VisualElement class="gm-content-inner">
-<ui:Label text="Which menus?" class="gm-page-header" />
+<ui:Label text="Which menus?" class="gm-page-header ob-page-title" />
 <ui:Label text="Each one you pick gets a state with the sample&apos;s defaults." class="gm-page-line" />
 <ui:VisualElement class="gm-choice-card gm-selected" enabled="false"><ui:Label text="1" class="gm-box-index" /><ui:Toggle text="Play" value="true" name="toggle-play" class="gm-choice-title" /><ui:Label text="Always made" class="gm-choice-line" /></ui:VisualElement>
 <ui:VisualElement class="gm-choice-card gm-selected"><ui:Label text="2" class="gm-box-index" /><ui:Toggle text="Main Menu" value="true" name="toggle-mainmenu" class="gm-choice-title" /><ui:Label text="The first screen. Play starts the game from here." class="gm-choice-line" /></ui:VisualElement>

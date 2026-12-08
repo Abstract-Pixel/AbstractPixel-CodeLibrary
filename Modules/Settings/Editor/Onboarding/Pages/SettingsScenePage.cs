@@ -17,8 +17,8 @@ namespace AbstractPixel.Settings.Editor
 
         protected override void BuildBody(VisualElement body, SettingsOnboardingContext context)
         {
-            body.Add(Note("With game management: its setup uses this same menu as the Settings screen and opens it for you. It never makes a second menu."));
-            body.Add(Note("Without game management: turn the menu on from your own button, for example an Options button."));
+            body.Add(Line("With game management: its setup uses this same menu as the Settings screen and opens it for you. It never makes a second menu."));
+            body.Add(Line("Without game management: turn the menu on from your own button, for example an Options button."));
             body.Add(SelectButton("Select the menu", context.Result.Copy.MenuPath));
         }
 
