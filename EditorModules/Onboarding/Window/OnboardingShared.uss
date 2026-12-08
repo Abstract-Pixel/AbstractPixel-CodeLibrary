@@ -1,5 +1,5 @@
 /* Shared look for every setup window (Settings, Save System, Game Management). Added to the window root by the engine. */
-.ob-step-header { font-size: 11px; opacity: 0.65; margin-top: 8px; white-space: normal; }
+.ob-step-circle { position: absolute; top: 14px; left: 14px; width: 26px; height: 26px; border-radius: 13px; background-color: rgb(88, 140, 212); color: rgb(255, 255, 255); -unity-font-style: bold; font-size: 13px; -unity-text-align: middle-center; padding: 0; margin: 0; }
 .ob-note { flex-direction: row; align-items: flex-start; margin: 10px 0 4px 0; padding: 6px 8px; border-width: 1px; border-radius: 4px; opacity: 0; transition-property: opacity; transition-duration: 0.45s; }
 .ob-note--shown { opacity: 1; }
 .ob-note--info { background-color: rgba(70, 130, 200, 0.16); border-color: rgba(70, 130, 200, 0.45); }

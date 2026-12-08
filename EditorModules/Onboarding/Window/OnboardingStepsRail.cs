@@ -10,7 +10,12 @@ namespace AbstractPixel.EditorModules.Onboarding
     /// </summary>
     internal sealed class OnboardingStepsRail : VisualElement
     {
-        private const float RailWidth = 168;
+        private const float DefaultWidth = 168;
+        private const float LowestWidth = 140;
+        private const float HighestWidth = 420;
+        private const string WidthKey = "AbstractPixel.Onboarding.RailWidth";
+
+        private readonly ScrollView scroll;
         private static readonly Color PanelColor = new Color(0f, 0f, 0f, 0.22f);
         private static readonly Color TickColor = new Color(0.30f, 0.75f, 0.40f);
         private static readonly Color MutedText = new Color(0.82f, 0.82f, 0.82f, 0.62f);
@@ -21,7 +26,6 @@ namespace AbstractPixel.EditorModules.Onboarding
         internal OnboardingStepsRail(OnboardingSteps _steps, Color? _accent)
         {
             name = "stepsRail";
-            style.width = RailWidth;
             style.flexShrink = 0;
             style.backgroundColor = PanelColor;
             style.paddingTop = 12;
@@ -29,11 +33,10 @@ namespace AbstractPixel.EditorModules.Onboarding
             style.paddingLeft = 10;
             style.paddingRight = 10;
 
-            ScrollView scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
-            // Without a fixed width the labels inside a scroll view never wrap and long text is cut off.
-            scroll.contentContainer.style.width = RailWidth - 20;
             Add(scroll);
+            SetWidth(UnityEditor.EditorPrefs.GetFloat(WidthKey, DefaultWidth));
 
             Label heading = new Label("STEPS");
             heading.style.fontSize = 10;
@@ -59,6 +62,46 @@ namespace AbstractPixel.EditorModules.Onboarding
             PreviewHost = new VisualElement();
             PreviewHost.name = "stepsPreview";
             scroll.Add(PreviewHost);
+        }
+
+        /// <summary>Sets the panel's width within its limits and remembers it for every setup window.</summary>
+        internal void SetWidth(float _width)
+        {
+            float width = Mathf.Clamp(_width, LowestWidth, HighestWidth);
+            style.width = width;
+            // Without a fixed width the labels inside a scroll view never wrap and long text is cut off.
+            scroll.contentContainer.style.width = width - 20;
+            UnityEditor.EditorPrefs.SetFloat(WidthKey, width);
+        }
+
+        /// <summary>A thin bar on the panel's right edge: dragging it resizes the panel.</summary>
+        internal VisualElement CreateResizeHandle()
+        {
+            VisualElement handle = new VisualElement();
+            handle.name = "stepsRailResize";
+            handle.style.width = 5;
+            handle.style.flexShrink = 0;
+            handle.style.backgroundColor = new Color(1f, 1f, 1f, 0.06f);
+            handle.tooltip = "Drag to resize the steps list.";
+            bool dragging = false;
+            handle.RegisterCallback<PointerDownEvent>(_down =>
+            {
+                dragging = true;
+                handle.CapturePointer(_down.pointerId);
+            });
+            handle.RegisterCallback<PointerMoveEvent>(_move =>
+            {
+                if (dragging)
+                {
+                    SetWidth(resolvedStyle.width + _move.deltaPosition.x);
+                }
+            });
+            handle.RegisterCallback<PointerUpEvent>(_up =>
+            {
+                dragging = false;
+                handle.ReleasePointer(_up.pointerId);
+            });
+            return handle;
         }
 
         private static VisualElement StepRow(OnboardingPage _page, int _number, OnboardingSteps _steps, Color? _accent)

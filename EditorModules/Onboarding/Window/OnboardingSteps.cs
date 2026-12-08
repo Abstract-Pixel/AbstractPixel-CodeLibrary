@@ -60,6 +60,18 @@ namespace AbstractPixel.EditorModules.Onboarding
             get { return "Step " + (all.IndexOf(Current) + 1) + " of " + all.Count; }
         }
 
+        /// <summary>The current step's place in the steps list, from 1.</summary>
+        public int ListNumber
+        {
+            get { return all.IndexOf(Current) + 1; }
+        }
+
+        /// <summary>The current step's place among the steps shown in this run, from 1.</summary>
+        public int ShownNumber
+        {
+            get { return currentIndex + 1; }
+        }
+
         public bool CanGoBack
         {
             get { return currentIndex > 0 && Current.BackAllowed; }

@@ -135,7 +135,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             VisualElement pageHost = UseStepsRail ? AddRailAndPageHost() : rootVisualElement;
             OnboardingPageLoader.Load(pageHost, PageFolder, page.Template, ModuleName, page.LargeHeader, CreatePillIcon(), CreatePillAccent());
             page.Wire(rootVisualElement, context);
-            ShowStepNumberAboveTitle();
+            pageHost.Add(StepCircle());
 
             Label step = rootVisualElement.Q<Label>("stepLabel");
             if (step != null)
@@ -170,6 +170,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             rail = new OnboardingStepsRail(steps, CreateWindowAccent());
             rootVisualElement.style.flexDirection = FlexDirection.Row;
             rootVisualElement.Add(rail);
+            rootVisualElement.Add(rail.CreateResizeHandle());
             VisualElement pageHost = new VisualElement();
             pageHost.style.flexGrow = 1;
             pageHost.style.flexShrink = 1;
@@ -178,20 +179,21 @@ namespace AbstractPixel.EditorModules.Onboarding
             return pageHost;
         }
 
-        // The big page shows its step number next to the title, matching the steps list.
-        private void ShowStepNumberAboveTitle()
+        // The step number as a circle in the window's accent, top left above the separator, like the steps list's marker.
+        // The footer already says "Step N of M" in words, so the page shows only the number.
+        private VisualElement StepCircle()
         {
-            Label title = rootVisualElement.Q<Label>("pageTitle") ?? rootVisualElement.Q<Label>(className: "ob-page-title");
-            if (title == null || title.parent == null)
+            int number = UseStepsRail ? steps.ListNumber : steps.ShownNumber;
+            Label circle = new Label(number.ToString());
+            circle.name = "stepCircle";
+            circle.AddToClassList("ob-step-circle");
+            circle.tooltip = UseStepsRail ? steps.ListProgressText : steps.ProgressText;
+            Color? accent = CreateWindowAccent();
+            if (accent.HasValue)
             {
-                return;
+                circle.style.backgroundColor = accent.Value;
             }
-            // A title that sits in a header row gets the number above the whole row.
-            VisualElement anchor = title.parent.ClassListContains("ob-header-row") ? title.parent : title;
-            Label header = new Label(UseStepsRail ? steps.ListProgressText : steps.ProgressText);
-            header.name = "stepHeader";
-            header.AddToClassList("ob-step-header");
-            anchor.parent.Insert(anchor.parent.IndexOf(anchor), header);
+            return circle;
         }
 
         private void RefreshFooter()
