@@ -9,14 +9,14 @@ using UnityEngine.SceneManagement;
 namespace AbstractPixel.Settings.Tests
 {
     /// <summary>Brightness and Motion Blur do nothing on a camera whose Post Processing is off, so scene setup must turn it on.</summary>
-    public class SceneSetupPostProcessingTests
+    internal class SceneSetupPostProcessingTests
     {
         private Scene scene;
         private GameObject mainCamera;
         private readonly List<ISettingBackend> settings = new List<ISettingBackend>();
 
         [SetUp]
-        public void MakeSceneWithACameraThatHasPostProcessingOff()
+        public void MakeCameraWithoutPost()
         {
             scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             settings.Clear();
@@ -26,7 +26,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void BrightnessOn_AndPostProcessingOff_CountsAsAMissingPart()
+        public void BrightnessNeedsPost()
         {
             settings.Add(new BrightnessSetting());
 
@@ -37,7 +37,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void Setup_TurnsPostProcessingOn_AndASecondRunAddsNothing()
+        public void SetupTurnsPostOn()
         {
             settings.Add(new BrightnessSetting());
 
@@ -49,7 +49,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void NoVolumeSetting_LeavesPostProcessingAlone()
+        public void NoVolumeLeavesPost()
         {
             settings.Add(new FOVSettingForPostProcessingTests());
 
@@ -59,7 +59,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void ACameraWithNoUrpCameraData_AlsoNeedsPostProcessingOn()
+        public void CameraWithoutUrpData()
         {
             Object.DestroyImmediate(mainCamera.GetComponent<UniversalAdditionalCameraData>());
             settings.Add(new BrightnessSetting());

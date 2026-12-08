@@ -45,7 +45,7 @@ namespace AbstractPixel.Settings.Editor
         // Settings would do nothing while the scene looks set up.
         private void AddPostProcessingIfNeeded(Scene scene, IEnumerable<ISettingBackend> settings)
         {
-            if (!AnyEnabledSettingUsesAVolume(settings))
+            if (!AnyUsesVolume(settings))
             {
                 return;
             }
@@ -62,7 +62,7 @@ namespace AbstractPixel.Settings.Editor
             }
         }
 
-        private static bool AnyEnabledSettingUsesAVolume(IEnumerable<ISettingBackend> settings)
+        private static bool AnyUsesVolume(IEnumerable<ISettingBackend> settings)
         {
             foreach (ISettingBackend setting in settings)
             {

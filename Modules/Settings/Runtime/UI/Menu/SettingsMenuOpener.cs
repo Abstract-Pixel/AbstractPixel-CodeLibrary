@@ -96,8 +96,8 @@ namespace AbstractPixel.Settings
         {
             if (content == null)
             {
-                Debug.LogError("[Settings] The Settings Menu Opener has no Content to show. Drag the menu's Content object into its Content field.", this);
-                return;
+                // Thrown, not logged: library Runtime code has no Debug.Log, and a throw reaches the Console as an error too.
+                throw new System.InvalidOperationException("[Settings] The Settings Menu Opener on " + name + " has no Content to show. Drag the menu's Content object into its Content field.");
             }
             content.SetActive(true);
             StartCoroutine(SelectFirstRowNextFrame());

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace AbstractPixel.Settings.PlayModeTests
 {
     /// <summary>The opener's rules: starts closed, Open shows and selects a Row, Close hides and returns focus to the open button.</summary>
-    public class SettingsMenuOpenerTests
+    internal class SettingsMenuOpenerTests
     {
         private GameObject root;
         private GameObject eventSystem;
@@ -72,7 +72,7 @@ namespace AbstractPixel.Settings.PlayModeTests
         }
 
         [UnityTest]
-        public IEnumerator OpenButton_ShowsTheMenu_AndSelectsTheFirstRowNotBack()
+        public IEnumerator OpenSelectsFirstRow()
         {
             Wire();
 
@@ -85,7 +85,7 @@ namespace AbstractPixel.Settings.PlayModeTests
         }
 
         [UnityTest]
-        public IEnumerator BackButton_ClosesTheMenu_AndFocusReturnsToTheOpenButton()
+        public IEnumerator BackReturnsFocus()
         {
             Wire();
             openButton.onClick.Invoke();
@@ -100,7 +100,7 @@ namespace AbstractPixel.Settings.PlayModeTests
         }
 
         [UnityTest]
-        public IEnumerator CloseCalledTwice_IsHarmless()
+        public IEnumerator CloseTwiceIsSafe()
         {
             Wire();
             opener.Open();
@@ -113,11 +113,9 @@ namespace AbstractPixel.Settings.PlayModeTests
         }
 
         [Test]
-        public void OpenWithNoContent_SaysWhatToFix()
+        public void OpenNoContentThrows()
         {
-            LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex("no Content to show"));
-
-            opener.Open();
+            Assert.Throws<System.InvalidOperationException>(() => opener.Open());
         }
     }
 }
