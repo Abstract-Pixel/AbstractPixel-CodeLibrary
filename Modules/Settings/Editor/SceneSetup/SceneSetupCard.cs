@@ -61,7 +61,7 @@ namespace AbstractPixel.Settings.Editor
             string scene = SceneName();
             if (registry == null)
             {
-                return "No Settings Registry yet, so nothing to check in " + scene + ".";
+                return "No Settings Registry yet, so there is nothing to check in this scene.";
             }
             SceneSetupPlan plan = SceneSetupPlan.Find(SceneManager.GetActiveScene(), SceneSetupRunner.SettingsOf(registry));
             if (plan.Missing.Count == 0)

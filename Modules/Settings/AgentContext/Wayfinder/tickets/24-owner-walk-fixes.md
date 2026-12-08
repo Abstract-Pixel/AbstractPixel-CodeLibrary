@@ -215,3 +215,25 @@ Batch D checker: PASS.
 ## Steps list paths (item 12, owner commit 634976eb)
 
 634976eb (step circle, resizable list) looks right in the still. Item 12 FAIL before this fix: folder paths in "What this step changes" wrapped onto several lines. Fixed in `OnboardingShared.uss` and `OnboardingPreview.cs`: one line, cut at the start with "..." (the last folders and the file name stay visible), full path in the tooltip; file names also one line with a tooltip. Still `c-steps-rail-one-line-paths.png`.
+
+## Batch E checker (2026-12-08, Opus, wiped copy of SettingsStrangerTest, Unity 6.7 b11)
+
+Unity's main toolbar cannot be captured or read (the Editor does not expose it), so the toolbar was checked through its own code and the Settings Page, not by hovering. What I could see is stated per row.
+
+| Item | Result | Notes |
+|---|---|---|
+| 1, 3 Toolbar states and tooltips | PASS (code) | Called the toolbar's tooltip code for the three states: no Registry "Settings: this project has no Settings Registry yet. Run Set Up Settings first...", parts missing "Set up Settings in this scene: N part(s) missing...", done "Settings is set up in this scene.". On a new scene the count was 1 and the tooltip said so; after Set up this scene now it was 0 and said "set up". Menu item greyed text for no Registry is in the code. Not seen on screen. |
+| 2 Cog icon | PASS (code) | `d_Settings` icon, warning icon for no Registry. Not seen on screen. |
+| 4 Notes | PASS | With the switch on the Scene view holds the note (checked the window's notification field: "Settings added: Post Processing on Main Camera"). Notification could not be seen in a capture (the captured pixels do not include it). |
+| 5 Off switches | PASS | Page card 4 has two switches ("Note when I switch Set up scenes on save", "Note after Set up this scene now"). Off: the notification field stays empty. On: it is set. |
+| 6 Registry field | PASS | With a Registry the Setup card shows the field (`e-check-page-registry.png`). Without one: builder still shows only the status line and Open Settings setup. I could not remove the Registry in the copy (it is in Preloaded Assets), so not re-made. |
+| 24 EventSystem in Quick start | PASS | Text is in `start-here.md` (read, not rendered). |
+| 31 Save files list | PASS | Builder still (`e-save-files.png`) looks right: numbered rows, thin separators, rounded tags. |
+| Tests | PASS | Settings EditMode 289 pass, 0 fail (copy, 6.7 b11). |
+| Lint | PASS | 0 errors on the changed Editor files. |
+
+Fixed: the Scenes card said "No Settings Registry yet, so nothing to check in The open scene (not saved yet)." (capital "The" in the middle of a sentence). Now "No Settings Registry yet, so there is nothing to check in this scene." (`SceneSetupCard.cs`).
+The builder's no-Registry still (`e-67-page-noregistry.png`) shows a green "Settings start by themselves (the Registry is in Preloaded Assets)" line with no Registry: that came from a test project that still had the Preloaded entry; the code says "No Registry yet..." when there is none.
+Not checked: hovering the real toolbar button, the greyed menu item on screen, Unity 7 Editor.
+
+Batch E checker: PASS (1 wording fix).
