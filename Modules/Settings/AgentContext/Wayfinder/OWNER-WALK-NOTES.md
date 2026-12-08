@@ -85,3 +85,27 @@ The owner sets up Settings from a wiped SettingsStrangerTest (Unity 6.7) and not
 46. **Stutter when changing tabs with the keyboard.** Row alpha flickers and selection jumps for a moment when switching tabs by keyboard; not seen with a controller. Reproduce in SettingsStrangerTest, keyboard tab switching on the Graphics/Display tabs.
 47. **Scene setup turns on camera post-processing** (confirms item 39): the toolbar's scene setup switches Post Processing on for the cameras the Settings affect. Brightness worked once it was on.
 48. **The Back button can't be reached by keyboard or controller navigation.** Only a mouse click works. Back must be in the navigation (reachable from the rows and tabs) and must work with Submit.
+
+# Owner walk 2 (2026-12-08), after ticket 24
+
+## Setup windows (shared engine and Settings flow)
+49. **Paths cut with "..." in "What this step changes".** Abbreviating is worse. Show the folder and file name formatted (folder dim, file name bright), wrapping at "/" when the panel is narrow, never cut.
+50. **Step circle not vertically centred** on the logo/separator row. Centre it on the header row.
+51. **Folder path missing a slash:** the page shows `Assets/ProjectServicesSettings/Settings Registry.asset` (should be `Assets/ProjectServices/Settings/...`). Real bug in how the path is joined. Important paths get a clear format (monospace chip with a Select button).
+52. **Install button for missing packages.** Under a package warning (Cinemachine, BroAudio…), a button "Install Cinemachine" that adds it with the Package Manager (only for packages Unity can add by name; BroAudio links to its Asset Store page).
+53. **Picker: one collapsible section per Category, collapsed by default,** header shows the Category and "N of M picked", with an all/none tick; inside, a table (number, name, warning icon). Must stay usable with 80+ Settings.
+54. **Resize bar:** thinner line; turns white while dragging (and lighter on hover).
+55. **Game Management setup window has no steps list on the left.** Give it the same rail as Settings and Save System.
+56. **"Use game management?" Yes:** the note updates to say Game Management setup runs next, after Settings, if it is not set up yet.
+57. **Required setups as steps, not a button.** Replace "Save your Settings" with a chain: the steps list shows the setups this one depends on or chose (Save System always if missing, Game Management if Yes), numbered and joined by a connecting line ("1 Settings → 2 Save System → 3 Game Management"). Settings cannot be finished until those are done; Next opens each one in order, and "Do not show again" never blocks a required one. The All set page shows the whole chain ticked.
+58. **Bug: Save System setup restarts after its "save files" step.** That step writes scripts, Unity recompiles, and after the reload every setup window starts again from the beginning. Windows must keep their place through a script reload (store the step and choices, resume after reload).
+
+## Settings menu in Play
+59. **Row backgrounds too faint** when not hovered: almost invisible. Raise the resting opacity so each row reads as a row.
+60. **Sliders not lined up** with the dropdowns: slider + value should fill the same right-hand column, same width and right edge as the dropdowns.
+61. **Subheadings look like rows.** Colour them like the DESCRIPTION title (accent orange) and about 15% bigger.
+62. **"Reset this tab" still has no hover or press feedback** (item 40 not really fixed). Check it with the real mouse and controller.
+63. **Settings Menu Opener options:** a choice for what happens to the open button while the menu is open: nothing, hide the button, or hide a chosen object (for example its whole Canvas). Default: hide the button's own Canvas? Owner wants it optional; default = hide the button.
+
+## Docs
+64. **Play/Stop row not aligned** with the numbered steps above it: it sits at the page's left edge instead of under the step text. Indent it like the step content (and like the menu-path rows).
