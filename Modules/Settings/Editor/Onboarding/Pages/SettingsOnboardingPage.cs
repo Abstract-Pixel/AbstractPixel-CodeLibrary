@@ -48,6 +48,28 @@ namespace AbstractPixel.Settings.Editor
             return line;
         }
 
+        /// <summary>A must-read warning in the shared note box.</summary>
+        protected static VisualElement Warning(string text)
+        {
+            return OnboardingNote.Create(text, OnboardingNoteKind.Warning);
+        }
+
+        /// <summary>A small bold heading that starts one idea on a page.</summary>
+        protected static Label Subheading(string text)
+        {
+            Label heading = new Label(text);
+            heading.AddToClassList("settings-ob-subheading");
+            return heading;
+        }
+
+        /// <summary>A thin line between two parts of a page.</summary>
+        protected static VisualElement Separator()
+        {
+            VisualElement line = new VisualElement();
+            line.AddToClassList("settings-ob-separator");
+            return line;
+        }
+
         /// <summary>One line in the steps rail: plain text, or a file with an icon when isCode is true.</summary>
         protected static void PreviewLine(VisualElement preview, string text, bool isCode)
         {

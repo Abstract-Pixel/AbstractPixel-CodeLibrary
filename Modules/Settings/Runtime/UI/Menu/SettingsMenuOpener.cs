@@ -27,6 +27,12 @@ namespace AbstractPixel.Settings
         [SerializeField] private bool startClosed = true;
         [Tooltip("Escape, gamepad B (Circle) and the Start / Menu button close the menu. Turn this off to close it only with Back.")]
         [SerializeField] private bool closeOnCancel = true;
+        [Tooltip("Escape closes the menu. The setup window's input choice sets this.")]
+        [SerializeField] private bool cancelWithKeyboard = true;
+        [Tooltip("Gamepad B (Circle) and the Start / Menu button close the menu. The setup window's input choice sets this.")]
+        [SerializeField] private bool cancelWithGamepad = true;
+        [Tooltip("Mouse clicks work on the menu. Off turns the menu's click detection off, so only keyboard and controller work. The setup window's input choice sets this.")]
+        [SerializeField] private bool mouseWorks = true;
         [Tooltip("Optional: an extra action that also closes the menu, for example your Input Actions' UI/Cancel.")]
         [SerializeField] private InputActionReference extraCancelAction;
 
@@ -48,6 +54,13 @@ namespace AbstractPixel.Settings
 
         private void Awake()
         {
+            if (!mouseWorks)
+            {
+                foreach (GraphicRaycaster raycaster in GetComponentsInChildren<GraphicRaycaster>(true))
+                {
+                    raycaster.enabled = false;
+                }
+            }
             if (openButton != null)
             {
                 openButton.onClick.AddListener(Open);
@@ -145,12 +158,12 @@ namespace AbstractPixel.Settings
         private bool CancelWasPressed()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            if (cancelWithKeyboard && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             {
                 return true;
             }
             Gamepad gamepad = Gamepad.current;
-            if (gamepad != null && (gamepad.buttonEast.wasPressedThisFrame || gamepad.startButton.wasPressedThisFrame))
+            if (cancelWithGamepad && gamepad != null && (gamepad.buttonEast.wasPressedThisFrame || gamepad.startButton.wasPressedThisFrame))
             {
                 return true;
             }

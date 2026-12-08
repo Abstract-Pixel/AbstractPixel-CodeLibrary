@@ -5,8 +5,8 @@ using UnityEditor;
 namespace AbstractPixel.Settings.Editor
 {
     /// <summary>
-    /// The Settings setup window: pick the folder (Create Settings), what was made, Ultra, the menu and Fill Rows, where the
-    /// menu goes, and a last page. Once a Game Copy exists (made by this window or by game management's) it is a run again:
+    /// The Settings setup window: pick the folder (Create Settings), what was made, which Settings, Ultra, where the menu goes,
+    /// the menu inputs, scene setup, the Save System and a last page. Once a Game Copy exists (made by this window or by game management's) it is a run again:
     /// the folder step shows ticked and locked.
     /// </summary>
     public class SettingsOnboardingWindow : OnboardingWindowBase<SettingsOnboardingContext>
@@ -66,8 +66,9 @@ namespace AbstractPixel.Settings.Editor
             context.Folder = existing == null ? DEFAULT_FOLDER : System.IO.Path.GetDirectoryName(existing.MenuPath).Replace('\\', '/');
             if (existing != null)
             {
-                // Ultra is checked again on the Ultra step, so a run again changes nothing just by opening.
                 context.Result = new CreateSettingsResult(existing, null);
+                context.GameManagementOpensMenu = existing.MadeByGameManagement;
+                context.SetUpScenesOnSave = SceneSetupSwitch.SetUpOnSave;
             }
             return context;
         }
@@ -77,9 +78,12 @@ namespace AbstractPixel.Settings.Editor
             List<OnboardingPage<SettingsOnboardingContext>> pages = new List<OnboardingPage<SettingsOnboardingContext>>();
             pages.Add(new SettingsFolderPage());
             pages.Add(new SettingsMadePage());
+            pages.Add(new SettingsPickerPage());
             pages.Add(new SettingsUltraPage());
-            pages.Add(new SettingsFillRowsPage());
-            pages.Add(new SettingsScenePage());
+            pages.Add(new SettingsMenuGoesPage());
+            pages.Add(new SettingsInputPage());
+            pages.Add(new SettingsSceneSetupPage());
+            pages.Add(new SettingsSaveSystemPage());
             pages.Add(new SettingsAllSetPage());
             return pages;
         }

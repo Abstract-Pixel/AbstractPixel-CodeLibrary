@@ -2,17 +2,17 @@ using UnityEngine.UIElements;
 
 namespace AbstractPixel.Settings.Editor
 {
-    /// <summary>Step 2: the Registry and the Game Copy that step 1 made, or found already made by either onboarding.</summary>
+    /// <summary>Step 2: shows the files step 1 made, or found already made by either onboarding, one idea at a time.</summary>
     internal sealed class SettingsMadePage : SettingsOnboardingPage
     {
         protected override string Heading
         {
-            get { return "Registry and Game Copy"; }
+            get { return "Your copies"; }
         }
 
         protected override string Intro
         {
-            get { return "These are your game's own copies. Change them freely: library updates never touch them."; }
+            get { return "Step 1 copied the Settings files into your project. These are your game's own copies: change them freely, library updates never touch them."; }
         }
 
         protected override void BuildBody(VisualElement body, SettingsOnboardingContext context)
@@ -23,12 +23,14 @@ namespace AbstractPixel.Settings.Editor
                 string madeBy = copy.MadeByGameManagement ? "game management onboarding" : "Settings setup";
                 body.Add(Line("Settings was already set up by " + madeBy + ", so nothing new was copied."));
             }
-            body.Add(Line("Registry: " + copy.RegistryPath + ". It is in Preloaded Assets, so the game finds it."));
-            body.Add(Line("Settings Menu: " + copy.MenuPath + ", with its Rows and description panel."));
-            VisualElement buttons = ButtonRow();
-            buttons.Add(SelectButton("Select the Registry", copy.RegistryPath));
-            buttons.Add(SelectButton("Select the menu", copy.MenuPath));
-            body.Add(buttons);
+            body.Add(Subheading("Registry"));
+            body.Add(Line("The list of every Setting in your game. It is in Player Settings > Preloaded Assets, so a build finds it in any folder."));
+            body.Add(Line(copy.RegistryPath));
+            body.Add(SelectButton("Select the Registry", copy.RegistryPath));
+            body.Add(Subheading("Settings Menu"));
+            body.Add(Line("The menu your players open, with its Rows and description panel."));
+            body.Add(Line(copy.MenuPath));
+            body.Add(SelectButton("Select the menu", copy.MenuPath));
         }
 
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)
