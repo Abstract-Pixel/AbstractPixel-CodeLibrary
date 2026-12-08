@@ -32,20 +32,20 @@ namespace AbstractPixel.Settings.Editor
         {
             PreviewLine(preview, "Settings Menu", true);
             PreviewLine(preview, "  (has its own Canvas)", false);
-            PreviewLine(preview, context.GameManagementOpensMenu ? "Opened by game management" : "Opened by your own button", false);
+            PreviewLine(preview, context.Menu.GameManagementOpensMenu ? "Opened by game management" : "Opened by your own button", false);
         }
 
         private static void AddGameManagementChoice(VisualElement body, SettingsOnboardingContext context)
         {
             body.Add(Subheading("Use game management to open and close the menu?"));
             RadioButtonGroup choice = new RadioButtonGroup(string.Empty, new System.Collections.Generic.List<string> { "Yes", "No" });
-            choice.value = context.GameManagementOpensMenu ? 0 : 1;
+            choice.value = context.Menu.GameManagementOpensMenu ? 0 : 1;
             choice.tooltip = "Yes: game management shows and hides the menu as its Settings screen. No: you open it from your own button.";
             VisualElement warning = new VisualElement();
             Refresh(warning, context);
             choice.RegisterValueChangedCallback(change =>
             {
-                context.GameManagementOpensMenu = change.newValue == 0;
+                context.Menu.GameManagementOpensMenu = change.newValue == 0;
                 Refresh(warning, context);
                 context.Changed?.Invoke();
             });

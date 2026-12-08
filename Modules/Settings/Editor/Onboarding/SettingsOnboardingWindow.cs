@@ -67,7 +67,7 @@ namespace AbstractPixel.Settings.Editor
             if (existing != null)
             {
                 context.Result = new CreateSettingsResult(existing, null);
-                context.GameManagementOpensMenu = existing.MadeByGameManagement;
+                context.Menu.GameManagementOpensMenu = existing.MadeByGameManagement;
                 context.SetUpScenesOnSave = SceneSetupSwitch.SetUpOnSave;
             }
             return context;

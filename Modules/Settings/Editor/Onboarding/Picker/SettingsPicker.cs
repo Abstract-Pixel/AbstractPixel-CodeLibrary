@@ -127,7 +127,10 @@ namespace AbstractPixel.Settings.Editor
         private static string NameOf(ISettingBackend setting)
         {
             string shown = setting.Metadata.DisplayName;
-            return string.IsNullOrEmpty(shown) ? ObjectNames.NicifyVariableName(setting.GetType().Name) : shown;
+            string name = string.IsNullOrEmpty(shown) ? ObjectNames.NicifyVariableName(setting.GetType().Name) : shown;
+            // A controller and a mouse Setting share a name, so the picker says which device each one is for.
+            IDeviceSpecificSetting device = setting as IDeviceSpecificSetting;
+            return device == null ? name : name + " (" + device.DeviceHeader + ")";
         }
     }
 }

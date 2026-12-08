@@ -20,6 +20,9 @@ namespace AbstractPixel.Settings.Editor
             SettingCategory.Controls
         };
 
+        // The box above the Settings list that names the packages the ticked Settings need. It is redrawn on every tick.
+        private VisualElement packageWarnings;
+
         protected override string Heading
         {
             get { return "Which Settings do you want?"; }
@@ -43,12 +46,12 @@ namespace AbstractPixel.Settings.Editor
             {
                 context.Choices = SettingsPicker.Choices(registry);
             }
-            VisualElement packageWarnings = new VisualElement();
+            packageWarnings = new VisualElement();
             body.Add(packageWarnings);
             int number = 1;
             foreach (SettingCategory category in CATEGORIES)
             {
-                number = AddCategory(body, context, category, number, packageWarnings);
+                number = AddCategory(body, context, category, number);
             }
             ShowPackageWarnings(packageWarnings, context);
             AddTextMeshProCheck(body);
@@ -72,7 +75,6 @@ namespace AbstractPixel.Settings.Editor
                     throw new InvalidOperationException(context.Result.Copy.MenuPath + " has no Settings Menu Rows, so it is not a Settings Menu. Go back to step 1 and run it again.");
                 }
                 AssetDatabase.SaveAssets();
-                context.RowsFilled = true;
                 return true;
             }
             catch (Exception exception)
@@ -91,12 +93,16 @@ namespace AbstractPixel.Settings.Editor
             }
             foreach (SettingCategory category in CATEGORIES)
             {
+                if (SettingsPicker.CountIn(context.Choices, category) == 0)
+                {
+                    continue;
+                }
                 int ticked = SettingsPicker.TickedIn(context.Choices, category);
                 PreviewLine(preview, category + ": " + ticked + " Settings", false);
             }
         }
 
-        private int AddCategory(VisualElement body, SettingsOnboardingContext context, SettingCategory category, int number, VisualElement packageWarnings)
+        private int AddCategory(VisualElement body, SettingsOnboardingContext context, SettingCategory category, int number)
         {
             int total = SettingsPicker.CountIn(context.Choices, category);
             if (total == 0)

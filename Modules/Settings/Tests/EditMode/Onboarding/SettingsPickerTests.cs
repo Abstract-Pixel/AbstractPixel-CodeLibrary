@@ -89,7 +89,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void InstalledPackagesNotWarned()
+        public void InstalledNotWarned()
         {
             List<SettingChoice> choices = SettingsPicker.Choices(registry);
 
@@ -97,7 +97,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void UntickedSettingsNeedNoPackage()
+        public void UntickedNeedNoPackage()
         {
             List<SettingChoice> choices = SettingsPicker.Choices(registry);
             choices.ForEach(choice => choice.IsOn = choice.Package == SettingsPackage.None);
@@ -106,7 +106,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void UltraOnlyWithGraphicsPreset()
+        public void UltraNeedsGraphicsPreset()
         {
             List<SettingChoice> choices = SettingsPicker.Choices(registry);
             Assert.IsTrue(SettingsPicker.NeedsUltra(choices));
@@ -117,7 +117,7 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void ApplySwitchesOffUntickedOnly()
+        public void ApplyOffsUntickedOnly()
         {
             List<SettingChoice> choices = SettingsPicker.Choices(registry);
             SettingChoice brightness = choices.Find(choice => choice.SettingType == typeof(BrightnessSetting));

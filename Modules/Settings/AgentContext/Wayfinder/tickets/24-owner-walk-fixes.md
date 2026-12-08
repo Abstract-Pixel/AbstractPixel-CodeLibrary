@@ -105,3 +105,34 @@ Lab Editor (Unity 7) compiles with no errors and no new warnings. Stills are in 
 | 23 green tick | PASS Save All set (still). Settings All set: NOT SHOWN, my probe jumps past the Create step so the page throws; it uses the same tick code. GM All set: same, not shown | b-save-allset-large.png |
 | 28 Save text like Settings | PASS after removing Save's extra "Set up Save System" banner; empty "Classes in GameSaveFiles:" heading now hidden | b-save-first-small.png |
 | 6.7 Editor compile | NOT RUN: the 6.7 Editor was in Play mode for the batch A checker | needs a check later |
+
+## Batch C builder (2026-12-08, Sonnet)
+
+Built on the engine as batch B left it (`EditorModules/Onboarding`, public API only; no engine file changed).
+Test project: a full copy of `SettingsStrangerTest` (`SettingsStrangerTest-C24-run`, Unity 6.7 b11, library at the batch B checker's commit), so the checker's Editor and the owner's setup were not touched. Wiped first: Settings and Save System files, `PC_RPAsset Ultra`, the Ultra quality level (levels were Mobile, PC), Preloaded Assets (0), the scene-setup switch file.
+Run: Settings setup from the first page to All set, with a subset of 9 Settings, the Save System setup window in the middle, then a new scene with the menu prefab, an own Settings button and an EventSystem, then Play with real Input System events from a virtual keyboard, gamepad and mouse. Probes: `AgentScripts/C24/`. Still: `24-stills/c-display-tab.png`.
+
+New steps (9 instead of 6): Pick the folder, Your copies, Which Settings do you want?, Ultra quality level, Where the menu goes, How players move in the menu, Set up your scene, Save your Settings, All set. "The menu and Fill Rows" is gone.
+
+| Item | Result | Evidence |
+|---|---|---|
+| 19 picker | PASS | Settings grouped by Category, numbered 1 to 32, "(4 of 9)" counts per Category, live. A controller and a mouse Setting with the same name now say "(Mouse)" or "(Gamepad)". Rules in `SettingsPicker`, tests `SettingsPickerTests` (11) |
+| 37 package warnings | PASS | Camera Shake ticked: Cinemachine warning box at the top and a warning icon on the line (hover text names the package); unticked: the box goes at once. BroAudio missing would say volume Settings use only Unity's Audio Mixer. All set lists the same warnings under "These Settings need a package", with an Install button for Cinemachine. BroAudio was installed in the test project, so its message was tested by the unit test only |
+| 20 no Fill Rows step | PASS | Next on the picker enables the ticked Settings, switches the others off (they stay in the Registry, so the Settings Page can bring one back) and builds the Rows. Play: the menu has exactly the 8 Rows picked (Display 4, Graphics 2, Audio 2), no other Row |
+| 18 step 2 subheadings | PASS | "Your copies" with a one-line purpose, then "Registry" and "Settings Menu", each with its path and Select button |
+| 21 menu checklist | PASS | Numbered 1 Find, 2 Drag, 3 Open from your own button |
+| 22 game management choice | PASS | Yes / No under a separator; with Game Management not set up a warning and an "Open the Game Management setup" button. Yes turns the menu's opener off (game management opens and closes the menu). Only the "not set up" path was walked, not the Yes path with Game Management set up |
+| 24 EventSystem warning | PASS | Warning on the All set page and a note on the inputs page |
+| 25 input choice | PASS (code, unit test) | Keyboard, controller, mouse, all on by default, at least one must stay on. Written into the menu's Settings Menu Opener (`cancelWithKeyboard`, `cancelWithGamepad`, `mouseWorks`). Play was tested with all three on only; the "mouse off" and "keyboard off" results are tested in `SettingsMenuChoicesTests`, not in Play |
+| 26 scene setup | PASS | Page explains what scene setup is, where the toolbar button is, has "Set up the open scene now" and the on-save rule (writes `ProjectSettings/AbstractPixelSettingsSceneSetup.json`, tested: `setUpOnSave: true`). The scene setup itself (`SceneSetupRunner`) ran on the test scene and saved with no error |
+| 34 Save System | PASS | The page shows a warning and a "Set up the Save System" button, and Next stays off until the Save System config exists (checked every half second). The Save System window ran to its end; `GameSaveFiles.cs` and `SaveSystemConfig.asset` were made; Unity compiled the new file and the Settings window restarted on its welcome page (a run again: the picker kept the 8 ticked Settings), Next was on, All set reached |
+| Ultra only with Graphics Preset | PARTLY | Picked: Ultra added (quality levels Mobile, PC, Ultra). Not picked: the step stays in the list and says "Not needed" (the shared window cannot hide a step by choice; hiding it needs a new engine member, so I did not add one) |
+| Play, keyboard | PASS | Enter on the Settings button opens (first stop: the tab buttons), Down walks Resolution, Screen Mode, VSync, Brightness, Reset, Back (4 Display Rows). Right on Brightness: 0 to 1.2. Right on a tab button switches tabs (Audio: Master, Music, Reset, Back). Escape closes and gives focus back to the open button |
+| Play, controller | PASS | South opens, D-pad Down walks the same Rows and reaches Back, D-pad Left on Brightness 1.2 to 0.4, East (B) closes. One odd thing: on the Display tab the pad stayed on the Brightness slider for two Down presses (the keyboard did not); not investigated |
+| Play, mouse | PASS | Click on the Settings button opens, click on Back closes, click on the Audio tab button works. The mouse cursor was free (None/visible) |
+| Console | PASS | Unity 6.7 b11 and the Lab (Unity 7 a16): 0 errors, no new warning. A warning in the test project's Play showed Camera Shake (switched off) asking for Cinemachine: fixed, see below |
+| Tests | PASS | Settings EditMode 273 pass (new: `SettingsPickerTests` 11, `SettingsMenuChoicesTests` 4, `LeftOutSettingQuietTests` 1; the 5 `CreateSettingsSummaryTests` went with the removed summary text) |
+
+Fixed on the way (not in the ticket): a Setting switched off in the Registry still warned about its missing package in Play (`CameraShakeSetting.OnInitialize` ignored `IsEnabled`), which broke "only the picked Settings do anything".
+Not done / for the checker: Brightness before/after picture; the Yes path of the game management choice with Game Management set up; the docs still describe the old "Fill Rows" step and have no EventSystem note (batch F); Rally (Unity 6.3) compile not rerun, but no 6.7-only API was added.
+Batch C builder: PASS.

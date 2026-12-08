@@ -27,15 +27,15 @@ namespace AbstractPixel.Settings.Tests
         [Test]
         public void OwnButtonKeepsOpenerOn()
         {
-            Assert.IsTrue(SettingsMenuChoices.Apply(menu, false, true, true, true));
+            Assert.IsTrue(SettingsMenuChoices.Apply(menu, new MenuInputChoice()));
 
             Assert.IsTrue(menu.GetComponentInChildren<SettingsMenuOpener>(true).enabled);
         }
 
         [Test]
-        public void GameManagementTurnsOpenerOff()
+        public void GmTurnsOpenerOff()
         {
-            SettingsMenuChoices.Apply(menu, true, true, true, true);
+            SettingsMenuChoices.Apply(menu, new MenuInputChoice { GameManagementOpensMenu = true });
 
             Assert.IsFalse(menu.GetComponentInChildren<SettingsMenuOpener>(true).enabled);
         }
@@ -43,7 +43,7 @@ namespace AbstractPixel.Settings.Tests
         [Test]
         public void InputChoicesAreStored()
         {
-            SettingsMenuChoices.Apply(menu, false, false, true, false);
+            SettingsMenuChoices.Apply(menu, new MenuInputChoice { Keyboard = false, Mouse = false });
 
             SerializedObject opener = new SerializedObject(menu.GetComponentInChildren<SettingsMenuOpener>(true));
             Assert.IsFalse(opener.FindProperty("cancelWithKeyboard").boolValue);
@@ -52,11 +52,11 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
-        public void MenuWithoutOpenerIsReported()
+        public void NoOpenerIsReported()
         {
             GameObject plain = new GameObject("Plain");
 
-            Assert.IsFalse(SettingsMenuChoices.Apply(plain, false, true, true, true));
+            Assert.IsFalse(SettingsMenuChoices.Apply(plain, new MenuInputChoice()));
 
             Object.DestroyImmediate(plain);
         }

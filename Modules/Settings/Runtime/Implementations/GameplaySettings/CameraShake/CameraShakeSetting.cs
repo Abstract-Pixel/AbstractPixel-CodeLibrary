@@ -63,6 +63,11 @@ namespace AbstractPixel.Settings
 #else
         protected override void OnInitialize()
         {
+            // A Setting the developer left out of the game never needs its package, so it stays quiet.
+            if (!IsEnabled)
+            {
+                return;
+            }
             MissingPackageReport.ReportOnce(GetType().Name, MissingPackageReport.CINEMACHINE_PACKAGE, "Camera Shake keeps its value but changes nothing.");
         }
 #endif

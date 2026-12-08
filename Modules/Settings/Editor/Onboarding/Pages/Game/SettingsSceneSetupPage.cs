@@ -33,7 +33,11 @@ namespace AbstractPixel.Settings.Editor
             RadioButtonGroup rule = new RadioButtonGroup(string.Empty, new System.Collections.Generic.List<string> { "Set up scenes automatically when I save them", "I will press the button myself" });
             rule.value = context.SetUpScenesOnSave ? 0 : 1;
             rule.tooltip = "The first adds the Settings parts every time you save a scene. You can change this later in the Scene view toolbar.";
-            rule.RegisterValueChangedCallback(change => context.SetUpScenesOnSave = change.newValue == 0);
+            rule.RegisterValueChangedCallback(change =>
+            {
+                context.SetUpScenesOnSave = change.newValue == 0;
+                context.Changed?.Invoke();
+            });
             body.Add(rule);
         }
 
