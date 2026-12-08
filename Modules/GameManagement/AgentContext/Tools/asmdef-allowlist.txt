@@ -28,3 +28,5 @@ AbstractPixel.GameManagement.Samples.MinimalGame.Tests: UnityEngine.TestRunner, 
 AbstractPixel.GameManagement.Tests: AbstractPixel.GameManagement, AbstractPixel.Core, AbstractPixel.GameManagement.Editor, AbstractPixel.GameManagement.Editor.Documentation, AbstractPixel.EditorModules.Documentation, AbstractPixel.GameManagement.Debugger, Unity.InputSystem, UnityEngine.UI, UnityEngine.TestRunner, UnityEditor.TestRunner
 AbstractPixel.GameManagement.PlayModeTests: AbstractPixel.GameManagement, AbstractPixel.GameManagement.Debugger, UnityEngine.TestRunner, UnityEditor.TestRunner
 AbstractPixel.GameManagement.BroAudioPlayModeTests: AbstractPixel.GameManagement, AbstractPixel.GameManagement.BroAudio, UnityEngine.TestRunner, UnityEditor.TestRunner
+AbstractPixel.EditorModules.Onboarding: AbstractPixel.Core.Editor, AbstractPixel.Core.Editor.UI
+AbstractPixel.EditorModules.Onboarding.Tests.Editor: AbstractPixel.EditorModules.Onboarding, UnityEngine.TestRunner, UnityEditor.TestRunner

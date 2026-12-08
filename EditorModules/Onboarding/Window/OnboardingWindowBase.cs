@@ -1,3 +1,4 @@
+using AbstractPixel.Core.Editor.UI;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -125,24 +126,13 @@ namespace AbstractPixel.EditorModules.Onboarding
             if (showingWelcome)
             {
                 rail = null;
-                rootVisualElement.Add(OnboardingWelcomeScreen.Build(CreateWelcome(), ModuleName, CreatePillIcon(), CreatePillAccent(), CreateOpenOnce(), StartSteps));
+                rootVisualElement.Add(CreateWelcomeScreen());
                 OnboardingAccent.Apply(rootVisualElement, CreateWindowAccent());
                 return;
             }
             OnboardingPage<TContext> page = CurrentPage;
             context.CanContinue = true;
-            VisualElement pageHost = rootVisualElement;
-            if (UseStepsRail)
-            {
-                rail = new OnboardingStepsRail(steps, CreateWindowAccent());
-                rootVisualElement.style.flexDirection = FlexDirection.Row;
-                rootVisualElement.Add(rail);
-                pageHost = new VisualElement();
-                pageHost.style.flexGrow = 1;
-                pageHost.style.flexShrink = 1;
-                pageHost.style.minWidth = 0;
-                rootVisualElement.Add(pageHost);
-            }
+            VisualElement pageHost = UseStepsRail ? AddRailAndPageHost() : rootVisualElement;
             OnboardingPageLoader.Load(pageHost, PageFolder, page.Template, ModuleName, page.LargeHeader, CreatePillIcon(), CreatePillAccent());
             page.Wire(rootVisualElement, context);
             ShowStepNumberAboveTitle();
@@ -160,6 +150,32 @@ namespace AbstractPixel.EditorModules.Onboarding
             next.clicked += GoNext;
             OnboardingAccent.Apply(rootVisualElement, CreateWindowAccent());
             RefreshFooter();
+        }
+
+        private VisualElement CreateWelcomeScreen()
+        {
+            VisualElement pill = SystemPill.Create(ModuleName, true, CreatePillIcon(), CreatePillAccent());
+            VisualElement screen = OnboardingWelcomeScreen.Build(CreateWelcome(), pill, StartSteps);
+            OnboardingOpenOnce openOnce = CreateOpenOnce();
+            if (openOnce != null)
+            {
+                screen.Add(OnboardingWelcomeScreen.DoNotShowAgain(openOnce, ModuleName));
+            }
+            return screen;
+        }
+
+        // The steps list sits on the left and the page fills the rest.
+        private VisualElement AddRailAndPageHost()
+        {
+            rail = new OnboardingStepsRail(steps, CreateWindowAccent());
+            rootVisualElement.style.flexDirection = FlexDirection.Row;
+            rootVisualElement.Add(rail);
+            VisualElement pageHost = new VisualElement();
+            pageHost.style.flexGrow = 1;
+            pageHost.style.flexShrink = 1;
+            pageHost.style.minWidth = 0;
+            rootVisualElement.Add(pageHost);
+            return pageHost;
         }
 
         // The big page shows its step number next to the title, matching the steps list.

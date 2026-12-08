@@ -6,7 +6,7 @@ using UnityEngine;
 namespace AbstractPixel.GameManagement.Tests
 {
     /// <summary>A project with no game management settings of its own must not run game management, even though a package sample ships some.</summary>
-    public class PackageFallbackTests
+    internal class PackageFallbackTests
     {
         private Object[] preloadedBefore;
 
@@ -24,25 +24,25 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void ScenePaths_InsideAssets_AreNotPackageScenes()
+        public void AssetsAreNotPackages()
         {
             Assert.IsFalse(GameManagementSettingsAssets.AnyPackagePath(new[] { "Assets/Scenes/SampleScene.unity", string.Empty }));
         }
 
         [Test]
-        public void AScenePathInAPackage_CountsAsAPackageScene()
+        public void PackagePathCounts()
         {
             Assert.IsTrue(GameManagementSettingsAssets.AnyPackagePath(new[] { "Assets/Scenes/SampleScene.unity", "Packages/com.abstractpixel.library/Modules/GameManagement/Samples/01 Minimal Game/Scenes/Minimal Game.unity" }));
         }
 
         [Test]
-        public void NoOpenScenes_AreNotPackageScenes()
+        public void NoScenesNoPackage()
         {
             Assert.IsFalse(GameManagementSettingsAssets.AnyPackagePath(new string[0]));
         }
 
         [Test]
-        public void ProjectWithoutSettings_AndWithNoSampleSceneOpen_FindsNothing()
+        public void NoSettingsFindsNothing()
         {
             if (GameManagementSettingsAssets.FindProjectSettings() != null)
             {
@@ -57,7 +57,7 @@ namespace AbstractPixel.GameManagement.Tests
         }
 
         [Test]
-        public void WhenTheEditorLookupFindsNothing_TheRuntimeSourceDoesNotSearchLoadedAssets()
+        public void RuntimeTrustsEditorLookup()
         {
             System.Func<GameManagementSettings> before = GameManagementSettingsSource.EditorLookup;
             GameManagementSettingsSource.EditorLookup = () => null;

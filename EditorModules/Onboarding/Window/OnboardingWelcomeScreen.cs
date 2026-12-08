@@ -1,5 +1,4 @@
 using System;
-using AbstractPixel.Core.Editor.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -8,7 +7,7 @@ namespace AbstractPixel.EditorModules.Onboarding
     /// <summary>Builds the welcome screen: logo, the module pill, one line and a Start button.</summary>
     internal static class OnboardingWelcomeScreen
     {
-        internal static VisualElement Build(OnboardingWelcome _welcome, string _moduleName, VisualElement _pillIcon, Color? _pillAccent, OnboardingOpenOnce _openOnce, Action _start)
+        internal static VisualElement Build(OnboardingWelcome _welcome, VisualElement _pill, Action _start)
         {
             VisualElement screen = new VisualElement();
             screen.name = "welcomeScreen";
@@ -17,17 +16,8 @@ namespace AbstractPixel.EditorModules.Onboarding
             screen.style.justifyContent = Justify.Center;
             screen.style.paddingLeft = 40;
             screen.style.paddingRight = 40;
-
-            Image logo = new Image();
-            logo.name = "logo";
-            logo.image = Resources.Load<Texture2D>("AbstractPixelLogo");
-            logo.scaleMode = ScaleMode.ScaleToFit;
-            logo.style.width = 260;
-            logo.style.height = 100;
-            logo.style.marginBottom = 12;
-            screen.Add(logo);
-
-            screen.Add(SystemPill.Create(_moduleName, true, _pillIcon, _pillAccent));
+            screen.Add(CreateLogo());
+            screen.Add(_pill);
 
             Label line = new Label(_welcome.Line);
             line.style.fontSize = 15;
@@ -46,11 +36,6 @@ namespace AbstractPixel.EditorModules.Onboarding
             start.style.fontSize = 13;
             screen.Add(start);
 
-            if (_openOnce != null)
-            {
-                screen.Add(DoNotShowAgain(_openOnce, _moduleName));
-            }
-
             // Focus needs the panel, so it waits until the screen is shown. Then Enter presses Start.
             screen.RegisterCallback<AttachToPanelEvent>(_attachEvent =>
             {
@@ -59,7 +44,20 @@ namespace AbstractPixel.EditorModules.Onboarding
             return screen;
         }
 
-        private static Toggle DoNotShowAgain(OnboardingOpenOnce _openOnce, string _moduleName)
+        private static Image CreateLogo()
+        {
+            Image logo = new Image();
+            logo.name = "logo";
+            logo.image = Resources.Load<Texture2D>("AbstractPixelLogo");
+            logo.scaleMode = ScaleMode.ScaleToFit;
+            logo.style.width = 260;
+            logo.style.height = 100;
+            logo.style.marginBottom = 12;
+            return logo;
+        }
+
+        /// <summary>The "Do not show again" tick of the welcome screen, for a module that has an open-by-itself switch.</summary>
+        internal static Toggle DoNotShowAgain(OnboardingOpenOnce _openOnce, string _moduleName)
         {
             Toggle toggle = new Toggle("Do not show again");
             toggle.AddToClassList("ob-welcome-option");
