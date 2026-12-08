@@ -38,6 +38,27 @@ Found while testing, not fixed (not in this batch): a connected DualSense counts
 Resizable windows; tidy "What this step changes" (folder on one line, files as a list with icons); one styled note box (icon, tint, fade-in) used for must-read notes, at the bottom of the page; "Step N of M" in the main page; "Do not show again" moves to the welcome screen with the tooltip from item 15; tooltips instead of notes, labels that explain themselves; All set page: animated green tick; Save System window text looks like Settings'.
 Done means: stills of Settings, Save System and Game Management windows at small and large sizes, every item visibly met.
 
+## Batch B checker (2026-12-08, Opus, SettingsStrangerTest and GmStrangerTest, Unity 6.7 b11)
+
+Commits: builder `e3c84606`, checker fixes `99ad78f5`. Stills: `24-stills/bc-*.png` (Settings, Save System and Game Management windows at 560x560 and 1100x800; welcome, first and All set pages) and `bc-after-*` (after my refactor).
+
+| Item | Result | Evidence |
+|---|---|---|
+| 6.7 compile | PASS | Both 6.7 projects compile with no error. The only warnings are old Save System test ones (UAL0010/UAL0013), not from this batch. |
+| 11 resizable | PASS | All three windows draw cleanly at 560 and 1100 wide. |
+| 12/30 "What this step changes" | PASS | Settings step 1: folder on one line, files as a list with icons (builder still `b-settings-first-large.png`). On later steps the paths wrap inside the narrow steps list: readable. |
+| 7/13 note box | PASS (look); fade-in not seen | Info box with icon and tint at the bottom of the Settings and Save pages. The fade is a CSS class added after 30 ms, so a still cannot show it. |
+| 14 step number | PASS | "Step N of M" above the title on Settings, Save and Game Management All set pages. Small oddity: the Game Management welcome footer says "Step 1 of 7" while its All set page says "Step 4 of 4". |
+| 15/29 Do not show again | PASS | On the Settings and Save welcome screens (also after my refactor, `bc-after-SettingsOnboardingWindow-welcome.png`). Game Management keeps its own. |
+| 23 green tick | PASS | Settings, Save and Game Management All set pages all show the tick (`bc-*-last.png`). The builder could not show Settings and Game Management; I could, in projects that already have the setup (Game Management needed a result object set by my probe, because its probe skips the Create step). |
+| 28 Save text like Settings | PASS | `bc-SaveOnboardingWindow-large-first.png`. |
+| Readability | PASS after fixes | Welcome screen `Build` had 6 parameters and 47 lines: the caller now makes the pill and adds the tick, and the logo has its own method. `ShowPage` was 41 lines: the steps list setup is its own method. Public API of the shared engine is unchanged (`Build` is internal). |
+| Lint, shared engine (`EditorModules/Onboarding`) | FAIL, fixed | Folder had 13 scripts: 5 moved to `Window/Parts/` (GUIDs kept). Two asmdefs were missing from the allowlist: added. Now 0 errors. |
+| Lint, batch A leftovers I missed in the batch A check (Game Management is the default lint module) | FAIL, fixed | `PackageFallbackTests` names, class and folder: renamed and moved to `Tests/Statics`. Still reported: `GameManagementSettingsSource.cs:31` bans `FindObjectsOfType`; it matches `Resources.FindObjectsOfTypeAll`, a line that was there before batch A and finds assets, not scene objects. Left. |
+| Onboarding tests | same as before | 100 run, the same 4 Game Management Onboarding tests fail (they read the project's own Settings copy; not from this batch). |
+
+Not done: Save System lint has many "asmdef not in allowlist" and two const-name errors (`SaveOnboardingWindow` `MenuPath`, `TemplateFolder`, older than this batch).
+
 ## C. Settings setup flow (Sonnet medium; items 19, 37, 20, 18, 21, 22, 24, 25, 26, 34)
 Picker step "Which Settings do you want?" (by Category, numbered, counts, package warnings with hover text); Next fills the Registry and builds Rows for the chosen Settings (Fill Rows step removed; Ultra step only with Graphics Preset); step 2 with subheadings; "Where the menu goes" as a numbered checklist plus a Game Management yes/no (warning when not set up); last page warns about the EventSystem; input choice (keyboard/controller/mouse); scene setup step (now + future rule); Save System must be set up before All set.
 Done means: from a wiped project (also reset Quality levels and Preloaded Assets), the whole setup runs start to end with a subset of Settings, and Play shows exactly those Settings working with all three inputs.
