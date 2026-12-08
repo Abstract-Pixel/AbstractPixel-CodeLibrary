@@ -36,6 +36,13 @@ namespace AbstractPixel.Settings
                 return;
             }
 
+            ResetCategoryButton resetButton = newlySelected.GetComponentInParent<ResetCategoryButton>();
+            if (resetButton != null)
+            {
+                SettingUIFocusEvents.RaiseFocusGained(new SettingFocusPayload(resetButton.DescriptionMetadata));
+                return;
+            }
+
             // Fallback chain: Check parent first, then children
             ISettingUIBinding binding = newlySelected.GetComponentInParent<ISettingUIBinding>();
             if (binding == null)

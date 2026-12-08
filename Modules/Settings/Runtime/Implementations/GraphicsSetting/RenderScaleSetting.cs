@@ -5,6 +5,7 @@ using UnityEngine.Rendering.Universal;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+    [SettingSubheading("Upscaling")]
     public class RenderScaleSetting : FloatSliderSetting
     {
         private const float FULL_SIZE = 1.0f;

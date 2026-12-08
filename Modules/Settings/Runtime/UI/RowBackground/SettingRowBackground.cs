@@ -10,6 +10,7 @@ namespace AbstractPixel.Settings
     // Selectable on the Row would become its own stop for arrow keys and the D-pad.
     // To restyle: change the sprite of the Row Background Image and the four colours here. No code needed.
     [DisallowMultipleComponent]
+    [ExecuteAlways]
     public class SettingRowBackground : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [Tooltip("The Image behind the whole Row. Its sprite is the Row's background shape.")]
@@ -28,6 +29,15 @@ namespace AbstractPixel.Settings
             ApplyColor(colors.normalColor, true);
         }
 
+        // In Edit mode the Row shows its resting colour, so what you see while building is what the player gets.
+        private void OnValidate()
+        {
+            if (Application.isPlaying == false && rowBackground != null)
+            {
+                rowBackground.color = colors.normalColor * colors.colorMultiplier;
+            }
+        }
+
         public void OnPointerEnter(PointerEventData _eventData)
         {
             isPointerOver = true;
@@ -40,6 +50,11 @@ namespace AbstractPixel.Settings
 
         private void Update()
         {
+            if (Application.isPlaying == false)
+            {
+                return;
+            }
+
             ApplyColor(PickColor(), false);
         }
 
@@ -85,6 +100,12 @@ namespace AbstractPixel.Settings
         {
             if (rowBackground == null)
             {
+                return;
+            }
+
+            if (Application.isPlaying == false)
+            {
+                rowBackground.color = _color * colors.colorMultiplier;
                 return;
             }
 

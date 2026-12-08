@@ -52,7 +52,7 @@ namespace AbstractPixel.Settings.Editor
 
         // The Row's own label is copied, so the header has the font and colour of the game's Rows. TextMeshPro is not
         // referenced here, so the label is found by its text property.
-        private static GameObject FindLabel(Transform row)
+        internal static GameObject FindLabel(Transform row)
         {
             foreach (MonoBehaviour behaviour in row.GetComponentsInChildren<MonoBehaviour>(true))
             {
@@ -64,7 +64,7 @@ namespace AbstractPixel.Settings.Editor
             return null;
         }
 
-        private static void SetText(GameObject label, string text)
+        internal static void SetText(GameObject label, string text)
         {
             foreach (MonoBehaviour behaviour in label.GetComponents<MonoBehaviour>())
             {

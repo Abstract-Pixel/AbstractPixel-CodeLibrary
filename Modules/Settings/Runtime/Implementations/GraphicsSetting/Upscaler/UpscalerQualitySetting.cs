@@ -9,6 +9,7 @@ namespace AbstractPixel.Settings
     /// </summary>
     [Serializable]
 #pragma warning disable UAC1002 // Left as is on purpose: marking BaseSetting<T> Serializable could change what is stored in settings assets and prefabs
+    [SettingSubheading("Upscaling")]
     public class UpscalerQualitySetting : OptionsSetting<int>
 #pragma warning restore UAC1002
     {

@@ -6,6 +6,7 @@ using UnityEngine.Rendering.Universal;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+    [SettingSubheading("Anti-aliasing")]
     public class SoftwareAntiAliasingSetting : OptionsSetting<SoftwareAntiAliasingOptionData>
     {
         // Null until the Setting first applies, so cameras are left alone before Settings are Loaded.

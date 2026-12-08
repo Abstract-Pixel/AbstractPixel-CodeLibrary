@@ -136,3 +136,24 @@ New steps (9 instead of 6): Pick the folder, Your copies, Which Settings do you 
 Fixed on the way (not in the ticket): a Setting switched off in the Registry still warned about its missing package in Play (`CameraShakeSetting.OnInitialize` ignored `IsEnabled`), which broke "only the picked Settings do anything".
 Not done / for the checker: Brightness before/after picture; the Yes path of the game management choice with Game Management set up; the docs still describe the old "Fill Rows" step and have no EventSystem note (batch F); Rally (Unity 6.3) compile not rerun, but no 6.7-only API was added.
 Batch C builder: PASS.
+
+## Batch D builder
+
+Checked in the Lab Editor (Unity 7) in Play mode and Edit mode, and in the 6.7 Editor (SettingsStrangerTest, files copied into its library clone, compiles with no new warning). Input was typed through virtual keyboard and pad devices, not real hands. All 289 Settings EditMode tests pass in the Lab. Stills: `tickets/24-stills/d-edit-graphics.png`, `d-edit-audio.png`.
+
+| Item | Result | Evidence |
+|---|---|---|
+| 40 Reset this tab feedback | PASS | The button's hover and press colours were nearly the same as normal (0.96 vs 1). `ResetCategoryButton` now gives clear colours when they are that close, and a developer's own clear colours are kept. Selecting it shows "Resets every Setting on this tab to its default." in the description panel (checked in Play). Hover colour itself seen only as values, not as a still. |
+| 41 Subheadings | PASS | `[SettingSubheading("...")]` on a Setting class. Graphics now shows Quality, Upscaling, Anti-aliasing, Effects (still d-edit-graphics.png). Fill Rows adds them, groups Settings that share one, and adds them to a menu built earlier when it runs again. Show Subheadings on the Settings Registry hides all four (checked in Play). |
+| 42 D-pad hold to repeat | PASS | Holding the D-pad moves row to row at 0.4 s, then faster down to 0.05 s, and wraps from the last row to the first (and up from the first to the last). Checked in Lab and 6.7. |
+| 45 Keyboard hold to repeat + project setting | PASS | Same for arrows and WASD. Hold To Repeat and Wrap Rows are on the Settings Registry; off means one press, one row (checked). |
+| 32 Real names in Edit mode | PASS | Rows show their Setting's name and a sample value (still). Fill Rows writes them. |
+| 33 Row background like Play | PASS | Backgrounds are translucent in Edit mode (still). |
+
+Root cause for 42/45: Unity's UI "Navigate" action reports the last control that changed. A resting stick on a connected controller (this PC's DualSense) hides a held key, so Unity's own repeat never ran. `SettingsRowRepeater` reads the devices directly and, while the menu has the selection, turns Unity's repeat off and repeats itself (rows, and Left/Right for sliders and tabs at the old pace).
+
+Notes for the controller:
+- `RowFiller.cs` also has batch C changes that are not committed (the `_startFromEmptyTabs` argument, `OwnLookCard.cs`, `SettingsPickerPage.cs`). I committed only my lines of `RowFiller.cs`; the batch C hunks are still in the working copy. My tab-clearing check in `ClearEveryTab` should keep working because it also removes `SettingsSubheading` objects.
+- Rows of menus made before this change get names and subheadings by running Fill Rows again. The prefab copy used by the setup wizard rebuilds from empty, so it needs nothing.
+- No docs page was written for the new Registry options or the opener. A docs batch should add them.
+- I did not touch `BaseUiDropDownSetting.prefab` or `BaseUiSliderSetting.prefab` (not mine).

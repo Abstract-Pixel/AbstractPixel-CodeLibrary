@@ -5,6 +5,7 @@ namespace AbstractPixel.Settings
 {
     [Serializable]
     [NeedsApplier(typeof(TerrainSettingApplier), "each Terrain that turns on after the scene loads")]
+    [SettingSubheading("Quality")]
     public class TerrainQualitySetting : OptionsSetting<TerrainOptionData>
     {
         public TerrainQualitySetting()

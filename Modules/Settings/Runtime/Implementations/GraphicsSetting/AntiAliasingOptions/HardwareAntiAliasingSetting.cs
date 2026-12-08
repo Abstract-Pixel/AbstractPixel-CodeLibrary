@@ -6,6 +6,7 @@ using UnityEngine.Rendering.Universal;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+    [SettingSubheading("Anti-aliasing")]
     public class HardwareAntiAliasingSetting : OptionsSetting<int>
     {
         private const int DISABLED_OPTION_VALUE = 1;

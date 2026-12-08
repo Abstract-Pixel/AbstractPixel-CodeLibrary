@@ -6,6 +6,7 @@ using UnityEngine.Rendering.Universal;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+    [SettingSubheading("Quality")]
     public class ShadowQualitySetting : OptionsSetting<ShadowOptionData>
     {
         public ShadowQualitySetting()

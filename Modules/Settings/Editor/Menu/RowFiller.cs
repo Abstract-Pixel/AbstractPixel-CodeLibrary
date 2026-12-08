@@ -26,12 +26,13 @@ namespace AbstractPixel.Settings.Editor
             }
             HashSet<string> shownTypes = ShownSettingTypes(panel.transform);
             int added = 0;
-            foreach (ISettingBackend setting in EnabledSettingsOf(registry, panel.Category))
+            foreach (ISettingBackend setting in SubheadingGroups.InOrder(EnabledSettingsOf(registry, panel.Category)))
             {
                 string typeName = setting.GetType().AssemblyQualifiedName;
                 if (shownTypes.Contains(typeName))
                 {
                     RepairDeviceRow(panel, setting, rows);
+                    RefreshShownRow(panel, setting, rows);
                     continue;
                 }
                 MonoBehaviour row = RowFor(setting, rows);
@@ -40,6 +41,7 @@ namespace AbstractPixel.Settings.Editor
                     Debug.LogWarning($"[Settings] Fill Rows skipped {setting.GetType().Name}: the menu's Row slots have no Row for it. Set the matching slot on the menu's Settings Menu Rows.", rows);
                     continue;
                 }
+                SubheadingSetup.EnsureAbove(panel.transform, setting, row, InsertIndex(panel.transform));
                 AddRow(panel.transform, row, setting);
                 shownTypes.Add(typeName);
                 added++;
@@ -150,6 +152,26 @@ namespace AbstractPixel.Settings.Editor
             }
         }
 
+        private static void RefreshShownRow(TabPanel panel, ISettingBackend setting, SettingsMenuRows rows)
+        {
+            MonoBehaviour template = RowFor(setting, rows);
+            if (template == null)
+            {
+                return;
+            }
+            string typeName = setting.GetType().AssemblyQualifiedName;
+            foreach (ISettingUIBinding binding in panel.GetComponentsInChildren<ISettingUIBinding>(true))
+            {
+                SerializedProperty target = new SerializedObject((MonoBehaviour)binding).FindProperty(TARGET_TYPE_PATH);
+                if (target != null && target.stringValue == typeName)
+                {
+                    SubheadingSetup.EnsureAbove(panel.transform, setting, template, ((MonoBehaviour)binding).transform.GetSiblingIndex());
+                    RowPreviewText.Apply((MonoBehaviour)binding, setting);
+                    return;
+                }
+            }
+        }
+
         private static HashSet<string> ShownSettingTypes(Transform panel)
         {
             HashSet<string> shownTypes = new HashSet<string>();
@@ -185,6 +207,7 @@ namespace AbstractPixel.Settings.Editor
             rowData.FindProperty(TARGET_TYPE_PATH).stringValue = setting.GetType().AssemblyQualifiedName;
             rowData.FindProperty(TARGET_NAME_PATH).stringValue = setting.GetType().Name;
             rowData.ApplyModifiedPropertiesWithoutUndo();
+            RowPreviewText.Apply(row, setting);
         }
 
         private static GameObject InstantiateRow(GameObject template, Transform panel)

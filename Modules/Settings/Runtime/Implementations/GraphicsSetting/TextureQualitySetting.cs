@@ -4,6 +4,7 @@ using UnityEngine;
 namespace AbstractPixel.Settings
 {
     [Serializable]
+    [SettingSubheading("Quality")]
     public class TextureQualitySetting : OptionsSetting<int>
     {
         public TextureQualitySetting()
