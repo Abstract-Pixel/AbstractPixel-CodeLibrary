@@ -1,0 +1,160 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace AbstractPixel.Settings
+{
+    /// <summary>
+    /// Opens and closes the Settings menu with no code. Add it to the Settings Menu prefab and drag in your own
+    /// "Settings" button. The menu starts closed. Your button opens it and selects the first Row. The Back button,
+    /// Escape, gamepad B (Circle) and the Start / Menu button close it and give focus back to your button.
+    /// </summary>
+    [AddComponentMenu("Abstract Pixel/Settings/Settings Menu Opener")]
+    public class SettingsMenuOpener : MonoBehaviour
+    {
+        private const string CONTENT_NAME = "Content";
+        private const string BACK_BUTTON_PATH = "Content/Back Button";
+
+        [Tooltip("Your own button that opens the menu. It gets focus again when the menu closes.")]
+        [SerializeField] private Button openButton;
+        [Tooltip("The menu's Back button. Found for you when the component is added.")]
+        [SerializeField] private Button backButton;
+        [Tooltip("The part of the menu that is shown and hidden. Found for you when the component is added.")]
+        [SerializeField] private GameObject content;
+        [Tooltip("Hides the menu when the scene starts.")]
+        [SerializeField] private bool startClosed = true;
+        [Tooltip("Escape, gamepad B (Circle) and the Start / Menu button close the menu. Turn this off to close it only with Back.")]
+        [SerializeField] private bool closeOnCancel = true;
+        [Tooltip("Optional: an extra action that also closes the menu, for example your Input Actions' UI/Cancel.")]
+        [SerializeField] private InputActionReference extraCancelAction;
+
+        public bool IsOpen => content != null && content.activeSelf;
+
+        private void Reset()
+        {
+            Transform contentTransform = transform.Find(CONTENT_NAME);
+            if (contentTransform != null)
+            {
+                content = contentTransform.gameObject;
+            }
+            Transform back = transform.Find(BACK_BUTTON_PATH);
+            if (back != null)
+            {
+                backButton = back.GetComponent<Button>();
+            }
+        }
+
+        private void Awake()
+        {
+            if (openButton != null)
+            {
+                openButton.onClick.AddListener(Open);
+            }
+            if (backButton != null)
+            {
+                backButton.onClick.AddListener(Close);
+            }
+            if (startClosed && content != null)
+            {
+                content.SetActive(false);
+            }
+        }
+
+        private void Start()
+        {
+            // A keyboard or controller player has nothing to press until something is selected.
+            if (openButton != null && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null)
+            {
+                EventSystem.current.SetSelectedGameObject(openButton.gameObject);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (openButton != null)
+            {
+                openButton.onClick.RemoveListener(Open);
+            }
+            if (backButton != null)
+            {
+                backButton.onClick.RemoveListener(Close);
+            }
+        }
+
+        private void Update()
+        {
+            if (closeOnCancel && IsOpen && CancelWasPressed())
+            {
+                Close();
+            }
+        }
+
+        /// <summary>Shows the menu and selects its first Row, so a keyboard or controller player can move at once.</summary>
+        public void Open()
+        {
+            if (content == null)
+            {
+                Debug.LogError("[Settings] The Settings Menu Opener has no Content to show. Drag the menu's Content object into its Content field.", this);
+                return;
+            }
+            content.SetActive(true);
+            StartCoroutine(SelectFirstRowNextFrame());
+        }
+
+        /// <summary>Hides the menu and gives focus back to your open button.</summary>
+        public void Close()
+        {
+            if (content == null)
+            {
+                return;
+            }
+            content.SetActive(false);
+            Select(openButton != null ? openButton.gameObject : null);
+        }
+
+        // The menu builds its layout and navigation when it is switched on, so the first Row is picked one frame later.
+        private IEnumerator SelectFirstRowNextFrame()
+        {
+            yield return null;
+            Select(FirstRow());
+        }
+
+        private GameObject FirstRow()
+        {
+            foreach (Selectable selectable in content.GetComponentsInChildren<Selectable>(false))
+            {
+                bool isBack = backButton != null && selectable.gameObject == backButton.gameObject;
+                if (selectable.IsInteractable() && !isBack && selectable.GetComponent<Scrollbar>() == null)
+                {
+                    return selectable.gameObject;
+                }
+            }
+            return backButton != null ? backButton.gameObject : null;
+        }
+
+        private static void Select(GameObject _target)
+        {
+            if (EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(_target);
+            }
+        }
+
+        private bool CancelWasPressed()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            {
+                return true;
+            }
+            Gamepad gamepad = Gamepad.current;
+            if (gamepad != null && (gamepad.buttonEast.wasPressedThisFrame || gamepad.startButton.wasPressedThisFrame))
+            {
+                return true;
+            }
+            return extraCancelAction != null && extraCancelAction.action != null && extraCancelAction.action.WasPressedThisFrame();
+        }
+    }
+}

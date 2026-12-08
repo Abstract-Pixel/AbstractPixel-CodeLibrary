@@ -4940,6 +4940,7 @@ GameObject:
   - component: {fileID: 8400553951497874314}
   - component: {fileID: 8712153469453550316}
   - component: {fileID: 7604033629969389301}
+  - component: {fileID: 2923580624389077286}
   m_Layer: 5
   m_Name: BaseSettingsMenu
   m_TagString: Untagged
@@ -5386,3 +5387,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc4a9b9ffca3479449e44f9aa272981c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AbstractPixel.Core::AbstractPixel.Core.AutoPressOnSelect
+--- !u!114 &2923580624389077286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8452619814722878789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cafc36bafb16f34d8831599fc881af0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AbstractPixel.Settings::AbstractPixel.Settings.SettingsMenuOpener
+  openButton: {fileID: 0}
+  backButton: {fileID: 5716295063576946877}
+  content: {fileID: 3721055625648839611}
+  startClosed: 1
+  closeOnCancel: 1
+  extraCancelAction: {fileID: 0}

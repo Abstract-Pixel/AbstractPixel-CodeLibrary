@@ -16,8 +16,9 @@ namespace AbstractPixel.GameManagement.Editor
             GameManagementSettingsSource.EditorLookup = Find;
         }
 
-        /// <summary>The project's settings if it has any, otherwise whatever settings exist in a package (a sample's). A project's own
-        /// settings always win over a package's. Read-only for a package one: check <see cref="IsProjectPath"/> before writing.</summary>
+        /// <summary>The project's settings if it has any. Without them, a package's (a sample's) settings are used only while a scene
+        /// from a package is open, so a project that never set up game management does not run it. A project's own settings always
+        /// win. Read-only for a package one: check <see cref="IsProjectPath"/> before writing.</summary>
         public static GameManagementSettings Find()
         {
             GameManagementSettings project = FindProjectSettings();
@@ -25,7 +26,34 @@ namespace AbstractPixel.GameManagement.Editor
             {
                 return project;
             }
+            if (!IsPackageSceneOpen())
+            {
+                return null;
+            }
             return FindInPreloadedOrAnywhere(false);
+        }
+
+        private static bool IsPackageSceneOpen()
+        {
+            List<string> openScenePaths = new List<string>();
+            for (int index = 0; index < UnityEngine.SceneManagement.SceneManager.sceneCount; index++)
+            {
+                openScenePaths.Add(UnityEngine.SceneManagement.SceneManager.GetSceneAt(index).path);
+            }
+            return AnyPackagePath(openScenePaths);
+        }
+
+        /// <summary>True when any of these paths is outside the project's Assets folder, as a package sample scene is. Pure.</summary>
+        internal static bool AnyPackagePath(IEnumerable<string> _scenePaths)
+        {
+            foreach (string path in _scenePaths)
+            {
+                if (!string.IsNullOrEmpty(path) && !IsProjectPath(path))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>The settings inside this project's Assets folder: the one in Preloaded Assets if any, otherwise the first found by

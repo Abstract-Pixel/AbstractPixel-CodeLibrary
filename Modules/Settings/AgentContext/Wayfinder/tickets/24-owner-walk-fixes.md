@@ -30,3 +30,19 @@ Reset-tab hover/press feedback and description; optional subheadings in tabs; ho
 
 ## Owner walk 2
 Fresh wiped SettingsStrangerTest (Quality levels, Preloaded Assets, saves, scenes all reset). Item 27 and the Ultra mistake must not happen again.
+
+## Batch A builder (2026-12-08)
+Tested in SettingsStrangerTest (Unity 6.7 b11), in a throwaway scene (`Assets/_A24Test`, removed afterwards), with a menu made from the library prefab and its 32 Rows. The owner's `SampleScene` and Settings files were not changed (the Editor asked to save `SampleScene`; I kept a copy of the file first, then pressed Save).
+Test setup note: Unity only passes keyboard and UI input while the Editor is focused, so the probe forced focus on the EventSystem and set Input System background behaviour to "ignore focus" for the run. Input was real Input System events from a virtual keyboard, a virtual gamepad and a virtual mouse.
+
+| Item | Result | How it was checked |
+|---|---|---|
+| 38 | PASS | `GameManagementSettingsAssets.Find` and `GameManagementSettingsSource.Find` no longer fall back to a package sample's settings unless a package scene is open. Tests: `PackageFallbackTests` (5, pass). Play: the project with no Game Management settings keeps `Find()` null. The cursor is only hidden while a controller is the last used device (that is the controller-cursor feature, not Game Management). |
+| 43/44 | PASS | New `SettingsMenuOpener` (Settings/Runtime/UI/Menu), already on the library prefab `BaseSettingsMenu` (Content and Back found on add). Tests: `SettingsMenuOpenerTests` (5, pass). Play: starts closed, open button is selected at start; mouse click, Enter and pad South each open it and select the first row; Back, Escape, pad B and pad Start close it and focus returns to the open button. |
+| 48 | PASS | Keyboard Down reached Back in 12 presses (Reset to Defaults then Back); pad D-pad reached Back; Enter and South on Back close the menu. Back was already in the navigation in this prefab; nothing had to change. |
+| 39/47 | PASS (code and tests), picture not compared | Scene setup now counts "Post Processing on Main Camera" as a missing part when Brightness or Motion Blur is on, and turns it on with Undo (`MissingPart.Apply`). Tests: `SceneSetupPostProcessingTests` (4, pass). I did not compare a Brightness before/after picture. |
+| 35 | FIXED in code, NOT run from a clean project | `SaveSystemConfigCreator.CreateOrFind` now writes `GameSaveFiles.cs` when it makes a config, so the first Play is not told to press Update. The owner's project already had the file updated, so the clean-project run (Settings setup, Save System setup, Play) still needs doing in Owner walk 2. |
+| 46 | NOT REPRODUCED | Keyboard Left/Right on the tab bar: selection stays on the tab button and the two panels cross-fade 0.4 to 1.0 in about 6 frames, with no jump. Tried a short tap and a 900 ms hold. Needs the owner's exact steps. |
+
+Tests run in SettingsStrangerTest: Settings edit-mode all pass; Game Management 591 pass, 5 fail. The 5 are not from this batch: `EveryPublicMemberHasAComment` names `OnboardingWindow.CreateWindowAccent` (the shared-window batch), and 4 onboarding tests read the owner's existing Settings copy in that project (same kind as the two the final audit logged in the Lab).
+Not committed (not mine): `Minimal Game.unity`, `BaseUiDropDownSetting.prefab`, `BaseUiSliderSetting.prefab` and notes edits already in the working tree.

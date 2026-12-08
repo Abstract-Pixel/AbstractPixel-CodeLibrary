@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 namespace AbstractPixel.Settings.Editor
@@ -36,7 +37,42 @@ namespace AbstractPixel.Settings.Editor
                 }
                 plan.AddPartsFor(scene, needs);
             }
+            plan.AddPostProcessingIfNeeded(scene, settings);
             return plan;
+        }
+
+        // Brightness and Motion Blur work through a Volume. A camera with Post Processing off ignores every Volume, so the
+        // Settings would do nothing while the scene looks set up.
+        private void AddPostProcessingIfNeeded(Scene scene, IEnumerable<ISettingBackend> settings)
+        {
+            if (!AnyEnabledSettingUsesAVolume(settings))
+            {
+                return;
+            }
+            GameObject mainCamera = FindMainCamera(scene);
+            if (mainCamera == null)
+            {
+                Skipped.Add("Post Processing not turned on: no Camera tagged MainCamera in " + scene.name + ".");
+                return;
+            }
+            UniversalAdditionalCameraData cameraData = mainCamera.GetComponent<UniversalAdditionalCameraData>();
+            if (cameraData == null || !cameraData.renderPostProcessing)
+            {
+                Missing.Add(MissingPart.PostProcessingOn(mainCamera));
+            }
+        }
+
+        private static bool AnyEnabledSettingUsesAVolume(IEnumerable<ISettingBackend> settings)
+        {
+            foreach (ISettingBackend setting in settings)
+            {
+                bool usesVolume = setting is BrightnessSetting || setting is MotionBlurSetting;
+                if (setting != null && setting.IsEnabled && usesVolume)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private void AddPartsFor(Scene scene, NeedsApplierAttribute needs)

@@ -40,6 +40,8 @@ namespace AbstractPixel.SaveSystem.Editor
             SaveSystemConfigSO config = ScriptableObject.CreateInstance<SaveSystemConfigSO>();
             SaveFileListSync.AddMissingRows(config.EditableSaveFileList, SaveFileListSync.FindModuleSaveFileClasses());
             AssetDatabase.CreateAsset(config, assetPath);
+            // Writing GameSaveFiles.cs now means the first Play never asks the developer to press Update save file classes.
+            SaveFilesCodeWriter.WriteFile(config);
             AssetDatabase.SaveAssets();
             SaveLog.Info($"[SaveSystem] Created the save system config at '{assetPath}'.");
             return config;

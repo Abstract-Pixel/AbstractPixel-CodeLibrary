@@ -19,7 +19,7 @@ namespace AbstractPixel.Settings.Editor
             result.Skipped.AddRange(plan.Skipped);
             foreach (MissingPart part in plan.Missing)
             {
-                Undo.AddComponent(part.Host, part.ApplierType);
+                part.Apply();
                 result.Added.Add(part.Label);
             }
             if (result.Added.Count > 0)

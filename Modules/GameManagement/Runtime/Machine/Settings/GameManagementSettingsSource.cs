@@ -23,11 +23,9 @@ namespace AbstractPixel.GameManagement
         {
             if (EditorLookup != null)
             {
-                GameManagementSettings fromEditor = EditorLookup();
-                if (fromEditor != null)
-                {
-                    return fromEditor;
-                }
+                // The Editor's answer is final. If it finds nothing, the project never set up game management. Searching the
+                // loaded assets too would pick up a package sample's settings that happen to be loaded.
+                return EditorLookup();
             }
 
             GameManagementSettings[] loaded = Resources.FindObjectsOfTypeAll<GameManagementSettings>();
