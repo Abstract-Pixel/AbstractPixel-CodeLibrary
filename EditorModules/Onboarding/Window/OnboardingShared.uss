@@ -7,10 +7,10 @@
 .ob-note__icon { width: 16px; height: 16px; margin-right: 6px; margin-top: 1px; flex-shrink: 0; }
 .ob-note__text { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 11px; white-space: normal; }
 .ob-preview-text { font-size: 11px; white-space: normal; margin-bottom: 3px; color: rgba(210, 210, 210, 0.85); }
-.ob-preview-folder { font-size: 11px; white-space: normal; margin-bottom: 4px; color: rgb(165, 205, 245); }
+.ob-preview-folder { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -unity-text-overflow-position: start; margin-bottom: 4px; color: rgb(165, 205, 245); }
 .ob-preview-file { flex-direction: row; align-items: center; margin-bottom: 2px; }
 .ob-preview-file__icon { width: 14px; height: 14px; margin-right: 4px; flex-shrink: 0; }
-.ob-preview-file__name { font-size: 11px; white-space: normal; flex-shrink: 1; min-width: 0; color: rgb(165, 205, 245); }
+.ob-preview-file__name { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; color: rgb(165, 205, 245); }
 .ob-tick-row { align-items: center; margin: 14px 0; }
 .ob-tick { width: 64px; height: 64px; border-radius: 32px; background-color: rgb(60, 180, 90); align-items: center; justify-content: center; scale: 0.2 0.2; opacity: 0; transition-property: scale, opacity; transition-duration: 0.5s; transition-timing-function: ease-out-back; }
 .ob-tick--shown { scale: 1 1; opacity: 1; }

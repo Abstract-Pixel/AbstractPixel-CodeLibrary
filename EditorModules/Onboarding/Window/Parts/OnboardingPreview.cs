@@ -11,9 +11,6 @@ namespace AbstractPixel.EditorModules.Onboarding
     /// </summary>
     public static class OnboardingPreview
     {
-        // A zero-width space after each slash lets a long folder wrap at a slash, so it stays one line of text.
-        private const string BREAK_AFTER_SLASH = "/​";
-
         public static void Text(VisualElement _preview, string _text)
         {
             Label line = new Label(_text);
@@ -21,10 +18,10 @@ namespace AbstractPixel.EditorModules.Onboarding
             _preview.Add(line);
         }
 
-        /// <summary>The folder as one line, for example "Assets/Settings/".</summary>
+        /// <summary>The folder as one line, for example "Assets/Settings/". A long folder is cut at the start with "...", so the last folders stay visible; the tooltip has the whole path.</summary>
         public static void Folder(VisualElement _preview, string _path)
         {
-            Label line = new Label(_path.Replace("/", BREAK_AFTER_SLASH));
+            Label line = new Label(_path);
             line.tooltip = _path;
             line.AddToClassList("ob-preview-folder");
             _preview.Add(line);
@@ -42,6 +39,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             row.Add(icon);
 
             Label name = new Label(_name);
+            name.tooltip = _name;
             name.AddToClassList("ob-preview-file__name");
             row.Add(name);
             _preview.Add(row);

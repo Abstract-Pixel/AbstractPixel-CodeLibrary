@@ -66,10 +66,12 @@ namespace AbstractPixel.Settings.Editor
         }
 
         /// <summary>
-        /// Fill Rows on every tab of a menu prefab, saved back to the prefab. Returns Rows added, or -1 when the prefab has
+        /// Fill Rows on every tab of a menu prefab, saved back to the prefab. With _startFromEmptyTabs the Rows, headers and
+        /// subheadings already there are removed first, so the menu ends with exactly the enabled Settings (the setup
+        /// wizard does this, because the player may go Back and pick fewer Settings). Returns Rows added, or -1 when the prefab has
         /// no Settings Menu Rows (so it is not a Settings Menu).
         /// </summary>
-        internal static int FillEveryTabOfPrefab(string menuPath, SettingsRegistry registry)
+        internal static int FillEveryTabOfPrefab(string menuPath, SettingsRegistry registry, bool _startFromEmptyTabs)
         {
             GameObject contents = PrefabUtility.LoadPrefabContents(menuPath);
             try
@@ -79,6 +81,10 @@ namespace AbstractPixel.Settings.Editor
                 {
                     return -1;
                 }
+                if (_startFromEmptyTabs)
+                {
+                    ClearEveryTab(rows);
+                }
                 int added = FillEveryTab(rows, registry);
                 PrefabUtility.SaveAsPrefabAsset(contents, menuPath);
                 return added;
@@ -86,6 +92,34 @@ namespace AbstractPixel.Settings.Editor
             finally
             {
                 PrefabUtility.UnloadPrefabContents(contents);
+            }
+        }
+
+        // Removes the Rows, device headers and subheadings that Fill made. The Controls tab holds the game's own UI, so it stays.
+        private static void ClearEveryTab(SettingsMenuRows rows)
+        {
+            foreach (TabPanel panel in rows.GetComponentsInChildren<TabPanel>(true))
+            {
+                if (panel.Category == SettingCategory.None || panel.Category == SettingCategory.Controls)
+                {
+                    continue;
+                }
+                List<GameObject> toRemove = new List<GameObject>();
+                foreach (ISettingUIBinding binding in panel.GetComponentsInChildren<ISettingUIBinding>(true))
+                {
+                    toRemove.Add(((MonoBehaviour)binding).gameObject);
+                }
+                foreach (Transform child in panel.transform)
+                {
+                    if (child.name.StartsWith("[Header ") || child.name.StartsWith("[Subheading "))
+                    {
+                        toRemove.Add(child.gameObject);
+                    }
+                }
+                foreach (GameObject row in toRemove)
+                {
+                    Object.DestroyImmediate(row);
+                }
             }
         }
 
@@ -152,6 +186,7 @@ namespace AbstractPixel.Settings.Editor
             }
         }
 
+        // Running Fill Rows again gives a menu made earlier its subheadings and real names.
         private static void RefreshShownRow(TabPanel panel, ISettingBackend setting, SettingsMenuRows rows)
         {
             MonoBehaviour template = RowFor(setting, rows);

@@ -106,7 +106,7 @@ namespace AbstractPixel.Settings.Editor
                 return false;
             }
             string path = AssetDatabase.GetAssetPath(menu);
-            int added = RowFiller.FillEveryTabOfPrefab(path, registry);
+            int added = RowFiller.FillEveryTabOfPrefab(path, registry, false);
             if (added < 0)
             {
                 Debug.LogError($"[Settings] '{path}' has no Settings Menu Rows, so it is not a Settings Menu. Pick the menu prefab the Settings setup made.", menu);

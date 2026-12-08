@@ -174,3 +174,44 @@ Lab Editor (Unity 7) and 6.7 Editor (SettingsStrangerTest, files copied into its
 | 31 Save files list | PASS | Numbered rows, thin separators, rounded tags Global / Built in / Custom (still e-save-files.png). |
 
 Not done: the owner's "lock per action" idea became one switch per note. The "Set up scenes on save" tick on the page also shows the note, because both use the same switch code.
+
+## Batch C checker (2026-12-08, Opus, wiped copy of SettingsStrangerTest, Unity 6.7 b11)
+
+Setup run on a wiped copy (no Settings folder, Quality levels Mobile and PC, nothing in Preloaded Assets, saves reset), with a subset of 13 Settings. Play with keyboard, controller and mouse. Stills in `24-stills/` (`c-*.png`).
+
+| Item | Result | Notes |
+|---|---|---|
+| Steps 1 to 9 on a wiped project | PASS | Welcome, folder, copies, picker, Ultra, menu, inputs, scene, Save System, all set all ran. Console 0 errors. |
+| Picker subset | PASS, one bug fixed | 13 ticked: registry has 13 on. BUG (fixed): Back, pick fewer, Next left the old Rows in the menu (32 Rows for 13 Settings) because Fill only adds. Fix: `RowFiller.FillEveryTabOfPrefab(..., _startFromEmptyTabs)`: the wizard clears Rows, device headers and subheadings first (Settings Page "Fill Rows" still only adds). Checked after: menu has exactly the 13 Rows. |
+| Ultra step | PASS | Shown with Graphics Preset only; not ticked says "Not needed". |
+| Save System step | PASS | Next stays off until the config exists. |
+| Scene setup step | PASS | "Set up the open scene now" adds Post Processing; running it again says nothing missing. |
+| Game Management Yes path | PASS | Game Management set up with `OnboardingBuilder` (Pause, Settings, Main Menu, Game Over), then Yes: no warning on the page, preview says "Opened by game management", the menu's opener is switched off. Play: Play, Pause, Settings opens the menu through Game Management, keyboard walks the Rows, the Back button closes it (back to Pause). Note: with no Game Management input source set, Escape and the pad's B do not close it (Game Management has no Back key yet; README says it is the game's to add). The Yes text does not say so. |
+| Brightness before and after | PASS | `c-brightness-before.png` (0%) and `c-brightness-after.png` (100%): sky and ground clearly brighter. |
+| Play keyboard, pad, mouse | PASS | Walks Resolution, VSync, Brightness, Reset, Back; Right and Left change the slider; mouse click opens, Back closes. |
+| Pad slider oddity from the builder | NOT REPRODUCED | Pad and keyboard walk the same Rows. |
+| Mouse off / keyboard off in Play | NOT PLAYED | Covered by `SettingsMenuChoicesTests`. |
+| Tests | PASS | Settings EditMode 273 pass, 0 fail (copy, 6.7 b11). |
+| Lint | PASS | Batch C files 0 errors. |
+| Readability | PASS | Picker, pages and choices are small files, no `var`, plain names. |
+
+Found, not fixed (small, for the owner): a tab with no ticked Settings (Graphics in this run) still shows as an empty tab with only "Reset this tab". On that tab Up then Left lost the selection until another arrow key. Hiding empty tabs needs tab button wiring: not done here.
+Also: menus copied before batch D do not have `SettingsRowRepeater`, so an old copy has no hold-to-repeat until the component is added.
+
+Batch C checker: PASS (1 fixed).
+
+## Batch D checker (2026-12-08, Opus, same copy, held keys and held D-pad)
+
+| Item | Result | Notes |
+|---|---|---|
+| Hold Down on keyboard (3 s) | PASS | First move at once, repeat starts at 0.4 s, gets faster (0.2 s down to 0.06 s gaps), wraps from Reset to the first Row. |
+| Hold D-pad Up (1.6 s) | PASS | Same behaviour, wraps upwards. |
+| Hold Left on the Brightness slider | PASS | Value 2 to -1.2 (its minimum). |
+| Reset this tab | PASS | Brightness -1.2 back to 0; description "Resets every Setting on this tab to its default" (`d-reset-tab.png`). |
+| Probe note | | Held keys were sent as Input System events on a virtual keyboard and pad and held across frames (about 400 frames a second of play). Real OS keys were not used. |
+
+Batch D checker: PASS.
+
+## Steps list paths (item 12, owner commit 634976eb)
+
+634976eb (step circle, resizable list) looks right in the still. Item 12 FAIL before this fix: folder paths in "What this step changes" wrapped onto several lines. Fixed in `OnboardingShared.uss` and `OnboardingPreview.cs`: one line, cut at the start with "..." (the last folders and the file name stay visible), full path in the tooltip; file names also one line with a tooltip. Still `c-steps-rail-one-line-paths.png`.

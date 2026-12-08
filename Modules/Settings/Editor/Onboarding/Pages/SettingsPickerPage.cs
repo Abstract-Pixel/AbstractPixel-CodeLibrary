@@ -69,7 +69,7 @@ namespace AbstractPixel.Settings.Editor
             {
                 SettingsRegistry registry = AssetDatabase.LoadAssetAtPath<SettingsRegistry>(context.Result.Copy.RegistryPath);
                 context.EnabledCount = SettingsPicker.Apply(registry, context.Choices);
-                int added = RowFiller.FillEveryTabOfPrefab(context.Result.Copy.MenuPath, registry);
+                int added = RowFiller.FillEveryTabOfPrefab(context.Result.Copy.MenuPath, registry, true);
                 if (added < 0)
                 {
                     throw new InvalidOperationException(context.Result.Copy.MenuPath + " has no Settings Menu Rows, so it is not a Settings Menu. Go back to step 1 and run it again.");
