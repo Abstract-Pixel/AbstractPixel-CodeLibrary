@@ -22,6 +22,10 @@ namespace AbstractPixel.Settings
         // World-space distance under which two selectables count as one row when picking the first option.
         private const float ROW_TOLERANCE = 0.01f;
 
+        // Showing a tab's panel builds its layout, which can make one frame last 100 ms or more. Counting all of it would make
+        // the new panel pop in almost fully shown instead of fading in, so one frame never moves the fade by more than this.
+        private const float MAX_FADE_STEP_SECONDS = 1f / 30f;
+
         private Coroutine activeFadeRoutine;
 
         private void OnValidate()
@@ -91,7 +95,7 @@ namespace AbstractPixel.Settings
 
             while (elapsedTime < fadeDuration)
             {
-                elapsedTime += Time.unscaledDeltaTime;
+                elapsedTime += Mathf.Min(Time.unscaledDeltaTime, MAX_FADE_STEP_SECONDS);
 
                 // Normalize time between 0 and 1 for the curve
                 float normalizedTime = elapsedTime / fadeDuration;

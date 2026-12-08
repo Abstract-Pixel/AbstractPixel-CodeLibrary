@@ -13,6 +13,27 @@ Rules for every batch: readable code, zero new warnings, library CLAUDE.md (one 
 - 35: after Save System setup, Play does not ask to press Update on the config.
 Done means: fresh scene + Settings menu + opener, no Game Management setup: mouse, keyboard and controller each open the menu, move through it, reach Back, and close it with Back / Escape / B. Brightness changes the picture. Tab switching by keyboard is smooth. Save System setup then Play: no Update prompt. Tests for 38 and the opener's rules.
 
+## Batch A checker (2026-12-08, Opus, SettingsStrangerTest Unity 6.7 b11, throwaway scene `Assets/_A24Test`, removed)
+
+Commits: builder `0269b331`, checker fixes `ac6d9eae` (lint) and the commit that holds this section. The owner's `SampleScene` was not changed.
+Input: real Input System events from fresh virtual keyboard, gamepad and mouse devices, plus real OS clicks to focus the Game view.
+How to repeat it: devices made in an earlier Play are ignored, so remove and add them again in every Play. A virtual keyboard or mouse works only while the Game view has focus.
+
+| Item | Result | Evidence |
+|---|---|---|
+| 38 | FAIL, fixed | Play with no Game Management settings: `Find()` was null and no Game Management object existed, but the cursor was Locked and hidden, and stayed so (the mouse could not click). Cause: `GameCursorController` hides the cursor for a controller even when no state asked for a cursor, and only a state can unlock it. Fix: it does that only when a cursor was requested (`ShouldHideForController`, test `CursorWithoutMachineTests`, 4 cases). After the fix: cursor None/visible at start, mouse click opens the menu. |
+| 43/44 | PASS | Mouse click, Enter and pad South each open it and select the first Row. Back, Escape, pad B and pad Start close it and focus returns to the open button. Escape also closes it while a dropdown list is open (not wrong, but the list closes with the menu). |
+| 48 | PASS | Keyboard Down: Back on press 12, Enter closes. Pad D-pad Down: Back on press 12, South closes. Press 13 wraps to the tab bar. |
+| 39/47 | PASS (code, tests) | `SceneSetupPostProcessingTests` pass. I did not compare a Brightness before/after picture. |
+| 35 | PASS | Deleted the Save System config and `GameSaveFiles.cs`, ran `Tools > External Project Tools > Save System > Create Config`. `GameSaveFiles.cs` was written at once, the compile was clean, and Play showed no "Update save file classes" line. The owner's files were put back afterwards (same GUIDs). |
+| 46 | FAIL, fixed | Slow Left/Right: the cross-fade is smooth. Quick presses (4 per 70 ms): the layout of a freshly shown tab makes one frame last 100 ms or more, and the fade counted all of it, so the new tab popped in at about 0.8 alpha. Fix: one frame moves the fade by at most 1/30 s (`TabPanel.MAX_FADE_STEP_SECONDS`). After the fix quick presses start every new tab at 0.2 to 0.4 and rise without a jump. Not fixed: the tab button's tint lags the selection by about 2 frames (white for 2 frames, then the selected tint). |
+| Readability of `0269b331` | PASS | Names say what they do, one idea per method, no `var`, no one-line `if`. |
+| Lint (`--since ace4032e --module Settings`) | FAIL, fixed | 14 errors in the builder's commit: test names over the limit, test classes not internal, `Debug.LogError` in Runtime (now a thrown `InvalidOperationException`), URP reference not on the allowlist (added: Settings.Runtime already uses URP). Now 0 errors. |
+| Tests | PASS | Settings EditMode 262 pass; opener PlayMode 5 pass; Game Management 600, 5 fail. |
+| The 5 failing Game Management tests | NOT from item 38 | I put the two item-38 files back to their old version and ran the Onboarding tests: the same 4 fail (`CopiedMenus_KeepTheLibraryNamesAndPointAtTheirState`, 2 `UseMyOwn_*`, `SettingsMenu_BackLeavesSettings`). They read the Settings Menu copy this project already has. The 5th (`EveryPublicMemberHasAComment`) names `OnboardingWindow.CreateWindowAccent` from batch B. Left for the batch B checker. |
+
+Found while testing, not fixed (not in this batch): a connected DualSense counts as "last used device" at the start, so with Game Management set up the cursor starts hidden until the mouse moves.
+
 ## B. Shared setup-window engine (EditorModules/Onboarding; items 11, 12/30, 7/13, 14, 15/29, 16, 17, 23, 28)
 Resizable windows; tidy "What this step changes" (folder on one line, files as a list with icons); one styled note box (icon, tint, fade-in) used for must-read notes, at the bottom of the page; "Step N of M" in the main page; "Do not show again" moves to the welcome screen with the tooltip from item 15; tooltips instead of notes, labels that explain themselves; All set page: animated green tick; Save System window text looks like Settings'.
 Done means: stills of Settings, Save System and Game Management windows at small and large sizes, every item visibly met.

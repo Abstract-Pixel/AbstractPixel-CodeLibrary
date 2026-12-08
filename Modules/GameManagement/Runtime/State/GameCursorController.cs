@@ -71,7 +71,7 @@ namespace AbstractPixel.GameManagement
         /// </summary>
         public static void Refresh()
         {
-            bool isCursorHiddenForController = IsCursorHiddenForController();
+            bool isCursorHiddenForController = IsHiddenByController();
             SetMouseWatchActive(isCursorHiddenForController);
 
             if (isCursorHiddenForController)
@@ -87,15 +87,22 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-        private static bool IsCursorHiddenForController()
+        private static bool IsHiddenByController()
         {
-            return InputDeviceTracker.IsLastUsedDeviceGamepadOrJoystick() && !hasMouseBeenPickedUp;
+            return ShouldHideForController(machineCursor.HasValue, InputDeviceTracker.IsLastUsedDeviceGamepadOrJoystick(), hasMouseBeenPickedUp);
+        }
+
+        // Without a requested cursor no game management is running, so the cursor is left to the game. Locking it here would
+        // never be undone, because the cursor is only unlocked by a state's request.
+        internal static bool ShouldHideForController(bool _hasCursorRequest, bool _isControllerInUse, bool _hasMouseBeenPickedUp)
+        {
+            return _hasCursorRequest && _isControllerInUse && !_hasMouseBeenPickedUp;
         }
 
         /// <summary>The cursor <see cref="Refresh"/> would write for this mode on the device in use now. The watchdog compares the real cursor with it.</summary>
         internal static void GetExpectedCursor(GameCursorMode _mode, out bool _isVisible, out bool _isLocked)
         {
-            if (IsCursorHiddenForController())
+            if (IsHiddenByController())
             {
                 _isVisible = false;
                 _isLocked = true;
@@ -114,15 +121,15 @@ namespace AbstractPixel.GameManagement
         // The mouse watch runs only while a controller hides the cursor, so mouse-and-keyboard play pays nothing.
         private static void SetMouseWatchActive(bool _isActive)
         {
-            InputSystem.onAfterUpdate -= WatchForMouseWhileOnController;
+            InputSystem.onAfterUpdate -= WatchMouseOnController;
             if (_isActive)
             {
-                InputSystem.onAfterUpdate += WatchForMouseWhileOnController;
+                InputSystem.onAfterUpdate += WatchMouseOnController;
             }
         }
 
         // Reads two mouse controls per input update and does not allocate.
-        private static void WatchForMouseWhileOnController()
+        private static void WatchMouseOnController()
         {
             if (InputState.currentUpdateType == InputUpdateType.Editor)
             {
