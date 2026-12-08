@@ -33,6 +33,10 @@ namespace AbstractPixel.Settings
         [SerializeField] private bool cancelWithGamepad = true;
         [Tooltip("Mouse clicks work on the menu. Off turns the menu's click detection off, so only keyboard and controller work. The setup window's input choice sets this.")]
         [SerializeField] private bool mouseWorks = true;
+        [Tooltip("What happens to your open button while the menu is showing. Hide Button is the default. Hide Object hides the object you choose below, for example the Canvas that holds the button.")]
+        [SerializeField] private OpenButtonWhileOpen openButtonWhileOpen = OpenButtonWhileOpen.HideButton;
+        [Tooltip("Used when the choice above is Hide Object. It must not contain this Opener, or the menu could not close.")]
+        [SerializeField] private GameObject objectToHide;
         [Tooltip("Optional: an extra action that also closes the menu, for example your Input Actions' UI/Cancel.")]
         [SerializeField] private InputActionReference extraCancelAction;
 
@@ -72,6 +76,11 @@ namespace AbstractPixel.Settings
             if (startClosed && content != null)
             {
                 content.SetActive(false);
+            }
+            bool startsOpen = content != null && content.activeSelf;
+            if (startsOpen)
+            {
+                SetOpenButtonShown(false);
             }
         }
 
@@ -113,6 +122,7 @@ namespace AbstractPixel.Settings
                 throw new System.InvalidOperationException("[Settings] The Settings Menu Opener on " + name + " has no Content to show. Drag the menu's Content object into its Content field.");
             }
             content.SetActive(true);
+            SetOpenButtonShown(false);
             StartCoroutine(SelectFirstRowNextFrame());
         }
 
@@ -124,7 +134,26 @@ namespace AbstractPixel.Settings
                 return;
             }
             content.SetActive(false);
+            SetOpenButtonShown(true);
             Select(openButton != null ? openButton.gameObject : null);
+        }
+
+        // Shows or hides what the "while open" choice names. A missing object does nothing.
+        private void SetOpenButtonShown(bool _shown)
+        {
+            GameObject target = null;
+            if (openButtonWhileOpen == OpenButtonWhileOpen.HideButton && openButton != null)
+            {
+                target = openButton.gameObject;
+            }
+            else if (openButtonWhileOpen == OpenButtonWhileOpen.HideObject)
+            {
+                target = objectToHide;
+            }
+            if (target != null && target != gameObject)
+            {
+                target.SetActive(_shown);
+            }
         }
 
         // The menu builds its layout and navigation when it is switched on, so the first Row is picked one frame later.

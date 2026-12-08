@@ -277,10 +277,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: AbstractPixel.Settings::AbstractPixel.Settings.SettingRowBackground
   rowBackground: {fileID: 7988178569282171970}
   colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 0.04}
-    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.14}
-    m_PressedColor: {r: 1, g: 1, b: 1, a: 0.28}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 0.14}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 0.14}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.24}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 0.38}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 0.24}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -804,7 +804,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 100
   m_MinHeight: -1
-  m_PreferredWidth: -1
+  m_PreferredWidth: 260
   m_PreferredHeight: -1
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1

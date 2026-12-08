@@ -84,14 +84,27 @@ namespace AbstractPixel.Settings
                 return;
             }
 
+            // A Color Tint multiplies the graphic's own colour, so a dark graphic (the menu's is black at 40%) can
+            // never get lighter. Keep the look the graphic had as the resting colour, make the graphic white, and let
+            // the block carry the real colours: hover and press then really change.
+            Color resting = button.targetGraphic.color;
+            button.targetGraphic.color = Color.white;
             button.transition = Selectable.Transition.ColorTint;
             ColorBlock colors = ColorBlock.defaultColorBlock;
-            colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(1.0f, 1.0f, 1.0f, 0.85f);
-            colors.selectedColor = new Color(0.82f, 0.82f, 0.82f, 1.0f);
-            colors.pressedColor = new Color(0.65f, 0.65f, 0.65f, 1.0f);
+            colors.normalColor = resting;
+            colors.highlightedColor = LiftTowardWhite(resting, 0.22f, 0.25f);
+            colors.selectedColor = LiftTowardWhite(resting, 0.16f, 0.2f);
+            colors.pressedColor = LiftTowardWhite(resting, 0.42f, 0.45f);
             colors.fadeDuration = 0.08f;
             button.colors = colors;
+        }
+
+        // Mixes some white into the colour and raises its opacity, so the change shows on dark and light looks alike.
+        private static Color LiftTowardWhite(Color _color, float _whiteAmount, float _extraOpacity)
+        {
+            Color lifted = Color.Lerp(_color, Color.white, _whiteAmount);
+            lifted.a = Mathf.Clamp01(_color.a + _extraOpacity);
+            return lifted;
         }
 
         private static float ColorDistance(Color _first, Color _second)

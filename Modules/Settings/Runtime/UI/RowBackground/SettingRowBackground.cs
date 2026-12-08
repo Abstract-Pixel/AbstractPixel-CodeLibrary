@@ -123,10 +123,10 @@ namespace AbstractPixel.Settings
         private static ColorBlock CreateDefaultColors()
         {
             ColorBlock defaultColors = ColorBlock.defaultColorBlock;
-            defaultColors.normalColor = new Color(1.0f, 1.0f, 1.0f, 0.04f);
-            defaultColors.highlightedColor = new Color(1.0f, 1.0f, 1.0f, 0.14f);
-            defaultColors.selectedColor = new Color(1.0f, 1.0f, 1.0f, 0.14f);
-            defaultColors.pressedColor = new Color(1.0f, 1.0f, 1.0f, 0.28f);
+            defaultColors.normalColor = new Color(1.0f, 1.0f, 1.0f, 0.14f);
+            defaultColors.highlightedColor = new Color(1.0f, 1.0f, 1.0f, 0.24f);
+            defaultColors.selectedColor = new Color(1.0f, 1.0f, 1.0f, 0.24f);
+            defaultColors.pressedColor = new Color(1.0f, 1.0f, 1.0f, 0.38f);
             return defaultColors;
         }
     }

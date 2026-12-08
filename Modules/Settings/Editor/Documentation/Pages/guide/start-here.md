@@ -17,8 +17,7 @@ Your project needs URP and the Input System package. Both come with Unity's 3D (
 3. **Choose your Settings.** On "Which Settings do you want?", tick the ones your game needs and press Next. The setup builds your list and one line (Row) in the menu for each. Go back and pick again any time before you finish.
 4. **Put the menu in a scene.** On "Where the menu goes", press **Select the menu**. Make a Canvas in your scene (**GameObject > UI > Canvas**) and drag the menu onto it. Your scene also needs an **EventSystem** (making the Canvas from the GameObject > UI menu adds one). Without it the menu gets no mouse, keyboard or controller input, and Settings does not add one for you. The menu already has a **Settings Menu Opener**: drag your own Settings button into its **Open Button** field and the menu opens and closes with no code (the Back button is found for you): [details](menu-without-game-management.md). The setup page "Where the menu goes" says the same, and asks whether game management opens the menu instead.
 5. **Press Play.**
-
-<!-- action play-stop -->
+   <!-- action play-stop -->
 
 > [!TIP]
 > The menu shows its tabs. Move the Master Volume slider, stop Play and press Play again: the slider is where you left it.

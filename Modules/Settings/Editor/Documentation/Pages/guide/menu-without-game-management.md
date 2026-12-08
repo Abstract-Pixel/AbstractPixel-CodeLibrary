@@ -18,11 +18,13 @@ A menu made by the Settings setup already has the Settings Menu Opener on it, an
 2. On the menu, add the **Settings Menu Opener** component (**Add Component > Abstract Pixel > Settings > Settings Menu Opener**). It finds Content and the Back button by itself.
 3. Drag your own "Settings" button into **Open Button**.
 4. Press Play.
-
-<!-- action play-stop -->
+   <!-- action play-stop -->
 
 > [!TIP]
 > The menu starts closed. Your Settings button opens it with its first Row selected. The Back button, Escape and gamepad B close it and give focus back to your button. Values save by themselves, so closing needs no save call.
+
+> [!NOTE]
+> **Open button while the menu is open:** the Opener's **Open Button While Open** choice is Hide Button by default. Pick Nothing to leave it, or Hide Object to hide something you choose (for example the Canvas that holds the button). The object must not contain the menu's Opener.
 
 > [!NOTE]
 > The manual way still works: switch Content off, then give your button an **On Click** entry (Content, **GameObject > SetActive**, box ticked) and the Back button one with the box empty. The Opener does the same and adds the Escape and focus handling for you.
