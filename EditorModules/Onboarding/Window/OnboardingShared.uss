@@ -21,3 +21,18 @@
 .ob-tick__mark { font-size: 36px; -unity-font-style: bold; color: white; -unity-text-align: middle-center; }
 .ob-tick__label { font-size: 16px; -unity-font-style: bold; margin-top: 8px; }
 .ob-welcome-option { margin-top: 18px; max-width: 460px; }
+/* The last page's boxes, numbered blocks and path rows (shared by every setup window). */
+.ob-box { background-color: rgba(0, 0, 0, 0.14); border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 5px; padding: 8px 10px; margin-top: 10px; }
+.ob-box__heading { -unity-font-style: bold; margin-bottom: 6px; white-space: normal; }
+.ob-box__separator { height: 1px; align-self: stretch; margin: 12px 0 2px 0; background-color: rgba(255, 255, 255, 0.18); }
+.ob-numbered { flex-direction: row; align-items: flex-start; margin-top: 8px; }
+.ob-numbered__badge { width: 22px; height: 22px; border-radius: 11px; margin: 0 8px 0 0; padding: 0; flex-shrink: 0; background-color: rgb(88, 140, 212); color: rgb(255, 255, 255); -unity-font-style: bold; font-size: 12px; -unity-text-align: middle-center; }
+.ob-numbered__words { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.ob-numbered__title { -unity-font-style: bold; white-space: normal; margin-bottom: 2px; }
+.ob-numbered__text { white-space: normal; }
+.ob-path-row { margin-bottom: 6px; }
+.ob-path-row__label { font-size: 11px; opacity: 0.7; margin-bottom: 2px; }
+.ob-path-row__line { flex-direction: row; align-items: center; }
+.ob-path-row__chip { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.ob-path-row__chip .ob-path-chip { margin-bottom: 0; }
+.ob-path-row__select { margin: 0 0 0 6px; flex-shrink: 0; align-self: center; }

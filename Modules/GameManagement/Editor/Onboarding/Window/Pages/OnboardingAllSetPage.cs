@@ -110,26 +110,12 @@ namespace AbstractPixel.GameManagement.Editor
             return card;
         }
 
-        // One numbered block per step: the number, the name in bold, then one short line.
+        // One numbered block per step (the shared part, so the Settings setup's last page looks the same).
         private static void AddSteps(VisualElement _parent, List<OnboardingStep> _steps)
         {
             for (int i = 0; i < _steps.Count; i++)
             {
-                VisualElement block = new VisualElement();
-                block.AddToClassList("gm-hand-step");
-                Label number = new Label((i + 1) + ".");
-                number.AddToClassList("gm-ready-index");
-                block.Add(number);
-                VisualElement words = new VisualElement();
-                words.AddToClassList("gm-hand-step-words");
-                Label name = new Label(_steps[i].Name);
-                name.AddToClassList("gm-hand-step-name");
-                words.Add(name);
-                Label text = new Label(_steps[i].Text);
-                text.AddToClassList("gm-note-text");
-                words.Add(text);
-                block.Add(words);
-                _parent.Add(block);
+                _parent.Add(OnboardingNumberedBlock.Create(i + 1, _steps[i].Name, _steps[i].Text));
             }
         }
 

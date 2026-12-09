@@ -96,11 +96,5 @@ namespace AbstractPixel.Settings.Editor
                     return string.Empty;
             }
         }
-
-        /// <summary>The heading over a package warning on the last page.</summary>
-        internal static string Heading(SettingsPackage package)
-        {
-            return package == SettingsPackage.BroAudio ? "Optional package" : "These Settings need a package";
-        }
     }
 }

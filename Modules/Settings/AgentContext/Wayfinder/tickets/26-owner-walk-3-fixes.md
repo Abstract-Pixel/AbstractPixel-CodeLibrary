@@ -10,7 +10,7 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 |---|---|---|---|
 | 66 | Settings menu responsive | **PASS** for the menu layout; stray box not reproduced (see log) | `26-stills/66-after-<size>-<tab>.png`: 5 tabs at 1280x800, 1920x1080, 1280x720, 2560x1080, 1587x440 (Game view, Play mode, wipe copy). Before: `66-before-1587x440-graphics.png` |
 | 67 | Setup picker table look | **PASS** (look checked in the Editor; click through events, not a real mouse) | `67-picker-folded.png`, `67-picker-graphics-open.png`, `67-picker-gameplay-open.png` (warning icons + Package column), `67-picker-none-narrow.png` (None pressed: counts 0 of 9 / 0 of 7, Cinemachine box gone, preview updated) |
-| 68 | All set page boxes | TODO | |
+| 68 | All set page boxes | **PASS** for the Settings page; Game Management's page uses the same numbered block, its look is checked together with item 71 | `68-settings-allset-tall.png` (boxes, path chips + Select, numbered 1 Cinemachine, separator, 2 EventSystem), `68-settings-allset-before-install.png` (narrow) |
 | 69 | Missing slash | TODO | |
 | 70 | GM undo recheck | TODO | |
 | 71 | GM "What this step changes" | TODO | |
@@ -28,3 +28,8 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 - New `Picker/SettingsPickerSection.cs`: one Category = header bar (arrow, name, "N of M picked", All, None) + table (#, Setting, Package, Picked) with zebra rows. Click the arrow, name or count to fold. Starts folded, so 80+ Settings stay short. A Setting that needs a missing package shows the package name, a yellow warning icon and a tooltip with what still works.
 - `SettingsPickerPage` now only places the sections; the old foldout code (BulkButton, ChoiceRow) is gone. New USS classes `pick-*` at the end of `SettingsOnboarding.uss`. `SettingsPackages.ShortName` gives the short package name.
 - Not a real mouse: folding and All/None were driven through the same click handlers (`AgentScripts/E26/Pick26.cs`).
+
+### 68 All set page
+- New shared engine parts in `EditorModules/Onboarding/Window/Parts/`: `OnboardingBox` (card with heading, plus `Separator`), `OnboardingNumberedBlock` (round number, bold title, content column) and `OnboardingPathRow` (label, path chip that wraps at "/", Select button). Styles at the end of `OnboardingShared.uss`.
+- `SettingsAllSetPage`: "What was set up" in its own box with two path rows; "These Settings need a package" is a numbered list (1 Cinemachine with warning + Install button inside, separator, 2 EventSystem). With no missing package the box is called "Before you press Play" and holds only the EventSystem block.
+- Game Management's "Still yours to do" list now builds its numbered steps with `OnboardingNumberedBlock` (the old `gm-hand-step` styles are removed), so both All set pages share one part.

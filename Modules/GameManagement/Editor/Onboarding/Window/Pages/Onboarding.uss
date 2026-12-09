@@ -91,8 +91,6 @@
 .gm-problem-text.gm-shown { display: flex; }
 .gm-choice-card.gm-locked { opacity: 0.6; }
 .gm-note-text { white-space: normal; }
-.gm-hand-step { flex-direction: row; align-items: flex-start; margin-top: 8px; }
-.gm-hand-step-words { flex-grow: 1; flex-shrink: 1; }
 /* every box on the last page sits 10 px under the one above it */
 #allSetContainer > VisualElement { margin-top: 10px; }
 .gm-hand-step-name { -unity-font-style: bold; white-space: normal; }

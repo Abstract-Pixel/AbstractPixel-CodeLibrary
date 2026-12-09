@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using AbstractPixel.EditorModules.Onboarding;
 using UnityEditor;
 using UnityEngine.UIElements;
@@ -25,39 +26,58 @@ namespace AbstractPixel.Settings.Editor
         protected override void BuildBody(VisualElement body, SettingsOnboardingContext context)
         {
             body.Add(OnboardingTick.Create(string.Empty));
-            GameCopy copy = context.Result.Copy;
-            body.Add(Subheading("What was set up"));
-            body.Add(Line(context.EnabledCount + " Settings are on, each with a Row in your menu."));
-            body.Add(Line("Registry: " + copy.RegistryPath));
-            body.Add(Line("Menu: " + copy.MenuPath));
-            VisualElement selects = ButtonRow();
-            selects.Add(SelectButton("Select the Registry", copy.RegistryPath));
-            selects.Add(SelectButton("Select the menu", copy.MenuPath));
-            body.Add(selects);
-            body.Add(Line("Rebinding: the menu's Controls tab is left empty. Put your rebinding UI under its \"Controls Content\" object."));
-            AddPackageWarnings(body, context);
-            body.Add(Warning("Make sure your scene has an EventSystem, or the Settings menu gets no mouse, keyboard or controller input. Unity only adds one when you make a Canvas from the GameObject > UI menu."));
+            body.Add(BuildWhatWasSetUp(context));
+            body.Add(BuildNeedsBox(context));
             VisualElement buttons = ButtonRow();
+            buttons.style.marginTop = 10;
             buttons.Add(ActionButton("Open the Settings Page", "Opens Project Settings at the Settings page", () => SettingsService.OpenProjectSettings(SettingsPageProvider.PAGE_PATH)));
             buttons.Add(ActionButton("See every Setting", "Opens the Settings catalog in the documentation", () => SettingsDocs.Open(SettingsDocTopics.CATALOG)));
             buttons.Add(ActionButton("Make it yours", "Opens the page about writing your own Setting", () => SettingsDocs.Open(SettingsDocTopics.MAKE_YOUR_OWN_SETTING)));
             body.Add(buttons);
         }
 
+        // "What was set up": how many Settings, the two files as path chips with a Select button, and the rebinding hint.
+        private static VisualElement BuildWhatWasSetUp(SettingsOnboardingContext context)
+        {
+            GameCopy copy = context.Result.Copy;
+            VisualElement box = OnboardingBox.Create("What was set up");
+            box.Add(Line(context.EnabledCount + " Settings are on, each with a Row in your menu."));
+            box.Add(OnboardingPathRow.Create("Registry", copy.RegistryPath, () => SelectAsset(copy.RegistryPath)));
+            box.Add(OnboardingPathRow.Create("Menu", copy.MenuPath, () => SelectAsset(copy.MenuPath)));
+            box.Add(Line("Rebinding: the menu's Controls tab is left empty. Put your rebinding UI under its \"Controls Content\" object."));
+            return box;
+        }
+
+        // A numbered list of what the developer still has to look at: one block per missing package, then the EventSystem.
+        private static VisualElement BuildNeedsBox(SettingsOnboardingContext context)
+        {
+            List<SettingsPackage> missing = SettingsPicker.MissingPackages(context.Choices, SettingsPackages.IsInstalled);
+            VisualElement box = OnboardingBox.Create(missing.Count > 0 ? "These Settings need a package" : "Before you press Play");
+            int number = 1;
+            foreach (SettingsPackage package in missing)
+            {
+                VisualElement words;
+                box.Add(OnboardingNumberedBlock.Create(number, SettingsPackages.ShortName(package), out words));
+                words.Add(Warning(SettingsPackages.Warning(package)));
+                words.Add(PackageButton(package));
+                box.Add(OnboardingBox.Separator());
+                number++;
+            }
+            VisualElement eventWords;
+            box.Add(OnboardingNumberedBlock.Create(number, "EventSystem", out eventWords));
+            eventWords.Add(Warning("Make sure your scene has an EventSystem, or the Settings menu gets no mouse, keyboard or controller input. Unity only adds one when you make a Canvas from the GameObject > UI menu."));
+            return box;
+        }
+
+        private static void SelectAsset(string assetPath)
+        {
+            Selection.activeObject = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(assetPath);
+            EditorGUIUtility.PingObject(Selection.activeObject);
+        }
+
         public override void BuildPreview(VisualElement preview, SettingsOnboardingContext context)
         {
             PreviewLine(preview, "Settings is set up.", false);
-        }
-
-        // The same warnings the picker showed, listed again under one heading, with an Install button where Unity can do it.
-        private static void AddPackageWarnings(VisualElement body, SettingsOnboardingContext context)
-        {
-            foreach (SettingsPackage package in SettingsPicker.MissingPackages(context.Choices, SettingsPackages.IsInstalled))
-            {
-                body.Add(Subheading(SettingsPackages.Heading(package)));
-                body.Add(Warning(SettingsPackages.Warning(package)));
-                body.Add(PackageButton(package));
-            }
         }
     }
 }
