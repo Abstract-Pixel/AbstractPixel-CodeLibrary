@@ -35,7 +35,8 @@
 .gm-logo { width: 160px; max-width: 100%; height: 36px; -unity-background-scale-mode: scale-to-fit; }
 .gm-logo-welcome { width: 325px; height: 75px; }
 .gm-separator { height: 1px; align-self: stretch; margin: 12px 0; background-color: rgba(255, 255, 255, 0.35); }
-.gm-page-header { font-size: 20px; -unity-font-style: bold; -unity-text-align: middle-center; margin-top: 2px; }
+/* white-space normal: a long title wraps to a second line in a narrow window instead of being cut off on both sides */
+.gm-page-header { font-size: 20px; -unity-font-style: bold; -unity-text-align: middle-center; margin-top: 2px; white-space: normal; }
 .gm-page-line { font-size: 11px; color: var(--gm-muted); -unity-text-align: middle-center; margin-bottom: 10px; white-space: normal; }
 
 /* Welcome page: the logo and pill are the first thing a new owner sees, so they read much larger here. */

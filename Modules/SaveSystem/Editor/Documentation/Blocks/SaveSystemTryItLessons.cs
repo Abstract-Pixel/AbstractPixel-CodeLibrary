@@ -26,7 +26,8 @@ namespace AbstractPixel.SaveSystem.Documentation
         [System.Serializable]
         private sealed class TryItStashByPlace
         {
-            public Dictionary<Vector3, int> coins = new Dictionary<Vector3, int> { { new Vector3(1f, 0f, 2f), 5 } };
+            // The save system's own JSON writes this, not Unity's serializer; the attribute only tells 6.7 that is on purpose.
+            [SerializeField] public Dictionary<Vector3, int> coins = new Dictionary<Vector3, int> { { new Vector3(1f, 0f, 2f), 5 } };
         }
 
         private sealed class TryItNameUpgradeStep : UpgradeStep<TryItPlayer>

@@ -102,11 +102,21 @@ namespace AbstractPixel.EditorModules.Documentation.Tests
             return path != null && path.Contains("com.abstractpixel.library/Modules/");
         }
 
+        private static IEnumerable<Assembly> LoadedAssemblies()
+        {
+#if UNITY_6000_7_OR_NEWER
+            // AppDomain can still list assemblies Unity has unloaded; this one can't.
+            return UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
+#else
+            return AppDomain.CurrentDomain.GetAssemblies();
+#endif
+        }
+
         // Type names declared by the scene module's runtime and editor assemblies.
         private static HashSet<string> SceneTypeNames()
         {
             HashSet<string> names = new HashSet<string>();
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+            foreach (Assembly assembly in LoadedAssemblies())
             {
                 string name = assembly.GetName().Name;
                 bool isScene = name.StartsWith("AbstractPixel.SceneManag") && !name.Contains("Tests") && !name.Contains("Samples");

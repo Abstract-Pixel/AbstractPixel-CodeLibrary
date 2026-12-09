@@ -11,6 +11,9 @@ namespace AbstractPixel.SaveSystem.Tests
     /// A file written by a newer game build (a higher format version, or a higher data version for one saved object)
     /// is never saved over by this older build. Other files and other objects save normally.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public class NewerFileTests
     {
         const string NewerKey = "Global/Settings";

@@ -6,6 +6,9 @@ using UnityEngine.TestTools;
 
 namespace AbstractPixel.SaveSystem.Tests
 {
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public class LoadedSaveDataTests
     {
         class Counter : ISavable<int>

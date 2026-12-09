@@ -11,6 +11,9 @@ namespace AbstractPixel.SaveSystem.Tests
     /// Saved data written at an older data version goes through the game's upgrade steps for its class when the
     /// object restores. The classes and steps are in TestData.
     /// </summary>
+    #if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public class DataUpgradeTests
     {
         class Holder<TData> : ISavable<TData> where TData : new()
