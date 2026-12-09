@@ -50,3 +50,24 @@ Not reproduced, and **no fix made on purpose**. In Play I recorded, per frame, t
 | 6.3 compile | **NOT done**: only Unity 6.7 b11 and 7.0a16 are installed here (Rally's 6000.3.15f1 is not). Changes use APIs older than 6.3 (UI Toolkit Foldout, SessionState, EnableInClassList). 6.7 compile has no errors. |
 | Settings EditMode tests | Settings assembly 299 of 299 passed, Onboarding assembly 13 of 13 passed (6.7). |
 | Reset this tab, controller-style focus | PASS: selected by the EventSystem (what a controller does), drawn colour (0.16, 0.16, 0.16, 0.60) against resting (0, 0, 0, 0.40). Real mouse hover still not run. |
+
+## Checker (2026-12-09): BLOCKED on real OS input
+
+The computer-use access request for Unity timed out (owner not at the screen to approve), so no real mouse or keyboard test could run. Nothing below is marked PASS that was not seen. Nothing was changed in code.
+
+| # | Check | Result | Proof |
+|---|---|---|---|
+| Lag | Reproduce with real mouse/keyboard, fix, re-verify | **NOT RUN (no real input)**. No fix made: a guess without a repro could make it worse. | none |
+| 58 | Wiped-project chain over script reloads | NOT RUN | none |
+| 54 | Resize bar idle/hover/drag | NOT RUN | none |
+| 62 | Reset this tab, real-mouse hover | NOT RUN | none |
+| 52 | Install Cinemachine click | NOT RUN | none |
+| 51 | Missing slash root cause | NOT RUN | none |
+| Stills | Narrow and wide stills of the three setup windows | NOT RUN | none |
+| Review | "25 G:" diff: no `var`, no one-line `if`, no file over 400 lines | PASS (grep of the added lines) | diff 14e2ff14~1..242658fb |
+
+### Lag: leads found by reading (for the next run with real input)
+1. `SettingRowBackground` sets `isPointerOver` only from pointer enter/exit events. With a real mouse resting over the panel, the new tab's rows appear under the cursor, so the row under it fades 14% to 24% (hover) while the panel fades in. Synthetic events never moved the pointer, so the builder could not see this. Likely cause of "row alpha flickers" for mouse. Candidate fix: ignore hover until the pointer moved since the switch, or until the fade ends. Not applied (unproven).
+2. `AutoSpatialNavigation.DetectMouseMovementAndDeselect` clears the selection on any mouse movement above a threshold, and sets "waiting for controller". A real mouse jitter during a keyboard switch clears the selection, then the next key press re-selects the row nearest the last pointer position (`SelectClosestButtonToLastPointerPosition`). This looks like a "selection jump" on keyboard after mouse use.
+3. `TabPanel.SetFirstElementSelected` runs `Canvas.ForceUpdateCanvases()` in the switch frame (a layout of the whole menu); this is a possible single-frame hitch for keyboard/controller only (mouse returns early).
+Next step: with real input, record selection and the hovered row's alpha per frame while clicking tabs and pressing keys; test lead 1 first (move the cursor off the panel and compare).
