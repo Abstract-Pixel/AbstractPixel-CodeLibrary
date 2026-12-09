@@ -9,7 +9,7 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 | # | Item | Result | Proof |
 |---|---|---|---|
 | 66 | Settings menu responsive | **PASS** for the menu layout; stray box not reproduced (see log) | `26-stills/66-after-<size>-<tab>.png`: 5 tabs at 1280x800, 1920x1080, 1280x720, 2560x1080, 1587x440 (Game view, Play mode, wipe copy). Before: `66-before-1587x440-graphics.png` |
-| 67 | Setup picker table look | TODO | |
+| 67 | Setup picker table look | **PASS** (look checked in the Editor; click through events, not a real mouse) | `67-picker-folded.png`, `67-picker-graphics-open.png`, `67-picker-gameplay-open.png` (warning icons + Package column), `67-picker-none-narrow.png` (None pressed: counts 0 of 9 / 0 of 7, Cinemachine box gone, preview updated) |
 | 68 | All set page boxes | TODO | |
 | 69 | Missing slash | TODO | |
 | 70 | GM undo recheck | TODO | |
@@ -23,3 +23,8 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 - New copies made by the setup get the fix. Copies made earlier (for example `SettingsStrangerTest/Assets/ProjectServicesSettings/Settings Menu.prefab`) keep the old anchors: delete the copy and run the setup again.
 - Stray box: the owner's still comes from `Settings Lab.unity`, which has gray 3D props (Chest, Lamp, EmptyPrefab from the Save System lab) around the camera. The box sits on the ground, not in the menu, and nothing in the menu prefab draws a 35 px box. Not reproduced in the wipe copy (no props there). NOT proven in the Lab scene itself (the Lab Editor is off limits for this ticket).
 - Not proven: the Lab's own `Settings Lab.unity` instance (it has 141 property overrides on rows).
+
+### 67 Setup picker table
+- New `Picker/SettingsPickerSection.cs`: one Category = header bar (arrow, name, "N of M picked", All, None) + table (#, Setting, Package, Picked) with zebra rows. Click the arrow, name or count to fold. Starts folded, so 80+ Settings stay short. A Setting that needs a missing package shows the package name, a yellow warning icon and a tooltip with what still works.
+- `SettingsPickerPage` now only places the sections; the old foldout code (BulkButton, ChoiceRow) is gone. New USS classes `pick-*` at the end of `SettingsOnboarding.uss`. `SettingsPackages.ShortName` gives the short package name.
+- Not a real mouse: folding and All/None were driven through the same click handlers (`AgentScripts/E26/Pick26.cs`).

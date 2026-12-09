@@ -69,6 +69,20 @@ namespace AbstractPixel.Settings.Editor
             }
         }
 
+        /// <summary>The package's plain name, for table cells.</summary>
+        internal static string ShortName(SettingsPackage package)
+        {
+            switch (package)
+            {
+                case SettingsPackage.Cinemachine:
+                    return "Cinemachine";
+                case SettingsPackage.BroAudio:
+                    return "BroAudio";
+                default:
+                    return string.Empty;
+            }
+        }
+
         /// <summary>The hover text for a Setting whose package is missing. Says what still works.</summary>
         internal static string Warning(SettingsPackage package)
         {
