@@ -40,5 +40,20 @@ namespace AbstractPixel.Settings.Tests
         {
             Assert.AreEqual(_expected, SettingsSetupChain.JoinPath(_folder, _name));
         }
+
+        [Test]
+        public void ResumeChoices_KeepTheCountOfSettingsThatAreOn()
+        {
+            SettingsOnboardingContext before = new SettingsOnboardingContext();
+            before.EnabledCount = 32;
+            before.Menu.GameManagementOpensMenu = true;
+            string text = SettingsResumeChoices.Write(before);
+
+            SettingsOnboardingContext after = new SettingsOnboardingContext();
+            SettingsResumeChoices.Read(text, after, () => null);
+
+            Assert.AreEqual(32, after.EnabledCount);
+            Assert.IsTrue(after.Menu.GameManagementOpensMenu);
+        }
     }
 }

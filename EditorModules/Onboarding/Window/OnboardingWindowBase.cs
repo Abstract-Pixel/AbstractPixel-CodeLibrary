@@ -13,6 +13,8 @@ namespace AbstractPixel.EditorModules.Onboarding
     /// </summary>
     public abstract class OnboardingWindowBase<TContext> : EditorWindow where TContext : OnboardingContextBase
     {
+        // Top of the step circle on a page with the large header (the small header is set in OnboardingShared.uss).
+        private const float LARGE_HEADER_CIRCLE_TOP = 55f;
         private const string SHARED_STYLE_PATH = "Packages/com.abstractpixel.library/EditorModules/Onboarding/Window/OnboardingShared.uss";
 
         private OnboardingSteps steps;
@@ -187,10 +189,11 @@ namespace AbstractPixel.EditorModules.Onboarding
             }
             OnboardingPage<TContext> page = CurrentPage;
             context.CanContinue = true;
+            context.OnLastPage = steps.IsLast;
             VisualElement pageHost = UseStepsRail ? AddRailAndPageHost() : rootVisualElement;
             OnboardingPageLoader.Load(pageHost, PageFolder, page.Template, ModuleName, page.LargeHeader, CreatePillIcon(), CreatePillAccent());
             page.Wire(rootVisualElement, context);
-            pageHost.Add(StepCircle());
+            pageHost.Add(StepCircle(page.LargeHeader));
 
             Label step = rootVisualElement.Q<Label>("stepLabel");
             if (step != null)
@@ -237,12 +240,17 @@ namespace AbstractPixel.EditorModules.Onboarding
 
         // The step number as a circle in the window's accent, top left above the separator, like the steps list's marker.
         // The footer already says "Step N of M" in words, so the page shows only the number.
-        private VisualElement StepCircle()
+        private VisualElement StepCircle(bool _largeHeader)
         {
             int number = UseStepsRail ? steps.ListNumber : steps.ShownNumber;
             Label circle = new Label(number.ToString());
             circle.name = "stepCircle";
             circle.AddToClassList("ob-step-circle");
+            if (_largeHeader)
+            {
+                // The big logo and pill make the header taller, so the circle moves down to stay centred on it.
+                circle.style.top = LARGE_HEADER_CIRCLE_TOP;
+            }
             circle.tooltip = UseStepsRail ? steps.ListProgressText : steps.ProgressText;
             Color? accent = CreateWindowAccent();
             if (accent.HasValue)

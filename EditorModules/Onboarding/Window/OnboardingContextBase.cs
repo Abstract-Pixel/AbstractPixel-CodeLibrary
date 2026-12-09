@@ -9,6 +9,9 @@ namespace AbstractPixel.EditorModules.Onboarding
         /// <summary>A page sets this when something it shows makes Next unsafe, for example a folder outside Assets.</summary>
         public bool CanContinue = true;
 
+        /// <summary>True while the last page shows. The window sets it, so a steps list can tick the run as finished there.</summary>
+        public bool OnLastPage;
+
         /// <summary>A page calls this after it changes CanContinue.</summary>
         public System.Action Changed;
     }

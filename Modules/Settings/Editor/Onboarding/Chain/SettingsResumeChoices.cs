@@ -16,6 +16,7 @@ namespace AbstractPixel.Settings.Editor
         public bool Controller;
         public bool Mouse;
         public bool SetUpScenesOnSave;
+        public int EnabledCount;
         public List<string> SwitchedOff = new List<string>();
 
         internal static string Write(SettingsOnboardingContext _context)
@@ -26,6 +27,7 @@ namespace AbstractPixel.Settings.Editor
             saved.Controller = _context.Menu.Controller;
             saved.Mouse = _context.Menu.Mouse;
             saved.SetUpScenesOnSave = _context.SetUpScenesOnSave;
+            saved.EnabledCount = _context.EnabledCount;
             if (_context.Choices != null)
             {
                 foreach (SettingChoice choice in _context.Choices)
@@ -56,6 +58,7 @@ namespace AbstractPixel.Settings.Editor
             _context.Menu.Controller = saved.Controller;
             _context.Menu.Mouse = saved.Mouse;
             _context.SetUpScenesOnSave = saved.SetUpScenesOnSave;
+            _context.EnabledCount = saved.EnabledCount;
             List<SettingChoice> choices = _buildChoices();
             if (choices == null)
             {

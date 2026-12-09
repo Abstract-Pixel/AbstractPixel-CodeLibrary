@@ -85,7 +85,7 @@ namespace AbstractPixel.Settings.Editor
 
         protected override List<OnboardingChainLink> CreateChain(SettingsOnboardingContext _context)
         {
-            return SettingsSetupChain.Links(_context.Menu.GameManagementOpensMenu, SettingsNeighbours.SaveSystemIsSetUp(), SettingsNeighbours.GameManagementIsSetUp(), false);
+            return SettingsSetupChain.Links(_context.Menu.GameManagementOpensMenu, SettingsNeighbours.SaveSystemIsSetUp(), SettingsNeighbours.GameManagementIsSetUp(), _context.OnLastPage);
         }
 
         // After a reload the picker has not been shown again, so its lines are rebuilt from the Registry.
