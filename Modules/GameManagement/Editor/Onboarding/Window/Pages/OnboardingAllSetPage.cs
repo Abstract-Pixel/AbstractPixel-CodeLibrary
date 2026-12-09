@@ -35,6 +35,12 @@ namespace AbstractPixel.GameManagement.Editor
             VisualElement container = _root.Q<VisualElement>("allSetContainer");
             OnboardingResult result = _context.Result;
             container.Add(OnboardingTick.Create(string.Empty));
+            if (result == null)
+            {
+                // A script reload gave the window back without what the run made. It is made, so say that and stop.
+                container.Add(PlainCard("Game Management is set up. Open this setup again from the Tools menu to see what it made."));
+                return;
+            }
             if (result.ToDo.Count == 0)
             {
                 bool madeMenus = _context.Choices.NewMenus().Count > 0;

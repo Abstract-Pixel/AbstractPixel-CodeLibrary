@@ -13,6 +13,7 @@ namespace AbstractPixel.EditorModules.Onboarding
         private const float DefaultWidth = 168;
         private const float LowestWidth = 140;
         private const float HighestWidth = 420;
+        private const float MAX_SHARE_OF_WINDOW = 42f;
         private const string WidthKey = "AbstractPixel.Onboarding.RailWidth";
 
         private readonly ScrollView scroll;
@@ -38,6 +39,10 @@ namespace AbstractPixel.EditorModules.Onboarding
             scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             Add(scroll);
             SetWidth(UnityEditor.EditorPrefs.GetFloat(WidthKey, DefaultWidth));
+
+            // A narrow window never gives the list more than part of its width, so the page and its Back and Next buttons stay whole.
+            style.maxWidth = new StyleLength(Length.Percent(MAX_SHARE_OF_WINDOW));
+            RegisterCallback<GeometryChangedEvent>(_changed => scroll.contentContainer.style.width = Mathf.Max(0f, _changed.newRect.width - 20f));
 
             Label heading = new Label("STEPS");
             heading.style.fontSize = 10;
@@ -115,28 +120,50 @@ namespace AbstractPixel.EditorModules.Onboarding
             UnityEditor.EditorPrefs.SetFloat(WidthKey, width);
         }
 
-        /// <summary>A thin bar on the panel's right edge: dragging it resizes the panel.</summary>
+        // The drawn line is thin, but the strip that takes the mouse is wider, so it can be grabbed without aiming at 2 pixels.
+        private const float RESIZE_GRAB_WIDTH = 6f;
+        private const float RESIZE_LINE_WIDTH = 2f;
+        private static readonly Color ResizeLineIdle = new Color(1f, 1f, 1f, 0.06f);
+        private static readonly Color ResizeLineHover = new Color(1f, 1f, 1f, 0.28f);
+
+        /// <summary>A thin line on the panel's right edge: dragging it resizes the panel. Lighter on hover, white while dragging.</summary>
         internal VisualElement CreateResizeHandle()
         {
             VisualElement handle = new VisualElement();
             handle.name = "stepsRailResize";
-            handle.style.width = 2;
+            handle.style.width = RESIZE_GRAB_WIDTH;
             handle.style.flexShrink = 0;
-            handle.style.backgroundColor = new Color(1f, 1f, 1f, 0.06f);
+            handle.style.alignItems = Align.Center;
             handle.tooltip = "Drag to resize the steps list.";
+
+            VisualElement line = new VisualElement();
+            line.name = "stepsRailResizeLine";
+            line.pickingMode = PickingMode.Ignore;
+            line.style.width = RESIZE_LINE_WIDTH;
+            line.style.flexGrow = 1;
+            line.style.backgroundColor = ResizeLineIdle;
+            handle.Add(line);
+
             bool dragging = false;
-            handle.RegisterCallback<PointerEnterEvent>(_enter => handle.style.backgroundColor = new Color(1f, 1f, 1f, 0.28f));
+            handle.RegisterCallback<PointerEnterEvent>(_enter =>
+            {
+                // The list moves under the pointer while it is dragged, which counts as entering again.
+                if (!dragging)
+                {
+                    line.style.backgroundColor = ResizeLineHover;
+                }
+            });
             handle.RegisterCallback<PointerLeaveEvent>(_leave =>
             {
                 if (!dragging)
                 {
-                    handle.style.backgroundColor = new Color(1f, 1f, 1f, 0.06f);
+                    line.style.backgroundColor = ResizeLineIdle;
                 }
             });
             handle.RegisterCallback<PointerDownEvent>(_down =>
             {
                 dragging = true;
-                handle.style.backgroundColor = Color.white;
+                line.style.backgroundColor = Color.white;
                 handle.CapturePointer(_down.pointerId);
             });
             handle.RegisterCallback<PointerMoveEvent>(_move =>
@@ -149,7 +176,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             handle.RegisterCallback<PointerUpEvent>(_up =>
             {
                 dragging = false;
-                handle.style.backgroundColor = new Color(1f, 1f, 1f, 0.06f);
+                line.style.backgroundColor = handle.worldBound.Contains(_up.position) ? ResizeLineHover : ResizeLineIdle;
                 handle.ReleasePointer(_up.pointerId);
             });
             return handle;
