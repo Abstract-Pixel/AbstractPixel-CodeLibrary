@@ -13,6 +13,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return "OnboardingInput"; }
         }
 
+        public override string Title
+        {
+            get { return "Input"; }
+        }
+
         public override bool ShownOnRunAgain
         {
             get { return false; }

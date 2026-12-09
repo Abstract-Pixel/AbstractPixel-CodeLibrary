@@ -13,6 +13,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return "OnboardingMenus"; }
         }
 
+        public override string Title
+        {
+            get { return "Which menus?"; }
+        }
+
         public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             foreach (OnboardingMenuKind kind in System.Enum.GetValues(typeof(OnboardingMenuKind)))

@@ -13,6 +13,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return "OnboardingSettingsFolder"; }
         }
 
+        public override string Title
+        {
+            get { return "Settings folder"; }
+        }
+
         public override bool ShownOnRunAgain
         {
             get { return false; }

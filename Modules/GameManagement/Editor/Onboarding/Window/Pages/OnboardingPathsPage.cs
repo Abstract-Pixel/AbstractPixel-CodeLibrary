@@ -18,6 +18,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return "OnboardingSetupPaths"; }
         }
 
+        public override string Title
+        {
+            get { return "Set up each menu"; }
+        }
+
         public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             context = _context;

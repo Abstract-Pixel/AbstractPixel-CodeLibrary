@@ -14,6 +14,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return "OnboardingAllSet"; }
         }
 
+        public override string Title
+        {
+            get { return "All set"; }
+        }
+
         public override string NextText
         {
             get { return "Finish"; }
