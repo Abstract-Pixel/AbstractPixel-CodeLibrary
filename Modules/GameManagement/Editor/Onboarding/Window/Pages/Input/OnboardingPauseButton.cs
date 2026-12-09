@@ -1,4 +1,5 @@
 using System;
+using UnityEditor;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
@@ -17,9 +18,21 @@ namespace AbstractPixel.GameManagement.Editor
         internal static VisualElement Create(InputActionAsset _asset, Action<InputActionReference> _added)
         {
             VisualElement host = new VisualElement();
+            Fill(host, _asset, _added);
+            // Undo (Ctrl+Z) takes the action out of the asset again, so the row must look at the real asset again and offer the button.
+            // It waits one tick: the asset file is saved and re-imported by another Undo listener first, and the row reads that file.
+            Undo.UndoRedoCallback recheck = () => host.schedule.Execute(() => Fill(host, _asset, _added));
+            host.RegisterCallback<AttachToPanelEvent>(_attach => Undo.undoRedoPerformed += recheck);
+            host.RegisterCallback<DetachFromPanelEvent>(_detach => Undo.undoRedoPerformed -= recheck);
+            return host;
+        }
+
+        private static void Fill(VisualElement _host, InputActionAsset _asset, Action<InputActionReference> _added)
+        {
+            _host.Clear();
             if (!CanOffer(_asset))
             {
-                return host;
+                return;
             }
             VisualElement body;
             VisualElement row = OnboardingWarningRow.Create(out body);
@@ -48,8 +61,7 @@ namespace AbstractPixel.GameManagement.Editor
                 _added?.Invoke(added);
             };
             body.Add(button);
-            host.Add(row);
-            return host;
+            _host.Add(row);
         }
 
         private static bool CanOffer(InputActionAsset _asset)

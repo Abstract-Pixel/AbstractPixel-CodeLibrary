@@ -12,7 +12,7 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 | 67 | Setup picker table look | **PASS** (look checked in the Editor; click through events, not a real mouse) | `67-picker-folded.png`, `67-picker-graphics-open.png`, `67-picker-gameplay-open.png` (warning icons + Package column), `67-picker-none-narrow.png` (None pressed: counts 0 of 9 / 0 of 7, Cinemachine box gone, preview updated) |
 | 68 | All set page boxes | **PASS** for the Settings page; Game Management's page uses the same numbered block, its look is checked together with item 71 | `68-settings-allset-tall.png` (boxes, path chips + Select, numbered 1 Cinemachine, separator, 2 EventSystem), `68-settings-allset-before-install.png` (narrow) |
 | 69 | Missing slash | **NOT REPRODUCED, hardened** (root cause not found) | 313 Settings EditMode tests pass, incl. new `SettingsFolderCheckTests` and `FolderWithTrailingSlash_StillMakesTheFilesInsideIt` |
-| 70 | GM undo recheck | TODO | |
+| 70 | GM undo recheck | **PASS** (driven with a real Undo in the Editor on a test asset; not the whole setup window) | `70-1-added.png` (row says added), `70-2-after-undo.png` (warning and button are back after Ctrl+Z). No automatic test: the row needs a live window and an Editor tick |
 | 71 | GM "What this step changes" | TODO | |
 
 ## Log
@@ -39,3 +39,9 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 - The old plain "Registry:" line (where the owner saw the path) is gone: the page now shows path chips that keep every slash.
 - Hardening: `SettingsFolderCheck.Normalize` and `Join` are now the only place that joins a folder and a file name. `GameCopyMaker`, the folder page and the setup chain all use them. The folder page re-reads the text field when you press Next, so a typed path is never half-read. The dead `JoinPath` in `SettingsSetupChain` was removed.
 - Tests: `SettingsFolderCheckTests` (Normalize, Join, WhatIsWrong) and `GameCopyMakerTests.FolderWithTrailingSlash_StillMakesTheFilesInsideIt`. All 313 Settings tests pass in Unity 6.7.
+
+### 70 Game Management: Undo after "added Pause action"
+- Cause: `OnboardingPauseButton` wrote "Added a Pause action ... Undo (Ctrl+Z) removes it" once and never looked at the input asset again. Undo did remove the action (and the file), but the row kept saying "added".
+- Fix: the row now listens to `Undo.undoRedoPerformed` while it is on screen. After one Editor tick (the asset file is saved and re-imported first by `OnboardingPauseAction`) it reads the real asset again and rebuilds itself: warning and button come back after Undo, and the row is empty after Redo (the action is there again). The listener is removed when the row leaves the window. It is the same row on the Input page and on the last page.
+- Checked in the Editor with `AgentScripts/E26/Undo26.cs`: made a test input asset without Pause, put the row in a window, clicked the button (text said added, button hidden), ran a real `Undo.PerformUndo()` (warning and button back), then Redo (row empty). The window in the stills has no Game Management stylesheet, so only the text is the proof, not the look.
+- Not proven: Ctrl+Z pressed with a real keyboard in the full setup window.
