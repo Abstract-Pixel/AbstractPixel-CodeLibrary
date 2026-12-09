@@ -11,7 +11,7 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 | 66 | Settings menu responsive | **PASS** for the menu layout; stray box not reproduced (see log) | `26-stills/66-after-<size>-<tab>.png`: 5 tabs at 1280x800, 1920x1080, 1280x720, 2560x1080, 1587x440 (Game view, Play mode, wipe copy). Before: `66-before-1587x440-graphics.png` |
 | 67 | Setup picker table look | **PASS** (look checked in the Editor; click through events, not a real mouse) | `67-picker-folded.png`, `67-picker-graphics-open.png`, `67-picker-gameplay-open.png` (warning icons + Package column), `67-picker-none-narrow.png` (None pressed: counts 0 of 9 / 0 of 7, Cinemachine box gone, preview updated) |
 | 68 | All set page boxes | **PASS** for the Settings page; Game Management's page uses the same numbered block, its look is checked together with item 71 | `68-settings-allset-tall.png` (boxes, path chips + Select, numbered 1 Cinemachine, separator, 2 EventSystem), `68-settings-allset-before-install.png` (narrow) |
-| 69 | Missing slash | TODO | |
+| 69 | Missing slash | **NOT REPRODUCED, hardened** (root cause not found) | 313 Settings EditMode tests pass, incl. new `SettingsFolderCheckTests` and `FolderWithTrailingSlash_StillMakesTheFilesInsideIt` |
 | 70 | GM undo recheck | TODO | |
 | 71 | GM "What this step changes" | TODO | |
 
@@ -33,3 +33,9 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 - New shared engine parts in `EditorModules/Onboarding/Window/Parts/`: `OnboardingBox` (card with heading, plus `Separator`), `OnboardingNumberedBlock` (round number, bold title, content column) and `OnboardingPathRow` (label, path chip that wraps at "/", Select button). Styles at the end of `OnboardingShared.uss`.
 - `SettingsAllSetPage`: "What was set up" in its own box with two path rows; "These Settings need a package" is a numbered list (1 Cinemachine with warning + Install button inside, separator, 2 EventSystem). With no missing package the box is called "Before you press Play" and holds only the EventSystem block.
 - Game Management's "Still yours to do" list now builds its numbered steps with `OnboardingNumberedBlock` (the old `gm-hand-step` styles are removed), so both All set pages share one part.
+
+### 69 Missing slash
+- Checked in a wipe copy with the default folder untouched, and with a folder typed by hand (`Assets/ProjectServicesSettings` and `Assets/ProjectServices/Settings/`). In both cases the files were made at the right path. The slash was not lost anywhere I could make it happen. Root cause not found.
+- The old plain "Registry:" line (where the owner saw the path) is gone: the page now shows path chips that keep every slash.
+- Hardening: `SettingsFolderCheck.Normalize` and `Join` are now the only place that joins a folder and a file name. `GameCopyMaker`, the folder page and the setup chain all use them. The folder page re-reads the text field when you press Next, so a typed path is never half-read. The dead `JoinPath` in `SettingsSetupChain` was removed.
+- Tests: `SettingsFolderCheckTests` (Normalize, Join, WhatIsWrong) and `GameCopyMakerTests.FolderWithTrailingSlash_StillMakesTheFilesInsideIt`. All 313 Settings tests pass in Unity 6.7.

@@ -43,11 +43,11 @@ namespace AbstractPixel.Settings.Editor
                 return existing;
             }
             GameCopy copy = new GameCopy();
-            copy.RegistryPath = CopyFromLibrary(LIBRARY + "SettingsRegistryTemplate.asset", folder + "/" + REGISTRY_NAME);
-            string rowsFolder = folder + "/" + ROWS_FOLDER;
+            copy.RegistryPath = CopyFromLibrary(LIBRARY + "SettingsRegistryTemplate.asset", SettingsFolderCheck.Join(folder, REGISTRY_NAME));
+            string rowsFolder = SettingsFolderCheck.Join(folder, ROWS_FOLDER);
             if (AssetDatabase.IsValidFolder(rowsFolder) == false)
             {
-                AssetDatabase.CreateFolder(folder, ROWS_FOLDER);
+                AssetDatabase.CreateFolder(SettingsFolderCheck.Normalize(folder), ROWS_FOLDER);
             }
             GameCopyRows rows = new GameCopyRows();
             rows.FloatSlider = CopyFromLibrary(ROWS + "BaseUiSliderSetting.prefab", rowsFolder + "/Float Slider Row.prefab");
@@ -55,7 +55,7 @@ namespace AbstractPixel.Settings.Editor
             rows.Dropdown = CopyFromLibrary(ROWS + "BaseUiDropDownSetting.prefab", rowsFolder + "/Dropdown Row.prefab");
             rows.Toggle = CopyFromLibrary(ROWS + "BaseUiToggleSetting.prefab", rowsFolder + "/Toggle Row.prefab");
             rows.DescriptionPanel = CopyFromLibrary(ROWS + "BaseDescriptionPanel.prefab", rowsFolder + "/Description Panel.prefab");
-            copy.MenuPath = CopyFromLibrary(LIBRARY + "Runtime/Prefabs/BaseSettingsMenu.prefab", folder + "/" + MENU_NAME);
+            copy.MenuPath = CopyFromLibrary(LIBRARY + "Runtime/Prefabs/BaseSettingsMenu.prefab", SettingsFolderCheck.Join(folder, MENU_NAME));
             GameCopyMenu.PointAtCopies(copy.MenuPath, rows);
             AddToPreloadedAssets(AssetDatabase.LoadAssetAtPath<SettingsRegistry>(copy.RegistryPath));
             return copy;
@@ -64,7 +64,7 @@ namespace AbstractPixel.Settings.Editor
         /// <summary>The Game Copy already made in this folder, or null.</summary>
         internal static GameCopy FindIn(string folder)
         {
-            string menuPath = folder + "/" + MENU_NAME;
+            string menuPath = SettingsFolderCheck.Join(folder, MENU_NAME);
             GameObject menu = AssetDatabase.LoadAssetAtPath<GameObject>(menuPath);
             if (menu == null || menu.GetComponent<SettingsMenuRows>() == null)
             {
@@ -72,7 +72,7 @@ namespace AbstractPixel.Settings.Editor
             }
             GameCopy existing = new GameCopy();
             existing.MenuPath = menuPath;
-            existing.RegistryPath = folder + "/" + REGISTRY_NAME;
+            existing.RegistryPath = SettingsFolderCheck.Join(folder, REGISTRY_NAME);
             existing.WasAlreadyThere = true;
             existing.MadeByGameManagement = System.Array.IndexOf(AssetDatabase.GetLabels(menu), GAME_MANAGEMENT_LABEL) >= 0;
             return existing;

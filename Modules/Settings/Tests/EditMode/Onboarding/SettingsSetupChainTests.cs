@@ -33,14 +33,6 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(2, SettingsSetupChain.Links(false, false, false, false).Count);
         }
 
-        [TestCase("Assets/ProjectServices/Settings", "Settings Registry.asset", "Assets/ProjectServices/Settings/Settings Registry.asset")]
-        [TestCase("Assets/ProjectServices/Settings/", "Settings Registry.asset", "Assets/ProjectServices/Settings/Settings Registry.asset")]
-        [TestCase("Assets\\Settings\\", "A.asset", "Assets/Settings/A.asset")]
-        public void JoinPath_AlwaysOneSlash(string _folder, string _name, string _expected)
-        {
-            Assert.AreEqual(_expected, SettingsSetupChain.JoinPath(_folder, _name));
-        }
-
         [Test]
         public void ResumeChoices_KeepTheCountOfSettingsThatAreOn()
         {

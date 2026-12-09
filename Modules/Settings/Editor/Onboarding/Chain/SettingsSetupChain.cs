@@ -35,12 +35,5 @@ namespace AbstractPixel.Settings.Editor
             }
             return links;
         }
-
-        /// <summary>Joins a folder and a file name with exactly one slash, whatever slashes the folder ends with.</summary>
-        internal static string JoinPath(string _folder, string _name)
-        {
-            string folder = _folder.Replace('\\', '/').TrimEnd('/');
-            return folder + "/" + _name;
-        }
     }
 }

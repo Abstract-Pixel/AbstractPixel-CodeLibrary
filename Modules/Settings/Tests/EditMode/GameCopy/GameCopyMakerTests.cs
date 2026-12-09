@@ -40,6 +40,16 @@ namespace AbstractPixel.Settings.Tests
         }
 
         [Test]
+        public void FolderWithTrailingSlash_StillMakesTheFilesInsideIt()
+        {
+            GameCopy copy = GameCopyMaker.Make(FOLDER + "/");
+
+            Assert.AreEqual(FOLDER + "/Settings Registry.asset", copy.RegistryPath);
+            Assert.AreEqual(FOLDER + "/Settings Menu.prefab", copy.MenuPath);
+            Assert.IsTrue(AssetDatabase.IsValidFolder(FOLDER + "/Rows"));
+        }
+
+        [Test]
         public void MenuPointsAtCopies()
         {
             GameCopy copy = GameCopyMaker.Make(FOLDER);

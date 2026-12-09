@@ -35,7 +35,7 @@ namespace AbstractPixel.Settings.Editor
             problem.style.display = DisplayStyle.None;
             folder.RegisterValueChangedCallback(change =>
             {
-                context.Folder = change.newValue.Trim().Replace('\\', '/').TrimEnd('/');
+                context.Folder = SettingsFolderCheck.Normalize(change.newValue);
                 string whatIsWrong = SettingsFolderCheck.WhatIsWrong(context.Folder);
                 problem.text = whatIsWrong;
                 problem.style.display = whatIsWrong.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
@@ -49,6 +49,16 @@ namespace AbstractPixel.Settings.Editor
 
         public override bool Leave(VisualElement root, SettingsOnboardingContext context)
         {
+            // What the developer sees in the field is what gets made: read it again here instead of trusting an earlier copy.
+            TextField field = root.Q<TextField>();
+            if (field != null)
+            {
+                context.Folder = SettingsFolderCheck.Normalize(field.value);
+            }
+            if (SettingsFolderCheck.WhatIsWrong(context.Folder).Length > 0)
+            {
+                return false;
+            }
             CreateFolder(context.Folder);
             context.Result = CreateSettings.Make(context.Folder);
             return true;
