@@ -23,3 +23,30 @@ Tested in a new scene (own folder `Assets/_H25Test`, removed afterwards) of `../
 | Tests | Documentation EditMode 116 of 116. Lab compiles with no errors. 6.7 test project compiles with the changed files. | PASS |
 
 Not done: 6.3 compile; Settings EditMode assembly result is in the background and is not recorded here. Existing menus in games keep the old row prefabs until Fill Rows runs again.
+
+## Batch G + lag builder report (setup windows, chain look, tab switching)
+
+Tested in `../SettingsStrangerTest` (Unity 6.7 b11, library clone on the commits "25 G: ..."). The project already had Save System and the Game Copy set up, so it was **not a wiped copy**. Stills in `25-stills/g-*.png` (Unity window pixels only, 820x640; narrow and wide sizes were not captured).
+
+| # | Item | Result | Proof |
+|---|---|---|---|
+| 49 | Paths never cut: each part keeps its "/", wraps between parts, folders dim, file name bright | PASS | `g-made-chips.png`, rail "What this step changes" |
+| 50 | Step circle centred on the logo and pill header (top 14 to 27 px) | PASS (looks centred in both Settings and Game Management) | `g-made-chips.png`, `g-gm-rail.png` |
+| 51 | Missing slash: no code path joins folders without "/". The `Assets/ProjectServicesSettings` folder in the test project is a real folder made from a typed folder name, so the page showed what was typed. Paths on the Made page are now dark chips with a Select button. | Chips PASS. **Root cause of the missing slash NOT proven** (could not repeat it). | `g-made-chips.png` |
+| 52 | Install button under package warnings (Cinemachine adds the package; BroAudio opens the Asset Store search) | PASS for the button showing. **Clicking Install NOT run** (would change the test project). | `g-picker-collapsed.png` |
+| 53 | Picker: one folded section per Category, "N of M picked", All/None buttons | PASS | `g-picker-collapsed.png` (4 sections, collapsed) |
+| 54 | Resize bar 2 px, lighter on hover, white while dragging | Code done. **Not seen** idle/hover/drag (no real mouse in Unity here). | none |
+| 55 | Game Management window has the steps list; page names fixed (they showed class names) | PASS | `g-gm-rail.png` |
+| 56 | "Use game management? Yes" note says Game Management setup runs next | Code done, unit tested chain order. **Not seen in a still.** | `SettingsSetupChainTests` |
+| 57 / 65 | Chain: steps list "SETUPS" with numbers, ticks, joined by a line; page chain with circle, line and button (muted yellow / highlighted next / green with tick, button greyed). Next opens each missing setup in order. The steps list and its preview now refresh when a setup finishes. | PASS look for Settings + Save System done/missing. **Game Management link, the circle animation to green and a full Next-opens-each run NOT seen.** | `g-chain-save-done.png`, `g-chain-save-missing.png` |
+| 58 | Windows keep their place through a script reload | PASS for Settings (page 8 of 9 kept over two real script reloads, `codeLoadCount` 6 to 7; saved place read from SessionState) and Save System (page 3 of 5 kept over a reload). **Game Management reload NOT run; the real Save System "save files" write was NOT run** (project already set up); wiped-project chain NOT run. | eval output in this session |
+
+### Tab switching lag (mouse and keyboard, not controller)
+Not reproduced, and **no fix made on purpose**. In Play I recorded, per frame, the selection, both panels' fade and the first row's alpha, for three paths: a pointer click on the tab, keyboard-style selection of the tab button, and the controller shoulder call. All three give the same smooth fade (alpha 0.25 to 1.0 over 13 frames, old panel 0.75 to 0, selection stays on the tab button, row alpha constant, rows laid out on the first fade frame). So the layout, fade and row-colour code do not differ by device. What I could not do: real OS mouse and real keyboard reached Unity only through code (queued mouse events never changed `Mouse.current.position`, same as the earlier note). Things found by reading that differ by device and could cause a selection jump: `AutoSpatialNavigation` clears the selection on any mouse movement and re-selects the button closest to the last pointer position after a keyboard press; the controller path alone selects the new tab's first Row in `TabPanel.SetFirstElementSelected`. Also seen: the DualSense on this machine reported its left stick at (-0.98, 0.17) while idle, which made `SettingsRowRepeater` walk the selection on its own (Reset button, then a Slider, then a Dropdown within 1.5 s). Check the stick before judging any selection test.
+
+### Batch H gaps
+| Gap | Result |
+|---|---|
+| 6.3 compile | **NOT done**: only Unity 6.7 b11 and 7.0a16 are installed here (Rally's 6000.3.15f1 is not). Changes use APIs older than 6.3 (UI Toolkit Foldout, SessionState, EnableInClassList). 6.7 compile has no errors. |
+| Settings EditMode tests | Settings assembly 299 of 299 passed, Onboarding assembly 13 of 13 passed (6.7). |
+| Reset this tab, controller-style focus | PASS: selected by the EventSystem (what a controller does), drawn colour (0.16, 0.16, 0.16, 0.60) against resting (0, 0, 0, 0.40). Real mouse hover still not run. |
