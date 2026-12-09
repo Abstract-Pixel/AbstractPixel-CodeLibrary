@@ -73,6 +73,32 @@ namespace AbstractPixel.Settings.Editor
             return context;
         }
 
+        protected override string SaveChoices(SettingsOnboardingContext _context)
+        {
+            return SettingsResumeChoices.Write(_context);
+        }
+
+        protected override void RestoreChoices(SettingsOnboardingContext _context, string _choices)
+        {
+            SettingsResumeChoices.Read(_choices, _context, () => BuildChoices(_context));
+        }
+
+        protected override List<OnboardingChainLink> CreateChain(SettingsOnboardingContext _context)
+        {
+            return SettingsSetupChain.Links(_context.Menu.GameManagementOpensMenu, SettingsNeighbours.SaveSystemIsSetUp(), SettingsNeighbours.GameManagementIsSetUp(), false);
+        }
+
+        // After a reload the picker has not been shown again, so its lines are rebuilt from the Registry.
+        private static List<SettingChoice> BuildChoices(SettingsOnboardingContext _context)
+        {
+            if (_context.Result == null)
+            {
+                return null;
+            }
+            SettingsRegistry registry = AssetDatabase.LoadAssetAtPath<SettingsRegistry>(_context.Result.Copy.RegistryPath);
+            return registry == null ? null : SettingsPicker.Choices(registry);
+        }
+
         protected override List<OnboardingPage<SettingsOnboardingContext>> CreatePages()
         {
             List<OnboardingPage<SettingsOnboardingContext>> pages = new List<OnboardingPage<SettingsOnboardingContext>>();
@@ -83,7 +109,7 @@ namespace AbstractPixel.Settings.Editor
             pages.Add(new SettingsMenuGoesPage());
             pages.Add(new SettingsInputPage());
             pages.Add(new SettingsSceneSetupPage());
-            pages.Add(new SettingsSaveSystemPage());
+            pages.Add(new SettingsRequiredSetupsPage());
             pages.Add(new SettingsAllSetPage());
             return pages;
         }

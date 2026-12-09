@@ -31,14 +31,16 @@ namespace AbstractPixel.Settings.Editor
         internal static void Prepare(Transform panel, IDeviceSpecificSetting setting, MonoBehaviour rowTemplate, int insertIndex)
         {
             string headerName = "[Header " + setting.DeviceHeader + "]";
-            Transform existing = panel.Find(headerName);
-            if (existing != null)
-            {
-                return;
-            }
             GameObject label = FindLabel(rowTemplate.transform);
             if (label == null)
             {
+                return;
+            }
+            Transform existing = panel.Find(headerName);
+            if (existing != null)
+            {
+                // A device header looks like every other subheading, also when it was made by an earlier run.
+                SubheadingSetup.ApplyLook(existing.gameObject, label);
                 return;
             }
             GameObject header = Object.Instantiate(label, panel);
@@ -46,6 +48,7 @@ namespace AbstractPixel.Settings.Editor
             header.name = headerName;
             header.SetActive(true);
             SetText(header, setting.DeviceHeader);
+            SubheadingSetup.ApplyLook(header, label);
             header.transform.SetSiblingIndex(insertIndex);
             Show(panel, header, setting.ForGamepad);
         }

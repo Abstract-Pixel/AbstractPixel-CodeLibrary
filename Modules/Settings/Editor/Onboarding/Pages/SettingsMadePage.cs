@@ -1,3 +1,4 @@
+using AbstractPixel.EditorModules.Onboarding;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.Settings.Editor
@@ -25,11 +26,11 @@ namespace AbstractPixel.Settings.Editor
             }
             body.Add(Subheading("Registry"));
             body.Add(Line("The list of every Setting in your game. It is in Player Settings > Preloaded Assets, so a build finds it in any folder."));
-            body.Add(Line(copy.RegistryPath));
+            OnboardingPreview.PathChip(body, copy.RegistryPath);
             body.Add(SelectButton("Select the Registry", copy.RegistryPath));
             body.Add(Subheading("Settings Menu"));
             body.Add(Line("The menu your players open, with its Rows and description panel."));
-            body.Add(Line(copy.MenuPath));
+            OnboardingPreview.PathChip(body, copy.MenuPath);
             body.Add(SelectButton("Select the menu", copy.MenuPath));
         }
 

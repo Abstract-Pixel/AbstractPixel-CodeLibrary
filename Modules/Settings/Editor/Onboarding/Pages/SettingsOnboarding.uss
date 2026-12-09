@@ -19,3 +19,12 @@
 .settings-ob-footer .settings-ob-footer-button { align-self: auto; min-width: 80px; }
 .settings-ob-step { flex-grow: 1; -unity-text-align: middle-center; font-size: 11px; opacity: 0.65; }
 .settings-ob-primary { background-color: rgb(69, 89, 115); border-color: rgb(49, 70, 94); -unity-font-style: bold; }
+.settings-chain-row { flex-direction: row; }
+.settings-chain-rail { width: 28px; align-items: center; }
+.settings-chain-circle { width: 24px; height: 24px; border-radius: 12px; -unity-text-align: middle-center; -unity-font-style: bold; color: rgb(30, 30, 30); background-color: rgb(176, 150, 70); transition-property: background-color, color; transition-duration: 0.4s; }
+.settings-chain-line { width: 2px; flex-grow: 1; min-height: 14px; background-color: rgb(176, 150, 70); transition-property: background-color; transition-duration: 0.4s; }
+.settings-chain-body { flex-grow: 1; padding: 2px 0 12px 8px; }
+.settings-chain-name { -unity-font-style: bold; margin-bottom: 4px; }
+.settings-chain-next .settings-chain-circle { background-color: rgb(236, 196, 70); }
+.settings-chain-done .settings-chain-circle { background-color: rgb(80, 170, 100); color: white; }
+.settings-chain-done .settings-chain-line { background-color: rgb(80, 170, 100); }

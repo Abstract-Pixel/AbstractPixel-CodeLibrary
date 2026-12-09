@@ -18,13 +18,50 @@ namespace AbstractPixel.EditorModules.Onboarding
             _preview.Add(line);
         }
 
-        /// <summary>The folder as one line, for example "Assets/Settings/". A long folder is cut at the start with "...", so the last folders stay visible; the tooltip has the whole path.</summary>
+        /// <summary>
+        /// A folder or file path, never cut: each part is its own piece with its "/" kept, so the path wraps between parts when the
+        /// panel is narrow. Folders are dim and the last part (the file name) is bright. The tooltip has the whole path.
+        /// </summary>
         public static void Folder(VisualElement _preview, string _path)
         {
-            Label line = new Label(_path);
+            VisualElement line = new VisualElement();
             line.tooltip = _path;
-            line.AddToClassList("ob-preview-folder");
+            line.AddToClassList("ob-preview-path");
+            string[] parts = SplitKeepingSlashes(_path);
+            for (int index = 0; index < parts.Length; index++)
+            {
+                Label part = new Label(parts[index]);
+                part.AddToClassList(index == parts.Length - 1 ? "ob-preview-path__last" : "ob-preview-path__folder");
+                line.Add(part);
+            }
             _preview.Add(line);
+        }
+
+        /// <summary>The same path in a dark box, for a path on a page that the developer may want to find (use with a Select button).</summary>
+        public static void PathChip(VisualElement _host, string _path)
+        {
+            Folder(_host, _path);
+            _host[_host.childCount - 1].AddToClassList("ob-path-chip");
+        }
+
+        /// <summary>"Assets/Settings/Menu.prefab" becomes "Assets/", "Settings/", "Menu.prefab". Every piece keeps its slash.</summary>
+        public static string[] SplitKeepingSlashes(string _path)
+        {
+            System.Collections.Generic.List<string> parts = new System.Collections.Generic.List<string>();
+            int start = 0;
+            for (int index = 0; index < _path.Length; index++)
+            {
+                if (_path[index] == '/')
+                {
+                    parts.Add(_path.Substring(start, index - start + 1));
+                    start = index + 1;
+                }
+            }
+            if (start < _path.Length)
+            {
+                parts.Add(_path.Substring(start));
+            }
+            return parts.ToArray();
         }
 
         /// <summary>One file or class name with an icon for its kind.</summary>

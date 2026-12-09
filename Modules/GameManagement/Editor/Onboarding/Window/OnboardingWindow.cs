@@ -36,6 +36,12 @@ namespace AbstractPixel.GameManagement.Editor
             get { return TemplateFolder; }
         }
 
+        /// <summary>The same steps list on the left as the Settings and Save System windows.</summary>
+        protected override bool UseStepsRail
+        {
+            get { return true; }
+        }
+
         /// <summary>A controller in the pill, since Game Management is about how the game plays.</summary>
         protected override VisualElement CreatePillIcon()
         {

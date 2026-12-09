@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using AbstractPixel.Core.Editor;
 using UnityEditor;
@@ -109,25 +110,50 @@ namespace AbstractPixel.Settings.Editor
             {
                 return number;
             }
-            Label heading = Subheading(string.Empty);
-            body.Add(heading);
-            Action showCount = () => heading.text = category + " (" + SettingsPicker.TickedIn(context.Choices, category) + " of " + total + ")";
+            // One folded box per Category, closed at first, so 80 Settings stay easy to scan.
+            Foldout section = new Foldout();
+            section.value = false;
+            body.Add(section);
+            List<Toggle> ticks = new List<Toggle>();
+            Action showCount = () => section.text = category + " (" + SettingsPicker.TickedIn(context.Choices, category) + " of " + total + " picked)";
+            Action changed = () =>
+            {
+                showCount();
+                ShowPackageWarnings(packageWarnings, context);
+                context.Changed?.Invoke();
+            };
             showCount();
+            VisualElement bulk = ButtonRow();
+            bulk.Add(BulkButton("All", true, category, ticks));
+            bulk.Add(BulkButton("None", false, category, ticks));
+            section.Add(bulk);
             foreach (SettingChoice choice in context.Choices)
             {
                 if (choice.Category != category)
                 {
                     continue;
                 }
-                body.Add(ChoiceRow(choice, number, () =>
-                {
-                    showCount();
-                    ShowPackageWarnings(packageWarnings, context);
-                    context.Changed?.Invoke();
-                }));
+                VisualElement row = ChoiceRow(choice, number, changed);
+                ticks.Add(row.Q<Toggle>());
+                section.Add(row);
                 number++;
             }
             return number;
+        }
+
+        // Sets every Setting of one Category on or off. The ticks follow through their change events, which also update the count.
+        private static Button BulkButton(string text, bool isOn, SettingCategory category, List<Toggle> ticks)
+        {
+            Button button = new Button(() =>
+            {
+                foreach (Toggle tick in ticks)
+                {
+                    tick.value = isOn;
+                }
+            });
+            button.text = text;
+            button.tooltip = "Tick or untick every " + category + " Setting.";
+            return button;
         }
 
         private static VisualElement ChoiceRow(SettingChoice choice, int number, Action changed)
@@ -162,6 +188,7 @@ namespace AbstractPixel.Settings.Editor
             {
                 string question = package == SettingsPackage.BroAudio ? " Keep them that way, or untick the volume Settings." : string.Empty;
                 host.Add(Warning(SettingsPackages.Warning(package) + question));
+                host.Add(PackageButton(package));
             }
         }
 

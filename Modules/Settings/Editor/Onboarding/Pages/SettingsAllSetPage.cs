@@ -1,6 +1,5 @@
 using AbstractPixel.EditorModules.Onboarding;
 using UnityEditor;
-using UnityEditor.PackageManager;
 using UnityEngine.UIElements;
 
 namespace AbstractPixel.Settings.Editor
@@ -57,11 +56,7 @@ namespace AbstractPixel.Settings.Editor
             {
                 body.Add(Subheading(SettingsPackages.Heading(package)));
                 body.Add(Warning(SettingsPackages.Warning(package)));
-                if (package == SettingsPackage.Cinemachine)
-                {
-                    SettingsPackage needed = package;
-                    body.Add(ActionButton("Install Cinemachine", "Adds " + SettingsPackages.PackageId(needed) + " with the Package Manager", () => Client.Add(SettingsPackages.PackageId(needed))));
-                }
+                body.Add(PackageButton(package));
             }
         }
     }

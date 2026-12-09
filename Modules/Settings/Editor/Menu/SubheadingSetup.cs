@@ -45,7 +45,7 @@ namespace AbstractPixel.Settings.Editor
         }
 
         // Accent colour and about 15% bigger than the Row's label.
-        private static void ApplyLook(GameObject header, GameObject rowLabel)
+        internal static void ApplyLook(GameObject header, GameObject rowLabel)
         {
             float rowSize = ReadSize(rowLabel);
             foreach (MonoBehaviour behaviour in header.GetComponents<MonoBehaviour>())

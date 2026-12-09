@@ -61,11 +61,12 @@ namespace AbstractPixel.Settings.Editor
             {
                 return;
             }
-            warning.Add(Warning("Game management is not set up in this project. Without it, open the menu from your own button (step 3 above), or set game management up first."));
-            Button open = new Button(SettingsNeighbours.OpenGameManagementSetup);
-            open.text = "Open the Game Management setup";
-            open.tooltip = "Opens the Game Management setup window. Come back here when it is done.";
-            warning.Add(open);
+            if (context.Menu.GameManagementOpensMenu)
+            {
+                warning.Add(Line("Game Management setup runs next, after Settings, because it is not set up in this project yet."));
+                return;
+            }
+            warning.Add(Warning("Game management is not set up in this project. Without it, open the menu from your own button (step 3 above), or answer Yes and set game management up after Settings."));
         }
     }
 }

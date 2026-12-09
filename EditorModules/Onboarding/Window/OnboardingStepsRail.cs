@@ -64,6 +64,39 @@ namespace AbstractPixel.EditorModules.Onboarding
             scroll.Add(PreviewHost);
         }
 
+        /// <summary>Shows the chained setups above the steps: a numbered marker per setup, a tick when it is done, joined by a line.</summary>
+        internal void ShowChain(System.Collections.Generic.List<OnboardingChainLink> _links, Color? _accent)
+        {
+            Label heading = new Label("SETUPS");
+            heading.style.fontSize = 10;
+            heading.style.color = MutedText;
+            heading.style.marginBottom = 6;
+            scroll.Insert(0, heading);
+            int position = 1;
+            for (int index = 0; index < _links.Count; index++)
+            {
+                OnboardingChainLink link = _links[index];
+                VisualElement row = StepRow(link.Name, index + 1, link.IsDone, false, _accent);
+                row.style.marginBottom = 0;
+                scroll.Insert(position, row);
+                position++;
+                if (index < _links.Count - 1)
+                {
+                    VisualElement joint = new VisualElement();
+                    joint.name = "chainLine";
+                    joint.style.width = 2;
+                    joint.style.height = 8;
+                    joint.style.marginLeft = 8;
+                    joint.style.backgroundColor = link.IsDone ? TickColor : new Color(1f, 1f, 1f, 0.25f);
+                    scroll.Insert(position, joint);
+                    position++;
+                }
+            }
+            VisualElement gap = new VisualElement();
+            gap.style.height = 12;
+            scroll.Insert(position, gap);
+        }
+
         /// <summary>Sets the panel's width within its limits and remembers it for every setup window.</summary>
         internal void SetWidth(float _width)
         {
@@ -79,14 +112,23 @@ namespace AbstractPixel.EditorModules.Onboarding
         {
             VisualElement handle = new VisualElement();
             handle.name = "stepsRailResize";
-            handle.style.width = 5;
+            handle.style.width = 2;
             handle.style.flexShrink = 0;
             handle.style.backgroundColor = new Color(1f, 1f, 1f, 0.06f);
             handle.tooltip = "Drag to resize the steps list.";
             bool dragging = false;
+            handle.RegisterCallback<PointerEnterEvent>(_enter => handle.style.backgroundColor = new Color(1f, 1f, 1f, 0.28f));
+            handle.RegisterCallback<PointerLeaveEvent>(_leave =>
+            {
+                if (!dragging)
+                {
+                    handle.style.backgroundColor = new Color(1f, 1f, 1f, 0.06f);
+                }
+            });
             handle.RegisterCallback<PointerDownEvent>(_down =>
             {
                 dragging = true;
+                handle.style.backgroundColor = Color.white;
                 handle.CapturePointer(_down.pointerId);
             });
             handle.RegisterCallback<PointerMoveEvent>(_move =>
@@ -99,6 +141,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             handle.RegisterCallback<PointerUpEvent>(_up =>
             {
                 dragging = false;
+                handle.style.backgroundColor = new Color(1f, 1f, 1f, 0.06f);
                 handle.ReleasePointer(_up.pointerId);
             });
             return handle;
@@ -106,8 +149,11 @@ namespace AbstractPixel.EditorModules.Onboarding
 
         private static VisualElement StepRow(OnboardingPage _page, int _number, OnboardingSteps _steps, Color? _accent)
         {
-            bool isCurrent = _steps.Current == _page;
-            bool isTicked = _steps.IsTicked(_page);
+            return StepRow(_page.Title, _number, _steps.IsTicked(_page), _steps.Current == _page, _accent);
+        }
+
+        private static VisualElement StepRow(string _title, int _number, bool isTicked, bool isCurrent, Color? _accent)
+        {
 
             VisualElement row = new VisualElement();
             row.style.flexDirection = FlexDirection.Row;
@@ -135,7 +181,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             }
             row.Add(marker);
 
-            Label title = new Label(_page.Title);
+            Label title = new Label(_title);
             title.style.flexGrow = 1;
             title.style.flexShrink = 1;
             title.style.minWidth = 0;

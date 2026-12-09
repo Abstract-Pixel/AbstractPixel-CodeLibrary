@@ -104,6 +104,18 @@ namespace AbstractPixel.Settings.Editor
             return button;
         }
 
+        /// <summary>The button under a package warning: Install for a package Unity can add by name, a store link for one it cannot.</summary>
+        protected static Button PackageButton(SettingsPackage package)
+        {
+            if (package == SettingsPackage.Cinemachine)
+            {
+                return ActionButton("Install Cinemachine", "Adds " + SettingsPackages.PackageId(package) + " with the Package Manager", () => UnityEditor.PackageManager.Client.Add(SettingsPackages.PackageId(package)));
+            }
+            return ActionButton("Open BroAudio on the Asset Store", "Opens the Asset Store in your browser. BroAudio is not a package Unity can add by name.", () => Application.OpenURL(BROAUDIO_STORE_URL));
+        }
+
+        private const string BROAUDIO_STORE_URL = "https://assetstore.unity.com/?q=BroAudio";
+
         /// <summary>Buttons side by side.</summary>
         protected static VisualElement ButtonRow()
         {

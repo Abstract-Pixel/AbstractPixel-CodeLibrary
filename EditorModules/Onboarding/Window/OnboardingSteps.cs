@@ -88,6 +88,31 @@ namespace AbstractPixel.EditorModules.Onboarding
             return true;
         }
 
+        /// <summary>The current page's place in <see cref="All"/>, from 0.</summary>
+        public int CurrentAllIndex
+        {
+            get { return all.IndexOf(Current); }
+        }
+
+        /// <summary>
+        /// Shows the page at this place in <see cref="All"/>. A page this run skips, or a place out of range, goes to the nearest
+        /// page that is shown.
+        /// </summary>
+        public void JumpTo(int _allIndex)
+        {
+            int wanted = System.Math.Max(0, System.Math.Min(_allIndex, all.Count - 1));
+            for (int index = wanted; index < all.Count; index++)
+            {
+                int shownIndex = shown.IndexOf(all[index]);
+                if (shownIndex >= 0)
+                {
+                    currentIndex = shownIndex;
+                    return;
+                }
+            }
+            currentIndex = shown.Count - 1;
+        }
+
         public bool GoBack()
         {
             if (!CanGoBack)

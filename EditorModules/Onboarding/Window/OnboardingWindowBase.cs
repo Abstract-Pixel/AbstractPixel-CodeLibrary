@@ -68,6 +68,29 @@ namespace AbstractPixel.EditorModules.Onboarding
             return null;
         }
 
+        /// <summary>
+        /// The module's own choices as text, kept through a script reload. The default keeps none. Write only what a page needs
+        /// again after a reload; what the project itself holds (files, settings) is read from the project.
+        /// </summary>
+        protected virtual string SaveChoices(TContext _context)
+        {
+            return string.Empty;
+        }
+
+        /// <summary>Puts back what <see cref="SaveChoices"/> wrote, after a script reload.</summary>
+        protected virtual void RestoreChoices(TContext _context, string _choices)
+        {
+        }
+
+        /// <summary>
+        /// The setups this one is chained with, in order, for example this setup, then the Save System, then Game Management.
+        /// The steps list shows them above the steps, joined by arrows, with a tick on each finished one. The default is no chain.
+        /// </summary>
+        protected virtual List<OnboardingChainLink> CreateChain(TContext _context)
+        {
+            return null;
+        }
+
         /// <summary>True for a window with a steps list on the left (ticks for finished steps) and a live preview of what the page changes.</summary>
         protected virtual bool UseStepsRail
         {
@@ -77,6 +100,8 @@ namespace AbstractPixel.EditorModules.Onboarding
         /// <summary>Opens the window as a utility window, at a size that fits a page, starting over from the project as it is now.</summary>
         protected static void ShowWindow<TWindow>(string _title) where TWindow : OnboardingWindowBase<TContext>
         {
+            // Opening from the menu starts over; only a script reload resumes (see OnboardingResumeState).
+            OnboardingResumeState.Clear(typeof(TWindow).FullName);
             TWindow window = GetWindow<TWindow>(true, _title, true);
             window.minSize = new Vector2(window.UseStepsRail ? 460 : 300, 360);
             Rect position = window.position;
@@ -110,7 +135,36 @@ namespace AbstractPixel.EditorModules.Onboarding
             List<OnboardingPage> pages = new List<OnboardingPage>(CreatePages());
             steps = new OnboardingSteps(pages, context.RunAgain);
             showingWelcome = CreateWelcome() != null;
+            ResumeAfterReload();
             ShowPage();
+        }
+
+        // A script reload rebuilds the window; the saved place and choices put it back where it was.
+        private void ResumeAfterReload()
+        {
+            OnboardingResumeState saved = OnboardingResumeState.Load(GetType().FullName);
+            if (saved == null)
+            {
+                return;
+            }
+            steps.JumpTo(saved.PageIndex);
+            showingWelcome = saved.ShowingWelcome;
+            RestoreChoices(context, saved.Choices);
+        }
+
+        private void RememberPlace()
+        {
+            OnboardingResumeState state = new OnboardingResumeState();
+            state.PageIndex = steps.CurrentAllIndex;
+            state.ShowingWelcome = showingWelcome;
+            state.Choices = SaveChoices(context);
+            OnboardingResumeState.Save(GetType().FullName, state);
+        }
+
+        private void OnDestroy()
+        {
+            // Closed by the developer or finished: nothing to resume. A script reload does not call this.
+            OnboardingResumeState.Clear(GetType().FullName);
         }
 
         private OnboardingPage<TContext> CurrentPage
@@ -123,6 +177,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             rootVisualElement.Clear();
             rootVisualElement.style.flexDirection = FlexDirection.Column;
             rootVisualElement.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>(SHARED_STYLE_PATH));
+            RememberPlace();
             if (showingWelcome)
             {
                 rail = null;
@@ -171,6 +226,11 @@ namespace AbstractPixel.EditorModules.Onboarding
             rootVisualElement.style.flexDirection = FlexDirection.Row;
             rootVisualElement.Add(rail);
             rootVisualElement.Add(rail.CreateResizeHandle());
+            List<OnboardingChainLink> chain = CreateChain(context);
+            if (chain != null && chain.Count > 0)
+            {
+                rail.ShowChain(chain, CreateWindowAccent());
+            }
             VisualElement pageHost = new VisualElement();
             pageHost.style.flexGrow = 1;
             pageHost.style.flexShrink = 1;
@@ -198,6 +258,7 @@ namespace AbstractPixel.EditorModules.Onboarding
 
         private void RefreshFooter()
         {
+            RememberPlace();
             if (rail != null)
             {
                 rail.PreviewHost.Clear();
