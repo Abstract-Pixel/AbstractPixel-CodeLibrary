@@ -4,6 +4,7 @@
     "references": [
         "AbstractPixel.Settings",
         "AbstractPixel.Settings.Editor",
+        "AbstractPixel.EditorModules.Onboarding",
         "AbstractPixel.Core",
         "UnityEngine.UI",
         "Unity.InputSystem",
