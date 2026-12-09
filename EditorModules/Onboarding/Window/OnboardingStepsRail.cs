@@ -16,6 +16,7 @@ namespace AbstractPixel.EditorModules.Onboarding
         private const string WidthKey = "AbstractPixel.Onboarding.RailWidth";
 
         private readonly ScrollView scroll;
+        private VisualElement chainHost;
         private static readonly Color PanelColor = new Color(0f, 0f, 0f, 0.22f);
         private static readonly Color TickColor = new Color(0.30f, 0.75f, 0.40f);
         private static readonly Color MutedText = new Color(0.82f, 0.82f, 0.82f, 0.62f);
@@ -64,22 +65,30 @@ namespace AbstractPixel.EditorModules.Onboarding
             scroll.Add(PreviewHost);
         }
 
-        /// <summary>Shows the chained setups above the steps: a numbered marker per setup, a tick when it is done, joined by a line.</summary>
+        /// <summary>
+        /// Shows the chained setups above the steps: a numbered marker per setup, a tick when it is done, joined by a line.
+        /// Calling it again replaces what an earlier call showed, so a setup finished in the meantime gets its tick.
+        /// </summary>
         internal void ShowChain(System.Collections.Generic.List<OnboardingChainLink> _links, Color? _accent)
         {
+            if (chainHost == null)
+            {
+                chainHost = new VisualElement();
+                chainHost.name = "stepsChain";
+                scroll.Insert(0, chainHost);
+            }
+            chainHost.Clear();
             Label heading = new Label("SETUPS");
             heading.style.fontSize = 10;
             heading.style.color = MutedText;
             heading.style.marginBottom = 6;
-            scroll.Insert(0, heading);
-            int position = 1;
+            chainHost.Add(heading);
             for (int index = 0; index < _links.Count; index++)
             {
                 OnboardingChainLink link = _links[index];
                 VisualElement row = StepRow(link.Name, index + 1, link.IsDone, false, _accent);
                 row.style.marginBottom = 0;
-                scroll.Insert(position, row);
-                position++;
+                chainHost.Add(row);
                 if (index < _links.Count - 1)
                 {
                     VisualElement joint = new VisualElement();
@@ -88,13 +97,12 @@ namespace AbstractPixel.EditorModules.Onboarding
                     joint.style.height = 8;
                     joint.style.marginLeft = 8;
                     joint.style.backgroundColor = link.IsDone ? TickColor : new Color(1f, 1f, 1f, 0.25f);
-                    scroll.Insert(position, joint);
-                    position++;
+                    chainHost.Add(joint);
                 }
             }
             VisualElement gap = new VisualElement();
             gap.style.height = 12;
-            scroll.Insert(position, gap);
+            chainHost.Add(gap);
         }
 
         /// <summary>Sets the panel's width within its limits and remembers it for every setup window.</summary>

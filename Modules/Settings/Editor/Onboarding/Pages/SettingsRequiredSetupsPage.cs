@@ -76,9 +76,8 @@ namespace AbstractPixel.Settings.Editor
             {
                 rows.Add(AddRow(status, "Game Management", SettingsNeighbours.OpenGameManagementSetup, SettingsNeighbours.GameManagementIsSetUp, true));
             }
-            Action refresh = () => Restyle(rows);
-            refresh();
-            status.schedule.Execute(refresh).Every(CHECK_EVERY_MILLISECONDS);
+            Restyle(rows, null);
+            status.schedule.Execute(() => Restyle(rows, context)).Every(CHECK_EVERY_MILLISECONDS);
         }
 
         private static ChainRow AddRow(VisualElement host, string name, Action open, Func<bool> isDone, bool isLast)
@@ -116,15 +115,17 @@ namespace AbstractPixel.Settings.Editor
         }
 
         // Done rows go green with a tick and grey out their button. The first undone row is highlighted as the next one.
-        private static void Restyle(List<ChainRow> rows)
+        private static void Restyle(List<ChainRow> rows, SettingsOnboardingContext _context)
         {
             bool nextFound = false;
+            bool anyChanged = false;
             for (int index = 0; index < rows.Count; index++)
             {
                 ChainRow row = rows[index];
                 bool done = row.IsDone();
                 bool isNext = !done && !nextFound;
                 nextFound = nextFound || isNext;
+                anyChanged = anyChanged || row.Root.ClassListContains("settings-chain-done") != done;
                 row.Root.EnableInClassList("settings-chain-done", done);
                 row.Root.EnableInClassList("settings-chain-next", isNext);
                 row.Circle.text = done ? "✓" : (index + 1).ToString();
@@ -132,6 +133,11 @@ namespace AbstractPixel.Settings.Editor
                 {
                     row.Open.SetEnabled(!done);
                 }
+            }
+            // A setup finished since the last check: the steps list and its preview show it too.
+            if (anyChanged && _context != null)
+            {
+                _context.Changed?.Invoke();
             }
         }
     }

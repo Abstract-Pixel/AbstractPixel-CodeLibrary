@@ -226,11 +226,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             rootVisualElement.style.flexDirection = FlexDirection.Row;
             rootVisualElement.Add(rail);
             rootVisualElement.Add(rail.CreateResizeHandle());
-            List<OnboardingChainLink> chain = CreateChain(context);
-            if (chain != null && chain.Count > 0)
-            {
-                rail.ShowChain(chain, CreateWindowAccent());
-            }
+            ShowChainInRail();
             VisualElement pageHost = new VisualElement();
             pageHost.style.flexGrow = 1;
             pageHost.style.flexShrink = 1;
@@ -256,6 +252,15 @@ namespace AbstractPixel.EditorModules.Onboarding
             return circle;
         }
 
+        private void ShowChainInRail()
+        {
+            List<OnboardingChainLink> chain = CreateChain(context);
+            if (chain != null && chain.Count > 0)
+            {
+                rail.ShowChain(chain, CreateWindowAccent());
+            }
+        }
+
         private void RefreshFooter()
         {
             RememberPlace();
@@ -263,6 +268,7 @@ namespace AbstractPixel.EditorModules.Onboarding
             {
                 rail.PreviewHost.Clear();
                 CurrentPage.BuildPreview(rail.PreviewHost, context);
+                ShowChainInRail();
             }
             Button back = rootVisualElement.Q<Button>("backButton");
             Button next = rootVisualElement.Q<Button>("nextButton");
