@@ -23,6 +23,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return false; }
         }
 
+        public override void BuildPreview(VisualElement _preview, OnboardingContext _context)
+        {
+            OnboardingStepPreview.Folder(_preview, _context);
+        }
+
         public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             TextField field = _root.Q<TextField>("folderPath");

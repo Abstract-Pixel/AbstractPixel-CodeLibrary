@@ -29,10 +29,29 @@ namespace AbstractPixel.GameManagement.Editor
         public static List<string> ReadyLines(OnboardingChoices _choices, bool _playExists)
         {
             List<string> lines = new List<string>();
-            lines.Add(_choices.SettingsExist ? "Adds to the settings you already have" : "Settings asset in " + OnboardingChoices.CleanFolder(_choices.SettingsFolder));
-            List<string> states = NewStateNames(_choices, _playExists);
-            lines.Add(states.Count + " new " + (states.Count == 1 ? "state" : "states") + " in the state list: " + (states.Count == 0 ? "none" : string.Join(", ", states)));
+            lines.Add(SettingsLine(_choices));
+            lines.Add(StatesLine(_choices, _playExists));
+            lines.AddRange(MenuLines(_choices));
+            return lines;
+        }
 
+        /// <summary>Where the settings asset goes, or that the run adds to the one already there.</summary>
+        public static string SettingsLine(OnboardingChoices _choices)
+        {
+            return _choices.SettingsExist ? "Adds to the settings you already have" : "Settings asset in " + OnboardingChoices.CleanFolder(_choices.SettingsFolder);
+        }
+
+        /// <summary>How many states this run adds to the state list, and which.</summary>
+        public static string StatesLine(OnboardingChoices _choices, bool _playExists)
+        {
+            List<string> states = NewStateNames(_choices, _playExists);
+            return states.Count + " new " + (states.Count == 1 ? "state" : "states") + " in the state list: " + (states.Count == 0 ? "none" : string.Join(", ", states));
+        }
+
+        /// <summary>What happens to each menu: copied from the library, the Settings screen, and the menus the developer makes alone.</summary>
+        public static List<string> MenuLines(OnboardingChoices _choices)
+        {
+            List<string> lines = new List<string>();
             List<string> copied = _choices.NewMenus().FindAll(_menu => !_menu.UseOwnMenu).Select(_menu => OnboardingMenuInfo.DisplayName(_menu.Kind)).ToList();
             if (copied.Count > 0)
             {
@@ -54,6 +73,22 @@ namespace AbstractPixel.GameManagement.Editor
                 lines.Add(OnboardingMenuInfo.DisplayName(menu.Kind) + ": " + OwnLine(menu.OwnPrefab != null));
             }
             return lines;
+        }
+
+        /// <summary>What the chosen input source means for the new states, in one line.</summary>
+        public static string InputLine(OnboardingChoices _choices)
+        {
+            switch (_choices.InputSource)
+            {
+                case InputSourceKind.ProjectWideActions:
+                    return "The new states switch the project-wide input actions on and off.";
+                case InputSourceKind.ChosenAsset:
+                    return _choices.InputActions != null
+                        ? "The new states switch the actions in " + _choices.InputActions.name + " on and off."
+                        : "Pick an Input Actions asset: the new states need one.";
+                default:
+                    return "The new states leave input alone.";
+            }
         }
 
         // Says what this run does with the Settings menu and what the Settings module's Create Settings will still do.

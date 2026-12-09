@@ -54,6 +54,7 @@ namespace AbstractPixel.GameManagement.Editor
             return GameManagementBranding.Accent;
         }
 
+        /// <summary>The window's accent colour (step dots, buttons): the same teal as the pill.</summary>
         protected override Color? CreateWindowAccent()
         {
             return GameManagementBranding.Accent;

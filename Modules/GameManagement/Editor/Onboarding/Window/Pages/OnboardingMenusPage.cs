@@ -18,6 +18,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return "Which menus?"; }
         }
 
+        public override void BuildPreview(VisualElement _preview, OnboardingContext _context)
+        {
+            OnboardingStepPreview.Menus(_preview, _context);
+        }
+
         public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             foreach (OnboardingMenuKind kind in System.Enum.GetValues(typeof(OnboardingMenuKind)))
@@ -37,6 +42,7 @@ namespace AbstractPixel.GameManagement.Editor
                 {
                     menu.Ticked = _change.newValue;
                     toggle.parent.EnableInClassList("gm-selected", _change.newValue);
+                    _context.Changed?.Invoke();
                 });
             }
         }

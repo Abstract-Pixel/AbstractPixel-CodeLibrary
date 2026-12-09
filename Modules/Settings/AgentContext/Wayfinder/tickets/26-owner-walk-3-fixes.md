@@ -13,7 +13,7 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 | 68 | All set page boxes | **PASS** for the Settings page; Game Management's page uses the same numbered block, its look is checked together with item 71 | `68-settings-allset-tall.png` (boxes, path chips + Select, numbered 1 Cinemachine, separator, 2 EventSystem), `68-settings-allset-before-install.png` (narrow) |
 | 69 | Missing slash | **NOT REPRODUCED, hardened** (root cause not found) | 313 Settings EditMode tests pass, incl. new `SettingsFolderCheckTests` and `FolderWithTrailingSlash_StillMakesTheFilesInsideIt` |
 | 70 | GM undo recheck | **PASS** (driven with a real Undo in the Editor on a test asset; not the whole setup window) | `70-1-added.png` (row says added), `70-2-after-undo.png` (warning and button are back after Ctrl+Z). No automatic test: the row needs a live window and an Editor tick |
-| 71 | GM "What this step changes" | TODO | |
+| 71 | GM "What this step changes" | **PASS** (look checked in the Editor; pages walked by jumping with a script, not a real mouse) | `71-gm-rail-sheet.png` (Welcome, Folder, Menus, Input, Ready), `71-gm-page4.png` (Set up each menu), `71-gm-page7.png` (All set, also shows the shared numbered boxes from item 68). 604 of 606 Game Management tests pass, the other 2 are explained in the log |
 
 ## Log
 
@@ -45,3 +45,11 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 - Fix: the row now listens to `Undo.undoRedoPerformed` while it is on screen. After one Editor tick (the asset file is saved and re-imported first by `OnboardingPauseAction`) it reads the real asset again and rebuilds itself: warning and button come back after Undo, and the row is empty after Redo (the action is there again). The listener is removed when the row leaves the window. It is the same row on the Input page and on the last page.
 - Checked in the Editor with `AgentScripts/E26/Undo26.cs`: made a test input asset without Pause, put the row in a window, clicked the button (text said added, button hidden), ran a real `Undo.PerformUndo()` (warning and button back), then Redo (row empty). The window in the stills has no Game Management stylesheet, so only the text is the proof, not the look.
 - Not proven: Ctrl+Z pressed with a real keyboard in the full setup window.
+
+### 71 Game Management: "What this step changes"
+- Cause: none of the 7 Game Management pages overrode `BuildPreview`, so the box in the steps rail was empty.
+- Fix: new `OnboardingStepPreview` (one method per page) fills the box from the choices alone: Welcome says nothing changes yet; Settings folder shows the folder and the files it gets; Which menus shows the new states; Set up each menu shows copied, own and Settings-screen lines; Input says what the states do with input; Ready lists everything Set up will make; All set lists what was made (first 6, then "and N more") and how many things are left by hand. `OnboardingPlan.ReadyLines` was split into `SettingsLine`, `StatesLine` and `MenuLines` (plus `InputLine`) so the pages and the Ready page say the same words; 4 new tests.
+- The Menus and Set up each menu pages never told the window that a choice changed, so their box would not refresh on a tick or a radio click. They now call `context.Changed`.
+- Also fixed in passing: `OnboardingWindow.CreateWindowAccent` had no `///` summary, which failed `GameManagementApiCoverageTests.EveryPublicMemberHasAComment`.
+- Tests in the test copy (Unity 6.7): 604 of 606 Game Management tests pass. The 2 not counted: the comment test (fixed after that run, passes now) and `OnboardingInputDefaultsTests.TheSetupPagesSayWhichAssetEveryStateUses`, which reads the library through the path `LocalPackages/AbstractPixelLibrary/`. That path does not exist in the test copy (the library is a `file:` package there), so it fails there for that reason and not because of this change. Not run in the Lab itself.
+- The All set still was taken before the small final tweak that shows only file names (not full paths) in the box, so that last look is not seen.

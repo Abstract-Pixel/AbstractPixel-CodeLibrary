@@ -212,5 +212,41 @@ namespace AbstractPixel.GameManagement.Tests
             List<string> lines = OnboardingPlan.ReadyLines(choices, false);
             Assert.AreEqual("Settings menu: your existing one (Assets/Game/Settings Menu.prefab), opening over Pause. Nothing new is copied", lines[3]);
         }
+
+        [Test]
+        public void ReadyLines_AreTheThreePartsInOrder()
+        {
+            OnboardingChoices choices = new OnboardingChoices();
+            List<string> expected = new List<string> { OnboardingPlan.SettingsLine(choices), OnboardingPlan.StatesLine(choices, false) };
+            expected.AddRange(OnboardingPlan.MenuLines(choices));
+            CollectionAssert.AreEqual(expected, OnboardingPlan.ReadyLines(choices, false));
+        }
+
+        [Test]
+        public void StatesLine_SaysHowManyAndWhich()
+        {
+            OnboardingChoices choices = new OnboardingChoices();
+            Assert.AreEqual("5 new states in the state list: Play, Main Menu, Pause, Game Over, Settings", OnboardingPlan.StatesLine(choices, false));
+        }
+
+        [Test]
+        public void MenuLines_AreEmptyWhenNoMenuIsNew()
+        {
+            OnboardingChoices choices = new OnboardingChoices();
+            choices.Get(OnboardingMenuKind.MainMenu).Ticked = false;
+            choices.Get(OnboardingMenuKind.Pause).Ticked = false;
+            choices.Get(OnboardingMenuKind.GameOver).Ticked = false;
+            Assert.AreEqual(0, OnboardingPlan.MenuLines(choices).Count);
+        }
+
+        [TestCase(InputSourceKind.None, "The new states leave input alone.")]
+        [TestCase(InputSourceKind.ProjectWideActions, "The new states switch the project-wide input actions on and off.")]
+        [TestCase(InputSourceKind.ChosenAsset, "Pick an Input Actions asset: the new states need one.")]
+        public void InputLine_FollowsTheChosenSource(InputSourceKind _source, string _expected)
+        {
+            OnboardingChoices choices = new OnboardingChoices();
+            choices.InputSource = _source;
+            Assert.AreEqual(_expected, OnboardingPlan.InputLine(choices));
+        }
     }
 }

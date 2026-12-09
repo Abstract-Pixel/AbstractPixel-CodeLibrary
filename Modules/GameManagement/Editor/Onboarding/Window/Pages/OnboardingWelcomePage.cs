@@ -26,6 +26,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return true; }
         }
 
+        public override void BuildPreview(VisualElement _preview, OnboardingContext _context)
+        {
+            OnboardingStepPreview.Welcome(_preview);
+        }
+
         public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             Toggle dontShow = new Toggle("Don't show again");

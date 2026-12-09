@@ -23,6 +23,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return "Set up each menu"; }
         }
 
+        public override void BuildPreview(VisualElement _preview, OnboardingContext _context)
+        {
+            OnboardingStepPreview.Paths(_preview, _context);
+        }
+
         public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             context = _context;
@@ -54,7 +59,12 @@ namespace AbstractPixel.GameManagement.Editor
                 {
                     _menu.OwnPrefab = null;
                 }
-            }, _prefab => _menu.OwnPrefab = _prefab);
+                context.Changed?.Invoke();
+            }, _prefab =>
+            {
+                _menu.OwnPrefab = _prefab;
+                context.Changed?.Invoke();
+            });
 
             Toggle settingsToggle = card.Q<Toggle>("settingsToggle");
             Label settingsHint = card.Q<Label>("settingsHint");
@@ -72,6 +82,7 @@ namespace AbstractPixel.GameManagement.Editor
                 _menu.IncludeSettings = _change.newValue;
                 settingsHint.style.display = _change.newValue ? DisplayStyle.Flex : DisplayStyle.None;
                 RefreshSettingsCard(context.Choices.NewMenus().Count + 1);
+                context.Changed?.Invoke();
             });
             return card;
         }
@@ -92,7 +103,12 @@ namespace AbstractPixel.GameManagement.Editor
                 {
                     choices.OwnSettingsPrefab = null;
                 }
-            }, _prefab => choices.OwnSettingsPrefab = _prefab);
+                context.Changed?.Invoke();
+            }, _prefab =>
+            {
+                choices.OwnSettingsPrefab = _prefab;
+                context.Changed?.Invoke();
+            });
             card.Q<Toggle>("settingsToggle").style.display = DisplayStyle.None;
             List<string> parents = choices.SettingsParents().ConvertAll(_menu => OnboardingMenuInfo.DisplayName(_menu.Kind));
             Label hint = card.Q<Label>("settingsHint");

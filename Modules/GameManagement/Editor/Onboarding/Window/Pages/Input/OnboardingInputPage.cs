@@ -23,6 +23,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return false; }
         }
 
+        public override void BuildPreview(VisualElement _preview, OnboardingContext _context)
+        {
+            OnboardingStepPreview.Input(_preview, _context);
+        }
+
         public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             VisualElement helpHost = _root.Q<VisualElement>("inputHelpHost");

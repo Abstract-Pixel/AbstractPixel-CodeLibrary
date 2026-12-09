@@ -30,6 +30,11 @@ namespace AbstractPixel.GameManagement.Editor
             get { return false; }
         }
 
+        public override void BuildPreview(VisualElement _preview, OnboardingContext _context)
+        {
+            OnboardingStepPreview.AllSet(_preview, _context);
+        }
+
         public override void Wire(VisualElement _root, OnboardingContext _context)
         {
             VisualElement container = _root.Q<VisualElement>("allSetContainer");
