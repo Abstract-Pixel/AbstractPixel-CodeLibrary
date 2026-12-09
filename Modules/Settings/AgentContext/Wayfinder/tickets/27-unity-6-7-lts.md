@@ -37,7 +37,7 @@ commit by path, no push. Stills: `27-stills/`. Helper scripts (not library code)
 
 ## Notes
 
-1. **Frame Rate while VSync is on:** the frame limit is not applied while VSync is on (probe at VSync 2: 120, 30 and Unlimited left `Application.targetFrameRate` at 30). With VSync Off it applies at once (30 FPS read back). The cause is not traced (a Registry rule that locks Frame Rate, or Unity). No change made; worth one look by the owner.
+1. **Frame Rate while VSync is on:** the frame limit is not applied while VSync is on (probe at VSync 2: 120, 30 and Unlimited left `Application.targetFrameRate` at 30). With VSync Off it applies at once (30 FPS read back). Checker traced it: by design. The Registry template gives Frame Rate a rule on VSync, so Frame Rate is locked while VSync is on (its description says so), and Unity ignores the frame limit with VSync on anyway. No change needed.
 2. **Audio:** the volume Settings push to BroAudio and Audio Mixer Groups. The wipe copy has neither, so nothing can change there. The 16 Settings PlayMode tests in the original project (BroAudio installed) pass. Listening to a real sound is still the owner's check.
 3. **Edit-mode churn reverted:** the 6.7 Editor re-saved `BaseUiDropDownSetting.prefab` and `BaseUiSliderSetting.prefab` (TMP field `m_isRightToLeft` became `m_TextDirection`). I put both back with `git checkout`; they will change again whenever a 6.7 Editor saves them.
 
