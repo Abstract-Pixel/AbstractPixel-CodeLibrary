@@ -1,6 +1,6 @@
 # 26: owner walk 3 fixes (2026-12-09)
 
-Items 66-71 in `OWNER-WALK-NOTES.md` ("Owner walk 3"). Owner stills: `26-stills/`.
+Items 66-72 in `OWNER-WALK-NOTES.md` ("Owner walk 3"). Owner stills: `26-stills/`.
 Rules as ticket 25: Unity-only stills, 6.3 and 6.7 compile, zero new warnings, commit by path, no push.
 Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 
@@ -9,11 +9,12 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 | # | Item | Result | Proof |
 |---|---|---|---|
 | 66 | Settings menu responsive | **PASS** for the menu layout; stray box not reproduced (see log) | `26-stills/66-after-<size>-<tab>.png`: 5 tabs at 1280x800, 1920x1080, 1280x720, 2560x1080, 1587x440 (Game view, Play mode, wipe copy). Before: `66-before-1587x440-graphics.png` |
-| 67 | Setup picker table look | **PASS** (look checked in the Editor; click through events, not a real mouse) | `67-picker-folded.png`, `67-picker-graphics-open.png`, `67-picker-gameplay-open.png` (warning icons + Package column), `67-picker-none-narrow.png` (None pressed: counts 0 of 9 / 0 of 7, Cinemachine box gone, preview updated) |
+| 67 | Setup picker table look | **PASS**, rechecked in SettingsStrangerTest (its clone on the new commit): `67-recheck-picker-stranger.png` shows header + table per Category. Earlier: **PASS** (look checked in the Editor; click through events, not a real mouse) | `67-picker-folded.png`, `67-picker-graphics-open.png`, `67-picker-gameplay-open.png` (warning icons + Package column), `67-picker-none-narrow.png` (None pressed: counts 0 of 9 / 0 of 7, Cinemachine box gone, preview updated) |
 | 68 | All set page boxes | **PASS** for the Settings page; Game Management's page uses the same numbered block, its look is checked together with item 71 | `68-settings-allset-tall.png` (boxes, path chips + Select, numbered 1 Cinemachine, separator, 2 EventSystem), `68-settings-allset-before-install.png` (narrow) |
 | 69 | Missing slash | **NOT REPRODUCED, hardened** (root cause not found) | 313 Settings EditMode tests pass, incl. new `SettingsFolderCheckTests` and `FolderWithTrailingSlash_StillMakesTheFilesInsideIt` |
 | 70 | GM undo recheck | **PASS** (driven with a real Undo in the Editor on a test asset; not the whole setup window) | `70-1-added.png` (row says added), `70-2-after-undo.png` (warning and button are back after Ctrl+Z). No automatic test: the row needs a live window and an Editor tick |
 | 71 | GM "What this step changes" | **PASS** (look checked in the Editor; pages walked by jumping with a script, not a real mouse) | `71-gm-rail-sheet.png` (Welcome, Folder, Menus, Input, Ready), `71-gm-page4.png` (Set up each menu), `71-gm-page7.png` (All set, also shows the shared numbered boxes from item 68). 604 of 606 Game Management tests pass, the other 2 are explained in the log |
+| 72 | Setup footer keeps full height | **PASS** (measured on every step, 3 setup windows, 2 sizes) | `72-settings-picker-open-small-before.png` (Back/Next 4 px high) and `-after.png` (19 px); `72-settings-picker-open-large-after.png`, `72-save-page3-small.png`, `72-gm-page4-small.png`, `72-gm-page6-small.png` |
 
 ## Log
 
@@ -53,3 +54,10 @@ Keep the tab-switch fix: panels are hidden with a CanvasGroup, never SetActive.
 - Also fixed in passing: `OnboardingWindow.CreateWindowAccent` had no `///` summary, which failed `GameManagementApiCoverageTests.EveryPublicMemberHasAComment`.
 - Tests in the test copy (Unity 6.7): 604 of 606 Game Management tests pass. The 2 not counted: the comment test (fixed after that run, passes now) and `OnboardingInputDefaultsTests.TheSetupPagesSayWhichAssetEveryStateUses`, which reads the library through the path `LocalPackages/AbstractPixelLibrary/`. That path does not exist in the test copy (the library is a `file:` package there), so it fails there for that reason and not because of this change. Not run in the Lab itself.
 - The All set still was taken before the small final tweak that shows only file names (not full paths) in the box, so that last look is not seen.
+
+### 67 recheck and 72 (builder 2, 2026-12-09)
+- The owner saw the old plain picker because `SettingsStrangerTest/LocalPackages/AbstractPixelLibrary` (its own git clone) was on an old commit. It is now on `ce404f8c`.
+- 72 cause: the footer (Back, step text, Next) had the default `flex-shrink: 1`. The long picker table made the scroll area huge, so the layout shrank the footer too and the buttons became thin bars. Fix: footer and its buttons `flex-shrink: 0`; the scroll area `flex-shrink: 1; min-height: 0`. Same rule in `SettingsOnboarding.uss`, `SaveOnboarding.uss` and Game Management's `Onboarding.uss`.
+- Proof for 72: probe `AgentScripts/E26/Foot26.cs` puts a window on each page at 460x360 (smallest) and 1100x1000 and prints the real height of the Back and Next buttons. Before the fix, Settings page 3 with all four Categories open: 4 px. After: 19 px (Settings and Save System), 26 px (Game Management, its own height), on every page of all three windows at both sizes (Settings 9 pages, Save System 5, Game Management 7).
+- The Editor only sees an edited USS after a refresh when it is not in front; the probe has `Refresh` for that (a first "before" still looked fine because of a stale style sheet).
+- Not fixed here (seen in `72-gm-page4-small.png`): at the smallest width with the steps list, the Game Management page title is cut at the left ("How to set up each menu").
