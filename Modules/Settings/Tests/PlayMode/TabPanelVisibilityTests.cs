@@ -13,12 +13,14 @@ namespace AbstractPixel.Settings.PlayModeTests
     {
         private GameObject root;
         private readonly List<GameObject> panels = new List<GameObject>();
+        private List<TabController.TabData> tabs;
 
         [TearDown]
         public void TearDown()
         {
             Object.Destroy(root);
             panels.Clear();
+            tabs = null;
         }
 
         [UnityTest]
@@ -39,16 +41,35 @@ namespace AbstractPixel.Settings.PlayModeTests
             controller.gameObject.SetActive(true);
             yield return null;
 
-            Assert.AreEqual(1, CountActivePanels(), "Only the panel of the current tab may be shown.");
-            Assert.IsTrue(panels[0].activeSelf, "The first tab is the current tab the first time the menu opens.");
+            Assert.AreEqual(1, CountShownPanels(), "Only the panel of the current tab may be shown.");
+            Assert.IsTrue(panels[0].GetComponent<TabPanel>().IsShown, "The first tab is the current tab the first time the menu opens.");
         }
 
-        private int CountActivePanels()
+        [UnityTest]
+        public IEnumerator SwitchingTabs_NeverTurnsAnObjectOnOrOff()
+        {
+            TabController controller = BuildMenu(false);
+            controller.gameObject.SetActive(true);
+            yield return null;
+
+            controller.OnTabSelected(tabs[2]);
+            yield return null;
+            yield return null;
+
+            foreach (GameObject panel in panels)
+            {
+                Assert.IsTrue(panel.activeSelf, "Panels stay active so the Editor Hierarchy does not redraw on every tab switch.");
+            }
+            Assert.AreEqual(1, CountShownPanels(), "Only the panel of the new tab may be shown.");
+            Assert.IsTrue(panels[2].GetComponent<TabPanel>().IsShown);
+        }
+
+        private int CountShownPanels()
         {
             int count = 0;
             foreach (GameObject panel in panels)
             {
-                if (panel.activeSelf)
+                if (panel.GetComponent<TabPanel>().IsShown)
                 {
                     count++;
                 }
@@ -61,7 +82,7 @@ namespace AbstractPixel.Settings.PlayModeTests
             root = new GameObject("Tab menu test");
             root.SetActive(false);
             TabController controller = root.AddComponent<TabController>();
-            List<TabController.TabData> tabs = new List<TabController.TabData>();
+            tabs = new List<TabController.TabData>();
             for (int index = 0; index < 3; index++)
             {
                 tabs.Add(BuildTab(_panelsSavedOn));

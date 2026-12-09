@@ -65,7 +65,7 @@ namespace AbstractPixel.Settings
                     tab.TabButton.SetTabButtonActionOnSelected(() => OnTabSelected(tabData, false));
                 }
 
-                tab.TabPanel.HidePanelImmediate(true);
+                tab.TabPanel.HidePanelImmediate();
                 tab.TabButton.SetVisualState(false);
             }
 
@@ -165,7 +165,7 @@ namespace AbstractPixel.Settings
 
             if (currentTabData != null)
             {
-                currentTabData.TabPanel.HidePanel(true);
+                currentTabData.TabPanel.HidePanel();
                 currentTabData.TabButton.SetVisualState(false);
             }
 

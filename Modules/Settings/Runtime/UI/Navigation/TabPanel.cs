@@ -36,16 +36,30 @@ namespace AbstractPixel.Settings
             }
         }
 
+        /// <summary>True while the player can see and use this panel (it is fading in or fully shown).</summary>
+        public bool IsShown => panelCanvasGroup != null && panelCanvasGroup.interactable;
+
+        // Switching tabs must not turn objects on or off: the Editor Hierarchy window redraws its whole tree for every
+        // change and that froze one frame for over 100 ms. So every panel stays active and a hidden one is only
+        // transparent and does not take clicks. The one SetActive here wakes a panel that was saved switched off.
+        private void WakeUp()
+        {
+            if (gameObject.activeSelf == false)
+            {
+                gameObject.SetActive(true);
+            }
+        }
+
         /// <param name="_selectFirstElement">False when the player is on the tab bar and should stay there.</param>
         public void ShowPanel(bool _selectFirstElement = true)
         {
-            gameObject.SetActive(true);
+            WakeUp();
             BecomeScrollContent();
             if (activeFadeRoutine != null)
             {
                 StopCoroutine(activeFadeRoutine);
             }
-            activeFadeRoutine = StartCoroutine(FadeRoutine(1.0f, true, false));
+            activeFadeRoutine = StartCoroutine(FadeRoutine(1.0f, true));
             if (_selectFirstElement)
             {
                 SetFirstElementSelected();
@@ -66,26 +80,29 @@ namespace AbstractPixel.Settings
             scrollRect.verticalNormalizedPosition = 1f;
         }
 
-        public void HidePanel(bool _disableGameObject)
+        public void HidePanel()
         {
             if (activeFadeRoutine != null)
             {
                 StopCoroutine(activeFadeRoutine);
             }
-            activeFadeRoutine = StartCoroutine(FadeRoutine(0.0f, false, _disableGameObject));
+            activeFadeRoutine = StartCoroutine(FadeRoutine(0.0f, false));
         }
 
-        public void HidePanelImmediate(bool _disableGameObject)
+        public void HidePanelImmediate()
         {
+            WakeUp();
             if (activeFadeRoutine != null)
             {
                 StopCoroutine(activeFadeRoutine);
+                activeFadeRoutine = null;
             }
             panelCanvasGroup.alpha = 0.0f;
-            gameObject.SetActive(!_disableGameObject);
+            panelCanvasGroup.interactable = false;
+            panelCanvasGroup.blocksRaycasts = false;
         }
 
-        private IEnumerator FadeRoutine(float targetAlpha, bool makeInteractable, bool _disableGameObjectAfterFade)
+        private IEnumerator FadeRoutine(float targetAlpha, bool makeInteractable)
         {
             panelCanvasGroup.interactable = makeInteractable;
             panelCanvasGroup.blocksRaycasts = makeInteractable;
@@ -107,7 +124,6 @@ namespace AbstractPixel.Settings
 
             panelCanvasGroup.alpha = targetAlpha;
             activeFadeRoutine = null;
-            gameObject.SetActive(!_disableGameObjectAfterFade);
         }
 
         /// <summary>
