@@ -27,10 +27,10 @@
 .gm-radio-row .unity-radio-button { flex-grow: 1; }
 
 .gm-onboarding { padding: 0 0 14px 0; }
-.gm-onboarding-scroll { flex-grow: 1; padding: 10px 6% 0 6%; }
+.gm-onboarding-scroll { flex-grow: 1; flex-shrink: 1; min-height: 0; padding: 10px 6% 0 6%; }
 /* everything below a separator stays capped and centered; the separators themselves span the full window width */
 .gm-content-inner { max-width: 640px; width: 100%; align-self: center; }
-.gm-footer-inner { flex-direction: row; align-items: center; padding-left: 6%; padding-right: 6%; max-width: 640px; width: 100%; align-self: center; }
+.gm-footer-inner { flex-shrink: 0; flex-direction: row; align-items: center; padding-left: 6%; padding-right: 6%; max-width: 640px; width: 100%; align-self: center; }
 .gm-logo-row { align-items: center; margin-top: 6px; }
 .gm-logo { width: 160px; max-width: 100%; height: 36px; -unity-background-scale-mode: scale-to-fit; }
 .gm-logo-welcome { width: 325px; height: 75px; }
@@ -66,9 +66,9 @@
 .gm-settings-hint { margin-left: 18px; margin-top: 0; }
 .gm-folder-status { margin-top: 8px; }
 .gm-later { -unity-text-align: middle-center; margin-top: 12px; white-space: normal; }
-.gm-footer { margin-top: 16px; padding-top: 22px; border-top-width: 1px; border-top-color: rgba(255, 255, 255, 0.35); }
+.gm-footer { flex-shrink: 0; margin-top: 16px; padding-top: 22px; border-top-width: 1px; border-top-color: rgba(255, 255, 255, 0.35); }
 .gm-step { flex-grow: 1; font-size: 10px; color: var(--gm-muted); -unity-text-align: middle-center; }
-.gm-footer-button { width: 22%; min-width: 56px; max-width: 120px; height: 26px; margin: 0; }
+.gm-footer-button { flex-shrink: 0; width: 22%; min-width: 56px; max-width: 120px; height: 26px; margin: 0; }
 
 /* Ready page: a numbered, slightly roomier list instead of a wall of same-weight lines */
 .gm-ready-row { flex-direction: row; margin-top: 9px; align-items: flex-start; }
