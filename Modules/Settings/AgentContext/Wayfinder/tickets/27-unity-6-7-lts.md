@@ -20,7 +20,9 @@ commit by path, no push. Stills: `27-stills/`. Helper scripts (not library code)
 | 11 | Library EditMode tests | **PARTLY** | See the test table below. Settings, Onboarding and Save System pass. Game Management has 4 known failures and the scene-system sample guard has 11 (both older than LTS). |
 | 12 | Settings PlayMode tests (original project, with BroAudio) | **PASS** | 16 of 16. |
 | 13 | "Mismatched state in DefaultScenario" note | **PASS (removed)** | Not seen in any Play session or test run on LTS (3 projects). Section removed from `guide/troubleshooting.md`. |
-| 14 | Clones fast-forwarded, uninstall the beta | see the end of this file | |
+| 14 | Both stranger-test clones fast-forwarded to the library's latest commit (`git log -1` in each shows the same hash as the library) | **PASS** | `SettingsStrangerTest` and `GmStrangerTest` |
+| 15 | Throwaway wipe copy deleted | **PASS** | `SettingsStrangerTest-27-wipe` removed |
+| 16 | Uninstall the 6.7 beta Editor (`6000.7.0b11`) | **NOT DONE: needs an administrator** | `unity uninstall 6000.7.0b11 -y` stops: `C:\Program Files\Unity\Hub\Editor\6000.7.0b11` holds files this user cannot delete. Nothing was removed. Run it once in an administrator terminal. Only `SettingsStrangerTest-C24-check` and `SettingsStrangerTest-G58-run` (copies) still say beta. |
 
 ### Test table (EditMode, on 6.7 LTS)
 
