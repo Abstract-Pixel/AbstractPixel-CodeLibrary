@@ -219,7 +219,7 @@ namespace AbstractPixel.GameManagement.Editor
             if (screenMaker != null)
             {
                 // The Settings module makes (or finds) its own menu; onboarding only hands it to the Settings state.
-                _maker.UseSettingsScreen(screenMaker.MakeSettingsScreen(_menuFolder), _settingsState);
+                _maker.UseSettingsScreen(screenMaker.MakeSettingsScreen(_menuFolder, SettingsScreenHook.SearchFolders), _settingsState);
                 return;
             }
             OnboardingMenuWiring settingsWiring = new OnboardingMenuWiring();

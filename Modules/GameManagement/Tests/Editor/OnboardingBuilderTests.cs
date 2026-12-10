@@ -14,6 +14,7 @@ namespace AbstractPixel.GameManagement.Tests
     public class OnboardingBuilderTests
     {
         private const string TestFolder = "Assets/ZZ_OnboardingTest";
+        private const string PACKAGE_SAMPLE_SETTINGS ="Packages/com.abstractpixel.library/Modules/GameManagement/Samples/01 Minimal Game/States/Minimal Game Settings.asset";
 
         private Object[] preloadedBefore;
 
@@ -22,11 +23,13 @@ namespace AbstractPixel.GameManagement.Tests
         {
             preloadedBefore = PlayerSettings.GetPreloadedAssets();
             AssetDatabase.DeleteAsset(TestFolder);
+            SettingsScreenHook.SearchFolders = new[] { TestFolder };
         }
 
         [TearDown]
         public void TearDown()
         {
+            SettingsScreenHook.SearchFolders = SettingsScreenHook.WholeProject;
             PlayerSettings.SetPreloadedAssets(preloadedBefore);
             AssetDatabase.DeleteAsset(TestFolder);
             AssetDatabase.Refresh();
@@ -373,10 +376,16 @@ namespace AbstractPixel.GameManagement.Tests
         public void Find_PrefersTheProjectsSettingsOverAPackageSample()
         {
             GameManagementSettings made = OnboardingBuilder.Run(ChoicesIn("Find")).Settings;
-            PlayerSettings.SetPreloadedAssets(new Object[0]);
+            GameManagementSettings packageSample = AssetDatabase.LoadAssetAtPath<GameManagementSettings>(PACKAGE_SAMPLE_SETTINGS);
+            Assert.IsNotNull(packageSample, "The package sample's settings are missing at " + PACKAGE_SAMPLE_SETTINGS + ".");
+            PlayerSettings.SetPreloadedAssets(new Object[] { packageSample, made });
 
             Assert.AreEqual(made, GameManagementSettingsAssets.Find());
             Assert.AreEqual(made, GameManagementSettingsAssets.FindProjectSettings());
+            // Nothing preloaded: a game's own settings may win, so check only that a project asset wins (order: SettingsAssetChoiceTests).
+            PlayerSettings.SetPreloadedAssets(new Object[0]);
+            string foundPath = AssetDatabase.GetAssetPath(GameManagementSettingsAssets.Find());
+            Assert.IsTrue(GameManagementSettingsAssets.IsProjectPath(foundPath), "'" + foundPath + "' is not in the project's Assets.");
         }
 
         [TestCase("Assets/A/B.asset", true)]

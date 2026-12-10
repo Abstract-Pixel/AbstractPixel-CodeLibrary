@@ -37,7 +37,7 @@ namespace AbstractPixel.Settings.Tests
         [Test]
         public void SetUpAfterHookCopy()
         {
-            new SettingsScreenMaker().MakeSettingsScreen(FOLDER);
+            new SettingsScreenMaker().MakeSettingsScreen(FOLDER, GameCopyMaker.SearchFolders);
 
             Assert.IsTrue(SettingsOnboardingAutoOpen.IsSetUp());
         }

@@ -36,7 +36,7 @@ EditMode, assembly `AbstractPixel.GameManagement.Tests`: 600 passed, 5 failed, 1
 reverted, so they are not from this change: bug B31-1.
 
 ## Bug list
-- **B31-1 OPEN** — 5 onboarding EditMode tests fail in GmStrangerTest (6.7): `OnboardingBuilderTests.CopiedMenus_KeepTheLibraryNamesAndPointAtTheirState`
+- **B31-1 FIXED by ticket 33** (`Sessions/33-tests/CHECK-REPORT.md`) — 5 onboarding EditMode tests fail in GmStrangerTest (6.7): `OnboardingBuilderTests.CopiedMenus_KeepTheLibraryNamesAndPointAtTheirState`
   ("Settings Menu.prefab was not copied"), `Find_PrefersTheProjectsSettingsOverAPackageSample`, `UseMyOwn_WithAnInactiveRoot_SaysTheReactorCannotRun`
   and `UseMyOwn_WithAPrefabThatAlreadyHasAReactor_LeavesItAsItIs` (expected 1, was 2), `OnboardingMenuButtonTests.SettingsMenu_BackLeavesSettings`
   (instantiate null). Steps: GmStrangerTest, test run editor, filter "Onboarding". Expected all pass. Likely the stranger

@@ -37,7 +37,13 @@ namespace AbstractPixel.Settings.Editor
         /// </summary>
         internal static GameCopy Make(string folder)
         {
-            GameCopy existing = FindAnywhere();
+            return Make(folder, SearchFolders);
+        }
+
+        /// <summary>Same, but looks for a copy already made only under <paramref name="searchFolders"/>.</summary>
+        internal static GameCopy Make(string folder, string[] searchFolders)
+        {
+            GameCopy existing = FindAnywhere(searchFolders);
             if (existing != null)
             {
                 return existing;
@@ -81,8 +87,14 @@ namespace AbstractPixel.Settings.Editor
         /// <summary>The first Game Copy anywhere under <see cref="SearchFolders"/> (all of Assets), or null.</summary>
         internal static GameCopy FindAnywhere()
         {
+            return FindAnywhere(SearchFolders);
+        }
+
+        /// <summary>The first Game Copy anywhere under <paramref name="searchFolders"/>, or null.</summary>
+        internal static GameCopy FindAnywhere(string[] searchFolders)
+        {
             string menuName = System.IO.Path.GetFileNameWithoutExtension(MENU_NAME);
-            foreach (string guid in AssetDatabase.FindAssets("\"" + menuName + "\" t:Prefab", SearchFolders))
+            foreach (string guid in AssetDatabase.FindAssets("\"" + menuName + "\" t:Prefab", searchFolders))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 if (System.IO.Path.GetFileName(path) != MENU_NAME)

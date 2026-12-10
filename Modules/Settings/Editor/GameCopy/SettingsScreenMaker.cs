@@ -8,9 +8,9 @@ namespace AbstractPixel.Settings.Editor
     /// </summary>
     internal class SettingsScreenMaker : ISettingsScreenMaker
     {
-        public string MakeSettingsScreen(string folder)
+        public string MakeSettingsScreen(string folder, string[] searchFolders)
         {
-            GameCopy copy = GameCopyMaker.Make(folder);
+            GameCopy copy = GameCopyMaker.Make(folder, searchFolders);
             if (copy.WasAlreadyThere == false)
             {
                 GameCopyMaker.MarkMadeByGameManagement(copy);

@@ -23,6 +23,7 @@ namespace AbstractPixel.GameManagement.Tests
         {
             preloadedBefore = PlayerSettings.GetPreloadedAssets();
             AssetDatabase.DeleteAsset(TestFolder);
+            SettingsScreenHook.SearchFolders = new[] { TestFolder };
             OnboardingChoices choices = new OnboardingChoices();
             choices.SettingsFolder = TestFolder;
             choices.Get(OnboardingMenuKind.GameWin).Ticked = true;
@@ -35,6 +36,7 @@ namespace AbstractPixel.GameManagement.Tests
         public void TearDown()
         {
             GameStates.Use(null);
+            SettingsScreenHook.SearchFolders = SettingsScreenHook.WholeProject;
             foreach (GameObject instance in instances)
             {
                 Object.DestroyImmediate(instance);

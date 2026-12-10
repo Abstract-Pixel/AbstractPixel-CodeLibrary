@@ -65,7 +65,7 @@ namespace AbstractPixel.Settings.Tests
         [Test]
         public void HookCopyIsMarked()
         {
-            new SettingsScreenMaker().MakeSettingsScreen(FIRST);
+            new SettingsScreenMaker().MakeSettingsScreen(FIRST, GameCopyMaker.SearchFolders);
 
             Assert.IsTrue(GameCopyMaker.FindAnywhere().MadeByGameManagement);
         }
