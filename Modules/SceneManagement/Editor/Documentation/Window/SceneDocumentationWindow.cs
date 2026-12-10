@@ -12,7 +12,7 @@ namespace AbstractPixel.SceneManagement.Documentation
     /// </summary>
     public class SceneDocumentationWindow : DocsWindowBase
     {
-        public const string WindowTitle = "Scene documentation";
+        public const string WindowTitle = "Scene System documentation";
 
         protected override DocsModule Module
         {

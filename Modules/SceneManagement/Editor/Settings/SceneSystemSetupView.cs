@@ -68,7 +68,7 @@ namespace AbstractPixel.SceneManagement.Editor
             VisualElement logo = EditorUI.Logo(LogoHeight);
             logo.style.marginBottom = 8;
             Add(logo);
-            VisualElement pill = SystemPill.Create("Scene System", false);
+            VisualElement pill = SystemPill.Create("Scene System", false, null, SceneSystemBranding.Accent);
             pill.style.marginBottom = 14;
             Add(pill);
             VisualElement separator = EditorUI.Separator();

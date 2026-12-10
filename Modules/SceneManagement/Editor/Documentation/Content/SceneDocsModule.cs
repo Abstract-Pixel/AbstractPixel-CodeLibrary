@@ -26,7 +26,7 @@ namespace AbstractPixel.SceneManagement.Documentation
             settings.LogPrefix = LogPrefix;
             settings.Title = SceneDocumentationWindow.WindowTitle;
             settings.IconName = DocsIcons.SceneFile;
-            settings.Accent = new UnityEngine.Color(0.30f, 0.62f, 0.95f);
+            settings.Accent = AbstractPixel.SceneManagement.Editor.SceneSystemBranding.Accent;
             // The old keys, so a saved rail width, split position and open foldouts survive the move to the shared engine.
             settings.PrefsKeyPrefix = "AbstractPixel.SceneDocs.";
             settings.ViewKeyPrefix = "scene-docs";
