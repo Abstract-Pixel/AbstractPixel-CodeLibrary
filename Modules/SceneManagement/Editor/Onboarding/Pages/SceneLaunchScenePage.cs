@@ -48,11 +48,11 @@ namespace AbstractPixel.SceneManagement.Editor
         protected override void BuildBody(VisualElement _body, SceneOnboardingContext _context)
         {
             SceneSystemSetupChoices choices = _context.Choices;
-            _body.Add(EditorUI.ChoiceCard("No launch scene", "The game opens the start scene group right away.", choices.LaunchScene == LaunchSceneChoice.None, true,
+            _body.Add(Choice("No launch scene", "The game opens the start scene group right away.", choices.LaunchScene == LaunchSceneChoice.None, true,
                 "You can add one later in Project Settings > Abstract Pixel > Scene System > Start-up.", () => Pick(choices, LaunchSceneChoice.None)));
-            _body.Add(EditorUI.ChoiceCard("Use a scene I have", "The scene you pick opens first, then the start scene group.", choices.LaunchScene == LaunchSceneChoice.Existing, true,
+            _body.Add(Choice("Use a scene I have", "The scene you pick opens first, then the start scene group.", choices.LaunchScene == LaunchSceneChoice.Existing, true,
                 "It becomes the launch scene and moves to build index 0, the scene a build opens first.", () => Pick(choices, LaunchSceneChoice.Existing)));
-            _body.Add(EditorUI.ChoiceCard("Create one", "Setup makes a new scene with a camera and a light, and opens it first.", choices.LaunchScene == LaunchSceneChoice.CreateNew, true,
+            _body.Add(Choice("Create one", "Setup makes a new scene with a camera and a light, and opens it first.", choices.LaunchScene == LaunchSceneChoice.CreateNew, true,
                 "Setup saves a new scene where you choose, makes it the launch scene and puts it at build index 0.", () => Pick(choices, LaunchSceneChoice.CreateNew)));
 
             if (choices.LaunchScene == LaunchSceneChoice.Existing)

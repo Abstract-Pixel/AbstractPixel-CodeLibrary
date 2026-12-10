@@ -53,11 +53,11 @@ namespace AbstractPixel.SceneManagement.Editor
             bool readyMadeExists = SceneSystemSetup.LibraryLoadingSceneExists();
             string readyMadeLine = readyMadeExists ? "Setup copies a loading scene with a progress bar for you to restyle." : "Not in this project.";
             string readyMadeTooltip = SceneSystemTerms.WithTerms("Setup copies the library's loading scene next to the settings and makes it the default loading scene. The library's original stays untouched.", SceneSystemTerms.SceneGroup);
-            _body.Add(EditorUI.ChoiceCard("Ready-made loading scene", readyMadeLine, choices.LoadingScene == LoadingSceneChoice.ReadyMade, readyMadeExists,
+            _body.Add(Choice("Ready-made loading scene", readyMadeLine, choices.LoadingScene == LoadingSceneChoice.ReadyMade, readyMadeExists,
                 readyMadeTooltip, () => Pick(choices, LoadingSceneChoice.ReadyMade)));
-            _body.Add(EditorUI.ChoiceCard("Use a scene I have", "The scene you pick shows while the next place loads.", choices.LoadingScene == LoadingSceneChoice.Existing, true,
+            _body.Add(Choice("Use a scene I have", "The scene you pick shows while the next place loads.", choices.LoadingScene == LoadingSceneChoice.Existing, true,
                 "It becomes the default loading scene and goes where new scenes go, so it loads in a build.", () => Pick(choices, LoadingSceneChoice.Existing)));
-            _body.Add(EditorUI.ChoiceCard("No loading scene", "Scene changes show only the screen effect, such as a fade.", choices.LoadingScene == LoadingSceneChoice.None, true,
+            _body.Add(Choice("No loading scene", "Scene changes show only the screen effect, such as a fade.", choices.LoadingScene == LoadingSceneChoice.None, true,
                 "You can add one later in Project Settings > Abstract Pixel > Scene System > Loading scenes.", () => Pick(choices, LoadingSceneChoice.None)));
 
             if (choices.LoadingScene == LoadingSceneChoice.Existing)

@@ -31,9 +31,29 @@ namespace AbstractPixel.SceneManagement.Editor
             VisualElement card = EditorUI.Card();
             card.style.marginBottom = 6;
 
+            AddName(card, draft, _index);
+
+            card.Add(SceneList("Manager scenes", SceneSystemTerms.Tooltip(SceneSystemTerms.ManagerScene), draft.ManagerScenes, draft.IncludeStarterManagers, () =>
+            {
+                draft.IncludeStarterManagers = false;
+                redraw();
+            }));
+            card.Add(SceneList("Shared scenes", SceneSystemTerms.Tooltip(SceneSystemTerms.SharedScene), draft.SharedScenes, false, null));
+
+            Toggle reset = new Toggle("Reset shared scenes");
+            reset.tooltip = "Closes and reopens every shared scene on each scene change, so state kept in them starts fresh.";
+            reset.SetValueWithoutNotify(draft.ResetSharedScenes);
+            reset.RegisterValueChangedCallback(_change => draft.ResetSharedScenes = _change.newValue);
+            card.Add(reset);
+            return card;
+        }
+
+        // The name field, the Default badge or a Remove button, and the line that says why a name can't be used.
+        private void AddName(VisualElement _card, SceneSetDraft _draft, int _index)
+        {
             VisualElement nameRow = EditorUI.Row();
             TextField name = new TextField("Name");
-            name.value = draft.Name;
+            name.value = _draft.Name;
             name.tooltip = "The scene set's asset name.";
             name.style.flexGrow = 1;
             name.style.marginLeft = 0;
@@ -50,33 +70,19 @@ namespace AbstractPixel.SceneManagement.Editor
                     redraw();
                 }));
             }
-            card.Add(nameRow);
+            _card.Add(nameRow);
             Label nameProblem = new Label();
             nameProblem.style.color = EditorUI.Red;
             nameProblem.style.fontSize = 11;
             nameProblem.style.whiteSpace = WhiteSpace.Normal;
-            card.Add(nameProblem);
+            _card.Add(nameProblem);
             ShowNameProblem(nameProblem, _index);
             name.RegisterValueChangedCallback(_change =>
             {
-                draft.Name = _change.newValue;
+                _draft.Name = _change.newValue;
                 ShowNameProblem(nameProblem, _index);
                 answerChanged();
             });
-
-            card.Add(SceneList("Manager scenes", SceneSystemTerms.Tooltip(SceneSystemTerms.ManagerScene), draft.ManagerScenes, draft.IncludeStarterManagers, () =>
-            {
-                draft.IncludeStarterManagers = false;
-                redraw();
-            }));
-            card.Add(SceneList("Shared scenes", SceneSystemTerms.Tooltip(SceneSystemTerms.SharedScene), draft.SharedScenes, false, null));
-
-            Toggle reset = new Toggle("Reset shared scenes");
-            reset.tooltip = "Closes and reopens every shared scene on each scene change, so state kept in them starts fresh.";
-            reset.SetValueWithoutNotify(draft.ResetSharedScenes);
-            reset.RegisterValueChangedCallback(_change => draft.ResetSharedScenes = _change.newValue);
-            card.Add(reset);
-            return card;
         }
 
         private void ShowNameProblem(Label _label, int _index)

@@ -44,9 +44,9 @@ namespace AbstractPixel.SceneManagement.Editor
         {
             SceneSystemSetupChoices choices = _context.Choices;
             string fade = SceneSystemSetup.LibraryFadeExists() ? ", holding a copy of the fade" : string.Empty;
-            _body.Add(EditorUI.ChoiceCard("Yes", "Pick the manager and shared scenes for each scene set now.", choices.SetUpSceneSetsNow, true,
+            _body.Add(Choice("Yes", "Pick the manager and shared scenes for each scene set now.", choices.SetUpSceneSetsNow, true,
                 SceneSystemTerms.WithTerms("The first scene set is the default one. You can change every scene set later on the Scene System page.", SceneSystemTerms.SceneGroup), () => Pick(choices, true)));
-            _body.Add(EditorUI.ChoiceCard("Not now", "Setup makes the Default Scene Set with a new Managers scene" + fade + ".", !choices.SetUpSceneSetsNow, true,
+            _body.Add(Choice("Not now", "Setup makes the Default Scene Set with a new Managers scene" + fade + ".", !choices.SetUpSceneSetsNow, true,
                 "Add scenes to it later on the Scene System page, in Scene sets.", () => Pick(choices, false)));
             if (!choices.SetUpSceneSetsNow)
             {

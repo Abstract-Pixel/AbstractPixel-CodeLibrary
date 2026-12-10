@@ -67,17 +67,24 @@ namespace AbstractPixel.SceneManagement.Editor
             label.style.width = 120;
             label.style.flexShrink = 0;
             row.Add(label);
+            row.Add(ButtonOrHint());
+            return row;
+        }
+
+        /// <summary>The "Show the scene picker in the toolbar" button on Unity 6.7 and newer, or the one-line hint on 6.3.</summary>
+        public static VisualElement ButtonOrHint()
+        {
             if (CanOpenToolbarPicker)
             {
-                row.Add(EditorUI.Button(ButtonText, "Opens Unity's toolbar picker at the scene picker, so one tick shows it left of Play.", OpenToolbarPicker));
-                return row;
+                Button button = EditorUI.Button(ButtonText, "Opens Unity's toolbar picker at the scene picker, so one tick shows it left of Play.", OpenToolbarPicker);
+                button.style.alignSelf = Align.FlexStart;
+                return button;
             }
             Label hint = EditorUI.Hint(Unity6Hint);
             hint.style.flexShrink = 1;
             hint.style.whiteSpace = WhiteSpace.Normal;
             hint.tooltip = "Unity hides a new toolbar element until you tick it. Unity 6.7 and newer add a button here that does it for you.";
-            row.Add(hint);
-            return row;
+            return hint;
         }
     }
 }

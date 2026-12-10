@@ -1,3 +1,4 @@
+using AbstractPixel.Core.Editor.UI;
 using AbstractPixel.EditorModules.Onboarding;
 using UnityEngine.UIElements;
 
@@ -99,14 +100,21 @@ namespace AbstractPixel.SceneManagement.Editor
             {
                 body.Add(SceneSystemUI.Terminology(NewWords));
             }
-            if (Topic != null)
+            string topic = Topic;
+            if (topic != null)
             {
-                Button learnMore = SceneSystemHelp.LearnMore(Topic);
+                Button learnMore = SceneSystemHelp.LearnMore(topic);
                 learnMore.style.marginBottom = 8;
                 body.Add(learnMore);
             }
             BuildBody(body, shownContext);
             CheckAnswer();
+        }
+
+        /// <summary>A choice card whose selected border and dot use the scene system's colour.</summary>
+        protected static VisualElement Choice(string _title, string _line, bool _selected, bool _enabled, string _tooltip, System.Action _clicked)
+        {
+            return EditorUI.ChoiceCard(_title, _line, _selected, _enabled, _tooltip, _clicked, SceneSystemBranding.Accent);
         }
 
         /// <summary>A must-read hint in the shared note box.</summary>

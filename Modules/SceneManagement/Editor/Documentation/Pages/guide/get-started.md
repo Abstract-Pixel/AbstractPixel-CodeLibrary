@@ -21,8 +21,8 @@ Setup makes the [scene system settings](term:scene-system-settings) asset, a def
 
 Run it again later and only Opening Scenes and All set show; the other steps are ticked.
 
-![The setup window at its Scene Sets step](../../Images/scene-system-setup.png)
-<!-- marks 1@0.5,0.242 "Step: the question this step asks, here whether to set up scene sets now"; 2@0.13,0.32 "Terminology: the new words this step brings in, each with a one-line meaning"; 3@0.5,0.53 "Your answer: Yes picks the scenes for each set now, Not now makes the Default Scene Set with a new Managers scene"; 4@0.5,0.932 "Progress: which of the seven steps you are on"; 5@0.87,0.968 "Next: goes to the following step, on Ready it reads Set up" -->
+![The setup window at its Scene Sets step](../../Images/scene-system-setup@2x.png)
+<!-- marks 1@0.18,0.25 "Steps: every step, ticked once answered, with what your answers will make under it"; 2@0.53,0.215 "Step: the question this step asks, here whether to set up scene sets now"; 3@0.45,0.38 "Terminology: the new words this step brings in, each with a one-line meaning"; 4@0.68,0.72 "Your answer: Yes picks the scenes for each set now, Not now makes the Default Scene Set with a new Managers scene"; 5@0.68,0.962 "Progress: which step you are on"; 6@0.91,0.962 "Next: goes to the following step, on Ready it reads Set up" -->
 
 **Check the result**
 

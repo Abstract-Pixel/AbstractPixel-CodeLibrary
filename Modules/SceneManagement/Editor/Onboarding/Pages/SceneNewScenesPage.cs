@@ -37,11 +37,11 @@ namespace AbstractPixel.SceneManagement.Editor
         {
             SceneSystemSetupChoices choices = _context.Choices;
             bool addressablesInstalled = AddressableScenes.IsInstalled;
-            _body.Add(EditorUI.ChoiceCard("Build Settings", "New scenes are added to the build's scene list.", !choices.NewScenesAreAddressable, true,
+            _body.Add(Choice("Build Settings", "New scenes are added to the build's scene list.", !choices.NewScenesAreAddressable, true,
                 "Scenes are added to File > Build Profiles > Scene List. Simple, and right for most games.", () => PickPlace(choices, false)));
             string addressablesLine = addressablesInstalled ? "New scenes get an Addressables entry and load on demand." : "Needs the Addressables package.";
             string addressablesTooltip = addressablesInstalled ? "Scenes get an entry in Addressables' default group instead of a place in the scene list." : SceneMoves.NeedsAddressablesTooltip;
-            _body.Add(EditorUI.ChoiceCard("Addressables", addressablesLine, choices.NewScenesAreAddressable, addressablesInstalled,
+            _body.Add(Choice("Addressables", addressablesLine, choices.NewScenesAreAddressable, addressablesInstalled,
                 addressablesTooltip, () => PickPlace(choices, true)));
         }
 

@@ -73,7 +73,7 @@ namespace AbstractPixel.SceneManagement.Editor
             VisualElement pickerWords;
             box.Add(OnboardingNumberedBlock.Create(1, "Scene picker", out pickerWords));
             pickerWords.Add(Line("Open any scene group from the toolbar, with its scene set."));
-            pickerWords.Add(ScenePickerToolbarHint.Row());
+            pickerWords.Add(ScenePickerToolbarHint.ButtonOrHint());
             if (AddressableScenes.IsInstalled)
             {
                 return box;

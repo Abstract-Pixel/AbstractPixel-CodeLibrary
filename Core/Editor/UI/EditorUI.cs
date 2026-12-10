@@ -289,6 +289,12 @@ namespace AbstractPixel.Core.Editor.UI
         /// <summary>A clickable option: radio dot, bold title, one grey line. The selected card has a blue border.</summary>
         public static VisualElement ChoiceCard(string _title, string _line, bool _selected, bool _enabled, string _tooltip, Action _clicked)
         {
+            return ChoiceCard(_title, _line, _selected, _enabled, _tooltip, _clicked, OverrideBlue);
+        }
+
+        /// <summary>The same card, with the selected border and dot in a module's own colour.</summary>
+        public static VisualElement ChoiceCard(string _title, string _line, bool _selected, bool _enabled, string _tooltip, Action _clicked, Color _selectedColour)
+        {
             VisualElement card = Row();
             card.tooltip = _tooltip;
             card.style.marginBottom = 6;
@@ -297,7 +303,7 @@ namespace AbstractPixel.Core.Editor.UI
             card.style.paddingTop = 8;
             card.style.paddingBottom = 8;
             card.style.backgroundColor = CardBackground;
-            SetBorder(card, _selected ? OverrideBlue : CardBorder, _selected ? 2 : 1);
+            SetBorder(card, _selected ? _selectedColour : CardBorder, _selected ? 2 : 1);
             SetRadius(card, 6);
 
             VisualElement radio = new VisualElement();
@@ -306,10 +312,10 @@ namespace AbstractPixel.Core.Editor.UI
             radio.style.flexShrink = 0;
             radio.style.marginRight = 10;
             SetRadius(radio, 7);
-            SetBorder(radio, _selected ? OverrideBlue : MutedText, 2);
+            SetBorder(radio, _selected ? _selectedColour : MutedText, 2);
             if (_selected)
             {
-                radio.style.backgroundColor = OverrideBlue;
+                radio.style.backgroundColor = _selectedColour;
             }
             card.Add(radio);
 
