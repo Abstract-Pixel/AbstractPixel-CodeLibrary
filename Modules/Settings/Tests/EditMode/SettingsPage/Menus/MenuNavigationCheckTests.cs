@@ -1,5 +1,3 @@
-// The older navigation is obsolete on purpose; these tests build menus that still carry it.
-#pragma warning disable CS0618
 using System;
 using AbstractPixel.Core.UI;
 using AbstractPixel.Settings.Editor;
@@ -58,27 +56,6 @@ namespace AbstractPixel.Settings.Tests
             child.AddComponent<AutoSpatialNavigation>();
 
             Assert.AreEqual(MenuNavigation.Spatial, MenuNavigationCheck.Read(menu));
-        }
-
-        [Test]
-        public void OlderScriptOnly_IsOlder()
-        {
-            TabController menu = MakeMenu();
-            menu.gameObject.AddComponent<AutoVerticalNavigation>();
-
-            Assert.AreEqual(MenuNavigation.OlderOnly, MenuNavigationCheck.Read(menu));
-        }
-
-        [Test]
-        public void Fix_AddsAndKeepsOlder()
-        {
-            TabController menu = MakeMenu();
-            menu.gameObject.AddComponent<AutoVerticalNavigation>();
-
-            MenuNavigationCheck.Fix(menu);
-
-            Assert.AreEqual(MenuNavigation.Spatial, MenuNavigationCheck.Read(menu));
-            Assert.IsNotNull(menu.GetComponent<AutoVerticalNavigation>(), "Fix only adds; it never removes a component.");
         }
 
         [Test]

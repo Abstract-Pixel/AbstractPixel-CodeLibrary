@@ -1,5 +1,3 @@
-// Still reads the retired AutoVerticalNavigation so menus that keep it go on working.
-#pragma warning disable CS0618
 using AbstractPixel.Core;
 using AbstractPixel.Core.UI;
 using System;
@@ -41,6 +39,9 @@ namespace AbstractPixel.Settings
         private InputAction defaultPreviousTab;
         private InputAction defaultNextTab;
         private AutoSpatialNavigation navigation;
+
+        // Every navigation script that links this menu's buttons: the menu's own and any on a single tab panel.
+        private readonly List<AutoSpatialNavigation> watchedNavigations = new List<AutoSpatialNavigation>();
         private Coroutine pendingSwitchRoutine;
         private void OnEnable()
         {
@@ -76,9 +77,8 @@ namespace AbstractPixel.Settings
             }
             currentTabData.TabPanel.ShowPanel();
             currentTabData.TabButton.SetVisualState(true);
-            LeaveListUpToTabButton(currentTabData);
             ListenForNavigationBuilt();
-            SendBackDownToShownTab();
+            ApplyShownTabExits();
             isInitialized = true;
         }
 
@@ -88,11 +88,15 @@ namespace AbstractPixel.Settings
             StopListening(NextTabAction(), HandleNextTab);
             defaultPreviousTab?.Disable();
             defaultNextTab?.Disable();
-            if (navigation != null)
+            foreach (AutoSpatialNavigation watched in watchedNavigations)
             {
-                navigation.NavigationBuilt -= SendBackDownToShownTab;
-                navigation = null;
+                if (watched != null)
+                {
+                    watched.NavigationBuilt -= ApplyShownTabExits;
+                }
             }
+            watchedNavigations.Clear();
+            navigation = null;
             OpenMenus.Remove(this);
 
             // A switch still waiting for its frame is dropped with the menu.
@@ -173,8 +177,7 @@ namespace AbstractPixel.Settings
             currentTabData = _selectedTabData;
             currentTabData.TabPanel.ShowPanel(_moveIntoPanel);
             currentTabData.TabButton.SetVisualState(true);
-            LeaveListUpToTabButton(currentTabData);
-            SendBackDownToShownTab();
+            ApplyShownTabExits();
         }
 
         private void ListenForNavigationBuilt()
@@ -188,10 +191,24 @@ namespace AbstractPixel.Settings
             {
                 navigation = GetComponentInChildren<AutoSpatialNavigation>(true);
             }
-            if (navigation != null)
+            AutoSpatialNavigation menuNavigation = GetComponentInParent<AutoSpatialNavigation>(true);
+            if (menuNavigation != null)
             {
-                navigation.NavigationBuilt += SendBackDownToShownTab;
+                watchedNavigations.Add(menuNavigation);
             }
+            watchedNavigations.AddRange(GetComponentsInChildren<AutoSpatialNavigation>(true));
+            foreach (AutoSpatialNavigation watched in watchedNavigations)
+            {
+                watched.NavigationBuilt += ApplyShownTabExits;
+            }
+        }
+
+        // A navigation script rebuilds its links often (buttons switching on, layout moving), and the rebuild
+        // replaces these two exits, so they are set again after every build.
+        private void ApplyShownTabExits()
+        {
+            SendBackDownToShownTab();
+            LeaveListUpToTabButton(currentTabData);
         }
 
         // Down from the Back button (the button marked StayInLineOnLeftRight) goes to the shown tab's button on every tab.
@@ -213,15 +230,43 @@ namespace AbstractPixel.Settings
             }
         }
 
-        // Up from the first Row goes back to the shown tab's button, not to whichever tab button sits above it.
+        // Up from the top Row goes back to the shown tab's button, not to whichever tab button sits above the list.
         private static void LeaveListUpToTabButton(TabData _tabData)
         {
-            AutoVerticalNavigation rowList = _tabData.TabPanel.GetComponent<AutoVerticalNavigation>();
-            Selectable tabButton = _tabData.TabButton.GetComponent<Selectable>();
-            if (rowList != null)
+            if (_tabData == null)
             {
-                rowList.SetUpExit(tabButton);
+                return;
             }
+            Selectable topRow = FindTopControl(_tabData.TabPanel.transform);
+            if (topRow == null)
+            {
+                return;
+            }
+            Navigation links = topRow.navigation;
+            links.mode = Navigation.Mode.Explicit;
+            links.selectOnUp = _tabData.TabButton.GetComponent<Selectable>();
+            topRow.navigation = links;
+        }
+
+        // The usable control highest on screen; on a tie, the first in the hierarchy.
+        private static Selectable FindTopControl(Transform _panel)
+        {
+            Selectable topControl = null;
+            float topHeight = float.MinValue;
+            foreach (Selectable control in _panel.GetComponentsInChildren<Selectable>(false))
+            {
+                if (control.IsInteractable() == false)
+                {
+                    continue;
+                }
+                float height = control.transform.position.y;
+                if (height > topHeight)
+                {
+                    topHeight = height;
+                    topControl = control;
+                }
+            }
+            return topControl;
         }
 
         // The tab actions are optional: a menu copied into a game without them still works with mouse and D-pad.

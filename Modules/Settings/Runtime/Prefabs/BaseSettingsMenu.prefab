@@ -152,7 +152,6 @@ GameObject:
   - component: {fileID: 5453960692889639227}
   - component: {fileID: 3398747316684123128}
   - component: {fileID: 1576047277442319783}
-  - component: {fileID: 8092253302553398107}
   - component: {fileID: 7452171599747914017}
   m_Layer: 0
   m_Name: ControlsSettingsPanel
@@ -273,20 +272,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &8092253302553398107
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 665015485564480525}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a3f66fc5e1347047b21189488ffa4dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AbstractPixel.Core::AbstractPixel.Core.AutoVerticalNavigation
-  loopNavigation: 1
-  evaluationRate: 0.5
 --- !u!114 &7452171599747914017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1088,7 +1073,6 @@ GameObject:
   - component: {fileID: 2747580409805464753}
   - component: {fileID: 3112774203823181134}
   - component: {fileID: 4648359974187588873}
-  - component: {fileID: 345306561119740054}
   - component: {fileID: 3468267027144810852}
   m_Layer: 0
   m_Name: DisplaySettingsPanel
@@ -1209,20 +1193,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &345306561119740054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2536715043786933063}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a3f66fc5e1347047b21189488ffa4dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AbstractPixel.Core::AbstractPixel.Core.AutoVerticalNavigation
-  loopNavigation: 1
-  evaluationRate: 0.5
 --- !u!114 &3468267027144810852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1389,7 +1359,6 @@ GameObject:
   - component: {fileID: 1097852980292788316}
   - component: {fileID: 6336862491596069804}
   - component: {fileID: 5160828362469694690}
-  - component: {fileID: 3790967283671309420}
   - component: {fileID: 749180494562713938}
   m_Layer: 0
   m_Name: GraphicSettingsPanel
@@ -1510,20 +1479,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &3790967283671309420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3020236330902759460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a3f66fc5e1347047b21189488ffa4dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AbstractPixel.Core::AbstractPixel.Core.AutoVerticalNavigation
-  loopNavigation: 1
-  evaluationRate: 0.5
 --- !u!114 &749180494562713938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4038,7 +3993,6 @@ GameObject:
   - component: {fileID: 5487445762137472278}
   - component: {fileID: 7732682631933238313}
   - component: {fileID: 3166510773682682144}
-  - component: {fileID: 8753279734060149080}
   - component: {fileID: 3942391342399589190}
   m_Layer: 0
   m_Name: AudioSettingPanel
@@ -4159,20 +4113,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &8753279734060149080
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7592181430030234740}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a3f66fc5e1347047b21189488ffa4dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AbstractPixel.Core::AbstractPixel.Core.AutoVerticalNavigation
-  loopNavigation: 1
-  evaluationRate: 0.5
 --- !u!114 &3942391342399589190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5063,7 +5003,6 @@ GameObject:
   - component: {fileID: 9004120425669572807}
   - component: {fileID: 8763190513079393744}
   - component: {fileID: 5437140492622891601}
-  - component: {fileID: 1835497983198504018}
   - component: {fileID: 3834465712033937994}
   m_Layer: 0
   m_Name: GameplaySettingsPanel
@@ -5184,20 +5123,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &1835497983198504018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8876368013180225710}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a3f66fc5e1347047b21189488ffa4dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AbstractPixel.Core::AbstractPixel.Core.AutoVerticalNavigation
-  loopNavigation: 1
-  evaluationRate: 0.5
 --- !u!114 &3834465712033937994
 MonoBehaviour:
   m_ObjectHideFlags: 0

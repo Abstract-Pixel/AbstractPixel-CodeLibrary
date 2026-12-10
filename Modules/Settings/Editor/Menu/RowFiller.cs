@@ -1,5 +1,3 @@
-// Still reads the retired AutoVerticalNavigation so menus that keep it go on working.
-#pragma warning disable CS0618
 using System.Collections.Generic;
 using AbstractPixel.Core.UI;
 using UnityEditor;
@@ -46,7 +44,6 @@ namespace AbstractPixel.Settings.Editor
                 shownTypes.Add(typeName);
                 added++;
             }
-            RebuildNavigation(panel);
             return added;
         }
 
@@ -263,15 +260,6 @@ namespace AbstractPixel.Settings.Editor
                 return reset.transform.GetSiblingIndex();
             }
             return panel.childCount - 1;
-        }
-
-        private static void RebuildNavigation(TabPanel panel)
-        {
-            AutoVerticalNavigation navigation = panel.GetComponent<AutoVerticalNavigation>();
-            if (navigation != null)
-            {
-                navigation.BuildNavigation();
-            }
         }
     }
 }

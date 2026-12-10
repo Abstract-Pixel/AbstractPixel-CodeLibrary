@@ -1,5 +1,3 @@
-// The check also looks for the retired AutoVerticalNavigation, so it can say a menu still uses it.
-#pragma warning disable CS0618
 using AbstractPixel.Core.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -17,10 +15,6 @@ namespace AbstractPixel.Settings.Editor
             if (HasNavigation<AutoSpatialNavigation>(menu))
             {
                 return MenuNavigation.Spatial;
-            }
-            if (HasNavigation<AutoVerticalNavigation>(menu))
-            {
-                return MenuNavigation.OlderOnly;
             }
             return MenuNavigation.None;
         }

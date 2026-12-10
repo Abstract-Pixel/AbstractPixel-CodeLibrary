@@ -78,7 +78,7 @@ namespace AbstractPixel.Core.UI
             }
 
             float maxConeTangent = Mathf.Tan(directionalConeAngle * Mathf.Deg2Rad);
-            Dictionary<Selectable, NestedList> listOfMember = CollectNestedLists();
+            Dictionary<Selectable, NestedList> listOfMember = CollectNestedLists(validSelectables);
 
             for (int index = 0; index < elementInfos.Count; ++index)
             {
@@ -102,7 +102,7 @@ namespace AbstractPixel.Core.UI
                 current.selectable.navigation = customNavigation;
             }
 
-            LinkNestedListExits(listOfMember, elementInfos);
+            LinkNestedLists(listOfMember, elementInfos);
         }
 
         // A Unity slider only changes its value on Left/Right when it has no neighbour on that side.

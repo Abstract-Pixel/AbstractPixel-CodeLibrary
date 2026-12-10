@@ -56,9 +56,7 @@ namespace AbstractPixel.Settings.Editor
             {
                 return PageParts.StatusLine(true, name + " moves with arrows, D-pad and stick.");
             }
-            string problem = navigation == MenuNavigation.OlderOnly
-                ? name + " uses the retired AutoVerticalNavigation. It still works, but Fix navigation adds the new AutoSpatialNavigation."
-                : name + " has no navigation, so a controller cannot use it.";
+            string problem = name + " has no navigation, so a controller cannot use it.";
             HelpBox box = new HelpBox(problem, HelpBoxMessageType.Warning);
             box.AddToClassList("gm-problem");
             VisualElement actions = new VisualElement();

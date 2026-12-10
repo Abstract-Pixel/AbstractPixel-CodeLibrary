@@ -6,9 +6,6 @@ namespace AbstractPixel.Settings.Editor
         /// <summary>The menu has AutoSpatialNavigation. This is the one to have.</summary>
         Spatial,
 
-        /// <summary>The menu only has the retired AutoVerticalNavigation. It still works, but Fix navigation adds the new one.</summary>
-        OlderOnly,
-
         /// <summary>The menu has no navigation script, so a controller cannot use it.</summary>
         None
     }
