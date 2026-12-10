@@ -10,7 +10,10 @@ namespace AbstractPixel.Settings
     [RequireComponent(typeof(PointerSettingDescriptionTrigger))]
     public abstract class AbstractSettingUI<TValue> : MonoBehaviour, ISettingUIBinding
     {
+#if UNITY_EDITOR
+        // Read only by OnValidate in the Editor, so a player build leaves the field out.
         [SerializeField, ReadOnly(true)] private bool renameAutomatically = true;
+#endif
         [Header("Backend Connection")]
         [Tooltip("Select the exact setting this UI element controls (e.g., MasterVolumeSetting)")]
         [SerializeField]

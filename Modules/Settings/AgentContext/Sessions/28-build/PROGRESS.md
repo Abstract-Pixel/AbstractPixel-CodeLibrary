@@ -64,3 +64,16 @@ Next, in order:
 3. Optional: LOOK the Scene System page "Scene picker" row now that GmStrangerTest is set up (`Toolbar28.cs`).
 
 Uncommitted, not library: GmStrangerTest `Assets/Ticket28/` (+ `Assets/Ticket28/SceneSystem`, `Builds/T28`), ProjectSettings preloaded assets from the scene system setup. Old saves restored to `LocalLow/DefaultCompany/GmStrangerTest/SaveFiles`; test saves kept in builder 3's scratchpad.
+
+## Handover 4 (builder 4, stopped near 230k of 250k)
+
+Done (GmStrangerTest, 6000.7.0f1; ticket table has the evidence):
+- SaveSystem EditMode 503/503 after the SavableBridge change.
+- `AbstractSettingUI.renameAutomatically` CS0414 fixed (field inside `#if UNITY_EDITOR`). Rebuild non-development: 0 errors, 1 warning (Unity FSR4). Managed: no Samples/Editor/Tests DLLs.
+- PlayMode: Save 34/34, Save samples 13/13, Scene samples 9/10 (08 needs Addressables settings, known).
+- Scene sample 01: no First Selected, so gamepad/keyboard could not reach the button. Fixed in both room scenes. Gamepad PASS (A in Room A -> Room B). Keyboard NOT VERIFIED (script keyboard events dropped in this Editor).
+- Build launched 5 more times: all clean, no early close.
+- Samples README: picker "on 7.0" -> "on 6.7 and newer".
+
+Not done: keyboard on Scene sample 01 and the Save samples' IMGUI buttons (steps in the ticket rows); `asm2.sh` play mode is broken (mode name is `playmode` + `--async-tests`); a fixed copy is in builder 4's scratchpad `asm_play.sh`.
+Helpers: input scripts `hold.cs`/`hold.sh`/`state.cs` in builder 4's scratchpad (`in/`): hold a test-gamepad button from inside `InputSystem.onBeforeUpdate`; set input to ignore focus in memory first (the project has no Input System settings asset).
