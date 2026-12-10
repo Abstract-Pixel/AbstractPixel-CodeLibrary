@@ -18,7 +18,8 @@ Start: context 119k (system prompt + tool lists, BUILDER/VERIFY, tickets 27+28).
 Done: rows 1, 2, 3, 6 (committed, "28:" commit). Next, in order:
 1. `ScenePickerToolbarHint.cs`: guards `UNITY_7000_0_OR_NEWER` -> `UNITY_6000_7_OR_NEWER` (3 places) and the doc comments/hint tooltip that say "Unity 7"; `OpenMainToolbarPicker` compiles on 6.7 (checked by `script eval --dry-run`). LOOK on 6.7: setup window last page + Scene System page show the button; click it opens Unity's toolbar picker filtered to "Scene picker". The empty `#if UNITY_7000_0_OR_NEWER` placeholders in `ScenePickerPopup.cs:73` and `ScenePickerToolbar.cs:52` hold nothing; leave or delete.
 2. Row 7: Scene + Save EditMode and PlayMode tests on GmStrangerTest (`AgentScripts/E27/asm.sh GmStrangerTest <out> <assemblies>`), then samples in Play with keyboard + gamepad; dump runtime console warnings with `AgentScripts/E28/Warn28.cs` (`DumpAll`/`Dump`, via `E27/run.sh`). Known before: sample 10 logged "Unloading the last loaded scene ... Sample 10 Splash.unity is not supported" in this project's console (seen once, from an earlier session's run; not traced).
-3. Fast-forward both clones after each commit.
+3. Ticket step 9 (owner request): Development Build test for Scene + Save, test scene in GmStrangerTest `Assets`, save -> quit -> relaunch -> load, read Player.log, stills via `ScreenCapture.CaptureScreenshot`. Never a release build.
+4. Fast-forward both clones after each commit.
 
 Helpers (Lab, not library): `AgentScripts/E28/Warn28.cs` (clean compile + console dump), `clean_samples.py` (YAML cleaner), `sync.sh` (copy Lab library files into GmStrangerTest's clone).
 Uncommitted: none of mine. The library's other modified/untracked paths belong to other sessions.

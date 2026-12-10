@@ -12,6 +12,8 @@ Owner request 2026-12-10. Same bar as ticket 27, for `Modules/SceneManagment`, `
 7. Run Scene + Save EditMode and PlayMode tests, then use the samples in Play with real input (keyboard + gamepad): scene load, transitions, save/load.
 8. Code: readable, one type per file, ~400 lines, zero new warnings (`CODING_STANDARDS.md`).
 
+9. **BUILD (owner request 2026-12-10, via orchestrator):** after the Editor checks, a Windows **Development** Build of the test project (never a release build). Library samples are Editor-only, so add a small test scene in the test project's own `Assets` (not the library) that uses the runtime API: load scenes with a transition, save, quit, relaunch, load, check the data came back. Read `Player.log` for errors and warnings. Stills from inside the build with `ScreenCapture.CaptureScreenshot` (no Windows capture). One BUILD row per system in the table, PASS/FAIL with the log lines.
+
 ## Table (builder fills)
 | Warning / change | File | Fix | Proof |
 |---|---|---|---|
@@ -20,6 +22,8 @@ Owner request 2026-12-10. Same bar as ticket 27, for `Modules/SceneManagment`, `
 | Save samples carry URP parts (10 guard failures) | Save samples 01 to 08 scenes, `Goblin.prefab` | Removed `UniversalAdditionalCameraData` x6, `UniversalAdditionalLightData` x4; URP `Lit.mat` x4 -> library Sample Default material; removed 4 stray `EmptyPrefab` objects (missing prefab, a save component each, test leftovers). YAML edit, no Unity re-save, so 6.3 opens them as before | `LibrarySamplesReferenceOnlyTheLibraryTests`: 192 of 193 pass on 6.7 (was 182) |
 | 11th guard failure (Settings Menu sample) | test project only | Not a library fault: the 6.7 Editor re-saved the clone's copy of the scene and added URP parts + TMP churn. Library file is clean; clone copy restored with `git checkout` | committed file has 0 URP guids |
 | **Not done** - toolbar picker button on 6.7 | `SceneManagement/Editor/ScenePicker/ScenePickerToolbarHint.cs` | `MainToolbar.OpenMainToolbarPicker` exists on 6.7 (dry-run compiles there), but the guard is `UNITY_7000_0_OR_NEWER`, so 6.7 shows the 6.3 tip. Change the 3 guards to `UNITY_6000_7_OR_NEWER` and the "Unity 7"/"6.3" wording; LOOK the setup window's last page and the Scene System page on 6.7 | next builder |
+| BUILD: Scene system in a Development Build (load with a transition) | test project `Assets` scene | NOT STARTED (step 9) | |
+| BUILD: Save System in a Development Build (save, quit, relaunch, load) | test project `Assets` scene | NOT STARTED (step 9) | |
 
 ## Added by owner
 9. BUILD test: Windows Development Build of the test project with a small test scene in its own Assets (samples never ship). Scene loads with transition; save, quit, relaunch, load, data back. Player.log clean. One BUILD row per system.
