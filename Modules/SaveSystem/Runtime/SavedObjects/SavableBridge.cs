@@ -18,7 +18,10 @@ namespace AbstractPixel.SaveSystem
     public class SavableBridge : MonoBehaviour
     {
         [field: SerializeField, ReadOnly(true)] public string UniqueId { get; private set; }
+#if UNITY_EDITOR
+        // Only the Editor's save ID check reads this, so a player build leaves it out (it would warn as never used).
         [SerializeField, HideInInspector] string lastKnownGlobalObjectID = "";
+#endif
 
         [SerializeField, ReadOnly] private List<SavableTarget> savableTargets = new List<SavableTarget>();
 
