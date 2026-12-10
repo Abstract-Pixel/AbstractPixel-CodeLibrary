@@ -1,0 +1,26 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using Unity.ProjectAuditor.Editor;
+public static class Audit31
+{
+    public static string Run(string _outName)
+    {
+        AnalysisParams analysisParams = new AnalysisParams(true);
+        analysisParams.CodeAnalysisFlags = CodeAnalysisFlags.All;
+        Report report = new ProjectAuditor().Audit(analysisParams, null);
+        StringBuilder sb = new StringBuilder();
+        int total = 0;
+        int gm = 0;
+        foreach (ReportItem item in report.GetAllIssues())
+        {
+            total++;
+            string path = item.RelativePath ?? "";
+            if (!path.Contains("GameManagement")) continue;
+            gm++;
+            sb.Append(item.Id.ToString()).Append('\t').Append(item.Severity.ToString()).Append('\t').Append(path).Append(':').Append(item.Line.ToString()).Append('\t').Append(item.Description).Append('\n');
+        }
+        File.WriteAllText("Temp/" + _outName, sb.ToString());
+        return "total=" + total + " gm=" + gm;
+    }
+}

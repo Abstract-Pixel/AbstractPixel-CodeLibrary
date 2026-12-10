@@ -1,0 +1,232 @@
+	None	Runtime/AbstractPixel.GameManagement.asmdef:0	AbstractPixel.GameManagement
+	Moderate	Runtime/Unity/Driver/GameStateDriver.cs:138	DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.
+	Moderate	Runtime/Watchdog/GameWatchdog.cs:1	DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.
+	Moderate	Runtime/Watchdog/UnityWatchdogWorld.cs:1	DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.
+	Moderate	Runtime/Unity/Driver/GameStateDriver.cs:101	DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.
+	Moderate	Runtime/Unity/Driver/GameStateDriver.cs:196	DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.
+	Moderate	Runtime/Unity/Driver/GameStateDriver.cs:204	DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.
+	Moderate	Runtime/Unity/Driver/GameStateDriver.cs:251	DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.
+	None	Runtime/Debugger/AbstractPixel.GameManagement.Debugger.asmdef:0	AbstractPixel.GameManagement.Debugger
+	None	Runtime/Audio/BroAudio/AbstractPixel.GameManagement.BroAudio.asmdef:0	AbstractPixel.GameManagement.BroAudio
+	None	Tests/PlayMode/AbstractPixel.GameManagement.PlayModeTests.asmdef:0	AbstractPixel.GameManagement.PlayModeTests
+	None	Tests/PlayMode/BroAudio/AbstractPixel.GameManagement.BroAudioPlayModeTests.asmdef:0	AbstractPixel.GameManagement.BroAudioPlayModeTests
+	Default	Editor/AbstractPixel.GameManagement.Editor.asmdef:0	AbstractPixel.GameManagement.Editor
+	Default	Tests/AbstractPixel.GameManagement.Tests.asmdef:0	AbstractPixel.GameManagement.Tests
+	Default	Editor/Documentation/AbstractPixel.GameManagement.Editor.Documentation.asmdef:0	AbstractPixel.GameManagement.Editor.Documentation
+PAC0193	Info	Editor/Audio/MissingBroAudioCheck.cs:64	Use of Debug.LogWarning in 'HandleSceneOpened'
+PAC0231	Moderate	Editor/Debugger/Journal/RowDetails.cs:41	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Debugger/Journal/RowDetails.cs:69	'UnityEngine.Object.name' usage
+PAC0224	Moderate	Editor/Debugger/Window/JournalRowView.cs:17	'UnityEngine.Object.Instantiate' usage
+PAC0231	Moderate	Editor/Debugger/Window/JournalRowView.cs:31	'UnityEngine.Object.name' usage
+PAC0232	Moderate	Editor/GameManagementSettingsAssets.cs:69	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0232	Moderate	Editor/GameManagementSettingsAssets.cs:85	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0192	Info	Editor/GameManagementSettingsAssets.cs:191	Use of Debug.Log in 'Create'
+PAC0231	Moderate	Editor/Inspector/InputRules/StateInputMapsPanel.cs:94	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/InputRules/StateInputMapsPanel.cs:107	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/InputRules/StateOpenCloseDuplicates.cs:118	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/Lists/StateParentList.cs:28	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/Parents/StateParentTable.cs:53	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/StateInfoSection.cs:116	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/StateInfoSection.cs:116	'UnityEngine.Object.name' usage
+PAC0063	Moderate	Editor/Inspector/Values/StateOwnValues.cs:107	'UnityEngine.AnimationCurve.keys' usage
+PAC0231	Moderate	Editor/Inspector/Values/StateParentValues.cs:28	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/Values/StateParentValues.cs:47	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/Input/OnboardingInputDefaults.cs:78	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/Input/OnboardingInputDefaults.cs:89	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/Input/OnboardingPauseAction.cs:52	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/Input/OnboardingPauseAction.cs:100	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingClashes.cs:35	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuMaker.cs:53	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuMaker.cs:77	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuMaker.cs:77	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuMaker.cs:85	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuMaker.cs:85	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuMaker.cs:90	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuMaker.cs:96	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuMaker.cs:96	'UnityEngine.Object.name' usage
+PAC0225	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:27	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.StateMenuReactor>' usage
+PAC0225	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:48	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.StateMenuReactor>' usage
+PAC0026	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:50	'UnityEngine.Component.GetComponentsInChildren<UnityEngine.UI.Button>' usage
+PAC0225	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:52	'UnityEngine.GameObject.AddComponent<AbstractPixel.Core.UI.AutoSpatialNavigation>' usage
+PAC0225	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:58	'UnityEngine.GameObject.AddComponent<AbstractPixel.Core.UI.SelectOnKeyboardNavigation>' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:104	'UnityEngine.Object.name' usage
+PAC0026	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:106	'UnityEngine.Component.GetComponentsInChildren<UnityEngine.UI.Button>' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:109	'UnityEngine.Object.name' usage
+PAC0225	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:112	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.StateMenuReactor>' usage
+PAC0225	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:121	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.BackRequester>' usage
+PAC0225	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:138	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.StateButtonRequester>' usage
+PAC0225	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:139	'UnityEngine.GameObject.AddComponent<AbstractPixel.Core.ApplicationUtilities>' usage
+PAC0224	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:179	'UnityEngine.Object.Instantiate<UnityEngine.UI.Button>' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingStateMaker.cs:34	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingStateMaker.cs:47	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingStateMaker.cs:106	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/OnboardingPlan.cs:86	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Window/Pages/Input/OnboardingPauseButton.cs:39	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/Finders/StateInputProblems.cs:33	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/Finders/StateInputProblems.cs:33	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/Finders/StateInputProblems.cs:58	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/Finders/StateTimeProblems.cs:17	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/Requesters/NextStateRuleProblems.cs:13	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/Requesters/NextStateRuleProblems.cs:13	'UnityEngine.Object.name' usage
+PAC0193	Info	Editor/Problems/StateListEdits.cs:86	Use of Debug.LogWarning in 'WarnListChanged'
+PAC0231	Moderate	Editor/Problems/StateListEdits.cs:95	'UnityEngine.Object.name' usage
+PAC0193	Info	Editor/Problems/StateListEdits.cs:95	Use of Debug.LogWarning in 'CanWrite'
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:58	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:82	'UnityEngine.Object.name' usage
+PAC0192	Info	Editor/Problems/StateListValidator.cs:136	Use of Debug.Log in 'Fix'
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:176	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:176	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:201	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:201	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:234	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:234	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:240	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:240	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:248	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:248	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:248	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:248	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:285	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:290	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:300	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:302	'UnityEngine.Object.name' usage
+PAC0232	Moderate	Editor/Settings/NewStateMenu.cs:15	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0231	Moderate	Editor/Settings/NewStateMenu.cs:31	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Settings/Rows/StateRowView.cs:43	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Settings/Rows/StateRowView.cs:62	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/Effects/StateEffectRow.cs:86	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/Values/StateParentValues.cs:181	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Inspector/Values/StateParentValues.cs:73	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Build/OnboardingMenuPrefab.cs:106	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Window/Pages/Input/OnboardingPauseButton.cs:56	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Onboarding/Window/Pages/Input/OnboardingPauseButton.cs:60	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Problems/StateListValidator.cs:302	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Editor/Settings/GameManagementSettingsProvider.cs:205	'UnityEngine.Object.name' usage
+PAC0192	Info	Editor/Settings/GameManagementSettingsProvider.cs:205	Use of Debug.Log in '<BuildSetup>b__2'
+PAC0231	Moderate	Editor/Settings/Rows/StateRowView.cs:50	'UnityEngine.Object.name' usage
+PAC0225	Moderate	Tests/Debugger/RequesterLabelTests.cs:54	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.NextStateRequester>' usage
+PAC0225	Moderate	Tests/Debugger/RequesterLabelTests.cs:72	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.BackRequester>' usage
+PAC0225	Moderate	Tests/Debugger/RequesterLabelTests.cs:89	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.NextStateRequester>' usage
+PAC0225	Moderate	Tests/Debugger/RequesterLabelTests.cs:98	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.NextStateRequester>' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:55	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:57	'UnityEngine.Object.name' usage
+PAC0028	Moderate	Tests/Editor/OnboardingBuilderTests.cs:152	'UnityEngine.GameObject.GetComponentsInChildren<UnityEngine.UI.Button>' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:156	'UnityEngine.Object.name' usage
+PAC0028	Moderate	Tests/Editor/OnboardingBuilderTests.cs:170	'UnityEngine.GameObject.GetComponentsInChildren<UnityEngine.UI.Button>' usage
+PAC0028	Moderate	Tests/Editor/OnboardingBuilderTests.cs:171	'UnityEngine.GameObject.GetComponentsInChildren<UnityEngine.UI.Button>' usage
+PAC0225	Moderate	Tests/Editor/OnboardingBuilderTests.cs:211	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.StateMenuReactor>' usage
+PAC0225	Moderate	Tests/Editor/OnboardingBuilderTests.cs:231	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.StateMenuReactor>' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:263	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:282	'UnityEngine.Object.name' usage
+PAC0232	Moderate	Tests/Editor/OnboardingBuilderTests.cs:295	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0232	Moderate	Tests/Editor/OnboardingBuilderTests.cs:302	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0232	Moderate	Tests/Editor/OnboardingBuilderTests.cs:358	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0232	Moderate	Tests/Editor/OnboardingBuilderTests.cs:359	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0224	Moderate	Tests/Editor/OnboardingMenuButtonTests.cs:60	'UnityEngine.Object.Instantiate<UnityEngine.GameObject>' usage
+PAC0028	Moderate	Tests/Editor/OnboardingMenuButtonTests.cs:62	'UnityEngine.GameObject.GetComponentsInChildren<UnityEngine.UI.Button>' usage
+PAC0231	Moderate	Tests/Editor/OnboardingMenuButtonTests.cs:82	'UnityEngine.Object.name' usage
+PAC0225	Moderate	Tests/GmBreakTest/BreakCaseConsoleTests.cs:66	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.StateMenuReactor>' usage
+PAC0225	Moderate	Tests/GmBreakTest/BreakCaseProblemTests.cs:118	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.StateMenuReactor>' usage
+PAC0231	Moderate	Tests/Onboarding/OnboardingOwnSettingsTests.cs:53	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/RandomSequences/MachineInvariantTests.cs:35	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/RandomSequences/MachineInvariants.cs:17	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/RandomSequences/MachineInvariants.cs:21	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/RandomSequences/MachineInvariants.cs:21	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/RandomSequences/MachineInvariants.cs:108	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/RandomSequences/Rig/RandomStep.cs:12	'UnityEngine.Object.name' usage
+PAC0225	Moderate	Tests/Reactors/ReactorCodeReloadTests.cs:27	'UnityEngine.GameObject.AddComponent' usage
+PAC0225	Moderate	Tests/Reactors/ReactorCodeReloadTests.cs:39	'UnityEngine.GameObject.AddComponent' usage
+PAC0225	Moderate	Tests/Reactors/ReactorSelfHideTests.cs:26	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.StateMenuReactor>' usage
+PAC0225	Moderate	Tests/Reactors/ReactorSelfHideTests.cs:39	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.HudToggleReactor>' usage
+PAC0225	Moderate	Tests/Reactors/SelectionMemoryTests.cs:23	'UnityEngine.GameObject.AddComponent<UnityEngine.EventSystems.EventSystem>' usage
+PAC0225	Moderate	Tests/Reactors/SelectionMemoryTests.cs:25	'UnityEngine.GameObject.AddComponent<UnityEngine.UI.Button>' usage
+PAC0225	Moderate	Tests/Reactors/SelectionMemoryTests.cs:26	'UnityEngine.GameObject.AddComponent<UnityEngine.UI.Button>' usage
+PAC0225	Moderate	Tests/Requesters/BackWithOpenListTests.cs:31	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.BackRequester>' usage
+PAC0225	Moderate	Tests/Requesters/BackWithOpenListTests.cs:44	'UnityEngine.GameObject.AddComponent' usage
+PAC0225	Moderate	Tests/Requesters/RequesterInputTests.cs:41	'UnityEngine.GameObject.AddComponent<T>' usage
+PAC0225	Moderate	Tests/Requesters/SceneStartRequesterTests.cs:20	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.SceneStartRequester>' usage
+PAC0225	Moderate	Tests/Requesters/StateToggleInputTests.cs:89	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.InputToggleRequester>' usage
+PAC0225	Moderate	Tests/Unity/GameStateDriverTests.cs:22	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.GameStateDriver>' usage
+PAC0225	Moderate	Tests/Unity/ReloadRecoveryTests.cs:54	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.GameStateDriver>' usage
+PAC0224	Moderate	Tests/Unity/ReloadRecoveryTests.cs:59	'UnityEngine.Object.Instantiate<UnityEngine.GameObject>' usage
+PAC0225	Moderate	Tests/Unity/ReloadRecoveryTests.cs:80	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.GameStateDriver>' usage
+PAC0224	Moderate	Tests/Unity/ReloadRecoveryTests.cs:82	'UnityEngine.Object.Instantiate<UnityEngine.GameObject>' usage
+PAC0225	Moderate	Tests/Unity/ReloadRecoveryTests.cs:105	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.GameStateDriver>' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:44	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:170	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:171	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:289	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:342	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Editor/OnboardingBuilderTests.cs:49	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Editor/OnboardingMenuButtonTests.cs:49	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Editor/OnboardingMenuButtonTests.cs:62	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Machine/GameStateMachineTests.cs:27	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Machine/GameStateMachineTests.cs:55	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Machine/GameStateMachineTests.cs:176	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Machine/MachineFailureTests.cs:34	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/Machine/MachineRefusalTests.cs:34	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Tests/RandomSequences/MachineInvariants.cs:113	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Effects/EffectSinkCall.cs:18	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Effects/InputReferenceCheck.cs:34	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Machine/Effects/InputReferenceCheck.cs:35	Use of Debug.LogWarning in 'WarnOnce'
+PAC0193	Info	Runtime/Machine/GameStates.cs:39	Use of Debug.LogWarning in 'get_Machine'
+PAC0231	Moderate	Runtime/Machine/InputRules/InputMapRuleResolver.cs:60	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/InputRules/InputMapRuleResolver.cs:78	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/InputRules/InputMapRuleResolver.cs:112	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/InputRules/InputMapRuleResolver.cs:116	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Machine/InputRules/InputMapRuleResolver.cs:116	Use of Debug.LogWarning in 'WarnOnce'
+PAC0231	Moderate	Runtime/Machine/Journal/TransitionRecord.cs:86	'UnityEngine.Object.name' usage
+PAC0004	Moderate	Runtime/Machine/Settings/GameManagementSettingsSource.cs:31	'UnityEngine.Resources.FindObjectsOfTypeAll<AbstractPixel.GameManagement.GameManagementSettings>' usage
+PAC0231	Moderate	Runtime/Machine/Steps/MachineStep.cs:13	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:46	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:51	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:60	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:60	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:62	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:62	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:67	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:67	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:67	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Machine/Steps/SetupMistakeWarnings.cs:16	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Machine/Steps/SetupMistakeWarnings.cs:19	Use of Debug.LogWarning in 'Warn'
+PAC0231	Moderate	Runtime/Reactors/HudToggleReactor.cs:15	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Reactors/HudToggleReactor.cs:15	Use of Debug.LogWarning in 'Awake'
+PAC0231	Moderate	Runtime/Reactors/StateMenuReactor.cs:26	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Reactors/StateMenuReactor.cs:31	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Reactors/StateWatch.cs:46	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Reactors/StateWatch.cs:46	Use of Debug.LogWarning in 'Bind'
+PAC0231	Moderate	Runtime/Requesters/BackRequester.cs:37	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Requesters/BackRequester.cs:37	Use of Debug.LogWarning in 'OnEnable'
+PAC0231	Moderate	Runtime/Requesters/InputToggleRequester.cs:24	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Requesters/InputToggleRequester.cs:24	Use of Debug.LogWarning in 'OnEnable'
+PAC0231	Moderate	Runtime/Requesters/KeyPresses/StateToggleInput.cs:90	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Requesters/KeyPresses/StateToggleInput.cs:90	Use of Debug.LogWarning in 'ListenToAll'
+PAC0231	Moderate	Runtime/Requesters/KeyPresses/StateToggleInput.cs:165	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Requesters/KeyPresses/StateToggleInput.cs:176	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Requesters/Shared/NextStateRule.cs:20	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Requesters/Shared/StateRequestRules.cs:15	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Requesters/Shared/StateRequestRules.cs:22	Use of Debug.LogWarning in 'Send'
+PAC0231	Moderate	Runtime/Requesters/Shared/StateRequestRules.cs:67	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Requesters/Shared/StateRequestRules.cs:67	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Requesters/Shared/StateRequestRules.cs:67	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Requesters/Shared/StateRequestRules.cs:67	'UnityEngine.Object.name' usage
+PAC0192	Info	Runtime/Requesters/Shared/StateRequestRules.cs:67	Use of Debug.Log in 'SendToggle'
+PAC0231	Moderate	Runtime/Requesters/Shared/StateRequestRules.cs:86	'UnityEngine.Object.name' usage
+PAC0225	Moderate	Runtime/Unity/Driver/GameStateDriver.cs:174	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.GameStateDriver>' usage
+PAC0193	Info	Runtime/Unity/Driver/GameStateReloadRecovery.cs:18	Use of Debug.LogWarning in 'Run'
+PAC0193	Info	Runtime/Unity/Input/InputActionAssetSource.cs:29	Use of Debug.LogWarning in 'ProjectWide'
+PAC0231	Moderate	Runtime/Unity/Input/InputSourceFactory.cs:40	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Unity/Input/InputSourceFactory.cs:40	Use of Debug.LogWarning in 'FromSettings'
+PAC0231	Moderate	Runtime/Watchdog/GameWatchdog.cs:72	'UnityEngine.Object.name' usage
+PAC0193	Info	Runtime/Watchdog/GameWatchdog.cs:73	Use of Debug.LogWarning in 'Step'
+PAC0231	Moderate	Runtime/Machine/Steps/RefusalText.cs:56	'UnityEngine.Object.name' usage
+PAC0225	Moderate	Tests/PlayMode/BroAudio/GameStateAudioTriggerPlayTests.cs:64	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.GameStateAudioTrigger>' usage
+PAC0231	Moderate	Runtime/Debugger/Data/DebuggerSnapshot.cs:156	'UnityEngine.Object.name' usage
+PAC0231	Moderate	Runtime/Debugger/Data/StateColors.cs:25	'UnityEngine.Object.name' usage
+PAC0225	Moderate	Runtime/Debugger/DebuggerOverlay.cs:104	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.Debugging.DebuggerOverlay>' usage
+PAC0004	Moderate	Runtime/Debugger/DebuggerOverlay.cs:114	'UnityEngine.Resources.FindObjectsOfTypeAll<AbstractPixel.GameManagement.Debugging.DebuggerOverlayAssets>' usage
+PAC0193	Info	Runtime/Debugger/DebuggerOverlay.cs:144	Use of Debug.LogWarning in 'BuildViewOnFirstShow'
+PAC0225	Moderate	Runtime/Debugger/DebuggerOverlay.cs:150	'UnityEngine.GameObject.AddComponent<UnityEngine.UIElements.UIDocument>' usage
+PAC0193	Info	Runtime/Debugger/DebuggerOverlay.cs:168	Use of Debug.LogWarning in 'WarnOnceAboutMissingSettings'
+PAC0225	Moderate	Tests/PlayMode/SceneStartOrderingPlayTests.cs:107	'UnityEngine.GameObject.AddComponent<AbstractPixel.GameManagement.SceneStartRequester>' usage
+PAC0004	Moderate	Tests/PlayMode/SceneStartOrderingPlayTests.cs:63	'UnityEngine.Resources.FindObjectsOfTypeAll<AbstractPixel.GameManagement.GameStateDriver>' usage

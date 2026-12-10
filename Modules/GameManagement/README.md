@@ -130,8 +130,8 @@ A test fails when a public type has no page.
 - `GameStates.Request` and `GameStates.Leave` return `void`. Game code cannot see in code that a request was refused: a refusal raises no
   `Changed` event. Read the Console line that starts with `[Game management]` or the Game State Debugger journal instead.
 - `Leave` needs the state. There is no call that leaves whatever is on top. A Back key reads `GameStates.Top` first.
-- On Unity 7 the Play-mode watchdog and the debugger checks in `GameStateDriver` are compiled only in the Editor, because Unity 7 no longer
-  defines `DEVELOPMENT_BUILD` (UAC0009). Development player builds on Unity 6.x keep them.
+- The Play-mode watchdog in `GameStateDriver` is compiled where Unity defines `UNITY_ASSERTIONS`: the Editor, Development Builds on Unity 6.3,
+  and builds whose managed code variant is Checked or Debug on Unity 6.7 and later (which replaced `DEVELOPMENT_BUILD`).
 
 ## How Rally Shift uses it
 

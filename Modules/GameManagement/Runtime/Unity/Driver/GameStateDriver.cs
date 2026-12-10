@@ -98,7 +98,7 @@ namespace AbstractPixel.GameManagement
             sink = _sink;
             hasDriven = true;
             StartStateToggleKeys(_settings);
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || UNITY_ASSERTIONS
             StopWatchdog();
             if (_settings != null)
             {
@@ -135,7 +135,7 @@ namespace AbstractPixel.GameManagement
             }
         }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || UNITY_ASSERTIONS
         // A script reload with domain reload off keeps this component but loses these plain fields: null means no watchdog, quietly.
         private GameWatchdog watchdog;
         private UnityWatchdogWorld watchdogWorld;
@@ -193,7 +193,7 @@ namespace AbstractPixel.GameManagement
             {
                 RecoverFromReload();
             }
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || UNITY_ASSERTIONS
             StartWatchdog();
 #endif
         }
@@ -201,7 +201,7 @@ namespace AbstractPixel.GameManagement
         private void OnDisable()
         {
             SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || UNITY_ASSERTIONS
             StopWatchdog();
 #endif
         }
@@ -248,7 +248,7 @@ namespace AbstractPixel.GameManagement
             }
             machine.Tick();
             sink?.Step(_unscaledSeconds);
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || UNITY_ASSERTIONS
             watchdog?.Step();
 #endif
         }
