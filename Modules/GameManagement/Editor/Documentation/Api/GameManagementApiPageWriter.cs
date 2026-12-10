@@ -4,7 +4,6 @@ using System.IO;
 using System.Text;
 using AbstractPixel.EditorModules.Documentation;
 using UnityEditor;
-using UnityEngine;
 
 namespace AbstractPixel.GameManagement.Documentation
 {
@@ -12,17 +11,10 @@ namespace AbstractPixel.GameManagement.Documentation
     /// Writes a stub page under Pages/api/ for every public type that has none: title, kind, header block, "Select the script" chip,
     /// a "Part of" link and the members table (read live from the code's /// comments). A page that exists is never touched,
     /// so the sentences written by hand stay. Small types are added to the page of the type that owns them.
+    /// A maintainer tool with no menu item: run WriteMissing from a script when new public types need pages.
     /// </summary>
     public static class GameManagementApiPageWriter
     {
-        private const string MenuPath = "Tools/External Project Tools/Game Management/Write Missing API Pages";
-
-        [MenuItem(MenuPath)]
-        private static void WriteFromMenu()
-        {
-            Debug.Log(GameManagementDocsModule.LogPrefix + " Wrote " + WriteMissing() + " API page(s).");
-        }
-
         /// <summary>Writes the missing pages and returns how many it wrote.</summary>
         public static int WriteMissing()
         {
