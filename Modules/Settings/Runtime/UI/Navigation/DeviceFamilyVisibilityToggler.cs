@@ -1,6 +1,5 @@
 using UnityEngine;
 using AbstractPixel.Core;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -35,6 +34,11 @@ namespace AbstractPixel.Settings
 
         internal void Apply(DeviceFamily currentDeviceFamily)
         {
+            Apply(currentDeviceFamily, EventSystem.current);
+        }
+
+        internal void Apply(DeviceFamily currentDeviceFamily, EventSystem _eventSystem)
+        {
             if (targetUIGameObject == null)
             {
                 return;
@@ -47,30 +51,42 @@ namespace AbstractPixel.Settings
             {
                 return;
             }
-            GameObject selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            GameObject selected = _eventSystem != null ? _eventSystem.currentSelectedGameObject : null;
             bool selectionIsInside = selected != null && selected.transform.IsChildOf(targetUIGameObject.transform);
             Vector3 oldPosition = targetUIGameObject.transform.position;
             targetUIGameObject.SetActive(shouldBeVisible);
-            if (!shouldBeVisible && selectionIsInside && isActiveAndEnabled)
+            if (!shouldBeVisible && selectionIsInside)
             {
-                StartCoroutine(SelectPartnerNextFrame(oldPosition));
+                SelectPartner(currentDeviceFamily, _eventSystem, oldPosition);
             }
         }
 
-        // The Row the player stood on is gone. Its partner in the other pair has taken its place on screen, so the
-        // closest Row to where it was gets the selection. Waits a frame so every toggler has finished swapping.
-        private IEnumerator SelectPartnerNextFrame(Vector3 oldPosition)
+        // The Row the player stood on is gone. Its partner in the other pair takes its place on screen, so the closest
+        // Row to where it was gets the selection. This happens at once: while the selection is hidden, the menu's
+        // navigation selects its first button instead (a tab button, which switches the tab), and the press that
+        // switched the device would move on from there.
+        private void SelectPartner(DeviceFamily _deviceFamily, EventSystem _eventSystem, Vector3 _oldPosition)
         {
-            yield return null;
-            EventSystem eventSystem = EventSystem.current;
-            if (eventSystem == null || (eventSystem.currentSelectedGameObject != null && eventSystem.currentSelectedGameObject.activeInHierarchy))
+            // The partner Row's toggler may not have run yet for this device change.
+            foreach (DeviceFamilyVisibilityToggler toggler in GetComponents<DeviceFamilyVisibilityToggler>())
             {
-                yield break;
+                if (toggler != this)
+                {
+                    toggler.Apply(_deviceFamily, _eventSystem);
+                }
             }
-            Selectable partner = ClosestTo(oldPosition, transform.GetComponentsInChildren<Selectable>(false));
+
+            // The partner Row was just switched on, so its layout position is only right after a rebuild.
+            RectTransform panel = transform as RectTransform;
+            if (panel != null)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
+            }
+
+            Selectable partner = ClosestTo(_oldPosition, GetComponentsInChildren<Selectable>(false));
             if (partner != null)
             {
-                eventSystem.SetSelectedGameObject(partner.gameObject);
+                _eventSystem.SetSelectedGameObject(partner.gameObject);
             }
         }
 

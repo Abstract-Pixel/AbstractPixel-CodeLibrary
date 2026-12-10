@@ -25,3 +25,12 @@ Notes: `Modules/Settings/AgentContext/Sessions/34-build`.
 - Scroll math moves into `ScrollRectReveal` and is shared with `ScrollSelectionIntoView`, so there is one copy.
 - Rally menus without a parent menu get AutoSpatialNavigation set to VerticalList with the old loop value, and
   `autoSelectOnEnable` off where the old script never selected anything.
+
+## Gameplay Reset follow-up (builder 4, 2026-12-10)
+- The old keyboard symptom (Down on Gameplay Reset goes to the first Toggle) did not reproduce in 9 keyboard runs.
+- Found and fixed a proven bug in the same step: switching device while a device-only Row (mouse or controller
+  sensitivity) was selected threw the selection to the Display tab. `DeviceFamilyVisibilityToggler` now selects the
+  partner Row in the same call instead of a frame later. New test `HidingTheSelectedRow_SelectsThePartnerAtOnce`.
+- PLAY in `../SettingsStrangerTest` (6.7): 5 kb + 5 pad walks over all tabs, Gameplay first: 50/50 pass. Device switch
+  on every Gameplay Row, both directions: pass. EditMode: Core 39/39, Settings 312/312.
+- Still open from row 3: Rally gamepad Play checks per menu (not part of this follow-up).

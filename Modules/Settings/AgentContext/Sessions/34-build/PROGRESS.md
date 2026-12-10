@@ -106,3 +106,29 @@ Next: finish the Gameplay Reset diagnosis (steps above), fix, 5x pad + 5x kb wal
 update the Rally handoff doc line; Core + Settings tests on 6.7; Rally warning count check.
 Uncommitted Rally (owner commits): LevelSelectionScene.unity, Game Over Menu .prefab, Setting Panel.prefab, SettingsMenu.prefab,
 submodule pointer (be0ebcfe), AgentScripts/Nav34*.cs probes. SettingsStrangerTest clone at be0ebcfe.
+
+## Builder 4 (2026-12-10): Gameplay Reset diagnosis
+- Old symptom (keyboard, Gameplay first: Down on Reset goes to the first Toggle) did NOT reproduce, before any change:
+  0 of 9 keyboard runs (`Nav34.Walk` first:Gameplay x7 at 1280x800, 800x600, 1280x720, 1920x1080, 2560x1080 and in a
+  fresh Play session; `Nav34Frames` kb x2). Nothing outside AutoSpatialNavigation and TabController sets Selectable
+  links: checked library, test project Assets, Packages and every PackageCache package (ugui sets only dropdown items).
+- Proven instead (probe `SettingsStrangerTest/AgentScripts/Nav34Flip.cs`): with a device-only Row selected (controller
+  X/Y or mouse X/Y), one press on the other device threw the selection out of the list. Keyboard: to the Display tab
+  button (the tab switches). Gamepad: to the Display tab's Resolution dropdown. Every device-only Row, both directions.
+  Cause: `DeviceFamilyVisibilityToggler` hid the selected Row and waited a frame to select the partner
+  (`SelectPartnerNextFrame`). In that gap AutoSpatialNavigation saw no usable selection and picked the top-left
+  button (keyboard: `SelectClosestAtFrameEnd`; gamepad: `DetectControllerInputAndAdaptSelection`). This is the toggler
+  step builder 3 suspected (disabling the toggler made the old symptom vanish), so it is the likely source of the old
+  symptom too. That link is a guess, not proven.
+- Fix: the toggler selects the partner in the same call. It first applies the panel's other togglers (so the partner
+  Row is on), rebuilds the panel layout, then picks the closest Row. No coroutine. `Apply` takes the EventSystem
+  (`EventSystem.current` from the device event) so the EditMode test can pass its own.
+  Test `DeviceRowTests.HidingTheSelectedRow_SelectsThePartnerAtOnce`: failed before (selection stayed on the hidden
+  Row), passes after.
+- After the fix: `Nav34Flip` both directions: device-only Rows go to the partner Row and then the next Row; Reset goes
+  to Back. Walks 5 kb + 5 pad, alternating so each starts with a device switch, all tabs, Gameplay first: 50/50 tab
+  walks OK (every Row, bottom Back, Up ends on the shown tab), nothing lost or hidden, console clean.
+  EditMode on 6.7: Core 39/39, Settings 312/312.
+- Seen, not changed: the test project's `Settings Menu.prefab` Gameplay panel carries 30 togglers, 24 with no target.
+  They were left by repeated Fill Rows (`DeviceRowSetup.Show` adds a new toggler when the old Row was deleted). Harmless
+  at runtime (a missing target returns early). Follow-up: `Show` could remove togglers whose target is gone.
