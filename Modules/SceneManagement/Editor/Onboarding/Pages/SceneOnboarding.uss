@@ -1,0 +1,21 @@
+/* Look of the scene system setup window: the same shell as the Save System setup. The steps list is added by the window. */
+.scene-ob-root { flex-grow: 1; background-color: var(--unity-colors-window-background); color: var(--unity-colors-default-text); padding: 6px 0 10px 0; }
+.scene-ob-scroll { flex-grow: 1; flex-shrink: 1; min-height: 0; padding: 6px 5% 0 5%; }
+.scene-ob-inner { max-width: 560px; width: 100%; align-self: center; }
+.scene-ob-logo-row { align-items: center; }
+.scene-ob-logo { width: 140px; max-width: 100%; height: 32px; -unity-background-scale-mode: scale-to-fit; }
+.scene-ob-pill-row { margin-top: 4px; }
+.scene-ob-separator { height: 1px; align-self: stretch; margin: 10px 0; background-color: rgba(255, 255, 255, 0.18); }
+.scene-ob-title { font-size: 18px; -unity-font-style: bold; margin-top: 10px; white-space: normal; }
+.scene-ob-line { font-size: 11px; opacity: 0.7; margin-top: 2px; margin-bottom: 10px; white-space: normal; }
+.scene-ob-note { font-size: 11px; opacity: 0.65; margin: 6px 0; white-space: normal; }
+.scene-ob-subheading { -unity-font-style: bold; margin-top: 12px; margin-bottom: 4px; }
+.scene-ob-card { background-color: rgba(0, 0, 0, 0.14); border-width: 1px; border-color: var(--unity-colors-default-border); border-radius: 5px; padding: 6px 10px; }
+.scene-ob-row { margin: 2px 0; white-space: normal; }
+.scene-ob-root .unity-base-field__label { width: 40%; min-width: 100px; max-width: 170px; flex-shrink: 0; white-space: normal; }
+.scene-ob-root .unity-base-field { flex-grow: 1; min-width: 0; }
+.scene-ob-root Button { align-self: flex-start; }
+.scene-ob-footer { flex-shrink: 0; flex-direction: row; align-items: center; padding: 8px 5% 0 5%; }
+.scene-ob-footer .scene-ob-footer-button { flex-shrink: 0; align-self: auto; min-width: 80px; }
+.scene-ob-step { flex-grow: 1; -unity-text-align: middle-center; font-size: 11px; opacity: 0.65; }
+.scene-ob-primary { background-color: rgb(69, 89, 115); border-color: rgb(49, 70, 94); -unity-font-style: bold; }

@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="SceneOnboarding.uss" />
+    <ui:VisualElement class="scene-ob-root">
+        <ui:ScrollView horizontal-scroller-visibility="Hidden" class="scene-ob-scroll">
+            <ui:VisualElement class="scene-ob-logo-row"><ui:Image name="logo" class="scene-ob-logo" /></ui:VisualElement>
+            <ui:VisualElement class="scene-ob-pill-row" name="pillHost" />
+            <ui:VisualElement class="scene-ob-separator" />
+            <ui:VisualElement class="scene-ob-inner">
+                <ui:VisualElement name="headerHost" />
+                <ui:Label name="pageTitle" class="scene-ob-title" />
+                <ui:Label name="pageLine" class="scene-ob-line" />
+                <ui:VisualElement name="pageBody" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+        <ui:VisualElement class="scene-ob-footer">
+            <ui:Button text="Back" name="backButton" class="scene-ob-footer-button" />
+            <ui:Label name="stepLabel" class="scene-ob-step" />
+            <ui:Button text="Next" name="nextButton" class="scene-ob-footer-button scene-ob-primary" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

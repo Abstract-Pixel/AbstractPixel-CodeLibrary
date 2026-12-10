@@ -15,8 +15,8 @@ Still helper (Lab, never committed): `AgentScripts/E29/Still29.cs` + `s29.sh <Me
 | 1 Before stills | done: `tickets/29-stills/before-setup-p0/p4/p8.png`, `before-docs-home.png`, `compare-save-setup.png`, `compare-save-docs-home.png` | 165k |
 | 2 Accent colour | done: `Editor/Branding/SceneSystemBranding.cs` (#F0705A dark theme, #C4442E light theme) | 210k |
 | 3 Docs: accent, title, level badge | done: docs accent, title "Scene System documentation", Home `<!-- level 0 -->`. After still: see below | 215k |
-| 4 Setup window on the shared onboarding base | NOT STARTED (plan below) | |
-| 5 After stills | docs only | |
+| 4 Setup window on the shared onboarding base | done (builder 2): compiles clean in GmStrangerTest, no CS warnings; old view deleted | 235k |
+| 5 After stills | setup: after-setup-welcome / p4 (Scene Sets) / allset .png. Light theme NOT done | 236k |
 | 6 Tests: onboarding + scene docs | | |
 | 7 Commit, fast-forward clones | | |
 
@@ -47,3 +47,23 @@ by an enum, its own logo, pill and footer). Keep the step logic; move the shell 
 6. LOOK: 2x stills of Welcome, a choice page and All set next to `compare-save-setup.png`; dark and light theme once.
    Tests: `AbstractPixel.EditorModules.Onboarding.Tests.Editor`, `AbstractPixel.EditorModules.Documentation.Tests.Editor`,
    `SceneManagement.Editor.Tests` (`AgentScripts/E28/asm2.sh`).
+
+## Handover 2 (builder 2, stopped near 250k)
+
+Done and committed ("29: scene setup on the shared onboarding base"):
+- `Editor/Onboarding/`: `SceneSystemOnboardingWindow` (kept the old public name and MenuPath; now `OnboardingWindowBase`), `SceneOnboardingContext`,
+  `SceneSystemOnboardingAutoOpen` (`OpenOnce`, key prefix keeps the old "TurnedOff" key). `Pages/`: shell uxml+uss copied from Save
+  (`scene-ob-*`), `SceneOnboardingPage` base (Heading, Intro, Topic, NewWords, Problem, NextTextFor, Redraw/AnswerChanged),
+  one page per step + `SceneSetDraftCard`. Run again shows Opening Scenes + All set.
+- Settings page: the embedded setup is now a "Get started" button; the page redraws on `projectChanged` once the asset exists.
+- `SceneSystemSetupView.cs` deleted. Asmdefs: Editor, Documentation.Editor and Editor.Tests reference `AbstractPixel.EditorModules.Onboarding`.
+- Test added: `SetupWindowPreferenceTests.TheOldWindowsTurnedOffValueStillCounts`. get-started.md "Run it" text updated.
+
+Next (not done):
+1. Look at `tickets/29-stills/after-setup-allset.png` (taken, not looked at) and `after-setup-welcome.png`; fix plain faults.
+2. Light theme: one still (dark/light). Choice cards still use the shared blue selection (EditorUI.ChoiceCard), not the accent.
+3. Docs image `Images/scene-system-setup.png` + its marks in get-started.md show the OLD window: retake at Scene Sets (`s29.sh NewSceneSetup '[4]'`).
+4. Run tests (`AgentScripts/E28/asm2.sh GmStrangerTest editor <out> AbstractPixel.EditorModules.Onboarding.Tests.Editor AbstractPixel.EditorModules.Documentation.Tests.Editor AbstractPixel.SceneManagement.Editor.Tests`) and the lint.
+5. Play through once for real: first run in a project with no settings (Set up makes the asset), and Finish.
+6. Fast-forward both clones (GmStrangerTest clone has the files copied, uncommitted; SettingsStrangerTest not touched).
+Lab helpers (never committed): `AgentScripts/E29/Compile29.cs`, `Still29.NewSceneSetup(page)` (-1 = welcome). `AgentScripts/E28/Toolbar28.cs` still reflects into the deleted view (Lab-only, not compiled by the Lab project).

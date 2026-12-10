@@ -56,11 +56,11 @@ namespace AbstractPixel.SceneManagement.Editor
             toggle.labelElement.style.minWidth = LabelWidth;
             toggle.labelElement.style.width = LabelWidth;
             toggle.style.marginTop = 8;
-            toggle.SetValueWithoutNotify(!SceneSystemOnboardingWindow.IsTurnedOff);
-            toggle.RegisterValueChangedCallback(_change => SceneSystemOnboardingWindow.IsTurnedOff = !_change.newValue);
-            System.Action refresh = () => toggle.SetValueWithoutNotify(!SceneSystemOnboardingWindow.IsTurnedOff);
-            toggle.RegisterCallback<AttachToPanelEvent>(_event => SceneSystemOnboardingWindow.TurnedOffChanged += refresh);
-            toggle.RegisterCallback<DetachFromPanelEvent>(_event => SceneSystemOnboardingWindow.TurnedOffChanged -= refresh);
+            toggle.SetValueWithoutNotify(!SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff);
+            toggle.RegisterValueChangedCallback(_change => SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff = !_change.newValue);
+            System.Action refresh = () => toggle.SetValueWithoutNotify(!SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff);
+            toggle.RegisterCallback<AttachToPanelEvent>(_event => SceneSystemOnboardingAutoOpen.OpenOnce.TurnedOffChanged += refresh);
+            toggle.RegisterCallback<DetachFromPanelEvent>(_event => SceneSystemOnboardingAutoOpen.OpenOnce.TurnedOffChanged -= refresh);
             return toggle;
         }
 

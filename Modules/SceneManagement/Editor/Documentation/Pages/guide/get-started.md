@@ -13,11 +13,13 @@ Setup makes the [scene system settings](term:scene-system-settings) asset, a def
 **Run it**
 
 1. Open Tools > External Project Tools > Scene System > Set Up Scene System.
-2. Answer the seven steps: Scene System, Settings Folder, New Scenes, Launch Scene, Loading Scene, Scene Sets, Opening Scenes.
+2. Press Start, then answer the six steps in the list on the left: Settings Folder, New Scenes, Launch Scene, Loading Scene, Scene Sets, Opening Scenes. The box under the list shows what each answer will make.
 3. On Ready, press Set up.
 
 > [!TIP]
-> The All set page, then the [Scene System page](term:scene-system-page) with the settings asset in its Setup section.
+> The All set page shows the settings asset with a Select button. Press Finish, or open the [Scene System page](term:scene-system-page) from there.
+
+Run it again later and only Opening Scenes and All set show; the other steps are ticked.
 
 ![The setup window at its Scene Sets step](../../Images/scene-system-setup.png)
 <!-- marks 1@0.5,0.242 "Step: the question this step asks, here whether to set up scene sets now"; 2@0.13,0.32 "Terminology: the new words this step brings in, each with a one-line meaning"; 3@0.5,0.53 "Your answer: Yes picks the scenes for each set now, Not now makes the Default Scene Set with a new Managers scene"; 4@0.5,0.932 "Progress: which of the seven steps you are on"; 5@0.87,0.968 "Next: goes to the following step, on Ready it reads Set up" -->

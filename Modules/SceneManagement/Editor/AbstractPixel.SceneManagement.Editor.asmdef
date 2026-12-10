@@ -4,6 +4,7 @@
     "references": [
         "AbstractPixel.Core.Editor.UI",
         "AbstractPixel.EditorModules.Documentation",
+        "AbstractPixel.EditorModules.Onboarding",
         "AbstractPixel.Core",
         "AbstractPixel.Core.Editor",
         "AbstractPixel.SceneManagement",

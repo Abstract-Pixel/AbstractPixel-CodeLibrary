@@ -2,6 +2,7 @@
     "name": "AbstractPixel.SceneManagement.Editor.Tests",
     "rootNamespace": "AbstractPixel.SceneManagement.Editor.Tests",
     "references": [
+        "AbstractPixel.EditorModules.Onboarding",
         "AbstractPixel.SceneTransitions",
         "AbstractPixel.Core",
         "AbstractPixel.Core.Editor",

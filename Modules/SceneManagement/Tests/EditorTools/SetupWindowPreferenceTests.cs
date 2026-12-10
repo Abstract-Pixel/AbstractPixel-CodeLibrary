@@ -14,7 +14,7 @@ namespace AbstractPixel.SceneManagement.Editor.Tests
         [SetUp]
         public void SetUp()
         {
-            wasTurnedOff = SceneSystemOnboardingWindow.IsTurnedOff;
+            wasTurnedOff = SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff;
             host = ScriptableObject.CreateInstance<EditorWindow>();
             host.Show();
         }
@@ -22,7 +22,7 @@ namespace AbstractPixel.SceneManagement.Editor.Tests
         [TearDown]
         public void TearDown()
         {
-            SceneSystemOnboardingWindow.IsTurnedOff = wasTurnedOff;
+            SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff = wasTurnedOff;
             host.Close();
         }
 
@@ -38,19 +38,29 @@ namespace AbstractPixel.SceneManagement.Editor.Tests
         [Test]
         public void TheToggleReadsAndWritesTheStoredValue()
         {
-            SceneSystemOnboardingWindow.IsTurnedOff = false;
+            SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff = false;
             Toggle toggle = PageToggle();
             Assert.IsTrue(toggle.value);
 
             toggle.value = false;
 
-            Assert.IsTrue(SceneSystemOnboardingWindow.IsTurnedOff);
+            Assert.IsTrue(SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff);
+        }
+
+        // The setup window moved onto the shared onboarding base; a project that turned the old window off stays off.
+        [Test]
+        public void TheOldWindowsTurnedOffValueStillCounts()
+        {
+            SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff = false;
+            EditorUserSettings.SetConfigValue("AbstractPixel.SceneSystem.OnboardingTurnedOff", "1");
+
+            Assert.IsTrue(SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff);
         }
 
         [Test]
         public void ThePageStartsOffWhenTheValueIsTurnedOff()
         {
-            SceneSystemOnboardingWindow.IsTurnedOff = true;
+            SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff = true;
 
             Assert.IsFalse(PageToggle().value);
         }

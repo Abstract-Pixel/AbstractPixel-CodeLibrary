@@ -247,6 +247,16 @@ namespace AbstractPixel.SceneManagement.Editor
             SceneSystemRelocationSection.Fill(relocationCard, settings);
         }
 
+        private static void RefreshOnceSetUp()
+        {
+            if (SceneSystemSettingsAssets.Find() == null)
+            {
+                return;
+            }
+            EditorApplication.projectChanged -= RefreshOnceSetUp;
+            RequestRefresh();
+        }
+
         private static void ScrollToPendingSectionSoon()
         {
             if (pageRoot == null)
@@ -319,12 +329,17 @@ namespace AbstractPixel.SceneManagement.Editor
                 missing.style.marginTop = 4;
                 missing.style.marginBottom = 8;
                 setupCard.Add(missing);
-                setupCard.Add(new SceneSystemSetupView(_created => Refresh()));
-                if (SceneSystemOnboardingWindow.IsTurnedOff)
+                Button getStarted = EditorUI.Button("Get started", "Opens the setup window, which makes the settings asset.", SceneSystemOnboardingWindow.Open);
+                getStarted.style.alignSelf = Align.FlexStart;
+                setupCard.Add(getStarted);
+                // The setup window makes the asset; this page draws again once it exists.
+                EditorApplication.projectChanged -= RefreshOnceSetUp;
+                EditorApplication.projectChanged += RefreshOnceSetUp;
+                if (SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff)
                 {
                     HelpBox turnedOff = EditorUI.HelpBoxWithButton("The setup window is turned off for this project.", HelpBoxMessageType.Info, "Turn it back on", "The setup window opens by itself again while the project has no scene system settings asset.", () =>
                     {
-                        SceneSystemOnboardingWindow.IsTurnedOff = false;
+                        SceneSystemOnboardingAutoOpen.OpenOnce.IsTurnedOff = false;
                         Refresh();
                     });
                     turnedOff.style.marginTop = 8;
