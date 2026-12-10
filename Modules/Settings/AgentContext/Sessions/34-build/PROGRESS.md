@@ -66,3 +66,43 @@ Start size 117k (prompt + memory). Stopped at ~185k to leave room; Rows 3-5 not 
 Done: commit "34: row repeater steps one row" (SettingsRowRepeater only). Next: the flaky Gameplay Reset finding above,
 then Row 3 Rally exactly as Handover 1 says, Row 4 delete, Row 5 compile 6.3 + tests + lint.
 SettingsStrangerTest clone: fast-forward to the new commit (its copied SettingsRowRepeater.cs equals the commit).
+
+## Builder 3 (2026-12-10)
+Start size 115k. Stopped at 282k (over the ~200k stop) mid-diagnosis; clean state, debug patches removed.
+
+- Gameplay Reset stick: CAUSE NARROWED, NOT FIXED. Now reproduces every time with the KEYBOARD and Gameplay walked first
+  (`Nav34.Walk` arg `"first:Gameplay"`; kb 5/5 WRONG, pad 5/5 pass). Evidence (probe `SettingsStrangerTest/AgentScripts/Nav34Frames.cs`,
+  args `["kb", 2, false, ""]`, last arg = a MonoBehaviour type name to disable):
+  1. First keyboard press: device family changes, `DeviceFamilyVisibilityToggler`s swap Gameplay rows; that frame is slow (~150-350 ms).
+  2. AutoSpatialNavigation's 0.25 s poll (`StateEvaluationRoutine`) rebuilds: Gameplay Reset down = Back (correct).
+  3. Later in the SAME player-loop phase (between `Update.ScriptRunBehaviourUpdate`/`ScriptRunDelayedDynamicFrameRate` and
+     `ScriptRunDelayedTasks`) Reset's `selectOnDown` becomes the list's first Toggle (= the "loop" value, as if no down exit).
+  4. No `.navigation =` site in library or test project wrote it: all 6 sites (Links.cs 102/211/238, NestedLists 156,
+     TabController 229/248) were logged; every write said Back. No other writer found by grep (Assets has none).
+  5. Disabling `TabController` or `SettingsRowRepeater`: bug stays. Disabling `DeviceFamilyVisibilityToggler`: bug gone.
+  6. A fresh `BuildNavigation()` afterwards restores down = Back (`Nav34State.cs` shows before/after).
+  Player effect: on keyboard, after the first key press, Down from Reset wraps to the top instead of going to Back; Up from
+  Reset still works (probe's "stuck" = its own stop rule after the wrap). Gamepad unaffected.
+  Next steps: (a) check `SelectPartnerNextFrame` (toggler coroutine, same phase) and whatever OnSelect/OnDeselect handlers
+  the Gameplay rows have; (b) check whether the Reset that is written is the same instance the probe reads (4 Resets, one per
+  panel, all named "Reset To Defaults"); (c) likely fix whatever it is + have ASN rebuild after a device-family change.
+  Then rerun pad+kb walks 5x each (`first:Gameplay`).
+- Row 3 Rally: DONE except Play checks. Library clone at be0ebcfe, compiles (6.3, compilationFailed false). Switched by
+  `ProjectRallyShift/AgentScripts/Nav34SwitchToSpatial.cs`: LevelSelectionScene Stage1-5Buttons and Setting Panel root got
+  ASN VerticalList loop 1 autoSelect 0; Game Over Menu Buttons: old removed (had ASN already); SettingsMenu Display/Graphic/
+  Gameplay panels got ASN VerticalList loop 1 autoSelect 0 (they keep their AutoSelectUIOnEnable). SettingsMenu diff vs the
+  pre-ticket copy touches only those 3 components. GameManagment.prefab untouched by me.
+  NOT RUN: gamepad Play checks. Ready: scenarios in scratchpad were `nav34_settings` / `nav34_levelselect` (start mainMenu,
+  afterRun keep), then `run_script AgentScripts/Nav34Walk.cs --entry Nav34Walk.Walk --args '["pad", true, ""]'` for
+  Settings and `AgentScripts/Nav34Presses.cs --entry Nav34Presses.Run --args '["D,D,D,D,U"]'` for level select; Game Over
+  via `parity_gameover.json` steps up to RestartButton selected.
+  Left: `Assets/[1]Project/ProjectServices/Settings/SETTINGS_NAVIGATION_HANDOFF.md` still names AutoVerticalNavigation (doc).
+- Row 4: DONE, commit be0ebcfe (script, .meta, Deprecated folder .meta, DeprecatedNavigationTests + .meta; that test had the
+  only CS0618 pragma). Library grep outside AgentContext history: 0. Rally Assets grep: only the handoff doc above.
+- Row 5: 6.7 compile clean (only old Sample08Buttons CS0414). Rally 6.3 compiles. Tests NOT run this session.
+
+## Handover 3
+Next: finish the Gameplay Reset diagnosis (steps above), fix, 5x pad + 5x kb walks; Rally gamepad Play checks per menu;
+update the Rally handoff doc line; Core + Settings tests on 6.7; Rally warning count check.
+Uncommitted Rally (owner commits): LevelSelectionScene.unity, Game Over Menu .prefab, Setting Panel.prefab, SettingsMenu.prefab,
+submodule pointer (be0ebcfe), AgentScripts/Nav34*.cs probes. SettingsStrangerTest clone at be0ebcfe.
