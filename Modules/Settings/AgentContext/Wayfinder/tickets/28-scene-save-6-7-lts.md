@@ -1,0 +1,25 @@
+# 28: Scene system + Save System on Unity 6.7 LTS
+
+Owner request 2026-12-10. Same bar as ticket 27, for `Modules/SceneManagment`, `Modules/SceneTransitionSystem` and `Modules/SaveSystem`.
+
+## Do
+1. Use a 6.7 LTS project (`../SettingsStrangerTest` or `../GmStrangerTest`, fast-forward its library clone first; never the Lab's Unity 7 Editor). If the scene system needs its settings asset, set it up through the module's own setup, in a throwaway copy if it changes project files.
+2. List every console warning and compile warning from these modules on 6000.7.0f1 (and obsolete-API notes, `UAC*` analyzers).
+3. **Fix each warning for real.** Move to the new API. No `#pragma warning disable`, no `[Obsolete]` suppress, no `NoWarn`. Only if the real fix breaks the system: leave it, and write why in the ticket table.
+4. New API must keep 6.3 compiling: guard with `#if UNITY_6000_7_OR_NEWER` and keep a working 6.3 branch.
+5. Look for 6.7 changes these modules should adopt (scene loading, `EntityId` instead of instance IDs, `Object.FindObjectsByType` etc.). Port where the old way is deprecated.
+6. The 11 Save sample-guard failures (URP parts in Save samples): fix by removing URP parts from the samples (library samples must be graphics-free).
+7. Run Scene + Save EditMode and PlayMode tests, then use the samples in Play with real input (keyboard + gamepad): scene load, transitions, save/load.
+8. Code: readable, one type per file, ~400 lines, zero new warnings (`CODING_STANDARDS.md`).
+
+## Table (builder fills)
+| Warning / change | File | Fix | Proof |
+|---|---|---|---|
+| Compile warnings from Scene, Transitions, Save on 6000.7.0f1 | all 40 assemblies of the three modules (GmStrangerTest) | **None to fix**: a clean compile (`CleanBuildCache`) shows 0 warnings from these modules. The only 7 compile warnings are UAC0009 in Game Management (ticket 27's follow-up) | Console dump + Bee `tundra.log.json`: 7 x UAC0009, all `GameManagement/Runtime` |
+| Obsolete APIs (`FindObjectsByType` sort mode, instance IDs) | Relocation, SaveSystem editor | Already ported behind `UNITY_6000_7_OR_NEWER` (tickets 04, 27). No `GetInstanceID`/`InstanceIDToObject`/`FindObjectsOfType` left | grep, 0 compile warnings |
+| Save samples carry URP parts (10 guard failures) | Save samples 01 to 08 scenes, `Goblin.prefab` | Removed `UniversalAdditionalCameraData` x6, `UniversalAdditionalLightData` x4; URP `Lit.mat` x4 -> library Sample Default material; removed 4 stray `EmptyPrefab` objects (missing prefab, a save component each, test leftovers). YAML edit, no Unity re-save, so 6.3 opens them as before | `LibrarySamplesReferenceOnlyTheLibraryTests`: 192 of 193 pass on 6.7 (was 182) |
+| 11th guard failure (Settings Menu sample) | test project only | Not a library fault: the 6.7 Editor re-saved the clone's copy of the scene and added URP parts + TMP churn. Library file is clean; clone copy restored with `git checkout` | committed file has 0 URP guids |
+| **Not done** - toolbar picker button on 6.7 | `SceneManagement/Editor/ScenePicker/ScenePickerToolbarHint.cs` | `MainToolbar.OpenMainToolbarPicker` exists on 6.7 (dry-run compiles there), but the guard is `UNITY_7000_0_OR_NEWER`, so 6.7 shows the 6.3 tip. Change the 3 guards to `UNITY_6000_7_OR_NEWER` and the "Unity 7"/"6.3" wording; LOOK the setup window's last page and the Scene System page on 6.7 | next builder |
+
+## Added by owner
+9. BUILD test: Windows Development Build of the test project with a small test scene in its own Assets (samples never ship). Scene loads with transition; save, quit, relaunch, load, data back. Player.log clean. One BUILD row per system.
