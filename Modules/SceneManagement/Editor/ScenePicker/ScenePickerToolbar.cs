@@ -49,10 +49,6 @@ namespace AbstractPixel.SceneManagement.Editor
             return dropdown;
         }
 
-#if UNITY_7000_0_OR_NEWER
-        // Unity 7 extras for the button go here (session 5A, stage 9). The 6.3 picker above is complete without them.
-#endif
-
         /// <summary>What a click on the button runs; probes call it to test the real path.</summary>
         internal static void ShowPopupForProbe(Rect _buttonRect)
         {

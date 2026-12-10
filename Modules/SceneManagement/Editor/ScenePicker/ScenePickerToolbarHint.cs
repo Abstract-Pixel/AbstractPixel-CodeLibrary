@@ -1,6 +1,6 @@
 using AbstractPixel.Core.Editor.UI;
 using UnityEngine.UIElements;
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
 using UnityEditor.Toolbars;
 #endif
 
@@ -8,8 +8,8 @@ namespace AbstractPixel.SceneManagement.Editor
 {
     /// <summary>
     /// "Show the scene picker in the toolbar" (decision 13), for the setup window and the Scene System page. Unity
-    /// hides a new toolbar element until the user ticks it. Unity 7 can open its own toolbar picker filtered to the
-    /// scene picker; Unity 6.3 cannot, so it shows one line saying where to tick it.
+    /// hides a new toolbar element until the user ticks it. Unity 6.7 and newer can open its own toolbar picker
+    /// filtered to the scene picker; Unity 6.3 cannot, so it shows one line saying where to tick it.
     /// </summary>
     public static class ScenePickerToolbarHint
     {
@@ -18,12 +18,12 @@ namespace AbstractPixel.SceneManagement.Editor
         public const string Unity6Hint = "Right-click an empty part of Unity's toolbar, or open its More (⋮) menu, then tick Scene picker.";
         public const string Unity6CenteredHint = "Tip: the scene picker opens any scene or group from Unity's toolbar. " + Unity6Hint;
 
-        /// <summary>True where Unity can open its toolbar picker for us (Unity 7).</summary>
+        /// <summary>True where Unity can open its toolbar picker for us (Unity 6.7 and newer).</summary>
         public static bool CanOpenToolbarPicker
         {
             get
             {
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
                 return true;
 #else
                 return false;
@@ -31,15 +31,15 @@ namespace AbstractPixel.SceneManagement.Editor
             }
         }
 
-        /// <summary>Opens Unity's toolbar picker filtered to the scene picker. Does nothing before Unity 7.</summary>
+        /// <summary>Opens Unity's toolbar picker filtered to the scene picker. Does nothing before Unity 6.7.</summary>
         public static void OpenToolbarPicker()
         {
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
             MainToolbar.OpenMainToolbarPicker(MainToolbar.PickerMode.ToolbarElements, PickerSearch);
 #endif
         }
 
-        /// <summary>For a centred page such as the setup window's last one: the button on Unity 7, a centred tip on 6.3.</summary>
+        /// <summary>For a centred page such as the setup window's last one: the button on Unity 6.7 and newer, a centred tip on 6.3.</summary>
         public static VisualElement Centered()
         {
             if (CanOpenToolbarPicker)
@@ -56,7 +56,7 @@ namespace AbstractPixel.SceneManagement.Editor
             return hint;
         }
 
-        /// <summary>"Scene picker   [Show the scene picker in the toolbar]" on Unity 7, or the one-line hint on 6.3.</summary>
+        /// <summary>"Scene picker   [Show the scene picker in the toolbar]" on Unity 6.7 and newer, or the one-line hint on 6.3.</summary>
         public static VisualElement Row()
         {
             VisualElement row = EditorUI.Row();
@@ -75,7 +75,7 @@ namespace AbstractPixel.SceneManagement.Editor
             Label hint = EditorUI.Hint(Unity6Hint);
             hint.style.flexShrink = 1;
             hint.style.whiteSpace = WhiteSpace.Normal;
-            hint.tooltip = "Unity hides a new toolbar element until you tick it. Unity 7 adds a button here that does it for you.";
+            hint.tooltip = "Unity hides a new toolbar element until you tick it. Unity 6.7 and newer add a button here that does it for you.";
             row.Add(hint);
             return row;
         }

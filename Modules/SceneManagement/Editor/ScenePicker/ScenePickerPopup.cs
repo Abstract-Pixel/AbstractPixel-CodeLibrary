@@ -70,10 +70,6 @@ namespace AbstractPixel.SceneManagement.Editor
             return new Vector2(Width, ChromeHeight + MostVisibleRows * RowHeight + NextRowPeek);
         }
 
-#if UNITY_7000_0_OR_NEWER
-        // Unity 7 extras for the popup go here (session 5A, stage 9). The 6.3 popup is complete without them.
-#endif
-
         public override void OnOpen()
         {
             IsOpen = true;
