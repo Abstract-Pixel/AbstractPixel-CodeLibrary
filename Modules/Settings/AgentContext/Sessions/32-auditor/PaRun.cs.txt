@@ -1,0 +1,49 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+public static class PaRun
+{
+    static Type Find(string _name) { return AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(_name)).FirstOrDefault(x => x != null); }
+    public static string Run(string _outPath)
+    {
+        Type paramsType = Find("Unity.ProjectAuditor.Editor.AnalysisParams");
+        Type flagsType = Find("Unity.ProjectAuditor.Editor.CodeAnalysisFlags");
+        Type auditorType = Find("Unity.ProjectAuditor.Editor.ProjectAuditor");
+        object ap = Activator.CreateInstance(paramsType, new object[] { true });
+        FieldInfo flagsField = paramsType.GetField("CodeAnalysisFlags");
+        object wrapper = flagsField.GetValue(ap);
+        object flags = Enum.Parse(flagsType, "Player, Editor, Tests, Packages");
+        if (wrapper.GetType() == flagsType) { flagsField.SetValue(ap, flags); }
+        else
+        {
+            object w = Activator.CreateInstance(wrapper.GetType(), new object[] { flags });
+            flagsField.SetValue(ap, w);
+        }
+        string[] asms = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetName().Name).Where(n => n.StartsWith("AbstractPixel.Settings")).ToArray();
+        paramsType.GetField("AssemblyNames").SetValue(ap, asms);
+        object auditor = Activator.CreateInstance(auditorType);
+        MethodInfo audit = auditorType.GetMethod("Audit", new[] { paramsType, Find("Unity.ProjectAuditor.Editor.IProgress") });
+        object report = audit.Invoke(auditor, new object[] { ap, null });
+        IEnumerable all = (IEnumerable)report.GetType().GetMethod("GetAllIssues").Invoke(report, null);
+        StringBuilder sb = new StringBuilder();
+        int total = 0; int settings = 0;
+        foreach (object item in all)
+        {
+            Type it = item.GetType();
+            bool isIssue = (bool)it.GetMethod("IsIssue").Invoke(item, null);
+            if (!isIssue) { continue; }
+            total++;
+            string path = (string)it.GetProperty("RelativePath").GetValue(item);
+            if (path == null || !path.Contains("Modules/Settings")) { continue; }
+            settings++;
+            sb.Append(it.GetProperty("Id").GetValue(item)).Append('\t').Append(it.GetProperty("Category").GetValue(item)).Append('\t')
+              .Append(it.GetProperty("Severity").GetValue(item)).Append('\t').Append(path).Append(':').Append(it.GetProperty("Line").GetValue(item))
+              .Append('\t').Append(it.GetProperty("Description").GetValue(item)).Append('\n');
+        }
+        File.WriteAllText(_outPath, sb.ToString());
+        return "flags=" + flagsField.GetValue(ap) + " asms=" + string.Join(",", asms) + " totalIssues=" + total + " settingsIssues=" + settings;
+    }
+}

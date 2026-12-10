@@ -1,0 +1,141 @@
+PAC1000	Code	Moderate	Editor/Copy/NewSettingCopier.cs:38	'System.Linq.Enumerable.FirstOrDefault' usage
+PAC1000	Code	Moderate	Editor/Copy/NewSettingJob.cs:43	'System.Linq.Enumerable.FirstOrDefault' usage
+PAC0231	Code	Moderate	Editor/Copy/NewSettingJob.cs:60	'UnityEngine.Object.name' usage
+PAC0192	Code	Info	Editor/Copy/NewSettingJob.cs:60	Use of Debug.Log in 'FinishIfPending'
+PAC1000	Code	Moderate	Editor/Copy/RegistryCopier.cs:20	'System.Linq.Enumerable.Contains' usage
+PAC0193	Code	Info	Editor/Copy/Window/MakeCopyRunner.cs:36	Use of Debug.LogWarning in 'Run'
+PAC0192	Code	Info	Editor/Copy/Window/MakeCopyRunner.cs:40	Use of Debug.Log in 'Run'
+PAC0192	Code	Info	Editor/Copy/Window/MakeCopyRunner.cs:50	Use of Debug.Log in 'RunSetting'
+PAC0192	Code	Info	Editor/Copy/Window/MakeCopyRunner.cs:56	Use of Debug.Log in 'RunSetting'
+PAC0232	Code	Moderate	Editor/GameCopy/GameCopyMaker.cs:85	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0231	Code	Moderate	Editor/GameCopy/GameCopyMenu.cs:45	'UnityEngine.Object.name' usage
+PAC0224	Code	Moderate	Editor/Menu/DeviceRowSetup.cs:46	'UnityEngine.Object.Instantiate<UnityEngine.GameObject>' usage
+PAC0026	Code	Moderate	Editor/Menu/DeviceRowSetup.cs:60	'UnityEngine.Component.GetComponentsInChildren<UnityEngine.MonoBehaviour>' usage
+PAC0193	Code	Info	Editor/Menu/RowFiller.cs:41	Use of Debug.LogWarning in 'Fill'
+PAC0026	Code	Moderate	Editor/Menu/RowFiller.cs:57	'UnityEngine.Component.GetComponentsInChildren<AbstractPixel.Settings.TabPanel>' usage
+PAC0026	Code	Moderate	Editor/Menu/RowFiller.cs:101	'UnityEngine.Component.GetComponentsInChildren<AbstractPixel.Settings.TabPanel>' usage
+PAC0026	Code	Moderate	Editor/Menu/RowFiller.cs:108	'UnityEngine.Component.GetComponentsInChildren<AbstractPixel.Settings.ISettingUIBinding>' usage
+PAC0231	Code	Moderate	Editor/Menu/RowFiller.cs:114	'UnityEngine.Object.name' usage
+PAC0231	Code	Moderate	Editor/Menu/RowFiller.cs:114	'UnityEngine.Object.name' usage
+PAC0026	Code	Moderate	Editor/Menu/RowFiller.cs:176	'UnityEngine.Component.GetComponentsInChildren<AbstractPixel.Settings.ISettingUIBinding>' usage
+PAC0026	Code	Moderate	Editor/Menu/RowFiller.cs:198	'UnityEngine.Component.GetComponentsInChildren<AbstractPixel.Settings.ISettingUIBinding>' usage
+PAC0026	Code	Moderate	Editor/Menu/RowFiller.cs:213	'UnityEngine.Component.GetComponentsInChildren<AbstractPixel.Settings.ISettingUIBinding>' usage
+PAC0224	Code	Moderate	Editor/Menu/RowFiller.cs:254	'UnityEngine.Object.Instantiate<UnityEngine.GameObject>' usage
+PAC0194	Code	Moderate	Editor/Menu/RowFiller.cs:273	'AutoVerticalNavigation' is obsolete: 'Use AutoSpatialNavigation. It moves in every direction, into the tab bar and between columns. Add it to the menu root and remove this component; scenes that still use this one keep working.'
+PAC0224	Code	Moderate	Editor/Menu/SubheadingSetup.cs:37	'UnityEngine.Object.Instantiate<UnityEngine.GameObject>' usage
+PAC0225	Code	Moderate	Editor/Menu/SubheadingSetup.cs:43	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.SettingsSubheading>' usage
+PAC0231	Code	Moderate	Editor/Menu/TabPanelInspector.cs:27	'UnityEngine.Object.name' usage
+PAC0231	Code	Moderate	Editor/Menu/TabPanelInspector.cs:38	'UnityEngine.Object.name' usage
+PAC0193	Code	Info	Editor/Menu/TabPanelInspector.cs:38	Use of Debug.LogWarning in 'FillRows'
+PAC0231	Code	Moderate	Editor/Menu/TabPanelInspector.cs:43	'UnityEngine.Object.name' usage
+PAC0192	Code	Info	Editor/Menu/TabPanelInspector.cs:43	Use of Debug.Log in 'FillRows'
+PAC0231	Code	Moderate	Editor/Menu/TabPanelInspector.cs:48	'UnityEngine.Object.name' usage
+PAC0192	Code	Info	Editor/Menu/TabPanelInspector.cs:48	Use of Debug.Log in 'FillRows'
+PAC0231	Code	Moderate	Editor/Onboarding/Picker/SettingsPicker.cs:113	'UnityEngine.Object.name' usage
+PAC0232	Code	Moderate	Editor/Onboarding/SettingsNeighbours.cs:41	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0193	Code	Info	Editor/PreloadedRegistryRepair.cs:56	Use of Debug.LogWarning in 'OnPreprocessBuild'
+PAC0231	Code	Moderate	Editor/SceneSetup/MissingPart.cs:31	'UnityEngine.Object.name' usage
+PAC0231	Code	Moderate	Editor/SceneSetup/MissingPart.cs:31	'UnityEngine.Object.name' usage
+PAC0193	Code	Info	Editor/SceneSetup/SceneSetupOnSave.cs:38	Use of Debug.LogWarning in 'OnSceneSaving'
+PAC0028	Code	Moderate	Editor/SceneSetup/SceneSetupPlan.cs:119	'UnityEngine.GameObject.GetComponentsInChildren' usage
+PAC0028	Code	Moderate	Editor/SceneSetup/SceneSetupPlan.cs:131	'UnityEngine.GameObject.GetComponentsInChildren<UnityEngine.Camera>' usage
+PAC0193	Code	Info	Editor/SceneSetup/SceneSetupRunner.cs:38	Use of Debug.LogWarning in 'SetUpOpenScene'
+PAC0193	Code	Info	Editor/SceneSetup/SceneSetupRunner.cs:44	Use of Debug.LogWarning in 'SetUpOpenScene'
+PAC0192	Code	Info	Editor/SceneSetup/SceneSetupRunner.cs:89	Use of Debug.Log in 'Report'
+PAC0192	Code	Info	Editor/SceneSetup/SceneSetupRunner.cs:93	Use of Debug.Log in 'Report'
+PAC0193	Code	Info	Editor/SceneSetup/SceneSetupRunner.cs:97	Use of Debug.LogWarning in 'Report'
+PAC0231	Code	Moderate	Editor/SettingsPage/List/Add/SettingsRegistryEditing.cs:42	'UnityEngine.Object.name' usage
+PAC0193	Code	Info	Editor/SettingsPage/List/Add/SettingsRegistryEditing.cs:42	Use of Debug.LogWarning in 'Add'
+PAC0192	Code	Info	Editor/SettingsPage/List/Row/SettingMoreMenu.cs:44	Use of Debug.Log in 'EditSavedFile'
+PAC0231	Code	Moderate	Editor/SettingsPage/List/SettingsListCard.cs:183	'UnityEngine.Object.name' usage
+PAC0231	Code	Moderate	Editor/SettingsPage/Menus/MenusCard.cs:82	'UnityEngine.Object.name' usage
+PAC0192	Code	Info	Editor/SettingsPage/Menus/MenusCard.cs:106	Use of Debug.Log in 'FixInPrefabMode'
+PAC0231	Code	Moderate	Editor/SettingsPage/Menus/MenusCard.cs:118	'UnityEngine.Object.name' usage
+PAC0231	Code	Moderate	Editor/SettingsPage/Menus/MenusCard.cs:118	'UnityEngine.Object.name' usage
+PAC0232	Code	Moderate	Editor/SettingsPage/Menus/SettingsMenuFinder.cs:33	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0028	Code	Moderate	Editor/SettingsPage/Menus/SettingsMenuFinder.cs:38	'UnityEngine.GameObject.GetComponentsInChildren<AbstractPixel.Settings.TabController>' usage
+PAC0193	Code	Info	Editor/SettingsPage/Opened/CurrentValueRow.cs:121	Use of Debug.LogWarning in 'WriteToGame'
+PAC0232	Code	Moderate	Editor/SettingsPage/Opened/OpenedSettingButtons.cs:60	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0231	Code	Moderate	Editor/SettingsPage/Opened/OpenedSettingButtons.cs:64	'UnityEngine.Object.name' usage
+PAC0231	Code	Moderate	Editor/SettingsPage/Opened/OpenedSettingView.cs:28	'UnityEngine.Object.name' usage
+PAC0162	Code	Moderate	Editor/SettingsPage/Opened/Preset/QualityHeader.cs:22	'UnityEngine.QualitySettings.names' usage
+PAC0162	Code	Moderate	Editor/SettingsPage/Opened/Preset/QualityHeader.cs:33	'UnityEngine.QualitySettings.names' usage
+PAC0162	Code	Moderate	Editor/SettingsPage/Opened/Preset/QualityHeader.cs:35	'UnityEngine.QualitySettings.names' usage
+PAC0162	Code	Moderate	Editor/SettingsPage/Opened/Preset/QualityHeader.cs:40	'UnityEngine.QualitySettings.names' usage
+PAC0192	Code	Info	Editor/SettingsPage/OwnLookCard.cs:115	Use of Debug.Log in 'FillEveryTab'
+PAC0192	Code	Info	Editor/SettingsPage/SetupCard.cs:79	Use of Debug.Log in 'ShowUltraResult'
+PAC0193	Code	Info	Editor/SettingsRegistryLookup.cs:34	Use of Debug.LogWarning in 'Find'
+PAC0232	Code	Moderate	Editor/SettingsRegistryLookup.cs:54	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0162	Code	Moderate	Editor/Ultra/UltraQualityLevel.cs:21	'UnityEngine.QualitySettings.names' usage
+PAC0162	Code	Moderate	Editor/Ultra/UltraQualityLevel.cs:38	'UnityEngine.QualitySettings.names' usage
+PAC0026	Code	Moderate	Tests/EditMode/GameCopy/ControlsTabTests.cs:42	'UnityEngine.Component.GetComponentsInChildren<AbstractPixel.Settings.ISettingUIBinding>' usage
+PAC0231	Code	Moderate	Tests/EditMode/GameCopy/ControlsTabTests.cs:56	'UnityEngine.Object.name' usage
+PAC0028	Code	Moderate	Tests/EditMode/GameCopy/ControlsTabTests.cs:68	'UnityEngine.GameObject.GetComponentsInChildren<AbstractPixel.Settings.TabPanel>' usage
+PAC0232	Code	Moderate	Tests/EditMode/GameCopy/GameCopyFinderTests.cs:62	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0232	Code	Moderate	Tests/EditMode/GameCopy/GameCopyMakerTests.cs:81	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0232	Code	Moderate	Tests/EditMode/GameCopy/GameCopyMakerTests.cs:87	'UnityEditor.AssetDatabase.FindAssets' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:33	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.SettingsMenuRows>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:35	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.FloatSettingUISlider>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:36	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.BoolSettingUI>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:37	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.DropdownSettingUI>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:42	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.TabPanel>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:47	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.ResetCategoryButton>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:115	'UnityEngine.GameObject.AddComponent<UnityEngine.RectTransform>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:116	'UnityEngine.GameObject.AddComponent<UnityEngine.UI.ScrollRect>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:119	'UnityEngine.GameObject.AddComponent<UnityEngine.RectTransform>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:133	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.TabPanel>' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:139	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.TabPanel>' usage
+PAC0231	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:145	'UnityEngine.Object.name' usage
+PAC0225	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:159	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.TabPanel>' usage
+PAC0231	Code	Moderate	Tests/EditMode/GameCopy/RowFillerTests.cs:175	'UnityEngine.Object.name' usage
+PAC0225	Code	Moderate	Tests/EditMode/Hardening/CodeReadFixTests.cs:183	'UnityEngine.GameObject.AddComponent<UnityEngine.Rendering.Volume>' usage
+PAC0224	Code	Moderate	Tests/EditMode/Onboarding/SettingsMenuChoicesTests.cs:18	'UnityEngine.Object.Instantiate<UnityEngine.GameObject>' usage
+PAC0224	Code	Moderate	Tests/EditMode/Onboarding/SettingsPickerTests.cs:20	'UnityEngine.Object.Instantiate<AbstractPixel.Settings.SettingsRegistry>' usage
+PAC0231	Code	Moderate	Tests/EditMode/SceneSetup/SceneSetupTests.cs:53	'UnityEngine.Object.name' usage
+PAC0225	Code	Moderate	Tests/EditMode/SettingsPage/Menus/MenuNavigationCheckTests.cs:34	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.TabController>' usage
+PAC0225	Code	Moderate	Tests/EditMode/SettingsPage/Menus/MenuNavigationCheckTests.cs:47	'UnityEngine.GameObject.AddComponent<AbstractPixel.Core.UI.AutoSpatialNavigation>' usage
+PAC0225	Code	Moderate	Tests/EditMode/SettingsPage/Menus/MenuNavigationCheckTests.cs:58	'UnityEngine.GameObject.AddComponent<AbstractPixel.Core.UI.AutoSpatialNavigation>' usage
+PAC0225	Code	Moderate	Tests/EditMode/SettingsPage/Menus/MenuNavigationCheckTests.cs:67	'UnityEngine.GameObject.AddComponent<AbstractPixel.Core.UI.AutoVerticalNavigation>' usage
+PAC0225	Code	Moderate	Tests/EditMode/SettingsPage/Menus/MenuNavigationCheckTests.cs:76	'UnityEngine.GameObject.AddComponent<AbstractPixel.Core.UI.AutoVerticalNavigation>' usage
+PAC0225	Code	Moderate	Tests/EditMode/SettingsPage/Menus/MenuNavigationCheckTests.cs:88	'UnityEngine.GameObject.AddComponent<AbstractPixel.Core.UI.AutoSpatialNavigation>' usage
+PAC0028	Code	Moderate	Tests/EditMode/SettingsPage/Menus/MenuNavigationCheckTests.cs:92	'UnityEngine.GameObject.GetComponentsInChildren<AbstractPixel.Core.UI.AutoSpatialNavigation>' usage
+PAC0192	Code	Info	Tests/EditMode/Documentation/ApiExamples/Daily/ChangeLogger.cs:21	Use of Debug.Log in 'LogChange'
+PAC0192	Code	Info	Tests/EditMode/Documentation/ApiExamples/Daily/FovListener.cs:21	Use of Debug.Log in 'ShowFov'
+PAC0192	Code	Info	Tests/EditMode/Documentation/ApiExamples/Daily/RegistryReport.cs:15	Use of Debug.Log in 'Start'
+PAC0192	Code	Info	Tests/EditMode/Documentation/ApiExamples/Daily/ShowHintsSetting.cs:17	Use of Debug.Log in 'Apply'
+PAC0192	Code	Info	Tests/EditMode/Documentation/ApiExamples/MenuAndEditor/AddFovToRegistry.cs:13	Use of Debug.Log in 'Run'
+PAC0192	Code	Info	Tests/EditMode/Documentation/ApiExamples/Daily/MuteButton.cs:16	Use of Debug.Log in '<LogVolumeWhenReady>b__1_0'
+PAC2006	Code	Info	Runtime/BackEnd/DataTypes/OptionsSetting.cs:67	'Object' array allocation
+PAC0231	Code	Moderate	Runtime/Core/SettingsCatalog.cs:29	'UnityEngine.Object.name' usage
+PAC0004	Code	Moderate	Runtime/Core/SettingsRegistrySource.cs:32	'UnityEngine.Resources.FindObjectsOfTypeAll<AbstractPixel.Settings.SettingsRegistry>' usage
+PAC0225	Code	Moderate	Runtime/Core/SettingsRunner.cs:17	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.SettingsRunner>' usage
+PAC0193	Code	Info	Runtime/Core/SettingsSaveAdapter.cs:62	Use of Debug.LogWarning in 'EditSavedSettingsFile'
+PAC0193	Code	Info	Runtime/Core/SettingsSaveAdapter.cs:80	Use of Debug.LogWarning in 'EditSavedSettingsFile'
+PAC0231	Code	Moderate	Runtime/Implementations/AudioSettings/AudioVolumeSetting.cs:92	'UnityEngine.Object.name' usage
+PAC0225	Code	Moderate	Runtime/Implementations/DisplaySettings/FpsCounter/FpsCounterOverlay.cs:72	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.FpsCounterOverlay>' usage
+PAC0225	Code	Moderate	Runtime/Implementations/DisplaySettings/FpsCounter/FpsCounterOverlay.cs:81	'UnityEngine.GameObject.AddComponent<TMPro.TextMeshProUGUI>' usage
+PAC0157	Code	Moderate	Runtime/Implementations/DisplaySettings/ResolutionSetting.cs:28	'UnityEngine.Screen.resolutions' usage
+PAC0162	Code	Moderate	Runtime/Implementations/GraphicsSetting/GraphicsPresetSetting/GraphicsPresetSetting.cs:46	'UnityEngine.QualitySettings.names' usage
+PAC0185	Code	Moderate	Runtime/Implementations/GraphicsSetting/TerrainQuality/TerrainQualitySetting.cs:27	'UnityEngine.Terrain.activeTerrains' usage
+PAC0231	Code	Moderate	Runtime/PictureVolume/LocalVolumeOffsets.cs:115	'UnityEngine.Object.name' usage
+PAC0225	Code	Moderate	Runtime/PictureVolume/LocalVolumeOffsets.cs:119	'UnityEngine.GameObject.AddComponent<UnityEngine.Rendering.Volume>' usage
+PAC0225	Code	Moderate	Runtime/PictureVolume/SettingsVolume.cs:75	'UnityEngine.GameObject.AddComponent<UnityEngine.Rendering.Volume>' usage
+PAC0026	Code	Moderate	Runtime/UI/Menu/SettingsMenuOpener.cs:63	'UnityEngine.Component.GetComponentsInChildren<UnityEngine.UI.GraphicRaycaster>' usage
+PAC0231	Code	Moderate	Runtime/UI/Menu/SettingsMenuOpener.cs:122	'UnityEngine.Object.name' usage
+PAC0028	Code	Moderate	Runtime/UI/Menu/SettingsMenuOpener.cs:168	'UnityEngine.GameObject.GetComponentsInChildren<UnityEngine.UI.Selectable>' usage
+PAC0026	Code	Moderate	Runtime/UI/Navigation/SettingsRowRepeater.cs:210	'UnityEngine.Component.GetComponentsInChildren<AbstractPixel.Settings.TabPanel>' usage
+PAC0026	Code	Moderate	Runtime/UI/Navigation/SettingsRowRepeater.cs:219	'UnityEngine.Component.GetComponentsInChildren<UnityEngine.UI.Selectable>' usage
+PAC0231	Code	Moderate	Runtime/UI/Navigation/TabController.cs:109	'UnityEngine.Object.name' usage
+PAC0231	Code	Moderate	Runtime/UI/Navigation/TabController.cs:111	'UnityEngine.Object.name' usage
+PAC0026	Code	Moderate	Runtime/UI/Navigation/TabController.cs:206	'UnityEngine.Component.GetComponentsInChildren<AbstractPixel.Core.UI.StayInLineOnLeftRight>' usage
+PAC0194	Code	Moderate	Runtime/UI/Navigation/TabController.cs:223	'AutoVerticalNavigation' is obsolete: 'Use AutoSpatialNavigation. It moves in every direction, into the tab bar and between columns. Add it to the menu root and remove this component; scenes that still use this one keep working.'
+PAC0026	Code	Moderate	Runtime/UI/Navigation/TabPanel.cs:159	'UnityEngine.Component.GetComponentsInChildren<UnityEngine.UI.Selectable>' usage
+PAC0231	Code	Moderate	Runtime/UI/UIImplementations/AbstractSettingUI.cs:77	'UnityEngine.Object.name' usage
+PAC0231	Code	Moderate	Runtime/UI/UIImplementations/AbstractSettingUI.cs:81	'UnityEngine.Object.name' usage
+PAC0231	Code	Moderate	Runtime/SettingAppliers/FOVSettingApplier.cs:26	'UnityEngine.Object.name' usage
+PAC0026	Code	Moderate	Runtime/UI/Navigation/DeviceFamilyVisibilityToggler.cs:70	'UnityEngine.Component.GetComponentsInChildren<UnityEngine.UI.Selectable>' usage
+PAC0225	Code	Moderate	Tests/PlayMode/SettingsMenuOpenerTests.cs:34	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.SettingsMenuOpener>' usage
+PAC0057	Code	Moderate	Tests/PlayMode/SettingsMenuOpenerTests.cs:56	'UnityEngine.Component.SendMessage' usage
+PAC0225	Code	Moderate	Tests/PlayMode/TabPanelVisibilityTests.cs:84	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.TabController>' usage
+PAC0225	Code	Moderate	Tests/PlayMode/TabPanelVisibilityTests.cs:98	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.TabButton>' usage
+PAC0225	Code	Moderate	Tests/PlayMode/TabPanelVisibilityTests.cs:104	'UnityEngine.GameObject.AddComponent<AbstractPixel.Settings.TabPanel>' usage
