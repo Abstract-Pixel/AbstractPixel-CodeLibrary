@@ -37,3 +37,32 @@ Deprecated folder .meta, Core/Tests/Editor/DeprecatedNavigationTests.cs(+.meta).
 (grep shows only that test). Grep library + Rally Assets for name and GUID: zero. Point Rally's clone at that commit too.
 
 Open findings: none failing. Uncommitted: none of mine (library has other sessions' dirty files; untouched).
+
+## Builder 2 (2026-12-10)
+Start size 117k (prompt + memory). Stopped at ~185k to leave room; Rows 3-5 not started.
+
+- Row 2 PLAY in ../SettingsStrangerTest (6.7), probe `SettingsStrangerTest/AgentScripts/Nav34.cs`
+  (`unity command script run --file AgentScripts/Nav34.cs --entry Nav34.Walk --args '["pad", false, ""]' --timeout 400`;
+  "kb" for keyboard; `true, "Display"` for a step trace of one tab). It shows the menu's Content (the sample opens it from a
+  GM state), selects each tab button, presses Down until it comes back to the tab button, then Up from Back to the tab.
+  `Nav34Links.cs` dumps the shown tab's Up/Down links.
+  - FOUND + FIXED: every press moved TWO rows (pad and keys). `SettingsRowRepeater.WrapIfStuck` took the selection at
+    the press frame; when Unity's module ran first that frame it was already the moved-to row, so next frame looked
+    "stuck" and stepped again. Now it uses last frame's selection. Before/after traces: Display Down went
+    Res>Screen skipped every other row; after: all 10 rows one by one. ctx 177k
+  - After the fix: Display 10/10, Graphics 12/12, Audio 6/6, Controls 0/0 rows, pad and keyboard: every row reached,
+    0 rows out of view, Up from the top row lands on the SHOWN tab button, Back Down goes to the shown tab.
+  - OPEN (flaky, 2 of 5 runs): Gameplay tab, when it is the FIRST tab walked in a run: Down reaches Reset To Defaults,
+    then Reset does not move Down (to Back) or Up for ~1 s. Walked alone it passes, and the link dump right after shows
+    Reset up=Slider down=Back. Guess: an AutoSpatialNavigation rebuild (tab switch from Audio, or the list scrolling)
+    leaves Reset without links for a moment, or skips it while it is outside the viewport. Next step: in Play, select
+    Audio tab, then Gameplay tab, Down x6 quickly, dump Reset's navigation every frame for 1 s.
+  - Note: test devices must be removed and re-added each run (a device kept from an earlier Play session gets no UI input).
+- Tests on 6.7 (SettingsStrangerTest, clone + copied SettingsRowRepeater.cs): Settings 311/311, Core 40/40, 0 CS warnings.
+  Play-mode assembly run returned no results (not checked).
+- Lint: 1 old error, `Runtime/UI/Navigation` has 9 scripts (limit 8); it had 9 before this ticket, nothing added.
+
+## Handover 2
+Done: commit "34: row repeater steps one row" (SettingsRowRepeater only). Next: the flaky Gameplay Reset finding above,
+then Row 3 Rally exactly as Handover 1 says, Row 4 delete, Row 5 compile 6.3 + tests + lint.
+SettingsStrangerTest clone: fast-forward to the new commit (its copied SettingsRowRepeater.cs equals the commit).

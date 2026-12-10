@@ -41,6 +41,7 @@ namespace AbstractPixel.Settings
         private AxisEventData moveEvent = null;
         private Vector2Int heldDirection = Vector2Int.zero;
         private GameObject selectedAtPress = null;
+        private GameObject selectedLastFrame = null;
         private bool checkWrapNextFrame = false;
         private InputSystemUIInputModule suppressedModule = null;
         private float savedRepeatDelay = 0f;
@@ -67,6 +68,7 @@ namespace AbstractPixel.Settings
             {
                 StopHold();
                 RestoreUnityRepeat();
+                selectedLastFrame = eventSystem != null ? eventSystem.currentSelectedGameObject : null;
                 return;
             }
 
@@ -75,7 +77,7 @@ namespace AbstractPixel.Settings
             Vector2Int direction = ReadSingleDirection();
             if (direction != heldDirection)
             {
-                StartHold(direction, eventSystem);
+                StartHold(direction);
             }
 
             if (checkWrapNextFrame && registry.WrapRows)
@@ -92,6 +94,7 @@ namespace AbstractPixel.Settings
             {
                 MoveSideways(heldDirection.x, eventSystem);
             }
+            selectedLastFrame = eventSystem.currentSelectedGameObject;
         }
 
         // A diagonal counts as nothing: it is neither a row move nor a slider move.
@@ -105,14 +108,16 @@ namespace AbstractPixel.Settings
             return direction;
         }
 
-        private void StartHold(Vector2Int _direction, EventSystem _eventSystem)
+        private void StartHold(Vector2Int _direction)
         {
             StopHold();
             heldDirection = _direction;
             if (_direction.y != 0)
             {
                 verticalTimer.Press(Time.unscaledTime);
-                selectedAtPress = _eventSystem.currentSelectedGameObject;
+                // Last frame's selection, not this frame's: Unity's own move may already have run this frame,
+                // and taking the moved-to row here would read as "did not move" and step a second time.
+                selectedAtPress = selectedLastFrame;
                 checkWrapNextFrame = true;
             }
             if (_direction.x != 0)
