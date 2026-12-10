@@ -17,6 +17,7 @@ namespace AbstractPixel.Core.UI
         }
 
         private GameObject lastRevealedSelection;
+        private readonly Vector3[] cornersBuffer = new Vector3[4];
 
         // LateUpdate runs after the EventSystem moved the selection this frame, so the item is shown in the same frame.
         private void LateUpdate()
@@ -166,13 +167,17 @@ namespace AbstractPixel.Core.UI
             return loopNavigation ? _otherEnd : null;
         }
 
+        // At least one pixel wide and tall, so a zero-size control still has a direction to search from.
         private Rect ScreenRectOf(RectTransform _rectTransform)
         {
-            Vector3[] corners = new Vector3[4];
-            _rectTransform.GetWorldCorners(corners);
-            Vector2 p0 = RectTransformUtility.WorldToScreenPoint(targetCamera, corners[0]);
-            Vector2 p2 = RectTransformUtility.WorldToScreenPoint(targetCamera, corners[2]);
-            return Rect.MinMaxRect(Mathf.Min(p0.x, p2.x), Mathf.Min(p0.y, p2.y), Mathf.Max(p0.x, p2.x), Mathf.Max(p0.y, p2.y));
+            _rectTransform.GetWorldCorners(cornersBuffer);
+            Vector2 p0 = RectTransformUtility.WorldToScreenPoint(targetCamera, cornersBuffer[0]);
+            Vector2 p2 = RectTransformUtility.WorldToScreenPoint(targetCamera, cornersBuffer[2]);
+            float xMin = Mathf.Min(p0.x, p2.x);
+            float yMin = Mathf.Min(p0.y, p2.y);
+            float width = Mathf.Max(1.0f, Mathf.Max(p0.x, p2.x) - xMin);
+            float height = Mathf.Max(1.0f, Mathf.Max(p0.y, p2.y) - yMin);
+            return new Rect(xMin, yMin, width, height);
         }
     }
 }

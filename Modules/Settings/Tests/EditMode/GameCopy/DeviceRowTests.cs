@@ -65,6 +65,19 @@ namespace AbstractPixel.Settings.Tests
             Assert.AreEqual(2, panel.GetComponents<DeviceFamilyVisibilityToggler>().Length);
         }
 
+        // Fill Rows deletes a Row and makes it again; the toggler of the deleted Row is left with no target.
+        [Test]
+        public void RowMadeAgain_LeavesNoEmptyToggler()
+        {
+            UnityEngine.Object.DestroyImmediate(mouseRow);
+            mouseRow = new GameObject("MouseRow");
+            mouseRow.transform.SetParent(panel.transform);
+
+            DeviceRowSetup.Show(panel.transform, mouseRow, false);
+
+            Assert.AreEqual(2, panel.GetComponents<DeviceFamilyVisibilityToggler>().Length);
+        }
+
         [Test]
         public void ClosestRow_ByHeight()
         {

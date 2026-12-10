@@ -132,3 +132,26 @@ submodule pointer (be0ebcfe), AgentScripts/Nav34*.cs probes. SettingsStrangerTes
 - Seen, not changed: the test project's `Settings Menu.prefab` Gameplay panel carries 30 togglers, 24 with no target.
   They were left by repeated Fill Rows (`DeviceRowSetup.Show` adds a new toggler when the old Row was deleted). Harmless
   at runtime (a missing target returns early). Follow-up: `Show` could remove togglers whose target is gone.
+
+## Rally Play checks (2026-12-10, Rally 6.3 Editor, test gamepad + test keyboard)
+- Level select: PASS. First selected = last unlocked level button (Stage2 RallyLevelButton (3)), same rule as before.
+  D-pad Up/Down loops the 4 level buttons; Left/Right do nothing (same as old vertical script). Back/Prev/Play are
+  reached by their own buttons, not the D-pad, as before. Only Stage2Buttons ASN active (others are inactive stages).
+- Game Over: PASS. First selected RestartButton; Up/Down loop Restart <-> MainMenu; Left/Right stay. Nothing stuck.
+- Settings (main menu > Settings), pad and kb gave identical results: every row of every tab reachable (Display,
+  Graphics, Gameplay, Controls loop; Audio stops at both ends: its own pre-ticket ASN, loop 0, axis 0). Out of view 0
+  in every tab. First selected = first Display row (Dropdown). Up from the top row never reaches the tab bar: Rally's
+  SettingsMenu has NO TabController (only TabButton/TabPanel), so the "TabController listens to every ASN" rule does
+  not apply in Rally. Loop counts are the same as HEAD (4 looping lists before and after) → not a regression.
+  Nav34Walk prints "(WRONG)"/"rows 0/0" for this reason (it expects TabController + ScrollRect); read as expected.
+  Frame spikes ~450 ms per press while the Editor was unfocused (throttled); not judged.
+- Nav34Walk needs > 30 s per tab, past the CLI's 30 s cap; ran it fire-and-forget writing to Rally Temp/Nav34/.
+  Firing several overlapping walks jammed the CLI once; bringing the Editor to the front freed it.
+- Library warnings after a CleanBuildCache recompile: only the 3 known InstanceIDToObject (HierarchySavedBadge.cs:95,
+  SavableBridgeEditTimeWatcher.cs:102, :112).
+- Rally changes this session: SETTINGS_NAVIGATION_HANDOFF.md (old script row removed, ASN row updated). Reverted
+  GameManagment.prefab bridge-ID churn. No Rally prefab/scene edits needed. Not committed.
+- Found, not fixed (outside this job): main menu now starts on Button_PLAY, so old scenarios that press DpadUp first
+  land on Button_QUIT (level_select_board, game_over_stills, game_over_retry_time, settings_open_for_sampling...).
+  SaveSystem error: 'Global/Achievements' format 1 has no upgrade step to 2 (seen on the Game Over run).
+- Library code: no issue found for the keyboard-bug session.

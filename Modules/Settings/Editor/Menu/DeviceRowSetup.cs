@@ -83,14 +83,22 @@ namespace AbstractPixel.Settings.Editor
             }
         }
 
-        /// <summary>Hides the target unless the device in use is of the Setting's kind. Safe to run again.</summary>
+        /// <summary>
+        /// Hides the target unless the device in use is of the Setting's kind. Safe to run again. Togglers whose Row was
+        /// deleted (Fill Rows makes Rows again) have no target and do nothing, so they are removed here.
+        /// </summary>
         internal static void Show(Transform panel, GameObject target, bool forGamepad)
         {
             foreach (DeviceFamilyVisibilityToggler toggler in panel.GetComponents<DeviceFamilyVisibilityToggler>())
             {
-                if (new SerializedObject(toggler).FindProperty("targetUIGameObject").objectReferenceValue == target)
+                Object togglerTarget = new SerializedObject(toggler).FindProperty("targetUIGameObject").objectReferenceValue;
+                if (togglerTarget == target)
                 {
                     return;
+                }
+                if (togglerTarget == null)
+                {
+                    Undo.DestroyObjectImmediate(toggler);
                 }
             }
             DeviceFamilyVisibilityToggler added = Undo.AddComponent<DeviceFamilyVisibilityToggler>(panel.gameObject);

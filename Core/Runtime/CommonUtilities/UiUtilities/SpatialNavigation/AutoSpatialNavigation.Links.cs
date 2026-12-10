@@ -53,7 +53,6 @@ namespace AbstractPixel.Core.UI
             }
 
             List<UIElementInfo> elementInfos = new List<UIElementInfo>(count);
-            Vector3[] corners = new Vector3[4];
 
             for (int index = 0; index < count; ++index)
             {
@@ -61,19 +60,10 @@ namespace AbstractPixel.Core.UI
                 RectTransform rectTransform = currentSelectable.transform as RectTransform;
                 if (rectTransform == null) continue;
 
-                rectTransform.GetWorldCorners(corners);
-                Vector2 p0 = RectTransformUtility.WorldToScreenPoint(targetCamera, corners[0]);
-                Vector2 p2 = RectTransformUtility.WorldToScreenPoint(targetCamera, corners[2]);
-
-                float xMin = Mathf.Min(p0.x, p2.x);
-                float xMax = Mathf.Max(p0.x, p2.x);
-                float yMin = Mathf.Min(p0.y, p2.y);
-                float yMax = Mathf.Max(p0.y, p2.y);
-
                 elementInfos.Add(new UIElementInfo
                 {
                     selectable = currentSelectable,
-                    screenRect = new Rect(xMin, yMin, Mathf.Max(1.0f, xMax - xMin), Mathf.Max(1.0f, yMax - yMin))
+                    screenRect = ScreenRectOf(rectTransform)
                 });
             }
 

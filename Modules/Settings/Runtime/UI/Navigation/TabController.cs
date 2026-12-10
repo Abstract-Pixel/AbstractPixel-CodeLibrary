@@ -186,17 +186,23 @@ namespace AbstractPixel.Settings
             {
                 return;
             }
-            navigation = GetComponentInParent<AutoSpatialNavigation>(true);
-            if (navigation == null)
-            {
-                navigation = GetComponentInChildren<AutoSpatialNavigation>(true);
-            }
+            // The parent search also finds a script on this object, which the child search finds again: listen once each.
             AutoSpatialNavigation menuNavigation = GetComponentInParent<AutoSpatialNavigation>(true);
             if (menuNavigation != null)
             {
                 watchedNavigations.Add(menuNavigation);
             }
-            watchedNavigations.AddRange(GetComponentsInChildren<AutoSpatialNavigation>(true));
+            foreach (AutoSpatialNavigation panelNavigation in GetComponentsInChildren<AutoSpatialNavigation>(true))
+            {
+                if (watchedNavigations.Contains(panelNavigation) == false)
+                {
+                    watchedNavigations.Add(panelNavigation);
+                }
+            }
+            if (watchedNavigations.Count > 0)
+            {
+                navigation = watchedNavigations[0];
+            }
             foreach (AutoSpatialNavigation watched in watchedNavigations)
             {
                 watched.NavigationBuilt += ApplyShownTabExits;
